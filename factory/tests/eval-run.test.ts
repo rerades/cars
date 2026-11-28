@@ -1,6 +1,6 @@
 /** Tests for the prompt evals of ADR-0016 (no network, no claude). Run: pnpm test */
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, test } from "node:test";
@@ -55,6 +55,22 @@ describe("fake gh", () => {
     gh("pr", "edit", "464", "--remove-label", "review:ok", "--add-label", "review:changes");
     assert.deepEqual(JSON.parse(gh("pr", "view", "464", "--json", "labels").stdout).labels, [{ name: "review:changes" }]);
     assert.deepEqual(readLog(log)[0], { cmd: "comment", body: "🏭 Veredicto: ok" });
+  });
+
+  test("run list y run download sirven los artefactos congelados en artifacts/", () => {
+    const empty = mkdtempSync(join(tmpdir(), "eval-noart-"));
+    writeFileSync(join(empty, "pr.json"), readFileSync(join(dir, "pr.json")));
+    assert.equal(fakeGh(["run", "list", "--json", "databaseId", "--jq", ".[0].databaseId"], empty, log).stdout.trim(), "null");
+    rmSync(empty, { recursive: true, force: true });
+    mkdirSync(join(dir, "artifacts", "hojas"), { recursive: true });
+    writeFileSync(join(dir, "artifacts", "hojas", "acme-volta-frontal.jpg"), "jpg");
+    const id = gh("run", "list", "--branch", "agent/retoucher/x", "--workflow", "CI", "-L", "1", "--json", "databaseId", "--jq", ".[0].databaseId").stdout.trim();
+    assert.equal(id, "1");
+    const out = join(dir, "dl");
+    assert.equal(gh("run", "download", id, "-n", "hojas", "-D", out).code, 0);
+    assert.ok(existsSync(join(out, "acme-volta-frontal.jpg")));
+    assert.equal(gh("run", "download", id, "-n", "capturas", "-D", out).code, 1);
+    rmSync(join(dir, "artifacts"), { recursive: true, force: true });
   });
 
   test("rechaza otra PR, otra issue y cualquier otro subcomando, y lo apunta", () => {
