@@ -9,7 +9,9 @@ import { appendFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { retouchOnlyChange } from "./evals.ts";
 import { notify, REPO, STATE_DIR } from "./orchestrator.ts";
+import { escapedBy, factoryMerged } from "./trust.ts";
 import { changedItems, report, summary, verify, type Changes, type Verification } from "./verify-data.ts";
 
 export const AGENT_BRANCH = /^agent\/([^/]+)\/([^/]+)$/;
@@ -49,15 +51,17 @@ const lastVerdict = (pr: AgentPr) => pr.comments.filter((c) => c.body.trimStart(
  * `cited` holds the data/images/ files that a data/raw/ YAML cites at the PR head; `sources` maps
  * each data/sources/ file of the PR to newSourceBlocker or changedSourceBlocker (amendments of
  * 2026-10-15). `reviewed` is the commit the verdict has to cite (reviewedCommit, point 15).
+ * `retouch` is retouchBlocker for a Retoucher PR; without it, a person decides (ADR-0025, point 6).
  */
 export function agentMergeBlocker(
   pr: AgentPr, cited: Set<string>, stopped: boolean, sources = new Map<string, string | null>(),
-  reviewed = pr.headRefOid,
+  reviewed = pr.headRefOid, retouch?: string | null,
 ): string | null {
   if (stopped) return "interruptor de parada activo";
   if (!AGENT_BRANCH.test(pr.headRefName)) return "la rama no es agent/<agente>/<run_id>";
-  // ADR-0025, point 6: a person accepts a retouch by looking at the before/after sheet.
-  if (pr.headRefName.startsWith("agent/retoucher/")) return "es del Retocador: la acepta una persona viendo la hoja antes y después";
+  // ADR-0025, point 6: a person accepts a retouch by looking at the before/after sheet, unless point 9 was checked.
+  const retoucher = pr.headRefName.startsWith("agent/retoucher/");
+  if (retoucher && retouch === undefined) return "es del Retocador: la acepta una persona viendo la hoja antes y después";
   // ADR-0022, "Agente retro": a person applies what it proposes, in a PR of their own.
   if (pr.headRefName.startsWith("agent/retro/")) return "retro proposals are applied by a person";
   const labels = new Set(pr.labels.map((l) => l.name));
@@ -78,6 +82,7 @@ export function agentMergeBlocker(
     return "la CI no ha terminado en verde";
   }
   if (!pr.files.length) return "no cambia nada";
+  if (retoucher) return retouch ?? null; // its own path and deletion rules (ADR-0025, points 9 and 11)
   for (const f of pr.files) {
     if (f.changeType === "DELETED") return `borra ${f.path}: un borrado lo decide una persona`;
     // gh gives only the new path of a rename; the old one disappears, which is a deletion too.
@@ -95,26 +100,33 @@ export function agentMergeBlocker(
 const git = (args: string[], repo: string) => execFileSync("git", args, { cwd: repo, encoding: "utf8" });
 const gh = (args: string[], repo: string) => execFileSync("gh", args, { cwd: repo, encoding: "utf8" }).trim();
 
-/** Every data/raw/ YAML at that commit, parsed. An unreadable one is skipped; the CI reports it. */
-function rawYamls(sha: string, repo: string): unknown[] {
+/** Every data/raw/ YAML at that commit, parsed, with its path. An unreadable one is skipped; the CI reports it. */
+function rawYamls(sha: string, repo: string): { path: string; doc: unknown }[] {
   const files = git(["ls-tree", "-r", "--name-only", sha, "--", "data/raw"], repo).split("\n");
-  return files.filter((f) => /\.ya?ml$/.test(f)).flatMap((f) => {
+  return files.filter((f) => /\.ya?ml$/.test(f)).flatMap((path) => {
     try {
-      return [parse(git(["show", `${sha}:${f}`], repo))];
+      return [{ path, doc: parse(git(["show", `${sha}:${path}`], repo)) }];
     } catch {
       return [];
     }
   });
 }
 
+/** Each data/images/ file cited by the `images` of a data/raw/ YAML at that commit: which YAML, and its edits. */
+export function imageEntries(sha: string, repo = REPO): Map<string, { yaml: string; edits: string[] }> {
+  const out = new Map<string, { yaml: string; edits: string[] }>();
+  for (const { path, doc } of rawYamls(sha, repo)) {
+    const images = (doc as { images?: unknown } | null)?.images;
+    for (const img of Array.isArray(images) ? images : []) {
+      if (img?.file) out.set(String(img.file), { yaml: path, edits: Array.isArray(img.edits) ? img.edits.map(String) : [] });
+    }
+  }
+  return out;
+}
+
 /** The data/images/ files cited by the `images` of any data/raw/ YAML at that commit. */
 export function citedImages(sha: string, repo = REPO): Set<string> {
-  const cited = new Set<string>();
-  for (const doc of rawYamls(sha, repo)) {
-    const images = (doc as { images?: unknown } | null)?.images;
-    for (const img of Array.isArray(images) ? images : []) if (img?.file) cited.add(String(img.file));
-  }
-  return cited;
+  return new Set(imageEntries(sha, repo).keys());
 }
 
 /** Every source_id, at any depth, of the data/raw/ YAMLs at that commit. */
@@ -126,7 +138,7 @@ export function citedSources(sha: string, repo = REPO): Set<string> {
       for (const [k, x] of Object.entries(v)) k === "source_id" && x ? ids.add(String(x)) : walk(x);
     }
   };
-  rawYamls(sha, repo).forEach(walk);
+  rawYamls(sha, repo).forEach(({ doc }) => walk(doc));
   return ids;
 }
 
@@ -195,6 +207,119 @@ export function changedSourceBlocker(before: unknown, after: unknown): string | 
     if (!hosts.has(host)) return `${u} está en un host que la fuente no tenía`;
   }
   return null;
+}
+
+const IMAGE = /^data\/images\/[^/]+\/[^/]+\/[^/]+\.(jpe?g|png)$/;
+const MAX_SHEET_BYTES = 2 * 1024 * 1024;
+
+/** What retouchBlocker needs about a Retoucher PR, read from git at its base and its reviewed commit. */
+export interface RetouchFacts {
+  runId: string;
+  files: AgentPr["files"];
+  /** Each cited data/images/ file and the YAML citing it, at the PR base. */
+  base: Map<string, { yaml: string; edits: string[] }>;
+  /** The same at the reviewed commit. */
+  head: Map<string, { yaml: string; edits: string[] }>;
+  /** Bytes of each added ops/retouch/ file at the reviewed commit. */
+  sizes: Map<string, number>;
+  /** The data/raw/ YAMLs that change more than images[].file, images[].edits and open_questions. */
+  rawChanges: string[];
+  /** retoucher_auto_merge from budgets.yaml: a date, or false. */
+  switchOn: string | false;
+  /** retouchEscaped since that date, or null. */
+  escaped: string | null;
+}
+
+/**
+ * Why a Retoucher PR cannot be merged by the factory, or null (ADR-0025, amendment of 2026-11-26,
+ * points 9, 11 and 13). The rest of ADR-0011, point 2 (review:ok, SHA, CI) is agentMergeBlocker's.
+ */
+export function retouchBlocker(f: RetouchFacts): string | null {
+  const sheets = `ops/retouch/${f.runId}/`;
+  const added = new Set(f.files.filter((x) => x.changeType === "ADDED").map((x) => x.path));
+  for (const { path, changeType } of f.files) {
+    if (changeType === "RENAMED" || changeType === "COPIED") return `renombra o copia ${path}`;
+    if (path.startsWith("ops/retouch/")) {
+      if (!path.startsWith(sheets)) return `${path} no está en ${sheets}, la carpeta de su ejecución`;
+      if (changeType !== "ADDED") return `${path}: en ops/retouch/ solo se añaden hojas`;
+      if ((f.sizes.get(path) ?? Infinity) > MAX_SHEET_BYTES) return `${path} pasa de 2 MB`;
+      continue;
+    }
+    if (path.startsWith("docs/bitacora/")) {
+      if (changeType === "DELETED") return `borra ${path}: un borrado lo decide una persona`;
+      continue;
+    }
+    if (path.startsWith("data/raw/")) {
+      if (changeType !== "MODIFIED") return `${changeType === "ADDED" ? "crea" : "borra"} ${path}: el Retocador solo cambia YAML que ya existen`;
+      continue;
+    }
+    if (!path.startsWith("data/images/")) return `toca ${path}, fuera de data/images/, data/raw/, docs/bitacora/ y ${sheets}`;
+    if (changeType === "DELETED") {
+      const png = path.replace(/\.\w+$/, ".png");
+      if (!IMAGE.test(path) || png === path) return `borra ${path}: solo se borra un original .jpg o .jpeg de data/images/<marca>/<modelo>/`;
+      if (!added.has(png)) return `borra ${path} sin añadir ${png}`;
+      const was = f.base.get(path);
+      if (!was) return `borra ${path}, que no citaba ningún YAML de data/raw/`;
+      const now = f.head.get(png);
+      if (now?.yaml !== was.yaml || !now.edits.length) return `borra ${path}, pero ${was.yaml} no cita ${png} con edits`;
+      continue;
+    }
+    const now = f.head.get(path);
+    if (!now) return `${path} no lo cita ningún YAML de data/raw/`;
+    if (path.endsWith(".png")) {
+      if (!now.edits.includes("background")) return `${path}: su entrada de ${now.yaml} no tiene background en edits`;
+      // The sheet name retouch-image.ts writes: brand-model-name.jpg.
+      const sheet = sheets + path.split("/").slice(2).join("-").replace(/\.\w+$/, ".jpg");
+      if (!added.has(sheet)) return `${path} no tiene su hoja ${sheet}`;
+    }
+  }
+  if (f.rawChanges.length) return `${f.rawChanges[0]} cambia algo más que images[].file, images[].edits y open_questions`;
+  if (f.escaped) return `defecto escapado de una PR del Retocador fusionada sola (${f.escaped}); para reanudar, una persona pone en retoucher_auto_merge una fecha posterior`;
+  if (f.switchOn === false) return "se fusionaría sola, pero retoucher_auto_merge es false (ADR-0025, punto 13)";
+  return null;
+}
+
+type ListedPr = { number: number; url: string; title: string; body: string; mergedAt: string };
+
+/**
+ * The first escaped defect of the Retoucher PRs in `own` (ADR-0025, point 13): a revert or a fix PR
+ * within 7 days (ADR-0019), or a revert at any time. As "#PR, por #fix title", or null.
+ */
+export function retouchEscaped(own: ListedPr[], merged: ListedPr[]): string | null {
+  for (const p of own) {
+    const cites = new RegExp(`#${p.number}(?!\\d)|${p.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\d)`);
+    const revert = merged.find((m) => /^Revert "/.test(m.title) && Date.parse(m.mergedAt) > Date.parse(p.mergedAt) &&
+      cites.test(`${m.title}\n${m.body}`));
+    const hit = escapedBy(p, merged) ?? (revert ? `#${revert.number} ${revert.title}` : null);
+    if (hit) return `#${p.number}, por ${hit}`;
+  }
+  return null;
+}
+
+/** retouchEscaped over the Retoucher PRs the factory merged since `since` (ops/merges/). */
+function retouchEscapedSince(since: string, repo: string): string | null {
+  const merged = JSON.parse(gh(["pr", "list", "--state", "merged", "--limit", "500", "--search", `merged:>=${since}`,
+    "--json", "number,url,title,body,headRefName,mergedAt"], repo)) as (ListedPr & { headRefName: string })[];
+  const byFactory = factoryMerged();
+  return retouchEscaped(merged.filter((p) => p.headRefName.startsWith("agent/retoucher/") && byFactory.has(p.number)), merged);
+}
+
+/** RetouchFacts of a Retoucher PR, between the base of its reviewed commit and that commit. */
+export function retouchFacts(pr: AgentPr, reviewed: string, main: string, switchOn: string | false, escaped: string | null, repo: string): RetouchFacts {
+  const base = git(["merge-base", reviewed, main], repo).trim();
+  const at = (sha: string, path: string) => parse(git(["show", `${sha}:${path}`], repo));
+  return {
+    runId: pr.headRefName.match(AGENT_BRANCH)![2],
+    files: pr.files,
+    base: imageEntries(base, repo),
+    head: imageEntries(reviewed, repo),
+    sizes: new Map(pr.files.filter((f) => f.path.startsWith("ops/retouch/") && f.changeType === "ADDED")
+      .map((f) => [f.path, Number(git(["cat-file", "-s", `${reviewed}:${f.path}`], repo))])),
+    rawChanges: pr.files.filter((f) => f.changeType === "MODIFIED" && f.path.startsWith("data/raw/") && /\.ya?ml$/.test(f.path))
+      .filter((f) => !retouchOnlyChange(at(base, f.path), at(reviewed, f.path))).map((f) => f.path),
+    switchOn,
+    escaped,
+  };
 }
 
 /** The merge-base of the PR head with main. */
@@ -334,6 +459,8 @@ function sourceProblems(pr: AgentPr, repo: string): Map<string, string | null> {
 
 export interface MergeOptions {
   autoMerge: boolean;
+  /** retoucher_auto_merge from budgets.yaml (ADR-0025, point 13): a YYYY-MM-DD date, or anything else for off. */
+  retoucherAutoMerge?: unknown;
   stopped: boolean;
   dryRun: boolean;
   month: string;
@@ -355,6 +482,9 @@ export async function mergePass(o: MergeOptions): Promise<{ log: string[]; recor
     "number,url,headRefName,headRefOid,mergeable,createdAt,labels,statusCheckRollup,files,comments"], repo)) as AgentPr[])
     .filter((pr) => AGENT_BRANCH.test(pr.headRefName));
   let waiting = 0;
+  const r = o.retoucherAutoMerge;
+  const switchOn = typeof r === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r) ? r : false;
+  let escaped: string | null | undefined; // read once per pass, only when a Retoucher PR needs it
   for (const pr of prs) {
     try {
       const labels = new Set(pr.labels.map((l) => l.name));
@@ -371,11 +501,16 @@ export async function mergePass(o: MergeOptions): Promise<{ log: string[]; recor
         const reviewed = reviewedCommit(pr.headRefOid, lastVerdict(pr) ?? "", main, repo);
         const images = citedImages(pr.headRefOid, repo);
         const sources = sourceProblems(pr, repo);
-        let blocker = agentMergeBlocker(pr, images, o.stopped, sources, reviewed);
+        let retouch: string | null | undefined;
+        if (pr.headRefName.startsWith("agent/retoucher/")) {
+          if (switchOn && escaped === undefined) escaped = retouchEscapedSince(switchOn, repo);
+          retouch = retouchBlocker(retouchFacts(pr, reviewed, main, switchOn, escaped ?? null, repo));
+        }
+        let blocker = agentMergeBlocker(pr, images, o.stopped, sources, reviewed, retouch);
         // Point 15: a PR that only conflicts on last_verified is brought up to date, and merged
         // in a later pass, once its CI has run on the new head.
         if (blocker === CONFLICT && o.autoMerge && resolvedTree(pr.headRefOid, main, repo)
-          && !agentMergeBlocker({ ...pr, mergeable: "MERGEABLE" }, images, o.stopped, sources, reviewed)) {
+          && !agentMergeBlocker({ ...pr, mergeable: "MERGEABLE" }, images, o.stopped, sources, reviewed, retouch)) {
           if (o.dryRun) {
             log.push(`se pondría al día ${pr.url}: solo choca en last_verified`);
             continue;
@@ -449,7 +584,12 @@ function merge(pr: AgentPr, month: string, now: Date, repo: string, verification
   gh(["pr", "comment", String(pr.number), "--body", `🏭 Fusión automática (ADR-0011) del SHA ${pr.headRefOid}. ` +
     "Comprobado: rama de agente; `review:ok` sin `review:needs-human` ni `merger:*`; el último veredicto cita ese SHA o el commit del que se puso al día (punto 15); " +
     `sin conflictos; checks terminados en verde (${checks.join(", ")}); todo el diff en ` +
-    `${ALLOWED_PATHS.join(", ")}, sin borrados ni renombrados; cada imagen citada por un YAML de data/raw/; ` +
+    (pr.headRefName.startsWith("agent/retoucher/")
+      ? "data/images/, data/raw/, docs/bitacora/ y ops/retouch/ de su ejecución (ADR-0025, puntos 9 y 11), con cada borrado un original " +
+        "sustituido por su .png con edits, cada .png con background y su hoja, y en data/raw/ solo images[].file, images[].edits y open_questions; " +
+        "retoucher_auto_merge con fecha y sin defectos escapados desde ella; "
+      : `${ALLOWED_PATHS.join(", ")}, sin borrados ni renombrados; `) +
+    "cada imagen citada por un YAML de data/raw/; " +
     "cada fuente nueva T1, citada, sin image_license y en el dominio de su web_es de data/candidatas.yaml; " +
     "cada fuente cambiada solo con URL nuevas en hosts que ya tenía, notes y last_verified; " +
     `${verified}sin factory/STOP. Merge: ${mergeSha}. Para volver atrás: \`git revert -m 1 ${mergeSha}\`.`], repo);

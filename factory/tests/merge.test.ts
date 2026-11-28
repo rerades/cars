@@ -6,7 +6,11 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { REPO } from "../orchestrator.ts";
-import { agentMergeBlocker, changedSourceBlocker, citedImages, citedSources, newSourceBlocker, resolvedTree, reviewedCommit, type AgentPr } from "../merge.ts";
+import {
+  agentMergeBlocker, changedSourceBlocker, citedImages, citedSources, imageEntries, newSourceBlocker, resolvedTree, retouchBlocker,
+  retouchEscaped, reviewedCommit, type AgentPr, type RetouchFacts,
+} from "../merge.ts";
+import { verify } from "../verify-data.ts";
 
 const SHA = "c0408f2cdf580da62be602b07a22dccd7d41b1cb";
 const IMG = "data/images/acme/volta/frontal.jpg";
@@ -171,4 +175,82 @@ test("resolvedTree only resolves last_verified conflicts in data/sources/, to th
   } finally {
     rmSync(repo, { recursive: true, force: true });
   }
+});
+
+// ADR-0025, amendment «Fusión automática» (points 9, 11 and 13).
+const RUN = "20261126-020007-cf9b34";
+const JPG = "data/images/volkswagen/id-polo/frontal.jpg";
+const PNG = "data/images/volkswagen/id-polo/frontal.png";
+const SHEET = `ops/retouch/${RUN}/volkswagen-id-polo-frontal.jpg`;
+const YAML = "data/raw/volkswagen/id-polo.yaml";
+const retouch: RetouchFacts = {
+  runId: RUN,
+  files: [{ path: JPG, changeType: "DELETED" }, { path: PNG, changeType: "ADDED" }, { path: SHEET, changeType: "ADDED" },
+    { path: YAML, changeType: "MODIFIED" }, { path: "data/raw/volkswagen/id-cross.yaml", changeType: "MODIFIED" },
+    { path: "docs/bitacora/2026-11/x.md", changeType: "ADDED" }],
+  base: new Map([[JPG, { yaml: YAML, edits: [] }]]),
+  head: new Map([[PNG, { yaml: YAML, edits: ["background", "plate"] }]]),
+  sizes: new Map([[SHEET, 140_000]]),
+  rawChanges: [],
+  switchOn: "2026-12-01",
+  escaped: null,
+};
+
+test("a Retoucher PR that swaps a .jpg for its retouched .png merges alone once the switch has a date", () => {
+  assert.equal(retouchBlocker(retouch), null);
+  // A .png original is overwritten: MODIFIED, no deletion needed.
+  assert.equal(retouchBlocker({ ...retouch, files: [{ path: PNG, changeType: "MODIFIED" }, { path: SHEET, changeType: "ADDED" }] }), null);
+  const pr = { ...green, headRefName: `agent/retoucher/${RUN}`, files: retouch.files };
+  assert.equal(agentMergeBlocker(pr, new Set([PNG]), false, new Map(), SHA, null), null);
+  assert.match(agentMergeBlocker(pr, new Set([PNG]), false, new Map(), SHA, "x") ?? "", /^x$/);
+  assert.match(agentMergeBlocker(pr, new Set([PNG]), false) ?? "", /Retocador/); // not checked: a person decides
+  assert.notEqual(agentMergeBlocker({ ...pr, labels: [] }, new Set([PNG]), false, new Map(), SHA, null), null);
+});
+
+test("anything else in a Retoucher PR waits for a person", () => {
+  const cases: [string, Partial<RetouchFacts>][] = [
+    ["switch off", { switchOn: false }],
+    ["escaped defect", { escaped: "#1, por #2 fix" }],
+    ["raw change", { rawChanges: [YAML] }],
+    ["jpg deleted without png", { files: retouch.files.filter((f) => f.path !== PNG) }],
+    ["png deleted", { files: [{ path: PNG, changeType: "DELETED" }] }],
+    ["jpg not cited at base", { base: new Map() }],
+    ["png cited by another yaml", { head: new Map([[PNG, { yaml: "data/raw/volkswagen/id-cross.yaml", edits: ["background"] }]]) }],
+    ["png without edits", { head: new Map([[PNG, { yaml: YAML, edits: [] }]]) }],
+    ["png without background", { head: new Map([[PNG, { yaml: YAML, edits: ["plate"] }]]) }],
+    ["png without its sheet", { files: retouch.files.filter((f) => f.path !== SHEET) }],
+    ["png not cited", { files: [{ path: "data/images/volkswagen/id-polo/lateral.png", changeType: "ADDED" }] }],
+    ["sheet of another run", { files: [...retouch.files, { path: "ops/retouch/20261101-000000-aaaaaa/x.jpg", changeType: "ADDED" }] }],
+    ["sheet changed", { files: [...retouch.files.filter((f) => f.path !== SHEET), { path: SHEET, changeType: "MODIFIED" }] }],
+    ["sheet over 2 MB", { sizes: new Map([[SHEET, 3_000_000]]) }],
+    ["new yaml", { files: [...retouch.files, { path: "data/raw/volkswagen/new.yaml", changeType: "ADDED" }] }],
+    ["deleted bitacora", { files: [...retouch.files, { path: "docs/bitacora/2026-11/y.md", changeType: "DELETED" }] }],
+    ["rename", { files: [...retouch.files, { path: "data/images/volkswagen/id-polo/b.jpg", changeType: "RENAMED" }] }],
+    ["data/sources", { files: [...retouch.files, { path: "data/sources/vw-es.yaml", changeType: "MODIFIED" }] }],
+    ["factory", { files: [...retouch.files, { path: "factory/merge.ts", changeType: "MODIFIED" }] }],
+  ];
+  for (const [name, change] of cases) assert.notEqual(retouchBlocker({ ...retouch, ...change }), null, name);
+});
+
+test("retouchEscaped: a fix within 7 days or a revert at any time stops the Retoucher's auto-merge", () => {
+  const own = { number: 1300, url: "https://github.com/o/r/pull/1300", title: "retoucher: x", body: "", mergedAt: "2026-12-02T06:00:00Z" };
+  const pr = (number: number, title: string, body: string, mergedAt: string) => ({ number, url: `u${number}`, title, body, mergedAt });
+  assert.equal(retouchEscaped([own], [own]), null);
+  assert.match(retouchEscaped([own], [own, pr(1301, "fix(data): bad mask", "Fixes #1300", "2026-12-04T10:00:00Z")]) ?? "", /#1300, por #1301/);
+  assert.equal(retouchEscaped([own], [own, pr(1301, "fix(data): bad mask", "Fixes #1300", "2026-12-20T10:00:00Z")]), null);
+  assert.match(retouchEscaped([own], [own, pr(1302, 'Revert "retoucher: x"', "Reverts o/r#1300", "2027-01-15T10:00:00Z")]) ?? "", /#1302/);
+  assert.equal(retouchEscaped([own], [own, pr(1303, 'Revert "y"', "Reverts o/r#13000", "2026-12-03T10:00:00Z")]), null);
+});
+
+test("imageEntries reads each cited image with its YAML and edits", () => {
+  const entries = imageEntries("HEAD", REPO);
+  assert.ok([...entries.values()].some((e) => e.edits.includes("background")));
+  for (const [file, e] of entries) {
+    assert.match(file, /^data\/images\//);
+    assert.match(e.yaml, /^data\/raw\/.+\.ya?ml$/);
+  }
+});
+
+test("the data verifier does not block a diff with no values to verify (ADR-0025, point 9)", async () => {
+  assert.equal((await verify({ items: [], unverifiable: [] })).blocking, false);
 });

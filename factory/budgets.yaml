@@ -19,6 +19,7 @@ global:
   stop_file: factory/STOP    # si existe, no se lanzan tareas nuevas
   auto_pr: true              # al terminar bien, sube la rama y abre la PR (nadie la ha revisado)
   auto_merge: true           # ADR-0011: run.ts --merge fusiona las PR de agente que cumplen todas sus reglas; con false solo avisa
+  retoucher_auto_merge: false  # ADR-0025, punto 13: false o una fecha AAAA-MM-DD. Con false, las PR del Retocador que pasan las reglas solo se marcan merger:needs-human. La fecha la pone una persona cuando se cumple el punto 14.
 
 evals:
   # ADR-0016: prompt evals with factory/eval-run.ts. REAL API spend on a separate key

@@ -8,8 +8,9 @@
   y `edits` en el eval de `data/raw/`, y la regla de `merge.ts` que deja sus PR a una persona.
   Enmienda «Fusión automática» (puntos 9 a 14): propuesta el 2026-11-26, **aceptada el 2026-11-28**. Cambia el
   punto 6 y enmienda [ADR-0011](0011-publicacion-de-los-agentes.md), punto 2 (rutas y borrados de las PR del
-  Retocador). Falta el código: `retoucher_auto_merge` empieza en `false` y no se pone la fecha hasta cumplir el
-  punto 14; de sus condiciones, solo (d) está cumplida.
+  Retocador). `retoucher_auto_merge` empieza en `false` y no se pone la fecha hasta cumplir el punto 14.
+  Condición (d) cumplida el 2026-11-28; (a) hecha el mismo día: `retouchBlocker` y `retouchEscaped` en `merge.ts`,
+  con sus pruebas, y el interruptor en `budgets.yaml`. Faltan (b) y (c).
 - **Fecha:** 2026-11-07
 
 ## Contexto
