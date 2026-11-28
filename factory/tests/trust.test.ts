@@ -62,6 +62,10 @@ test("defecto escapado: un revert o un fix que cita la PR en sus 7 días (ADR-00
   assert.equal(escapedBy(p, [m(664, "feat(web): y", "2026-11-02T10:00:00Z", "#612")]), null); // not a fix
   assert.equal(escapedBy(p, [m(665, "fix(web): z", "2026-11-02T10:00:00Z", "#6120")]), null); // another PR
   assert.match(escapedBy(p, [m(666, "fix(web): w", "2026-11-02T10:00:00Z", p.url)]) ?? "", /#666/);
+  // A fix outside the area that only cites the PR (#1179 citing #1154) is not its defect
+  const fix = m(667, "fix(factory): keep the original photo", "2026-11-02T10:00:00Z", "PRD-003: question from #612.");
+  assert.equal(escapedBy(p, [fix], () => false), null);
+  assert.match(escapedBy(p, [fix], () => true) ?? "", /#667/);
 });
 
 test("la PR de estado admite filas nuevas de ops/trust/ (enmienda de ADR-0013)", () => {
