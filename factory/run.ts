@@ -16,7 +16,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { evalsConfig, readSummaries, spentInMonth } from "./eval-run.ts";
-import { exportRun } from "./langfuse.ts";
+import { exportRun, exportTrust } from "./langfuse.ts";
 import { mergePass, waitingPrs } from "./merge.ts";
 import { readTrust, trustAreas, trustPass, trustState } from "./trust.ts";
 import { datasetAgents, labeledPrs, MIN_SIGNALS, RETRO, retroBlocker, retroSignals, retroSince, retroTask } from "./retro.ts";
@@ -116,6 +116,8 @@ async function cmdMerge(cfg: Config, dryRun: boolean): Promise<number> {
     // ADR-0022: the ladder's events; with no gate (ADR-0019) yet, a rung merges nothing.
     const trust = trustPass(cfg, new Date(), dryRun);
     for (const line of trust.log) console.log(line);
+    const sent = dryRun ? null : await exportTrust(trust.events);
+    if (sent) console.log(sent);
     if (recorded || trust.recorded) {
       const statePr = commitState("merges");
       if (statePr) console.log(`estado: ${statePr}`);

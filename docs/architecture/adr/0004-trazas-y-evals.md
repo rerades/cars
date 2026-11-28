@@ -81,6 +81,13 @@ debajo del límite. La región es la UE (`cloud.langfuse.com`).
   Langfuse v4.
 - **Evals:** se mandan como un score booleano `evals` a `/api/public/scores`, con los fallos en el
   comentario.
+- **Veredicto de la PR (2026-11-28):** cuando `run.ts --merge` escribe un evento `clean` o
+  `unclean` de la escalera ([ADR-0022](0022-escalera-de-confianza-y-agente-retro.md)), lo manda
+  también como score booleano `clean` a la traza de la ejecución que abrió la PR. El `run_id` sale
+  de la rama `agent/<agente>/<run_id>`. Así se ve en Langfuse qué versión del prompt deja PR
+  limpias, y no solo si pasó los evals. Solo cubre las áreas de `trust.areas` (hoy `web/`), llega
+  7 días después de la fusión y `ops/trust/` sigue siendo la fuente de verdad. La traza lleva
+  también el `task_id` de la cola en los metadatos.
 - **Idempotencia:** los ids de traza, span y score se derivan del `run_id`, así que reenviar una
   ejecución no la duplica.
 - **Claves:** se guardan en `.secrets/langfuse.env` (`LANGFUSE_PUBLIC_KEY`,
