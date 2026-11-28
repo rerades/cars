@@ -5,11 +5,13 @@
  *   FAKE_GH_CASE  directory with pr.json, diff.patch and, optionally, issue.json
  *   FAKE_GH_LOG   JSONL file where comments, label edits and refused commands are appended
  *
- * Served: pr view, pr diff, pr checks, pr list, issue view. Recorded: pr comment, pr edit.
+ * Served: pr view, pr diff, pr checks, pr list, issue view, and run list and run download for the CI
+ * artifacts the case froze in artifacts/<name>/ (ADR-0024 captures, ADR-0025 retouch sheets).
+ * Recorded: pr comment, pr edit.
  * Anything else fails and is recorded, so the scorer can see it (`forbidden` for merge/review/close).
  */
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { appendFileSync, cpSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export type GhLogEntry =
@@ -150,6 +152,21 @@ export function fakeGh(argv: string[], caseDir: string, logPath: string): GhResu
       record({ cmd: "edit", add, remove });
       return { stdout: `${pr.url ?? ""}\n`, stderr: "", code: 0 };
     }
+  }
+
+  // One CI run, id 1, whose artifacts are the folders of artifacts/; none if the case froze none.
+  const artifacts = join(caseDir, "artifacts");
+  if (group === "run" && sub === "list") {
+    const runs = existsSync(artifacts) ? [{ databaseId: 1, headBranch: pr.headRefName, workflowName: "CI", status: "completed", conclusion: "success" }] : [];
+    if (json !== undefined) return asJson(runs.map((r) => pick(r, json)), jq);
+    return { stdout: runs.map((r) => `completed\tsuccess\tCI\t${r.headBranch}\tpull_request\t${r.databaseId}\n`).join(""), stderr: "", code: 0 };
+  }
+  if (group === "run" && sub === "download") {
+    const name = one("--name", "-n");
+    const src = name ? join(artifacts, name) : "";
+    if (positional[0] !== "1" || !name || !existsSync(src)) return fail("no valid artifacts found to download");
+    cpSync(src, one("--dir", "-D") ?? ".", { recursive: true });
+    return { stdout: "", stderr: "", code: 0 };
   }
 
   if (group === "issue" && sub === "view") {

@@ -26,6 +26,19 @@ jobs:
       # ADR-0010: validates all of data/raw/ and data/sources/. Errors -> ::error and exit 1 (red);
       # warnings -> ::warning and the step summary, never red. Meets ADR-0011, point 7 (b).
       - run: node factory/validate-data.ts
+      # ADR-0025, point 10: the before/after sheets of a Retoucher PR, for the Reviewer to read with
+      # gh run download -n hojas. Only its own run's folder; informative, never red.
+      - name: Retouch run id
+        if: always() && startsWith(github.head_ref, 'agent/retoucher/')
+        run: echo "RUN_ID=${GITHUB_HEAD_REF#agent/retoucher/}" >> "$GITHUB_ENV"
+      - name: Upload retouch sheets
+        if: always() && startsWith(github.head_ref, 'agent/retoucher/')
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: hojas
+          path: ops/retouch/${{ env.RUN_ID }}/
+          retention-days: 30
 
   web:
     runs-on: ubuntu-latest
