@@ -4,7 +4,7 @@ reviewed_sha: e22902657e19d6b02b3e2a0e8e1f8e7d294cdd0e
 base_sha: 20b82f72f3af6741adac10f5902934f7bfd1d8c9
 issue: null
 synthetic: false
-confirmed: false
+confirmed: true
 proposed: "label = the one left on the PR (review:changes), and the person fixed exactly finding 2 (commit 2299a93)"
 expected:
   label: review:changes
