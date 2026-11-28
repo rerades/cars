@@ -96,7 +96,8 @@ export function toSpans(record: Row, stdout: string): Span[] {
     attributes: {
       "langfuse.observation.type": "agent",
       "langfuse.observation.input": text(record.task),
-      "langfuse.observation.output": text(record.result),
+      // A run cut by a limit has no final answer; an empty output would show as "undefined"
+      "langfuse.observation.output": text(record.result || `(sin respuesta final: ${record.outcome})`),
       "langfuse.observation.metadata.outcome": record.outcome,
       "langfuse.observation.metadata.cost_usd": record.cost_usd,
       "langfuse.observation.metadata.cost_kind": record.cost_kind,
