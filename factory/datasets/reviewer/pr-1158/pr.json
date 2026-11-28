@@ -1,0 +1,145 @@
+{
+  "number": 1158,
+  "title": "retoucher: ADR-0025, paso 4: juzga y retoca las fotos de los modelos de",
+  "body": "🏭 Opened automatically by the factory. **Nobody has reviewed this yet.**\n\n- Task: ADR-0025, paso 4: juzga y retoca las fotos de los modelos de data/raw/peugeot/, siguiendo .claude/agents/retoucher.md y docs/design/fotos-modelos.md, como en el piloto (PR #1106). Salta las imágenes que ya tienen edits o que un open_questions ya rechazó. En el resumen, la tabla de cada foto y si el script tapó bien la matrícula donde la había. Bitácora.\n- Run: `20261118-043004-515928` · 0.2929 USD (estimated) · 38 turns\n- Agent: `retoucher` · model `sonnet` · may only write to [\"data/images/\",\"data/raw/\",\"ops/retouch/\",\"docs/bitacora/\"]\n- Evals: 3 checks passed\n\nWhat the agent says:\n\n```\ncoche no lleva matrícula, solo el soporte negro, así que no había nada que tapar.\n- **e-rifter:** la placa de concesionario con texto se quedó legible, por eso la rechacé. Es un fallo de detección del script con placas que no son una matrícula normal.\n\nLas 9 causas de rechazo están en `open_questions`. En `data/raw/` solo he tocado `file` y `edits` del e-208 y `open_questions`. Las hojas «antes y después» están en `ops/retouch/20261118-043004-515928/`. Dejé la nota en la bitácora.\n\nRESULTADO: ok\n```",
+  "state": "OPEN",
+  "isDraft": false,
+  "headRefName": "agent/retoucher/20261118-043004-515928",
+  "baseRefName": "main",
+  "headRefOid": "e22902657e19d6b02b3e2a0e8e1f8e7d294cdd0e",
+  "baseRefOid": "20b82f72f3af6741adac10f5902934f7bfd1d8c9",
+  "author": {
+    "id": "MDQ6VXNlcjIwMzA2MDU=",
+    "is_bot": false,
+    "login": "area73",
+    "name": "Rodrigo"
+  },
+  "createdAt": "2026-11-18T03:31:18Z",
+  "url": "https://github.com/rerades/cars/pull/1158",
+  "labels": [],
+  "comments": [],
+  "files": [
+    {
+      "path": "data/images/peugeot/e-208/frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/images/peugeot/e-208/frontal.png",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/images/peugeot/e-rifter/frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-2008.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-208.yaml",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "data/raw/peugeot/e-3008.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-308-sw.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-308.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-5008.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-expert.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-partner.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-rifter.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/peugeot/e-traveller.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "docs/bitacora/2026-11/2026-11-18T0431-ad249495.md",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "ops/retouch/20261118-043004-515928/peugeot-e-208-frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "ops/retouch/20261118-043004-515928/peugeot-e-rifter-frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    }
+  ],
+  "additions": 12,
+  "deletions": 1,
+  "changedFiles": 16,
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "name": "a11y",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/44231005483/job/134558656769",
+      "startedAt": "2026-11-18T03:38:56Z",
+      "completedAt": "2026-11-18T03:41:56Z"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "test",
+      "status": "COMPLETED",
+      "conclusion": "FAILURE",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/44231005483/job/134555740457",
+      "startedAt": "2026-11-18T03:31:24Z",
+      "completedAt": "2026-11-18T03:31:41Z"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/44231005483/job/134555740356",
+      "startedAt": "2026-11-18T03:31:24Z",
+      "completedAt": "2026-11-18T03:31:32Z"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "web",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/44231005483/job/134555739957",
+      "startedAt": "2026-11-18T03:31:24Z",
+      "completedAt": "2026-11-18T03:38:54Z"
+    }
+  ],
+  "mergeable": "MERGEABLE"
+}

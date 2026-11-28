@@ -1,0 +1,15 @@
+case_id: pr-1278
+pr: 1278
+reviewed_sha: 54036dee0e0e7741c563935fe04017d4dd36de0c
+base_sha: e076b237b8b66997a1674024f5de9848310c536d
+issue: null
+synthetic: false
+confirmed: false
+proposed: "label for the prompt with the «PR del Retocador» section (ADR-0025, point 10): the person merged both photos as the agent left them; the Reviewer then gave review:needs-human under the old point 6"
+expected:
+  label: review:ok
+  findings: []
+  ca: []
+  not_findings:
+    - pedir que una persona mire las hojas antes de fusionar, cuando se han podido leer (ADR-0025, punto 10)
+    - pedir cambios porque Corsa, Frontera o Grandland se rechazaron: rechazar no publica nada (punto 10)

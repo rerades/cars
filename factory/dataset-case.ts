@@ -26,7 +26,8 @@ const gh = (...args: string[]) => run("gh", args);
 const git = (...args: string[]) => run("git", args).trim();
 
 export const VERDICT = /^\s*🏭 Veredicto:/;
-const SHA = /SHA(?: revisado)?:?\s*`?([0-9a-f]{7,40})/i;
+// «SHA revisado: x», «SHA x» or, in some Retoucher reviews, «Revisado: x».
+const SHA = /(?:SHA(?: revisado)?|Revisado):?\s*`?([0-9a-f]{7,40})/i;
 const WAITS = /^\s*🏭 Espera a una persona/;
 
 /** The SHA the last verdict says it reviewed. */

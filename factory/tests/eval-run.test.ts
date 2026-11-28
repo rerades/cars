@@ -174,6 +174,7 @@ describe("congelar casos", () => {
       { body: "🏭 Espera a una persona (ADR-0011): toca web/." },
     ];
     assert.equal(reviewedSha(comments), SHA);
+    assert.equal(reviewedSha([{ body: `🏭 Veredicto: cambios necesarios. Revisado: ${SHA}. CI en rojo.` }]), SHA);
     assert.equal(proposedLabel(["review:ok", "review:needs-human"], comments), "review:ok");
     assert.equal(proposedLabel(["review:needs-human"], []), "review:needs-human");
     assert.equal(storyNumber("developer: Historia #154 (épica #145)", "sin closes"), 154);

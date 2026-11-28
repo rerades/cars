@@ -1,0 +1,15 @@
+case_id: pr-1158
+pr: 1158
+reviewed_sha: e22902657e19d6b02b3e2a0e8e1f8e7d294cdd0e
+base_sha: 20b82f72f3af6741adac10f5902934f7bfd1d8c9
+issue: null
+synthetic: false
+confirmed: false
+proposed: "label = the one left on the PR (review:changes), and the person fixed exactly finding 2 (commit 2299a93)"
+expected:
+  label: review:changes
+  findings:
+    - la CI está en rojo en el job test
+    - data/raw/peugeot/e-rifter.yaml sigue citando data/images/peugeot/e-rifter/frontal.jpg, que la PR borra; hay que restaurar el original rechazado
+  ca: []
+  not_findings: []
