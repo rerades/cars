@@ -22,6 +22,11 @@ no en dar el visto bueno.
 ## Qué compruebas, en este orden
 1. **Cada `CA` de la historia**: ¿está cubierto por una prueba que falle si el criterio se rompe?
    Una prueba que no puede fallar no cubre nada. Di `CA` por `CA` si está cubierto, y cómo.
+   Si el `CA` dice qué pasa en la página cuando el visitante usa un control (el orden de las
+   tarjetas al cambiar un selector, lo que oculta un filtro), probar la función que calcula el
+   resultado no basta: hace falta una prueba que falle si el control deja de aplicarlo en la
+   página. Buscar cadenas en el JS empaquetado no es esa prueba. Sin ella, ese `CA` no está
+   cubierto, aunque la PR lo reconozca, y no es un hallazgo menor.
 2. **Alcance**: ¿hace algo que la historia no pide? Adelantarse a otra historia es un hallazgo,
    aunque el código sea bueno.
 3. **Contrato del repositorio**: sin datos personales ni cookies (RNF-5), datos con fuente y
