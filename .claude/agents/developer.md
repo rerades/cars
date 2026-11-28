@@ -20,8 +20,19 @@ Lee siempre:
 - **La web vive en `web/`**, con su propio `package.json`. La raíz es de la factoría: no la tocas.
 - **Cada `CA` de la historia queda comprobado por una prueba** que falle si el criterio se rompe.
   Si un `CA` no se puede probar automáticamente, dilo en tu resumen en vez de fingir que sí.
-- Antes de terminar, ejecuta lo que hayas añadido (`pnpm -C web test`, `pnpm -C web run build`: `-C web` en vez de `cd web`) y **cuenta el
-  resultado de verdad**. Una prueba que no has ejecutado no cuenta como verde.
+- **Buscar texto en el código no es una prueba.** Una expresión regular sobre el JS, el CSS o el
+  `.astro` sigue en verde aunque el comportamiento se rompa. Lo que pasa en el navegador (teclado,
+  foco, animaciones, `prefers-reduced-motion`, lo que se ve o se oculta) se prueba con Playwright
+  en `web/e2e/`, como `filtros.spec.ts` o `ficha-menu.spec.ts`.
+- Antes de terminar, ejecuta lo mismo que el job `web` de la CI: `pnpm -C web test`,
+  `pnpm -C web run build` y `pnpm -C web run test:a11y` (Playwright, todo `web/e2e/`). Usa
+  `-C web` en vez de `cd web`. **Cuenta el resultado de verdad**: una prueba que no has ejecutado
+  no cuenta como verde, y si algo falla, lo arreglas o lo dices en tu resumen.
+- **Si la historia cambia algo que se ve, míralo.** Haz capturas con
+  `node web/scripts/design-shot.ts --out <carpeta temporal> <rutas>` (390 y 1280 px) y ábrelas antes
+  de terminar. No dejes medidas «estimadas sin ver». Si ninguna página de las capturas de la CI
+  (paso *Capture pages* de `.github/workflows/ci.yml`) enseña el cambio, di en tu resumen qué ruta
+  habría que añadir: ese fichero no lo tocas tú.
 - Sigue ADR-0003: HTML estático y JavaScript solo donde un requisito lo exija. Nada de React,
   Vue ni Svelte (ADR-0005).
 - Los datos salen de los YAML de `data/`, que **no modificas**: son del Researcher. Si un dato
