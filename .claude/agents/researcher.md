@@ -75,6 +75,9 @@ lo pida, y nunca para un modelo con `needs_review: true`:
 - Respeta `robots.txt` y los términos de cada web. No evites protecciones de acceso, paywalls ni captchas.
 - Las fuentes T3 (medios, agregadores) sirven para descubrir modelos anunciados o confirmar datos, nunca como única fuente de precio.
 - Solo escribes en `data/`. No modificas código ni PRD.
+- **Antes de terminar, ejecuta `node factory/validate-data.ts --errors`** y corrige cada `::error` de
+  los ficheros que has tocado. Es la misma comprobación que hace la factoría al acabar: un error deja
+  la ejecución en `eval_failed` aunque el resto esté bien.
 
 ## Salida al terminar cada tarea
 Devuelve un resumen breve con:
