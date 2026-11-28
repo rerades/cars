@@ -71,6 +71,11 @@ describe("langfuse", () => {
     assert.equal(toSpans(record, "").length, 1);
   });
 
+  test("una ejecución cortada sin respuesta final dice por qué en la salida", () => {
+    const [root] = toSpans({ ...record, outcome: "budget_exceeded", result: "" }, "");
+    assert.equal(root.attributes["langfuse.observation.output"], "(sin respuesta final: budget_exceeded)");
+  });
+
   test("los evals van como score booleano", () => {
     assert.equal(evalScore(record)?.value, 1);
     assert.equal(evalScore({ ...record, evals: { passed: 1, failed: ["x"] } })?.value, 0);
