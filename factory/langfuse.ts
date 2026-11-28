@@ -1,5 +1,6 @@
 /**
  * Sends each run to Langfuse Cloud as an OTLP trace, and its evals as a score. See ADR-0004.
+ * Later, run.ts --merge adds the trust ladder verdict on the PR (ADR-0022) as a `clean` score.
  *
  * Keys live in .secrets/langfuse.env (LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and optionally
  * LANGFUSE_BASE_URL). They are parsed into a local object, never into process.env, so agents
@@ -17,6 +18,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseEnv } from "node:util";
 import { loadConfig, nowInTz, readLedger, REPO, TRACE_DIR, type Row } from "./orchestrator.ts";
+import type { TrustEvent } from "./trust.ts";
 
 export const KEYS_FILE = join(REPO, ".secrets", "langfuse.env");
 const EU = "https://cloud.langfuse.com";
@@ -182,6 +184,7 @@ export function toOtlp(record: Row, stdout: string, prompt?: PromptRef, extra: E
     "langfuse.session.id": String(record.started).slice(0, 10),
     "langfuse.trace.tags": [record.agent, record.outcome],
     "langfuse.trace.metadata.run_id": runId,
+    "langfuse.trace.metadata.task_id": record.task_id,
     "langfuse.environment": ENVIRONMENT,
     ...extra.trace,
   };
@@ -227,6 +230,36 @@ export function evalScore(record: Row) {
     dataType: "BOOLEAN",
     comment: evals.failed.length ? evals.failed.join("\n").slice(0, 2000) : `${evals.passed} checks passed`,
   };
+}
+
+/**
+ * The ladder verdict (clean or unclean, ADR-0022) as a BOOLEAN score on the trace of the run that
+ * opened the PR. One per area; the id makes a later verdict on the same PR replace it.
+ */
+export function trustScore(e: TrustEvent) {
+  if ((e.type !== "clean" && e.type !== "unclean") || !e.run_id) return null;
+  return {
+    id: `${e.run_id}-clean-${e.area.replace(/\W+/g, "")}`, // "web/" → "web": no slash in the id
+    traceId: traceId(e.run_id),
+    name: "clean",
+    environment: ENVIRONMENT,
+    value: e.type === "clean" ? 1 : 0,
+    dataType: "BOOLEAN",
+    comment: [`#${e.pr} ${e.area}: ${e.reason}`, e.evidence].filter(Boolean).join("\n").slice(0, 2000),
+    metadata: { pr: e.pr, area: e.area, agent: e.agent },
+  };
+}
+
+/** Sends the verdicts of a ladder pass. Like exportRun: null without keys, a line, never throws. */
+export async function exportTrust(events: TrustEvent[], keys = loadKeys()): Promise<string | null> {
+  const scores = events.map(trustScore).filter((s) => s !== null);
+  if (!keys || !scores.length) return null;
+  try {
+    for (const score of scores) await api(keys, "/api/public/scores", score);
+    return `langfuse: ${scores.length} veredictos de la escalera enviados`;
+  } catch (e) {
+    return `langfuse: veredictos de la escalera sin enviar (${(e as Error).message})`;
+  }
 }
 
 // --------------------------------------------------------------------------- envío

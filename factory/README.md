@@ -77,7 +77,8 @@ con `factory/STOP` ni si ya hay una fila del retro de esa semana. El agente deja
 ## Langfuse (opcional)
 
 Si existe `.secrets/langfuse.env`, cada ejecución se manda también a Langfuse Cloud: la traza
-con sus llamadas al modelo y a herramientas, y los evals como score. Ver ADR-0004.
+con sus llamadas al modelo y a herramientas, y los evals como score. `run.ts --merge` añade
+después el veredicto de la escalera sobre su PR como score `clean`. Ver ADR-0004.
 
 1. Crea una cuenta gratuita en https://cloud.langfuse.com (región UE) y un proyecto.
 2. En *Settings → API Keys*, crea un par de claves y guárdalas así:

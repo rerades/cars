@@ -31,6 +31,8 @@ export interface TrustEvent {
   agent: string;
   area: string;
   pr: number;
+  /** The run that opened the PR (agent/<agent>/<run_id>): its Langfuse trace gets the verdict. */
+  run_id?: string;
   level?: number;
   merged_at?: string;
   merged_by?: "factory" | "human";
@@ -42,6 +44,7 @@ export interface TrustEvent {
 export interface MergedPr {
   number: number;
   agent: string;
+  runId?: string;
   mergedAt: string;
   files: string[];
   mergedBy: "factory" | "human";
@@ -116,7 +119,7 @@ export function nextEvents(prs: MergedPr[], areas: string[], existing: TrustEven
     for (const area of areas.filter((a) => pr.files.some((f) => f.startsWith(a)))) {
       const base = { at, agent: pr.agent, area, pr: pr.number };
       const c = classify(pr);
-      push({ id: `${c.type}:${area}:${pr.number}`, ...base, type: c.type, merged_at: pr.mergedAt, merged_by: pr.mergedBy, reason: c.reason, ...(c.evidence ? { evidence: c.evidence } : {}) });
+      push({ id: `${c.type}:${area}:${pr.number}`, ...base, type: c.type, ...(pr.runId ? { run_id: pr.runId } : {}), merged_at: pr.mergedAt, merged_by: pr.mergedBy, reason: c.reason, ...(c.evidence ? { evidence: c.evidence } : {}) });
       const s = trustState(all).get(`${pr.agent}|${area}`)!;
       if (c.type === "clean" && s.level === 0 && s.streak >= STREAK) {
         const streak = all.filter((e) => e.agent === pr.agent && e.area === area && e.type === "clean").slice(-STREAK).map((e) => `#${e.pr}`);
@@ -192,6 +195,7 @@ export function gatherMerged(now: Date, areas: string[], repo = REPO): MergedPr[
     return {
       number: p.number,
       agent: p.headRefName.split("/")[1],
+      runId: p.headRefName.split("/")[2],
       mergedAt: p.mergedAt,
       files: p.files.map((f) => f.path),
       mergedBy: byFactory.has(p.number) ? "factory" : "human",
@@ -205,15 +209,15 @@ export function gatherMerged(now: Date, areas: string[], repo = REPO): MergedPr[
 }
 
 /** One pass: evaluate, write the new events, and say what changed. Never throws: a gh failure waits for the next night. */
-export function trustPass(cfg: Config, now = new Date(), dryRun = false): { log: string[]; recorded: boolean } {
+export function trustPass(cfg: Config, now = new Date(), dryRun = false): { log: string[]; recorded: boolean; events: TrustEvent[] } {
   const areas = trustAreas(cfg);
-  if (!areas.length) return { log: [], recorded: false };
+  if (!areas.length) return { log: [], recorded: false, events: [] };
   try {
     const events = nextEvents(gatherMerged(now, areas), areas, readTrust(), now.toISOString());
     const log = events.map((e) => `escalera: ${e.type} ${e.agent} ${e.area} #${e.pr}${e.level !== undefined ? ` → nivel ${e.level}` : ""} (${e.reason})`);
     if (!dryRun) writeTrust(events);
-    return { log, recorded: !dryRun && events.length > 0 };
+    return { log, recorded: !dryRun && events.length > 0, events };
   } catch (e) {
-    return { log: [`escalera: sin evaluar esta pasada (${(e as Error).message.split("\n")[0]})`], recorded: false };
+    return { log: [`escalera: sin evaluar esta pasada (${(e as Error).message.split("\n")[0]})`], recorded: false, events: [] };
   }
 }

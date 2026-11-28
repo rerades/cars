@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { evalScore, exportRun, loadKeys, toOtlp, toSpans, traceId } from "../langfuse.ts";
+import { evalScore, exportRun, loadKeys, toOtlp, toSpans, traceId, trustScore } from "../langfuse.ts";
+import { nextEvents, type MergedPr } from "../trust.ts";
 
 const record = {
   run_id: "20260923-010005-219b9a", agent: "researcher", task: "Verifica Cupra",
@@ -74,6 +75,23 @@ describe("langfuse", () => {
     assert.equal(evalScore(record)?.value, 1);
     assert.equal(evalScore({ ...record, evals: { passed: 1, failed: ["x"] } })?.value, 0);
     assert.equal(evalScore({ ...record, evals: undefined }), null);
+  });
+
+  test("el veredicto de la escalera va como score clean en la traza de la ejecución que abrió la PR", () => {
+    const pr: MergedPr = { number: 7, agent: "developer", runId: record.run_id, mergedAt: "2026-11-01T07:30:00Z",
+      files: ["web/a.astro"], mergedBy: "human", changesLabels: ["2026-11-01T06:40:00Z"], redCi: null, escaped: null, humanCommits: [] };
+    const [e] = nextEvents([pr], ["web/"], [], "2026-11-09T07:30:00Z");
+    const s = trustScore(e)!;
+    assert.deepEqual([s.id, s.traceId, s.name, s.value], [`${record.run_id}-clean-web`, traceId(record.run_id), "clean", 0]);
+    assert.match(s.comment, /^#7 web\/: review:changes/);
+    // up/down and events without a run (written before run_id existed) send nothing
+    assert.equal(trustScore({ ...e, type: "up" }), null);
+    assert.equal(trustScore({ ...e, run_id: undefined }), null);
+  });
+
+  test("task_id va en los metadatos de la traza", () => {
+    const attrs = toOtlp({ ...record, task_id: "descubrir-audi" }, "").resourceSpans[0].scopeSpans[0].spans[0].attributes;
+    assert.ok(attrs.some((a) => a.key === "langfuse.trace.metadata.task_id" && a.value.stringValue === "descubrir-audi"));
   });
 
   test("sin fichero de claves no envía nada", async () => {
