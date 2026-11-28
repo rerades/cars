@@ -102,3 +102,35 @@ debajo del límite. La región es la UE (`cloud.langfuse.com`).
   personales.
 - **Reenvío:** `node factory/langfuse.ts [YYYY-MM]` manda todas las ejecuciones del mes. Las
   ejecuciones anteriores a ADR-0004 no tienen traza local y solo mandan el span raíz.
+
+## Configuración del panel de Langfuse (2026-11-28)
+Lo que sigue vive en Langfuse y no en el código. Se apunta aquí para que no se pierda: si se borra
+el proyecto, se vuelve a crear a mano con esta lista.
+
+- **Configuraciones de score:** `clean` y `evals` (booleanas, con su descripción) y `causa`
+  (categórica). `causa` la pone una persona y tiene seis valores:
+  - `prompt`: al agente le faltaba una instrucción o la tenía mal. Es el único valor que pide
+    cambiar `.claude/agents/`.
+  - `tarea`: la tarea de la cola estaba mal escrita o era demasiado grande.
+  - `fuente`: la web de la marca bloqueó, cambió o no tenía el dato.
+  - `factoria`: falló el orquestador, un script o los evals, no el agente.
+  - `modelo`: las instrucciones eran buenas y el modelo no las siguió.
+  - `presupuesto`: se quedó sin turnos o sin dinero con un plan razonable.
+- **Cola de anotación `fallos-de-la-factoria`:** lleva las ejecuciones que no acabaron en `success`
+  y las que tienen `clean` = falso, para que una persona les ponga la `causa`. La primera carga
+  (2026-11-28, 14 trazas) se hizo a mano por la API. Las anotaciones también se borran a los 30
+  días, y el agente retro (ADR-0022) todavía no las lee.
+- **Alertas:** el plan Hobby solo admite dos. Las dos abren una issue `[WARNING]` o `[ALERT]` en
+  GitHub, y son el único aviso que manda la factoría.
+  - *Cola vacía o factoría parada:* cuenta las observaciones del entorno `factory` en 24 h. El aviso
+    (menos de 5) significa que la cola estaba vacía: solo corrió la ronda diaria del Revisor, que
+    deja 4. La alerta (menos de 1) significa que la máquina o el LaunchAgent no corrieron, algo que
+    solo se puede ver desde fuera de la máquina.
+  - *La factoría ha fallado:* alguna ejecución de `factory` acabó sin la etiqueta `success` en 24 h.
+  - **Sin alerta de coste:** el orquestador ya corta con los topes de `budgets.yaml`, y la alerta
+    quitaría la plaza a una de las dos que solo puede dar Langfuse. El coste se mira en el panel
+    «Agents».
+- **Panel «Agents»:** un widget con la media de `clean` por agente (barras, últimos 30 días).
+- **Qué crea cada vía:** el MCP de Langfuse lee y escribe scores y elementos de datasets y de colas.
+  Las configuraciones de score y las colas se crean por la API REST (`api()` en
+  `factory/langfuse.ts`). Las alertas y los widgets, solo en el panel.
