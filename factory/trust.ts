@@ -166,12 +166,17 @@ export function factoryMerged(dir = MERGES_DIR): Set<number> {
     readFileSync(join(dir, f), "utf8").split("\n").filter(Boolean).map((l) => Number(JSON.parse(l).pr))));
 }
 
-/** A revert or a fix PR merged within 7 days of `pr` that cites it (ADR-0019), as evidence, or null. */
-export function escapedBy(pr: { number: number; url: string; mergedAt: string }, merged: { number: number; title: string; body: string; mergedAt: string }[]): string | null {
+/**
+ * A revert or a fix PR merged within 7 days of `pr` that cites it (ADR-0019), as evidence, or null.
+ * `touchesArea` keeps only fixes that change the same area: a fix(factory) that cites the PR as the
+ * origin of a question is not its defect (#1179 citing #1154 and #1156, 2026-11-28).
+ */
+export function escapedBy(pr: { number: number; url: string; mergedAt: string }, merged: { number: number; title: string; body: string; mergedAt: string }[],
+  touchesArea: (fix: { number: number }) => boolean = () => true): string | null {
   const t = Date.parse(pr.mergedAt);
   const cites = new RegExp(`#${pr.number}(?!\\d)|${pr.url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\d)`);
   const hit = merged.find((m) => m.number !== pr.number && Date.parse(m.mergedAt) > t && Date.parse(m.mergedAt) <= t + WAIT_DAYS * DAY_MS &&
-    (/^Revert "/.test(m.title) || /^fix\b/.test(m.title)) && cites.test(`${m.title}\n${m.body}`));
+    (/^Revert "/.test(m.title) || /^fix\b/.test(m.title)) && cites.test(`${m.title}\n${m.body}`) && touchesArea(m));
   return hit ? `#${hit.number} ${hit.title}` : null;
 }
 
@@ -188,6 +193,10 @@ export function gatherMerged(now: Date, areas: string[], repo = REPO): MergedPr[
     Date.parse(p.mergedAt) <= now.getTime() - WAIT_DAYS * DAY_MS && Date.parse(p.mergedAt) >= since)
     .map((p) => ({ ...p, ...(JSON.parse(gh(["pr", "view", String(p.number), "--json", "files,commits"], repo)) as PrDetail) }));
   return due.filter((p) => areas.some((a) => p.files.some((f) => f.path.startsWith(a)))).map((p) => {
+    const own = areas.filter((a) => p.files.some((f) => f.path.startsWith(a)));
+    // Only asked for the few fixes that already cite the PR: the last check of escapedBy
+    const sameArea = (fix: { number: number }) => (JSON.parse(gh(["pr", "view", String(fix.number), "--json", "files"], repo)) as PrDetail).files
+      .some((f) => own.some((a) => f.path.startsWith(a)));
     const labels = JSON.parse(gh(["api", `repos/{owner}/{repo}/issues/${p.number}/events`, "--paginate", "--jq",
       '[.[] | select(.event == "labeled" and .label.name == "review:changes") | .created_at]'], repo) || "[]") as string[];
     const runs = JSON.parse(gh(["run", "list", "--branch", p.headRefName, "--limit", "50", "--json", "conclusion,url"], repo)) as { conclusion: string; url: string }[];
@@ -201,7 +210,7 @@ export function gatherMerged(now: Date, areas: string[], repo = REPO): MergedPr[
       mergedBy: byFactory.has(p.number) ? "factory" : "human",
       changesLabels: labels.flat(),
       redCi: red ? red.url : null,
-      escaped: escapedBy(p, merged),
+      escaped: escapedBy(p, merged, sameArea),
       humanCommits: p.commits.filter((c) => Date.parse(c.authoredDate) > Date.parse(p.createdAt) &&
         !/^Merge (main|branch|remote-tracking branch|pull request)\b/i.test(c.messageHeadline)).map((c) => c.oid.slice(0, 7)),
     };
