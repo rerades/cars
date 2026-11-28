@@ -157,7 +157,7 @@ interface PrDetail {
 }
 
 /** PR numbers in ops/merges/: the ones the factory merged by itself. */
-function factoryMerged(dir = MERGES_DIR): Set<number> {
+export function factoryMerged(dir = MERGES_DIR): Set<number> {
   if (!existsSync(dir)) return new Set();
   return new Set(readdirSync(dir).filter((f) => f.endsWith(".jsonl")).flatMap((f) =>
     readFileSync(join(dir, f), "utf8").split("\n").filter(Boolean).map((l) => Number(JSON.parse(l).pr))));

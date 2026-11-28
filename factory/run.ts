@@ -107,6 +107,7 @@ async function cmdMerge(cfg: Config, dryRun: boolean): Promise<number> {
   try {
     const { log, recorded } = await mergePass({
       autoMerge: cfg.global?.auto_merge === true,
+      retoucherAutoMerge: cfg.global?.retoucher_auto_merge,
       stopped: existsSync(join(REPO, cfg.global?.stop_file || "factory/STOP")),
       dryRun,
       month: nowInTz(cfg).day.slice(0, 7),

@@ -355,6 +355,15 @@ export function offerEnd(terms: unknown): string | undefined {
   return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : undefined;
 }
 
+/** ADR-0025, point 7: whether two versions of a data/raw/ YAML differ only in images[].file, images[].edits and open_questions. */
+export function retouchOnlyChange(before: unknown, after: unknown): boolean {
+  const strip = (d: any) => JSON.stringify({
+    ...d, open_questions: undefined,
+    images: Array.isArray(d?.images) ? d.images.map((i: any) => ({ ...i, file: undefined, edits: undefined })) : d?.images,
+  });
+  return strip(before) === strip(after);
+}
+
 /**
  * ADR-0025, point 7: in data/raw/ the Retoucher changes only the file and edits of an image, and
  * open_questions. Compared with the YAML at HEAD, the base the run started from.
@@ -369,11 +378,7 @@ const retouchOnly: Check = (ctx) =>
     } catch {
       return [`${file}: the Retoucher does not create data/raw/ files`];
     }
-    const strip = (d: any) => JSON.stringify({
-      ...d, open_questions: undefined,
-      images: Array.isArray(d?.images) ? d.images.map((i: any) => ({ ...i, file: undefined, edits: undefined })) : d?.images,
-    });
-    const out = strip(before) === strip(now.data) ? [] : [`${file}: the Retoucher may change only images[].file, images[].edits and open_questions`];
+    const out = retouchOnlyChange(before, now.data) ? [] : [`${file}: the Retoucher may change only images[].file, images[].edits and open_questions`];
     // The YAML must not name a missing file, e.g. a deleted original or a removed PNG (retoucher.md, steps 4 and 5).
     for (const img of Array.isArray(now.data?.images) ? now.data.images : []) {
       if (img?.file && !existsSync(join(ctx.dir, String(img.file)))) {
