@@ -18,7 +18,8 @@ versions:
     power_kw: {value: 650, note: "publicado: 884 CV", source_id: polestar-es, url: "https://www.polestar.com/es/configure/polestar-5/", retrieved: 2026-11-25, tier: T1}
     price: null
 images:
-  - file: "data/images/polestar/polestar-5/frontal.jpg"
+  - file: "data/images/polestar/polestar-5/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Polestar_5_IAA_2025_DSC_2403.jpg/1280px-Polestar_5_IAA_2025_DSC_2403.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Polestar_5_IAA_2025_DSC_2403.jpg"
     source_id: wikimedia-commons
