@@ -34,7 +34,7 @@ Este directorio es la **fuente de verdad** del producto. Lo leen y lo escriben t
 | [PRD-005](product/prd/PRD-005-rankings.md) | Rankings | ready | PRD-001, PRD-002 |
 | [PRD-006](product/prd/PRD-006-reviews.md) | Reviews | ready | PRD-001, PRD-002 |
 | [PRD-007](product/prd/PRD-007-harness-factoria.md) | Harness de la factoría | draft | — |
-| [PRD-008](product/prd/PRD-008-pie-comun.md) | Pie de página común | draft | PRD-001 a PRD-005 |
+| [PRD-008](product/prd/PRD-008-pie-comun.md) | Pie de página común | ready | PRD-001 a PRD-005 |
 
 ## Agentes
 
