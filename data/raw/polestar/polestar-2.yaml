@@ -12,7 +12,8 @@ versions:
   - name: Standard Range Single Motor (con Climate Pack)
     price: null   # la oferta de 41.900 € caducó el 30/09/2026 (ver open_questions)
 images:
-  - file: "data/images/polestar/polestar-2/frontal.jpg"
+  - file: "data/images/polestar/polestar-2/frontal.png"
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Polestar_2_1X7A0419.jpg/1280px-Polestar_2_1X7A0419.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Polestar_2_1X7A0419.jpg"
     source_id: wikimedia-commons
