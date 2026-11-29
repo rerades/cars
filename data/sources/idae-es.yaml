@@ -27,5 +27,5 @@ notes: >
   sentido; cada dato cita al IDAE con enlace a coches.idae.es y fecha de consulta; el CSV se descarga como mucho una
   vez por cada publicación y el buscador se consulta poco y espaciado; no se reutilizan el diseño ni los textos de la
   web. No contestaron a la fórmula de atribución, a si hay API ni al calendario del CSV.
-last_verified: 2026-11-26
+last_verified: 2026-11-29
 status: active
