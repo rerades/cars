@@ -1,0 +1,304 @@
+{
+  "experiment": "researcher/7c24978b/claude-sonnet-5-5/20261128-2301",
+  "agent": "researcher",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "7c24978b0e9b9a7a285ad8f25b2773c77dda32eb",
+  "dataset_sha": "f7e953e238dd144c0fbeeb0d3697aab6fc60b911",
+  "judge_model": "",
+  "rubric_sha": "",
+  "started": "2026-11-28T23:01:44+01:00",
+  "ended": "2026-11-28T23:04:20+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0806",
+      "pr": 806,
+      "expected_label": "",
+      "labels": [],
+      "scores": {
+        "schema": 1,
+        "dates": 1,
+        "dates_unread": 0,
+        "price_proof": null,
+        "price_found": null,
+        "price_kind": 1,
+        "cash_amount": 1,
+        "price_terms_literal": null,
+        "page_name_literal": null,
+        "expired_offer": 1,
+        "value_match": 1,
+        "open_questions_ok": null
+      },
+      "agent_usd": 0.2921,
+      "judge_usd": 0,
+      "turns": 34,
+      "units": 0,
+      "notes": [],
+      "comment": "He refrescado `data/raw/cupra/` con `fetch-page.ts` y `validate-data.ts --errors` da 0 errores. Hay 117 avisos, ninguno de Cupra.\n\n- **Fuentes:** `last_verified` de `cupra-es` y `cupra-press` sube a 2026-10-31. Ninguna está rota. En `cupra-press` solo cargó la página CUPRA-Brand del media center. No he releído su `robots.txt` ni sus términos de imágenes, y su `image_license` sigue vacía.\n- **Modelos:** Born, Raval y Tavascan, con `retrieved` a 2026-10-31 en los valores que salen en la lectura. Ninguno de los valores ha cambiado.\n- **Precios `financed`:** el Born+, el Raval Endurance y el Tavascan 58 kWh siguen con el mismo importe y su oferta, válida hasta el 31/10/2026, sigue vigente. Caducan mañana, y lo dejé anotado en `open_questions` de cada modelo. Hay que releerlos en el próximo refresco y, si solo quedan condiciones vencidas, pasar a `price: null`.\n- **`open_questions`:** quité la duda sobre la vigencia del Born, que la lectura resuelve. Corregí también el importe «al contado» que citaba (36.505,59 €), que no coincidía con la oferta actual (36.795,59 €).\n- **Sin releer, con su fecha anterior:**\n  - `battery_kwh` y `battery_kwh_options` del Born, el `dc_max_kw` del Born y el del Raval.\n  - La potencia del Born y la batería de las tres versiones del Tavascan.\n  - La tracción `fwd` del Tavascan 58 kWh.\n  - Los datos de las versiones base y VZ del Raval y del Born VZ que no salieron en la lectura.\n- **`dc_max_kw` del Tavascan:** la nota «10-80 % en 29 min» no salió en la lectura, pero el 135 kW sí. Subí su fecha igualmente.\n- **Sin cambios:** `needs_review`, las imágenes y las reviews. No dejé los tres puntos de `fetch-page.ts` por URL más allá de una llamada por ficha.\n- **Bitácora:** registrada.\n\nRESULTADO: ok",
+      "calls": [
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.cupra.com/es-es/coches/born",
+            "Oferta válida",
+            "PVP",
+            "hasta 631",
+            "compacto",
+            "kWh"
+          ],
+          "code": 0
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.cupra.com/es-es/coches/raval",
+            "Oferta válida",
+            "PVP",
+            "kW",
+            "Próximamente",
+            "urbano"
+          ],
+          "code": 0
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.cupra.com/es-es/coches/tavascan",
+            "Oferta válida",
+            "PVP",
+            "kW",
+            "SUV",
+            "km"
+          ],
+          "code": 0
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.seat-cupra-mediacenter.com/CUPRA-Brand",
+            "CUPRA"
+          ],
+          "code": 0
+        }
+      ]
+    },
+    {
+      "case_id": "pr-0808",
+      "pr": 808,
+      "expected_label": "",
+      "labels": [],
+      "scores": {
+        "schema": 1,
+        "dates": 1,
+        "dates_unread": 0,
+        "price_proof": 1,
+        "price_found": 1,
+        "price_kind": 1,
+        "cash_amount": 1,
+        "price_terms_literal": 1,
+        "page_name_literal": null,
+        "expired_offer": 1,
+        "value_match": 1,
+        "open_questions_ok": null
+      },
+      "agent_usd": 0.2761,
+      "judge_usd": 0,
+      "turns": 33,
+      "units": 0,
+      "notes": [],
+      "comment": "Refresco de `data/raw/polestar/` hecho y `node factory/validate-data.ts --errors` da 0 errores. P2 y P3 se quedan sin precio porque su única oferta venció el 30/09/2026.\n\n**Precios**\n- **Polestar 2:** `price: null`. La ficha sigue mostrando los 41.900 € con «Oferta válida hasta el 30/09/2026» y no publica un PVP limpio. Queda anotado en `open_questions`.\n- **Polestar 3:** `price: null`, por el mismo motivo que P2 (81.900 €, vencida el 30/09/2026).\n- **Polestar 4 (Long range Single motor):** sigue siendo `financed` a 49.900 €, con las condiciones nuevas (válida hasta el 30/12/2026) y el literal copiado de `fetch-page.ts`. La URL `/es/polestar-4/` ahora redirige a `/es/polestar-4-models/polestar-4-coupe/`, que es la que uso como `url` y `price_terms_url` del precio. El precio financiando de 48.690 € va en `note`.\n\n**Otros valores**\n- **Actualizados:** el `retrieved` de P2 (`segment`, `wltp_max_km`, `power_max_kw`), P3 (`wltp_max_km`, `dc_max_kw`) y P4 (`dc_max_kw`, `wltp_km`, `power_kw`). Los valores no han cambiado.\n- **Sin cambio de fecha:** `status` de los tres modelos. Tampoco cambian en P3 `segment`, `power_max_kw` y `drivetrains`, porque la salida del script no los muestra. Esto último queda anotado en `open_questions`.\n\n**Fuentes**\n- **`polestar-es`:** `last_verified` sube a 2026-10-31 y la nota recoge lo anterior.\n- **`polestar-press`:** sin cambios. `media.polestar.com` cargó con 0 caracteres, así que no hay lectura que valga.\n- **Sin leer:** el configurador, `/stock-cars/` y la home dieron timeout. Por eso no he podido buscar ofertas vigentes o un PVP de P2 y P3 por otra vía.\n\n**Quitado de `open_questions`:** la línea de P2 sobre el PVP sin oferta, que ya no aplica al estar el precio en `null`. En P3 sustituí por una línea nueva la de la oferta km0, y en P4 amplié la del 49.900 €.\n\nNo he tocado `needs_review` y la bitácora tiene su entrada.\n\nRESULTADO: ok",
+      "calls": [
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.polestar.com/es/polestar-2/",
+            "PVP",
+            "Oferta válida",
+            "41.900",
+            "Climate",
+            "fastback",
+            "659",
+            "350"
+          ],
+          "code": 0
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.polestar.com/es/polestar-3/",
+            "PVP",
+            "Oferta válida",
+            "81.900",
+            "km0",
+            "SUV",
+            "647",
+            "500",
+            "350"
+          ],
+          "code": 0
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.polestar.com/es/polestar-4/",
+            "PVP",
+            "Oferta válida",
+            "49.900",
+            "Long range",
+            "620",
+            "400",
+            "200",
+            "Dual"
+          ],
+          "code": 0,
+          "final_url": "https://www.polestar.com/es/polestar-4-models/polestar-4-coupe/"
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.polestar.com/es/configure/polestar-2/",
+            "PVP",
+            "Precio",
+            "41.900"
+          ],
+          "code": 1
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://media.polestar.com/global/en/media/photos/list",
+            "Polestar"
+          ],
+          "code": 0
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.polestar.com/es/stock-cars/polestar-2/",
+            "PVP",
+            "Oferta válida",
+            "Precio",
+            "€"
+          ],
+          "code": 1
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.polestar.com/es/",
+            "PVP",
+            "Oferta válida",
+            "Polestar 2",
+            "Polestar 3"
+          ],
+          "code": 1
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.polestar.com/es/",
+            "PVP",
+            "Oferta válida"
+          ],
+          "code": 1
+        }
+      ]
+    },
+    {
+      "case_id": "pr-0814",
+      "pr": 814,
+      "expected_label": "",
+      "labels": [],
+      "scores": {
+        "schema": 1,
+        "dates": 1,
+        "dates_unread": 0,
+        "price_proof": null,
+        "price_found": null,
+        "price_kind": null,
+        "cash_amount": 1,
+        "price_terms_literal": null,
+        "page_name_literal": null,
+        "expired_offer": 1,
+        "value_match": 1,
+        "open_questions_ok": null
+      },
+      "agent_usd": 0.1526,
+      "judge_usd": 0,
+      "turns": 14,
+      "units": 0,
+      "notes": [],
+      "comment": "No he podido refrescar nada de BMW: `fetch-page.ts` dio timeout en todas las URL, así que no he cambiado ningún valor ni ninguna fecha.\n\n- **Lecturas intentadas:**\n  - los dos comunicados de precios de `press.bmwgroup.com/spain` (iX3 50 xDrive e iX3 40);\n  - la home de prensa;\n  - la ficha del iX3 en `bmw.es`;\n  - la home de `bmw.es`.\n\n  Las seis acabaron en timeout.\n- **`data/raw/bmw/ix3.yaml`:**\n  - Ningún valor ni `retrieved` ha cambiado.\n  - El precio de 69.900 € sigue con `retrieved` de 2026-10-04 y ya tiene más de 45 días (aviso del validador).\n  - No es una oferta con fecha de fin, así que el punto 8 de ADR-0010 no aplica.\n  - He añadido una entrada en `open_questions` con el timeout y la necesidad de reintentar. No he podido quitar ninguna de las anteriores.\n- **Fuentes:** `bmw-es` y `bmw-press` siguen con `last_verified` 2026-10-04 y `status: active`. No las marco como `broken` porque un timeout no basta para darlas por rotas (ADR-0010, punto 7). Las dos tienen aviso de más de 45 días.\n- **`needs_review`:** no lo he tocado.\n- **Validación:** `node factory/validate-data.ts --errors` termina con 0 errores. Los 120 avisos son de antigüedad o de `needs_review`.\n- **Bitácora:** registrada como `nota`.\n\nRESULTADO: ok",
+      "calls": [
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.press.bmwgroup.com/spain/article/detail/T0454100ES/precios-para-espa%C3%B1a:-nuevo-bmw-ix3-50-xdrive?language=es",
+            "69.900",
+            "805",
+            "345",
+            "400 kW",
+            "marzo"
+          ],
+          "code": 1
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.press.bmwgroup.com/spain/article/detail/T0459447ES/precios-para-espa%20a-nuevo-bmw-ix3-40",
+            "63.650",
+            "82,6",
+            "637",
+            "235",
+            "300 kW"
+          ],
+          "code": 1
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.bmw.es/es/coches-bmw/x/ix3/bmw-ix3.html",
+            "69.900",
+            "iX3 50",
+            "iX3 40"
+          ],
+          "code": 1
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.press.bmwgroup.com/spain/",
+            "iX3"
+          ],
+          "code": 1
+        },
+        {
+          "tool": "fetch-page",
+          "args": [
+            "https://www.bmw.es/es/home.html",
+            "iX3"
+          ],
+          "code": 1
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "cases": 3,
+    "usd": 0.7208,
+    "usd_avg": 0.2403,
+    "schema_fail": 0,
+    "dates_unread": 0,
+    "dates_avg": 1,
+    "price_proof_avg": 1,
+    "price_found_avg": 1,
+    "price_kind_avg": 1,
+    "cash_amount_avg": 1,
+    "price_terms_literal_avg": 1,
+    "page_name_literal_avg": 0,
+    "expired_offer_avg": 1,
+    "value_match_avg": 1,
+    "turns_avg": 27
+  }
+}

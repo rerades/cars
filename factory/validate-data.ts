@@ -2,6 +2,7 @@
  * CI entry point of ADR-0010: validates all of data/raw/ and the source registry with the factory
  * checks (evals.ts). Errors print as ::error and exit 1; warnings print as ::warning and, in
  * GitHub Actions, go to the step summary grouped by brand. Run: node factory/validate-data.ts
+ * `--errors` leaves the warnings out: the Researcher runs it before finishing (researcher.md).
  */
 import { appendFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,7 +32,7 @@ export function summary(r: DataReport): string {
 if (import.meta.main) {
   const report = validateData(join(import.meta.dirname, ".."), madridToday());
   for (const e of report.errors) console.log(`::error file=${e.slice(0, e.indexOf(":"))}::${e}`);
-  for (const w of report.warnings) console.log(`::warning file=${w.file}::${w.message}`);
+  if (!process.argv.includes("--errors")) for (const w of report.warnings) console.log(`::warning file=${w.file}::${w.message}`);
   console.log(`${report.checked} ficheros, ${report.errors.length} errores, ${report.warnings.length} avisos`);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary(report));
   process.exitCode = report.errors.length ? 1 : 0;

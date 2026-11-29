@@ -44,7 +44,7 @@ agents:
     max_turns_per_run: 40   # 25 -> 40 on 2026-11-12: furgonetas-renault was cut at 26 turns and 0.81 USD
     api_key_env: RESEARCHER_API_KEY   # solo en fase 2 (workspace propio en Anthropic Console)
     write_paths: [data/, docs/bitacora/]
-    allowed_tools: [WebSearch, WebFetch, "Bash(node factory/bitacora.ts:*)", "Bash(node factory/fetch-image.ts:*)", "Bash(node factory/fetch-idae.ts:*)", "Bash(node factory/fetch-page.ts:*)"]   # en -p no hay quien apruebe permisos: sin esto se deniegan. fetch-image: ADR-0010, «Imágenes»; fetch-idae: fuente idae-es; fetch-page: texto literal (price_terms), 2026-10-23
+    allowed_tools: [WebSearch, WebFetch, "Bash(node factory/bitacora.ts:*)", "Bash(node factory/fetch-image.ts:*)", "Bash(node factory/fetch-idae.ts:*)", "Bash(node factory/fetch-page.ts:*)", "Bash(node factory/validate-data.ts:*)"]   # en -p no hay quien apruebe permisos: sin esto se deniegan. fetch-image: ADR-0010, «Imágenes»; fetch-idae: fuente idae-es; fetch-page: texto literal (price_terms), 2026-10-23
     network: true
 
   product:
