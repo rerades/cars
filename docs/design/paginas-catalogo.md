@@ -144,6 +144,10 @@ autonomía confirmada no aparecen aquí.» (RF-12, CA-15).
 
 ## Franja «Explorar» (RF-10)
 
+> **Pendiente de diseño (PRD-001 RF-17, CA-28, 2026-11-29):** la franja tiene que ocupar menos, con los mismos
+> enlaces en el HTML servido y sin JavaScript. Es un solo componente: la forma nueva vale en `/coches`, en las
+> pregeneradas y en la portada. Mientras no se elija entre las dos propuestas, vale lo que sigue.
+
 La franja existe porque las pregeneradas no tienen filtros (`filtros-catalogo.md`, «Regla de base»); aquí se
 fija su forma y su lugar.
 
@@ -243,6 +247,10 @@ Móvil (< 768 px)                 Escritorio (≥ 1024 px)
 │ └─────────────────────┘ │      └──────────────┴──────────────────────────────┘
 └─────────────────────────┘
 ```
+
+> **Pendiente de diseño (PRD-001 RF-18, CA-30, 2026-11-29):** en `/coches` la lista no va a sangre (hoy queda
+> dentro de `--width-page`, con blanco a los lados), aunque este diseño ya pide «pantallas a todo el ancho». Hay que
+> fijar qué va a todo el marco y qué conserva los márgenes (barra, chips, lista).
 
 **Dirección visual (2026-11-10)**: el wireframe de arriba y los dos primeros puntos de abajo son anteriores a ella y
 ya no valen en `/coches`. Desde [`direccion.md`](direccion.md), «La elegida» (prototipo `catalogo-a.astro`):
