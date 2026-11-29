@@ -101,6 +101,10 @@ por color del texto de alrededor.
 
 ## Estados
 
+> **Pendiente de diseño (PRD-001 RF-19, CA-31, 2026-11-29):** falta el estado al pasar el ratón por la pantalla y
+> al llegar a su enlace con el teclado: la misma marca en los dos, sin mover nada y sin animación con
+> `prefers-reduced-motion: reduce`.
+
 | Estado | Qué se ve | Requisito |
 |---|---|---|
 | **A la venta (`status: on_sale`), PVP** | Como el wireframe, sin etiqueta de estado | RF-1, CA-1 |

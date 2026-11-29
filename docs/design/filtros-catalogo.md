@@ -16,6 +16,11 @@ Select, Button, Empty.
 
 ## Estructura: barra superior (dirección visual elegida)
 
+> **Pendiente de diseño (PRD-001 RF-17, CA-28, CA-29, 2026-11-29):** la barra y «Explorar» juntas tienen que ocupar
+> menos. Los desplegables (píldoras, «Filtros (n)» y «Ordenar por») tienen que llevar el mismo icono, centrado con
+> su texto y a la misma distancia del borde; hoy es el carácter «⌄», que queda bajo. Dentro de cada panel, las
+> casillas en una columna y cada texto centrado con su casilla.
+
 Desde la dirección elegida ([`direccion.md`](direccion.md), «La elegida»; [`propuesta-a.md`](propuesta-a.md)) **no hay
 panel lateral**: los resultados son pantallas a todo el ancho (`tarjeta-modelo.md`) y una columna de filtros al lado
 las estrecharía. Los filtros van en una **barra superior**, una franja clara (`surface-muted`) entre la cabecera oscura

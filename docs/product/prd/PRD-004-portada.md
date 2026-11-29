@@ -5,7 +5,7 @@ status: ready        # draft | ready | in-progress | done | deprecated
 priority: P0         # P0 imprescindible · P1 importante · P2 deseable
 depends_on: [PRD-001, PRD-002]
 epic: ""
-updated: 2026-11-25
+updated: 2026-11-29
 ---
 
 # PRD-004 — Portada
@@ -80,7 +80,7 @@ Todos son verificables sobre el HTML construido, sin ejecutar JavaScript.
 ### Resueltas (2026-10-09, Rod)
 1. **Numeración.** La portada es PRD-004 y Rankings pasa a PRD-005; se corrigen las referencias de PRD-001 y PRD-002. Descartado renumerar la portada: Rankings aún no tiene PRD, así que cambiarle el número no rompe nada.
 2. **Novedades: no, de momento.** Enmendada el 2026-11-25 (Rod): entra el bloque «Próximamente» (RF-9), con la tarjeta de PRD-001 sin rehacer nada, como preveía esta decisión. Descartados un adelanto de los rankings (repite `/rankings`), la primera pantalla de `/coches` (no aporta nada) y unos destacados elegidos a mano (promocionan marcas, contra la visión). Con 3 modelos próximamente el 2026-11-25 (uno con `needs_review`), el bloque sale hoy con 2 tarjetas; se acepta. Texto anterior: La portada es una puerta de entrada y la métrica de ≤ 3 interacciones ya se cumple (RF-4). Descartado un bloque de tarjetas por «Novedad»: se puede añadir más tarde reutilizando la tarjeta de PRD-001 sin rehacer nada.
-3. **Fecha de actualización de los datos: no.** Cada tarjeta y cada ficha ya llevan su fuente y su fecha. Descartada una fecha global (la más reciente o un rango): engaña cuando unas marcas están más al día que otras.
+3. **Fecha de actualización de los datos: no.** Cada tarjeta y cada ficha ya llevan su fuente y su fecha. Descartada una fecha global (la más reciente o un rango): engaña cuando unas marcas están más al día que otras. Aclaración (2026-11-29): el pie común de PRD-008 lleva la fecha de la última publicación de la web (RF-6), no la de los datos, así que no la contradice.
 4. **Cifras agregadas: no** (RF-5). Descartadas porque mezclan datos de fuentes distintas sin una regla de atribución.
 5. **Buscador: no.** No está en ningún PRD ni ADR, el sitio es estático (ADR-0003) y chocaría con RF-8. Si algún día se quiere, se reabre RF-8.
 6. **Aviso «No se pudieron leer N ficheros» (ADR-0010): no lo ve el visitante.** Es información interna de la ingesta y va al log del build; el validador de `data/` ya avisa en la CI. Descartado mostrarlo al pie: el visitante no puede hacer nada con él.
@@ -96,3 +96,4 @@ Todos son verificables sobre el HTML construido, sin ejecutar JavaScript.
 | 2026-10-09 | Borrador inicial: RF-1 a RF-8, RNF-1 a RNF-5, CA-1 a CA-10; 8 preguntas abiertas | Claude |
 | 2026-10-09 | Resueltas las 8 preguntas abiertas: Rankings pasa a PRD-005; sin novedades, fecha global, cifras agregadas ni buscador; el aviso de ADR-0010 sale de la portada. Pasa a ready y P0 | Rod / Claude |
 | 2026-11-25 | RF-9 y CA-11: bloque «Próximamente» con las tarjetas de los modelos anunciados; CA-5 lo excluye; enmendada la decisión 2 | Rod / Claude |
+| 2026-11-29 | Aclarada la decisión 3: la fecha de publicación del pie común (PRD-008, RF-6) no es una fecha global de los datos | responsable + Claude |
