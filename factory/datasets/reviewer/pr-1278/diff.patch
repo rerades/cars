@@ -1,0 +1,88 @@
+diff --git a/data/images/opel/astra-electric/frontal.jpg b/data/images/opel/astra-electric/frontal.jpg
+deleted file mode 100644
+index 36069a17..00000000
+Binary files a/data/images/opel/astra-electric/frontal.jpg and /dev/null differ
+diff --git a/data/images/opel/astra-electric/frontal.png b/data/images/opel/astra-electric/frontal.png
+new file mode 100644
+index 00000000..10ceac1f
+Binary files /dev/null and b/data/images/opel/astra-electric/frontal.png differ
+diff --git a/data/images/opel/mokka-electric/frontal.jpg b/data/images/opel/mokka-electric/frontal.jpg
+deleted file mode 100644
+index 45f82e39..00000000
+Binary files a/data/images/opel/mokka-electric/frontal.jpg and /dev/null differ
+diff --git a/data/images/opel/mokka-electric/frontal.png b/data/images/opel/mokka-electric/frontal.png
+new file mode 100644
+index 00000000..68fff528
+Binary files /dev/null and b/data/images/opel/mokka-electric/frontal.png differ
+diff --git a/data/raw/opel/astra-electric.yaml b/data/raw/opel/astra-electric.yaml
+index be8d52a5..108ab85c 100644
+--- a/data/raw/opel/astra-electric.yaml
++++ b/data/raw/opel/astra-electric.yaml
+@@ -24,7 +24,8 @@ versions:
+     power_kw: {value: 115, note: "IDAE id 614411", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
+     price: null
+ images:
+-  - file: data/images/opel/astra-electric/frontal.jpg
++  - file: data/images/opel/astra-electric/frontal.png
++    edits: [background]
+     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Opel_Astra_L_Electric_Auto_Zuerich_2023_1X7A1005.jpg/1280px-Opel_Astra_L_Electric_Auto_Zuerich_2023_1X7A1005.jpg"
+     page_url: "https://commons.wikimedia.org/wiki/File:Opel_Astra_L_Electric_Auto_Zuerich_2023_1X7A1005.jpg"
+     source_id: wikimedia-commons
+diff --git a/data/raw/opel/corsa-electric.yaml b/data/raw/opel/corsa-electric.yaml
+index 59c215dd..aebd3e45 100644
+--- a/data/raw/opel/corsa-electric.yaml
++++ b/data/raw/opel/corsa-electric.yaml
+@@ -22,4 +22,5 @@ open_questions:
+   - "segment: ninguna fuente leída lo clasifica; queda vacío."
+   - "price: sin PVP ni precio financiado de la versión eléctrica en página T1 legible; un T3 (coches.com) da cifras pero no valen. Releídas el 2026-10-31: ofertas.opel.es/particulares y ?model=corsa (redirigen a /ofertas; solo 'Disponible en Gasolina, Híbrido o Eléctrico' y ofertas de entrada/cuota sin indicar versión) y la página de ofertas de www.opel.es (403)."
+   - "Batería, autonomía WLTP, potencia y carga: fichas de www.opel.es no accesibles."
++  - "Imagen (2026-11-25): rechazada, causa `pegado`: rótulo «Opel | weller» de concesionario en la puerta y «weller AUTOMOBILE» en la matrícula. Sin retocar."
+   - "Imagen: es el Corsa-e con el restyling de 2023 (mismo modelo que Corsa Electric actual)."
+diff --git a/data/raw/opel/frontera-electric.yaml b/data/raw/opel/frontera-electric.yaml
+index 9e679519..ba64286e 100644
+--- a/data/raw/opel/frontera-electric.yaml
++++ b/data/raw/opel/frontera-electric.yaml
+@@ -28,3 +28,4 @@ open_questions:
+   - "launch y segment: sin fuente leída."
+   - "price: sin precio de la versión eléctrica en página T1 legible. Releídas el 2026-10-31: ofertas.opel.es/particulares y ?model=frontera (redirigen a /ofertas; solo 'Disponible en Gasolina, Híbrido o Eléctrico' y ofertas de entrada/cuota sin indicar versión) y www.opel.es (403)."
+   - "Versiones, batería, autonomía WLTP, potencia y carga: fichas de www.opel.es no accesibles (403)."
++  - "Imagen (2026-11-25): rechazada, causa `pegado`: rótulo «AUTO STAIGER» de concesionario en el lateral. Sin retocar."
+diff --git a/data/raw/opel/grandland-electric.yaml b/data/raw/opel/grandland-electric.yaml
+index 374ab210..ae38caf3 100644
+--- a/data/raw/opel/grandland-electric.yaml
++++ b/data/raw/opel/grandland-electric.yaml
+@@ -56,4 +56,5 @@ open_questions:
+   - "Web de Opel (www.opel.es) devuelve 403 a la lectura automática: versiones, launch y segment sin fuente T1 legible. Versiones salidas del IDAE (MY25.0); el IDAE no dice cuáles se venden hoy ni los nombres comerciales exactos."
+   - "El IDAE tiene también una fila «Nuevo Grandland (MY25.0) GS Electric 73kWh 325 CV (239kW)» sin «AWD» en el nombre (id 607454); no se escribe como versión aparte."
+   - "Precio: sin PVP ni precio financiado de la versión eléctrica en página T1 legible (ofertas.opel.es no distingue versión)."
++  - "Imagen (2026-11-25): rechazada, causa `pegado`: pegatinas de oferta en el parabrisas y matrícula con rótulo «Auto schott» de concesionario. Sin retocar."
+   - "launch y segment: sin fuente leída. Carga DC/AC: no publicados en las fuentes accesibles. Tracción de las versiones no AWD: no publicada."
+diff --git a/data/raw/opel/mokka-electric.yaml b/data/raw/opel/mokka-electric.yaml
+index d552e96d..955094fd 100644
+--- a/data/raw/opel/mokka-electric.yaml
++++ b/data/raw/opel/mokka-electric.yaml
+@@ -10,7 +10,8 @@ versions:
+   - name: Mokka Electric
+     price: null   # el precio al contado de ofertas.opel.es (23.700 €) es de la versión térmica
+ images:
+-  - file: data/images/opel/mokka-electric/frontal.jpg
++  - file: data/images/opel/mokka-electric/frontal.png
++    edits: [background]
+     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Opel_Mokka_Electric_Edition_%28B%2C_Facelift%29_%E2%80%93_f_12102025.jpg/1280px-Opel_Mokka_Electric_Edition_%28B%2C_Facelift%29_%E2%80%93_f_12102025.jpg"
+     page_url: "https://commons.wikimedia.org/wiki/File:Opel_Mokka_Electric_Edition_(B,_Facelift)_–_f_12102025.jpg"
+     source_id: wikimedia-commons
+diff --git a/docs/bitacora/2026-11/2026-11-25T0200-050d5dcf.md b/docs/bitacora/2026-11/2026-11-25T0200-050d5dcf.md
+new file mode 100644
+index 00000000..95ec87a5
+--- /dev/null
++++ b/docs/bitacora/2026-11/2026-11-25T0200-050d5dcf.md
+@@ -0,0 +1 @@
++- **2026-11-25 02:00** · 📝 Nota — Retocador sobre data/raw/opel/: aceptadas 2 (Astra, Mokka, fondo y sombra), rechazadas 3 por pegado (Corsa y Frontera con rótulo de concesionario en el lateral, Grandland con pegatinas de oferta y matrícula de concesionario), sin retocar. Criterio único de rótulos en todas. El script no detectó matrículas (plates 0): en el Astra es una placa de exposición «NEW ASTRA ELECTRIC» y en el Mokka una en blanco, sin nada que leer. (ADR-0025)
+diff --git a/ops/retouch/20261125-020008-6953f3/opel-astra-electric-frontal.jpg b/ops/retouch/20261125-020008-6953f3/opel-astra-electric-frontal.jpg
+new file mode 100644
+index 00000000..d357c8e4
+Binary files /dev/null and b/ops/retouch/20261125-020008-6953f3/opel-astra-electric-frontal.jpg differ
+diff --git a/ops/retouch/20261125-020008-6953f3/opel-mokka-electric-frontal.jpg b/ops/retouch/20261125-020008-6953f3/opel-mokka-electric-frontal.jpg
+new file mode 100644
+index 00000000..d98a0ad2
+Binary files /dev/null and b/ops/retouch/20261125-020008-6953f3/opel-mokka-electric-frontal.jpg differ

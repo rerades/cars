@@ -1,0 +1,125 @@
+{
+  "number": 1278,
+  "title": "retoucher: ADR-0025, paso 4: juzga y retoca las fotos de los modelos de",
+  "body": "🏭 Opened automatically by the factory. **Nobody has reviewed this yet.**\n\n- Task: ADR-0025, paso 4: juzga y retoca las fotos de los modelos de data/raw/opel/, siguiendo .claude/agents/retoucher.md y docs/design/fotos-modelos.md, como en el piloto (PR #1106). Salta las imágenes que ya tienen edits o que un open_questions ya rechazó. Al aceptar o rechazar, sigue los pasos 4 y 5 de retoucher.md: si rechazas una foto ya retocada, borra el PNG y deja el original con git checkout -- <fichero>, porque el YAML no puede apuntar a un fichero que no existe; comprueba con git diff --stat que cada rechazada conserva su .jpg y no tiene .png. Aplica el mismo criterio a todas las fotos: si un rótulo del concesionario es motivo de rechazo en una, también lo es en las demás. Si el script tapa algo que no es una matrícula o da por tapada una que se lee, dilo en el resumen (issue #1242). En el resumen, la tabla de cada foto. Bitácora.\n- Run: `20261125-020008-6953f3` · 0.1816 USD (estimated) · 29 turns\n- Agent: `retoucher` · model `sonnet` · may only write to [\"data/images/\",\"data/raw/\",\"ops/retouch/\",\"docs/bitacora/\"]\n- Evals: 3 checks passed\n\nWhat the agent says:\n\n```\ncript no detectó ninguna matrícula (`plates: 0`). Ni tapó algo que no fuera matrícula ni dio por tapada una que se lea. En las tres rechazadas no lo ejecuté, así que no sé qué habría hecho con las matrículas de Corsa (legible, «LB XE 568E»), Frontera («S AS 266E») y Grandland.\n\nLas hojas «antes y después» están en `ops/retouch/20261125-020008-6953f3/`. Los modelos sin foto (Combo, Combo Cargo, Movano, Vivaro, Zafira) no tenían imagen que juzgar. Registré la entrada en la bitácora.\n\nRESULTADO: ok\n```",
+  "state": "OPEN",
+  "isDraft": false,
+  "headRefName": "agent/retoucher/20261125-020008-6953f3",
+  "baseRefName": "main",
+  "headRefOid": "54036dee0e0e7741c563935fe04017d4dd36de0c",
+  "baseRefOid": "e076b237b8b66997a1674024f5de9848310c536d",
+  "author": {
+    "id": "MDQ6VXNlcjIwMzA2MDU=",
+    "is_bot": false,
+    "login": "area73",
+    "name": "Rodrigo"
+  },
+  "createdAt": "2026-11-25T01:01:06Z",
+  "url": "https://github.com/rerades/cars/pull/1278",
+  "labels": [],
+  "comments": [],
+  "files": [
+    {
+      "path": "data/images/opel/astra-electric/frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/images/opel/astra-electric/frontal.png",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/images/opel/mokka-electric/frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/images/opel/mokka-electric/frontal.png",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/opel/astra-electric.yaml",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "data/raw/opel/corsa-electric.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/opel/frontera-electric.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/opel/grandland-electric.yaml",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "data/raw/opel/mokka-electric.yaml",
+      "additions": 2,
+      "deletions": 1
+    },
+    {
+      "path": "docs/bitacora/2026-11/2026-11-25T0200-050d5dcf.md",
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "path": "ops/retouch/20261125-020008-6953f3/opel-astra-electric-frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    },
+    {
+      "path": "ops/retouch/20261125-020008-6953f3/opel-mokka-electric-frontal.jpg",
+      "additions": 0,
+      "deletions": 0
+    }
+  ],
+  "additions": 8,
+  "deletions": 2,
+  "changedFiles": 12,
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "name": "a11y",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/45522557689/job/138900790382",
+      "startedAt": "2026-11-25T01:08:07Z",
+      "completedAt": "2026-11-25T01:11:36Z"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "test",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/45522557689/job/138897784197",
+      "startedAt": "2026-11-25T01:01:12Z",
+      "completedAt": "2026-11-25T01:01:39Z"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "web",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/45522557689/job/138897784013",
+      "startedAt": "2026-11-25T01:01:12Z",
+      "completedAt": "2026-11-25T01:08:05Z"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "changes",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/rerades/cars/actions/runs/45522557689/job/138897783726",
+      "startedAt": "2026-11-25T01:01:12Z",
+      "completedAt": "2026-11-25T01:01:17Z"
+    }
+  ],
+  "mergeable": "MERGEABLE"
+}

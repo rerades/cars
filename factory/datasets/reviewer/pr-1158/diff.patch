@@ -1,0 +1,148 @@
+diff --git a/data/images/peugeot/e-208/frontal.jpg b/data/images/peugeot/e-208/frontal.jpg
+deleted file mode 100644
+index 6b3bc989..00000000
+Binary files a/data/images/peugeot/e-208/frontal.jpg and /dev/null differ
+diff --git a/data/images/peugeot/e-208/frontal.png b/data/images/peugeot/e-208/frontal.png
+new file mode 100644
+index 00000000..8f99c114
+Binary files /dev/null and b/data/images/peugeot/e-208/frontal.png differ
+diff --git a/data/images/peugeot/e-rifter/frontal.jpg b/data/images/peugeot/e-rifter/frontal.jpg
+deleted file mode 100644
+index 3f58dd4e..00000000
+Binary files a/data/images/peugeot/e-rifter/frontal.jpg and /dev/null differ
+diff --git a/data/raw/peugeot/e-2008.yaml b/data/raw/peugeot/e-2008.yaml
+index 52bdf42b..43bbc8d3 100644
+--- a/data/raw/peugeot/e-2008.yaml
++++ b/data/raw/peugeot/e-2008.yaml
+@@ -37,6 +37,7 @@ reviews:
+     retrieved: 2026-10-31
+     tier: T3
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero). Buscar tres cuartos delantero o lateral."
+   - "reviews: la toma de contacto de diariomotor-es (peugeot-e-2008-prueba-video) es del e-2008 de 50 kWh y 136 CV, anterior a los 115 kW de la ficha; no se enlaza."
+   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (hibridosyelectricos-es, B-SUV). El título de buscador de la web de la marca ('SUV Compacto') no se ha leído y no se usa."
+   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
+diff --git a/data/raw/peugeot/e-208.yaml b/data/raw/peugeot/e-208.yaml
+index d330465d..1f58da6f 100644
+--- a/data/raw/peugeot/e-208.yaml
++++ b/data/raw/peugeot/e-208.yaml
+@@ -22,7 +22,8 @@ versions:
+       retrieved: 2026-10-31
+       tier: T1
+ images:
+-  - file: "data/images/peugeot/e-208/frontal.jpg"
++  - file: "data/images/peugeot/e-208/frontal.png"
++    edits: [background]
+     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Peugeot_e-208_facelift_1X7A2502.jpg/1280px-Peugeot_e-208_facelift_1X7A2502.jpg"
+     page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-208_facelift_1X7A2502.jpg"
+     source_id: wikimedia-commons
+diff --git a/data/raw/peugeot/e-3008.yaml b/data/raw/peugeot/e-3008.yaml
+index 8e955787..18affaff 100644
+--- a/data/raw/peugeot/e-3008.yaml
++++ b/data/raw/peugeot/e-3008.yaml
+@@ -41,6 +41,7 @@ reviews:
+     retrieved: 2026-10-31
+     tier: T3
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `pegado`: rotulación de concesionario (Autohaus Sayler, «Der neue Peugeot E-3008») en los laterales y el capó."
+   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (diariomotor-es)."
+   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
+   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/particulares (caduca hoy) para el E-3008 Style Eléctrico 210 (157 kW), precio al contado 41.890 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (157 kW) solo en el nombre de la oferta, no se guarda como dato."
+diff --git a/data/raw/peugeot/e-308-sw.yaml b/data/raw/peugeot/e-308-sw.yaml
+index 9094e93a..22e2b67f 100644
+--- a/data/raw/peugeot/e-308-sw.yaml
++++ b/data/raw/peugeot/e-308-sw.yaml
+@@ -30,6 +30,7 @@ images:
+     license: "CC-BY-SA-4.0"
+     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `cortado`: postes del stand delante del morro y otros coches pegados a ambos lados; además hay un cartel apoyado en el parabrisas."
+   - "segment: sale de una fuente T3 (motor16-es); www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fecha en fuente registrada."
+   - "Imagen: no se buscó un fichero de e-308 SW en Commons con garantía de que sea el SW."
+   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/coches-electricos-hibridos para el E-308 SW Style Eléctrico 156 (115 kW), precio al contado 38.140 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (115 kW) solo en el nombre de la oferta, no se guarda como dato."
+diff --git a/data/raw/peugeot/e-308.yaml b/data/raw/peugeot/e-308.yaml
+index a7f9e1cb..b3571496 100644
+--- a/data/raw/peugeot/e-308.yaml
++++ b/data/raw/peugeot/e-308.yaml
+@@ -30,6 +30,7 @@ images:
+     license: CC-BY-SA-4.0
+     attribution: "Alexander-93, CC BY-SA 4.0, Wikimedia Commons"
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero). Buscar tres cuartos delantero o lateral."
+   - "reviews: la prueba de motorpasion-es (peugeot-e-308-prueba-contacto) es del E-308 de 54 kWh y 416 km WLTP, y la de diariomotor-es («Probamos el Peugeot e-308 y e-308 SW…», de la primera generación, URL no localizada) también es anterior a la versión renovada de 55,4 kWh y 450 km de la ficha. No se enlazan."
+   - "segment: sale de una fuente T3 (motor-es); www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fecha en fuente registrada."
+   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/coches-electricos-hibridos para el E-308 5p Style Eléctrico 156 (115 kW), precio al contado 37.240 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (115 kW) solo en el nombre de la oferta, no se guarda como dato."
+diff --git a/data/raw/peugeot/e-5008.yaml b/data/raw/peugeot/e-5008.yaml
+index 2714feff..1f7ef81e 100644
+--- a/data/raw/peugeot/e-5008.yaml
++++ b/data/raw/peugeot/e-5008.yaml
+@@ -30,5 +30,6 @@ images:
+     license: CC-BY-SA-4.0
+     attribution: "Alexander Migl, CC BY-SA 4.0, Wikimedia Commons"
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero), con un poste de carga delante. Buscar tres cuartos delantero o lateral."
+   - "segment: sale de una fuente T3 (motor-es, D-SUV); www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fuente."
+   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/coches-electricos-hibridos para el E-5008 Style Eléctrico 210 (157 kW), precio al contado 43.740 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (157 kW) solo en el nombre de la oferta, no se guarda como dato."
+diff --git a/data/raw/peugeot/e-expert.yaml b/data/raw/peugeot/e-expert.yaml
+index 58539a38..b56cbf21 100644
+--- a/data/raw/peugeot/e-expert.yaml
++++ b/data/raw/peugeot/e-expert.yaml
+@@ -36,6 +36,7 @@ images:
+     license: CC-BY-SA-4.0
+     attribution: "Alexander Migl, CC BY-SA 4.0"
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero), con otros vehículos pegados. Buscar tres cuartos delantero o lateral."
+   - "needs_review: www.peugeot.es devuelve 403 y ofertas.peugeot.es no lista el e-Expert; el estado sale solo de un listado de motor.es (T3) y las versiones, del IDAE (filas de furgón sin fecha de homologación), que no dice cuáles se venden hoy. Sin incluir: filas Combi (ids 610024-610027, más recientes), Doble Cabina, Plataforma Cabina y acabados Pro/Premium."
+   - "Precio: sin fuente T1 legible; motor.es publica precios con descuento, que no valen. price null."
+   - "launch y segment: ninguna fuente leída los da con un término válido."
+diff --git a/data/raw/peugeot/e-partner.yaml b/data/raw/peugeot/e-partner.yaml
+index 007955b9..f5df1cc6 100644
+--- a/data/raw/peugeot/e-partner.yaml
++++ b/data/raw/peugeot/e-partner.yaml
+@@ -36,6 +36,7 @@ images:
+     license: CC-BY-SA-4.0
+     attribution: "Alexander-93, CC BY-SA 4.0"
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero); además lleva rotulación «E-PARTNER bis zu 275 km, 750 kg» en el lateral (`pegado`). Buscar tres cuartos delantero sin rótulos."
+   - "needs_review: www.peugeot.es devuelve 403 y ofertas.peugeot.es no lista el e-Partner; el estado sale solo de un listado de motor.es (T3) y las versiones, del IDAE (la de 336 km es la más reciente por id; las de 245 km, de otra homologación sin fecha), que no dice cuáles se venden hoy. Hay más filas e-Partner en el IDAE (Premium, Pro) sin incluir."
+   - "Precio: sin fuente T1 legible; motor.es publica precios con descuento, que no valen. price null."
+   - "launch y segment: ninguna fuente leída los da con un término válido."
+diff --git a/data/raw/peugeot/e-rifter.yaml b/data/raw/peugeot/e-rifter.yaml
+index 9a22d033..998a471d 100644
+--- a/data/raw/peugeot/e-rifter.yaml
++++ b/data/raw/peugeot/e-rifter.yaml
+@@ -66,6 +66,7 @@ images:
+     license: CC-BY-SA-4.0
+     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, Wikimedia Commons"
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `matricula`: la placa delantera lleva «e-RIFTER» y la web del concesionario, legible tras el retoque; el script no la detectó (plates: 0) y no la tapó. Buscar una foto sin placa con texto."
+   - "needs_review: las versiones salen del IDAE (homologaciones); el IDAE no dice cuáles se venden hoy y la web de la marca (www.peugeot.es, 403) no se ha podido leer. ofertas.peugeot.es solo cita el E-Rifter en la lista de la gama eléctrica."
+   - "Autonomía: las filas del IDAE no traen fecha; las versiones Business (332 km) y las demás (245 km) difieren, y no hay cifra de la web de la marca para decidir cuál es la vigente. Se guarda la fila de cada versión."
+   - "Precio: ofertas.peugeot.es/particulares y /coches-electricos-hibridos (2026-11-07) no traen precio del E-Rifter; las páginas de oferta de www.peugeot.es dan 403. price: null."
+diff --git a/data/raw/peugeot/e-traveller.yaml b/data/raw/peugeot/e-traveller.yaml
+index 5738df9e..ce9251e2 100644
+--- a/data/raw/peugeot/e-traveller.yaml
++++ b/data/raw/peugeot/e-traveller.yaml
+@@ -46,6 +46,7 @@ images:
+     license: CC-BY-SA-4.0
+     attribution: "Alexander Migl, CC BY-SA 4.0, Wikimedia Commons"
+ open_questions:
++  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero). Buscar tres cuartos delantero o lateral."
+   - "needs_review: las versiones salen del IDAE (homologaciones); el IDAE no dice cuáles se venden hoy y la web de la marca (www.peugeot.es, 403) no se ha podido leer. ofertas.peugeot.es solo cita el E-Traveller en la lista de la gama eléctrica."
+   - "Precio: ofertas.peugeot.es/particulares y /coches-electricos-hibridos (2026-11-07) no traen precio del E-Traveller; las páginas de oferta de www.peugeot.es dan 403. price: null."
+   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
+diff --git a/docs/bitacora/2026-11/2026-11-18T0431-ad249495.md b/docs/bitacora/2026-11/2026-11-18T0431-ad249495.md
+new file mode 100644
+index 00000000..fd6002ea
+--- /dev/null
++++ b/docs/bitacora/2026-11/2026-11-18T0431-ad249495.md
+@@ -0,0 +1 @@
++- **2026-11-18 04:31** · 📝 Nota — Retocador, Peugeot (ADR-0025, paso 4): 10 fotos juzgadas, 1 aceptada (e-208) y 9 rechazadas: angulo x5 (e-2008, e-308, e-5008, e-expert, e-traveller; e-partner también pegado), pegado x1 (e-3008), cortado x1 (e-308-sw), matricula x1 (e-rifter: la placa con texto no la detectó el script). e-408 sin imagen. Hojas en ops/retouch/20261118-043004-515928/. (ADR-0025)
+diff --git a/ops/retouch/20261118-043004-515928/peugeot-e-208-frontal.jpg b/ops/retouch/20261118-043004-515928/peugeot-e-208-frontal.jpg
+new file mode 100644
+index 00000000..866d5dd7
+Binary files /dev/null and b/ops/retouch/20261118-043004-515928/peugeot-e-208-frontal.jpg differ
+diff --git a/ops/retouch/20261118-043004-515928/peugeot-e-rifter-frontal.jpg b/ops/retouch/20261118-043004-515928/peugeot-e-rifter-frontal.jpg
+new file mode 100644
+index 00000000..afa3ce37
+Binary files /dev/null and b/ops/retouch/20261118-043004-515928/peugeot-e-rifter-frontal.jpg differ
