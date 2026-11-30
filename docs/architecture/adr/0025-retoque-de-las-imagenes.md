@@ -10,7 +10,8 @@
   punto 6 y enmienda [ADR-0011](0011-publicacion-de-los-agentes.md), punto 2 (rutas y borrados de las PR del
   Retocador). `retoucher_auto_merge` empieza en `false` y no se pone la fecha hasta cumplir el punto 14.
   Condición (d) cumplida el 2026-11-28; (a) hecha el mismo día: `retouchBlocker` y `retouchEscaped` en `merge.ts`,
-  con sus pruebas, y el interruptor en `budgets.yaml`. Faltan (b) y (c).
+  con sus pruebas, y el interruptor en `budgets.yaml`. (c) hecha el 2026-11-30: el criterio del rótulo en
+  `docs/design/fotos-modelos.md` (#1335). Falta (b).
 - **Fecha:** 2026-11-07
 
 ## Contexto
@@ -263,10 +264,13 @@ Opciones consideradas:
       Revisor pone `review:changes`.
     - **Rótulo legible del concesionario en el marco de la placa:** se juzga con el criterio del rótulo de
       `fotos-modelos.md` (punto 10).
-    - **Texto desenfocado que no es una matrícula** (una placa de modelo): el punto 4 solo exceptúa la
-      matrícula de «el coche no se toca». Mientras la #1242 esté abierta, el Revisor pone
-      `review:needs-human` a la PR que acepte una foto así, aunque la #1264 entrara a mano con ese defecto.
-      Que sea aceptable o no lo decide una persona; si lo es, se escribe en esta ADR, no en el prompt.
+    - **Placa de modelo de exposición** (el nombre del modelo en el sitio de la matrícula: MEGANE, EC 40, la
+      «X» del Zeekr X): **se acepta**, la deje el script como estaba o desenfocada. No es una matrícula ni un
+      rótulo del concesionario, y no identifica a nadie. Lo decidió el responsable el 2026-11-30, al aceptar la
+      foto del Zeekr X de la #1349. No es motivo de `review:needs-human`. *Texto anterior: «Mientras la #1242
+      esté abierta, el Revisor pone `review:needs-human` a la PR que acepte una foto así, aunque la #1264
+      entrara a mano con ese defecto. Que sea aceptable o no lo decide una persona; si lo es, se escribe en
+      esta ADR, no en el prompt.»*
     - **Un cambio del script** (`retouch-image.ts` o `retouch-vision.swift`) es una PR en `factory/` y la hace
       una persona: esa misma PR decide si la fecha del interruptor se mueve, para que las retocadas con el
       script nuevo no cuenten como historial del viejo (punto 13).
@@ -314,8 +318,7 @@ Opciones consideradas:
     ya crece el repositorio.
   - Malo: el historial que la justifica es corto (16 PR en 11 días) y cinco de ellas necesitaron a una
     persona. Las causas están arregladas, pero no hay ninguna PR fusionada sola que lo demuestre.
-  - Las placas de modelo desenfocadas (#1242) siguen yendo a una persona; si el script no se arregla, cada
-    marca con placas de exposición parará su PR.
+  - Las placas de modelo de exposición se aceptan desde el 2026-11-30 (punto 12): ya no paran la PR de su marca.
   - Preguntas abiertas:
     1. ~~Cuántas `review:changes` tuvieron las 16 PR y por qué (no comprobado: `gh` pedía aprobación).~~ →
        2026-11-28: tres. La #1158 y la #1159, por la CI en rojo (originales sin restaurar, ya imposible con el
@@ -324,7 +327,8 @@ Opciones consideradas:
        a mano). Ninguna corrección cambió el juicio del agente sobre una foto: la condición (d) del punto 14 se
        cumple. El caso de la #1259 es el criterio del rótulo que Diseño tiene que escribir (condición (c)).
     2. ~~Si se acepta la placa de modelo desenfocada de la #1264.~~ → 2026-11-28: sigue sin decidir. Mientras la
-       #1242 esté abierta, esas PR van a una persona (punto 12); si se acepta, se escribe en esta ADR.
+       #1242 esté abierta, esas PR van a una persona (punto 12); si se acepta, se escribe en esta ADR. →
+       2026-11-30: se acepta, legible o desenfocada (punto 12, #1349).
     3. ~~Cómo lee el Revisor la hoja sin escribir fuera de sus `write_paths`.~~ → 2026-11-28: lo decide la PR de
        implementación del punto 10.
     4. ~~Si el verificador de ADR-0020 deja pasar un diff sin valores.~~ → 2026-11-28: se comprueba en la PR de

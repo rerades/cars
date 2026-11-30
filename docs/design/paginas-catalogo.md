@@ -144,17 +144,17 @@ autonomía confirmada no aparecen aquí.» (RF-12, CA-15).
 
 ## Franja «Explorar» (RF-10)
 
-> **Pendiente de diseño (PRD-001 RF-17, CA-28, 2026-11-29):** la franja tiene que ocupar menos, con los mismos
-> enlaces en el HTML servido y sin JavaScript. Es un solo componente: la forma nueva vale en `/coches`, en las
-> pregeneradas y en la portada. Mientras no se elija entre las dos propuestas, vale lo que sigue.
+> **Elegida la propuesta A el 2026-11-30 (PRD-001 RF-17, CA-28):** «Explorar» plegado en un `<details>` nativo. Es
+> un solo componente: la forma nueva vale en `/coches`, en las pregeneradas y en la portada. Lo de más abajo
+> (contenido, grupos, orden y reglas) sigue valiendo; la A solo cambia cómo se pliega.
 
-### Propuestas para RF-17 (2026-11-30, pendientes de elegir)
+### Forma para RF-17: propuesta A (elegida el 2026-11-30)
 
-Dos formas de la misma franja. Las dos mantienen lo que no cambia de abajo: `<nav aria-labelledby>` con su `h2`
+Se diseñaron dos formas de la misma franja y el responsable eligió la A. Las dos mantenían lo que no cambia de abajo: `<nav aria-labelledby>` con su `h2`
 «Explorar», un `h3` y una `<ul>` por grupo, los mismos grupos y orden, solo páginas que existen (CA-12a), «Rankings»
 solo en `/coches` (CA-19), `aria-current="page"` en la página actual y «Todos los coches» fuera de `/coches`. Ninguna
-añade JavaScript (ADR-0003) ni guarda estado (RNF-5): al recargar, la franja vuelve a su estado inicial. Las dos usan
-la barra de filtros nueva (`filtros-catalogo.md`, «Propuestas para RF-17»). Tokens: `tokens.md`, «Desplegables y
+añadía JavaScript (ADR-0003) ni guarda estado (RNF-5): al recargar, la franja vuelve a su estado inicial. La A usa
+la barra de filtros nueva (`filtros-catalogo.md`, «Barra para RF-17»). Tokens: `tokens.md`, «Desplegables y
 «Explorar» compacto».
 
 #### Propuesta A: «Explorar» plegado
@@ -197,43 +197,13 @@ Abierta
 - **Dato ausente / texto largo:** un grupo sin enlaces no se pinta ni entra en el texto del `<summary>`; nombres de
   marca largos parten con `overflow-wrap: anywhere`.
 
-#### Propuesta B: índice compacto, siempre abierto
+#### Propuesta B (descartada el 2026-11-30)
 
-Prototipo `web/design-proto/explorar-compacto-b.astro` (`a/ExplorarB.astro`). Capturas:
-[`refs/explorar-compacto-b-390.png`](refs/explorar-compacto-b-390.png),
-[`refs/explorar-compacto-b-1280.png`](refs/explorar-compacto-b-1280.png).
+Índice compacto, siempre abierto: todos los enlaces visibles, más juntos, y en móvil una línea deslizable por grupo. Se
+descartó por alto (~190 px a 1280, ~440 px a 390, y crece con las marcas). Su prototipo y sus capturas se borraron al
+elegir la A; están en el historial de la PR #1343.
 
-```
-Escritorio (≥ 1024 px)
-│ EXPLORAR   MARCAS  AION Alpine Audi BMW … (parte línea)                      │
-│                    … Volkswagen Zeekr                                       │
-│            SEGMENTOS  Berlina Compacto …                                    │
-│            PRECIO  Hasta 30.000 € …        AUTONOMÍA  Más de 400 km …       │
-│            RANKINGS  Más baratos  Más autonomía  …                          │
-Móvil (< 1024 px): un grupo por línea, que se desliza en horizontal
-│ EXPLORAR                    │
-│ MARCAS                      │
-│ AION  Alpine  Audi  BMW  BY→│
-│ PRECIO                      │
-│ Hasta 30.000 €  De 30.000 a→│
-```
-
-- **Nada se esconde tras un clic**: todos los enlaces se ven, más juntos. Enlaces `text-small` (no `text-body`),
-  `brand-600`, subrayados; `h3` en `text-small` mayúsculas, `ink-600` (7,53), en línea con sus enlaces.
-- **Escritorio (`lg`):** `h2` en la columna `--width-explore-label`; a su derecha, Marcas en su propia fila (parte
-  línea) y los demás grupos seguidos, partiendo línea cuando no caben. Alto de cada enlace `--size-target-compact`
-  (2 rem, por encima de los 24 px de WCAG 2.5.8) **solo con `pointer: fine`**; con pantalla táctil, `--spacing-touch`.
-  Sin líneas entre grupos.
-- **Móvil:** cada grupo, su `h3` encima y una sola línea de enlaces con `overflow-x: auto` que sangra hasta el borde
-  de la pantalla (el corte del último enlace indica que hay más). Alto de enlace `--spacing-touch`. Teclado: al llegar
-  con `Tab` a un enlace oculto, el navegador lo desplaza a la vista; no hace falta `tabindex` en la lista. Sin scroll
-  horizontal de la página (WCAG 1.4.10: solo se desliza la lista).
-- **Altura:** a 1280 px con 103 modelos y 30 marcas, unos 190 px; la primera pantalla de modelo empieza a 564 px
-  (captura). Crece con las marcas: con unas 60 marcas serían tres filas más (~96 px) y aún cabría en 800.
-- **Página actual:** `aria-current`, `ink-900`, 600, sin subrayado (como arriba). En móvil puede quedar fuera de la
-  vista de su línea: **pregunta abierta** si se desplaza la línea para mostrarla (necesitaría JS, que RF-17 no pide).
-
-#### Comparación
+#### Comparación (por qué la A)
 
 | | A: plegado | B: índice compacto |
 |---|---|---|

@@ -1,9 +1,8 @@
-/* Shared by explorar-compacto-a and -b (PRD-001 RF-17). Proposed tokens live in docs/design/tokens.md. */
+/* Used by explorar-compacto-a (PRD-001 RF-17, proposal A chosen on 2026-11-30). Proposed tokens live in docs/design/tokens.md. */
 :root {
   --size-icon-disclosure: 1rem;
   --spacing-pill-start: 1rem;
   --spacing-pill-end: 0.75rem;
-  --size-target-compact: 2rem;
 }
 
 .wrap {

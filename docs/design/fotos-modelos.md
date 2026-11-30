@@ -63,9 +63,9 @@ Los dos casos de la #1259:
 casi ilegible en una foto, se acepta en las demás; si se rechaza un rótulo que se lee, se rechaza en todas.
 Ninguna foto de la marca se juzga con un umbral distinto.
 
-**Fuera de este criterio: las placas de modelo de exposición** (MEGANE, R5, CAPRI, EC 40 en el sitio de la
-matrícula). No son un rótulo del concesionario y aquí no se decide si valen: lo decide una persona
-(ADR-0025, punto 12, «Texto desenfocado que no es una matrícula»).
+**Las placas de modelo de exposición se aceptan** (MEGANE, R5, CAPRI, EC 40 o la «X» del Zeekr X en el sitio
+de la matrícula), se lean o las haya desenfocado el script. No son un rótulo del concesionario ni una matrícula:
+no son motivo de rechazo con `pegado` ni con `matricula` (ADR-0025, punto 12, decidido el 2026-11-30).
 
 ## Cómo se retoca
 
