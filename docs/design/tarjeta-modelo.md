@@ -87,7 +87,8 @@ El bloque entero de la tarjeta es **un único enlace** a la ficha: el enlace env
 se extiende sobre toda la tarjeta con un pseudo-elemento (no un `<a>` que envuelva todo, para que el lector no lea
 la tarjeta entera como nombre del enlace). Una zona táctil (la tarjeta, muy por encima de `--size-touch`), un
 tabulador por tarjeta. Sin botones dentro.
-Hover: borde `brand-600` y nombre del modelo subrayado; no cambia de tamaño.
+~~Hover: borde `brand-600` y nombre del modelo subrayado; no cambia de tamaño.~~ → Ratón y teclado: «Marca de la
+pantalla», en «Estados» (2026-11-30).
 
 **Foco (WCAG 2.4.7, 1.4.11).** Un `outline` sobre el `<a>` rodearía solo el texto del nombre, no la zona que
 se pulsa. El anillo de foco (`--size-focus-ring`, `brand-600`, `--size-focus-offset`, `tokens.md`) se dibuja
@@ -101,9 +102,62 @@ por color del texto de alrededor.
 
 ## Estados
 
-> **Pendiente de diseño (PRD-001 RF-19, CA-31, 2026-11-29):** falta el estado al pasar el ratón por la pantalla y
-> al llegar a su enlace con el teclado: la misma marca en los dos, sin mover nada y sin animación con
-> `prefers-reduced-motion: reduce`.
+### Marca de la pantalla: ratón y teclado (PRD-001 RF-19, CA-31) — 2026-11-30
+
+Prototipo `web/design-proto/catalogo-sangre.astro` (la segunda pantalla, sin foto, lleva la marca fija para la
+captura): [`refs/catalogo-sangre-390.png`](refs/catalogo-sangre-390.png),
+[`refs/catalogo-sangre-1280.png`](refs/catalogo-sangre-1280.png). Sustituye a «Hover: borde `brand-600` y nombre del
+modelo subrayado» de «Estructura» y amplía el «Foco» de «Dirección visual».
+
+**Cuándo.** La pantalla se marca cuando su **enlace a la ficha** (`.enlace-ficha`, que cubre la pantalla con su
+`::after`) tiene `:hover` o `:focus-visible`. Las dos cosas dan **la misma marca**. Pasar el ratón por «Comparar» o
+por el crédito de la foto no marca la pantalla: llevan a otro sitio, y la marca dice «esto abre la ficha». Solo se
+marca una pantalla a la vez (la del puntero o la del foco; si coinciden dos, una con ratón y otra con teclado, se
+marcan las dos: cada una es verdad).
+
+**Qué se ve.** Dos cosas, ninguna nueva:
+1. **Anillo de 3 px dentro de la pantalla**: `outline: var(--size-focus-ring) solid var(--color-brand-600)` con
+   `outline-offset: -6px`, el foco que ya existe. En franja clara (sin foto) es `brand-600` sobre `surface-muted`
+   (**6,67**); en franja oscura (con foto o retocada), `.band-dark` reasigna `brand-600` a `on-dark`: anillo blanco
+   sobre `ink-950` (**18,86**), y sobre la foto queda a 6 px del borde, donde el velo y la viñeta oscurecen la
+   imagen. Al ser `outline`, no ocupa sitio: **no mueve nada** (CA-31) y se conserva en modo de alto contraste.
+2. **Nombre del modelo subrayado** (`.screen-model`, grosor `0.06em`, separación `0.08em`, color del texto: `ink-900`
+   en clara, `on-dark` en oscura). Hoy solo sale con el ratón; pasa a salir también con el foco.
+
+No cambian el tamaño, el fondo, la foto, la silueta ni ningún texto. No hay información que solo salga con la
+marca: todo lo de la pantalla está siempre a la vista (RF-19).
+
+**Movimiento.** La marca aparece y desaparece **sin transición** en todos los casos, así que con
+`prefers-reduced-motion: reduce` tampoco hay animación (CA-31). Descartado: transición del color del anillo desde
+`transparent`, porque en modo de alto contraste un `outline` transparente se pinta y marcaría todas las pantallas a
+la vez.
+
+**Táctil.** La regla de `:hover` va dentro de `@media (hover: hover) and (pointer: fine)`: en un móvil, tocar una
+pantalla abre la ficha sin dejarla marcada al volver atrás. `:focus-visible` no salta con el toque. Un teclado
+conectado a una tableta sí la marca (es el foco, RF-19).
+
+**Dónde.** En el componente de la tarjeta (`ModelCard.astro`), así que vale en `/coches` y en todas las páginas
+de RF-10 que la usan, con y sin foto, y en la pantalla con imagen retocada (franja oscura).
+
+```css
+/* Propuesta para ModelCard.astro (sustituye a las reglas de foco y hover actuales) */
+.screen:has(.enlace-ficha:focus-visible) { outline: 3px solid var(--color-brand-600); outline-offset: -6px; }
+.screen:has(.enlace-ficha:focus-visible) .screen-model { text-decoration: underline; /* 0.06em / 0.08em */ }
+@media (hover: hover) and (pointer: fine) {
+  .screen:has(.enlace-ficha:hover) { outline: 3px solid var(--color-brand-600); outline-offset: -6px; }
+  .screen:has(.enlace-ficha:hover) .screen-model { text-decoration: underline; }
+}
+```
+
+**Lector de pantalla.** Nada que leer: la marca es visual. El enlace sigue diciendo «Marca Modelo».
+
+| Pantalla | Anillo | Contraste | Subrayado |
+|---|---|---|---|
+| Sin foto (franja clara, silueta) | `brand-600` | 6,67 sobre `surface-muted` | `ink-900` |
+| Con foto (franja oscura) | `on-dark` | 18,86 sobre `ink-950` | `on-dark` |
+| Imagen retocada (franja oscura) | `on-dark` | 18,86 sobre `ink-950` | `on-dark` |
+
+Tokens: solo existentes (`--size-focus-ring`, `--color-brand-600`, `--color-on-dark`, `.band-dark`). Ninguno nuevo.
 
 | Estado | Qué se ve | Requisito |
 |---|---|---|

@@ -348,9 +348,50 @@ Móvil (< 768 px)                 Escritorio (≥ 1024 px)
 └─────────────────────────┘
 ```
 
-> **Pendiente de diseño (PRD-001 RF-18, CA-30, 2026-11-29):** en `/coches` la lista no va a sangre (hoy queda
-> dentro de `--width-page`, con blanco a los lados), aunque este diseño ya pide «pantallas a todo el ancho». Hay que
-> fijar qué va a todo el marco y qué conserva los márgenes (barra, chips, lista).
+#### Qué va a todo el marco y qué conserva los márgenes (PRD-001 RF-18, CA-30) — 2026-11-30
+
+Prototipo `web/design-proto/catalogo-sangre.astro`, capturas [`refs/catalogo-sangre-390.png`](refs/catalogo-sangre-390.png)
+y [`refs/catalogo-sangre-1280.png`](refs/catalogo-sangre-1280.png). La regla es la de «Marco de página» (`tokens.md`):
+**el fondo de cada franja y cada pantalla llega a los bordes del marco (`--width-frame`); el texto y los controles
+van en la columna de la página** (`mx-auto max-w-page` con `px-4 md:px-6 lg:px-8`). En `/coches`, de arriba abajo:
+
+| Pieza | Fondo | Contenido |
+|---|---|---|
+| Cabecera (`h1`, entrada) | Franja oscura, todo el marco | Columna de la página |
+| «Explorar» | Franja blanca, todo el marco | Columna de la página |
+| Barra de filtros (contador, píldoras, orden) | Franja clara, todo el marco | Columna de la página |
+| Chips de filtros activos | Sin franja (fondo de la página) | Columna de la página |
+| **Lista de pantallas** (`ul[data-results]`) | **Cada pantalla, todo el marco**, sin hueco a los lados ni entre pantallas | El texto de cada pantalla, con los márgenes propios de la pantalla (abajo) |
+| Estado vacío del catálogo y de filtros (`data-empty`) | Sin franja | Columna de la página |
+
+```
+1280 px (marco = ventana)                       1600 px (marco 1440, fondo backdrop a los lados)
+┌──────────────────────────────────────┐        ░░┌────────────────────────────────────┐░░
+│▓ h1 · entrada              (columna)▓│        ░░│▓ h1 · entrada                     ▓│░░
+│  Explorar                  (columna) │        ░░│  Explorar                          │░░
+│▒ 103 modelos [Marca][…] [Ordenar]   ▒│        ░░│▒ 103 modelos [Marca][…] [Ordenar] ▒│░░
+│  [Cupra ×] [Más de 400 km ×]         │        ░░│  [chips]                           │░░
+│▓ pantalla 1 ───────────── a sangre  ▓│        ░░│▓ pantalla 1 ─────────── a sangre  ▓│░░
+│▒ pantalla 2 (sin foto) ── a sangre  ▒│        ░░│▒ pantalla 2 ─────────── a sangre  ▒│░░
+└──────────────────────────────────────┘        ░░└────────────────────────────────────┘░░
+```
+
+- **Qué cambia frente a hoy** (para el Desarrollador, en `CatalogPage.astro`): el contenedor de los resultados deja
+  de llevar `mx-auto max-w-page px-*` cuando hay filtros; va igual que sin filtros (con `pb-[var(--menu-clearance)]`).
+  La columna de la página la conservan solo los dos estados vacíos: el de catálogo vacío ya la lleva en las
+  pregeneradas; el de filtros (`data-empty`) pasa a llevarla. Barra y chips no cambian. Con eso `/coches` y
+  `/marcas/{marca}` pintan la lista igual (CA-30).
+- **Texto de dentro de cada pantalla**: los márgenes propios de la pantalla, los mismos que en las pregeneradas
+  (`tarjeta-modelo.md`: 1,25 rem en móvil, 2,5 rem desde la pantalla ancha). Entre 1024 y 1440 px quedan a 8 px de
+  la columna de la página (40 frente a 32 px); por encima de 1344 px la columna se separa más del borde que el
+  texto de la pantalla. No se cambia aquí: CA-30 pide que `/coches` sea **igual** que `/marcas/{marca}`, y alinearlo
+  tocaría también las pregeneradas (pregunta abierta 1, abajo de esta sección).
+- **Lector de pantalla y foco**: nada cambia; es solo el ancho de la caja. Sin scroll horizontal a 320 px (la
+  pantalla ya cabe en el ancho de la ventana).
+- **Sin JS**: igual; la lista es HTML.
+
+Pregunta abierta para Producto (1): ¿se alinea el texto de las pantallas con la columna de la página (h1, barra,
+chips) en anchos grandes, en todas las páginas del catálogo? Hoy no lo pide ningún RF.
 
 **Dirección visual (2026-11-10)**: el wireframe de arriba y los dos primeros puntos de abajo son anteriores a ella y
 ya no valen en `/coches`. Desde [`direccion.md`](direccion.md), «La elegida» (prototipo `catalogo-a.astro`):
