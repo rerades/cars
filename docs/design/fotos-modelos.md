@@ -35,11 +35,37 @@ Researcher sepa qué buscar:
 |---|---|
 | `modelo` | No es el modelo o la generación actual (punto 1) |
 | `cortado` | El coche toca un borde o algo lo tapa (punto 2; el script también falla) |
-| `pegado` | Rotulación, pegatinas, carteles, QR o puertas abiertas (punto 3) |
+| `pegado` | Rotulación, pegatinas, carteles, QR o puertas abiertas (punto 3; rótulo del concesionario, abajo) |
 | `angulo` | Trasera, interior o detalle (punto 5) |
 | `calidad` | Desenfocada, quemada, oscura o con poco tamaño (puntos 6 y 8) |
 | `recorte` | La máscara deja fondo pegado o corta parte del coche (retrovisor, antena, rueda) |
 | `matricula` | Queda una matrícula legible después del script |
+
+### El rótulo del concesionario
+
+Criterio del punto 3 para los rótulos del concesionario (ADR-0025, enmienda «Fusión automática», puntos 10,
+12 y 14 c). Es el que aplicó la persona en la PR #1259 (Renault).
+
+- **Se lee: se rechaza con `pegado`.** Un rótulo del concesionario en la foto o en el marco de la
+  matrícula que se lee a la vista normal de la foto.
+- **Casi ilegible: no se rechaza.** Un texto del concesionario que a la vista normal de la foto casi no se
+  lee. No es motivo de rechazo.
+- **Vista normal** es la foto entera, sin ampliarla ni recortarla para buscar el texto.
+
+Los dos casos de la #1259:
+
+| Foto | Qué se ve | Decisión |
+|---|---|---|
+| Renault Twingo | «FISCHER» en el marco, bajo la matrícula ya tapada, casi ilegible | Aceptada |
+| Renault Kangoo | El rótulo, la web y el QR del concesionario, legibles | Rechazada, `pegado` |
+
+**Vale igual para todas las fotos de una misma marca.** Si en una tanda de una marca se acepta un texto
+casi ilegible en una foto, se acepta en las demás; si se rechaza un rótulo que se lee, se rechaza en todas.
+Ninguna foto de la marca se juzga con un umbral distinto.
+
+**Fuera de este criterio: las placas de modelo de exposición** (MEGANE, R5, CAPRI, EC 40 en el sitio de la
+matrícula). No son un rótulo del concesionario y aquí no se decide si valen: lo decide una persona
+(ADR-0025, punto 12, «Texto desenfocado que no es una matrícula»).
 
 ## Cómo se retoca
 
