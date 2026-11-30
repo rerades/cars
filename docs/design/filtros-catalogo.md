@@ -16,18 +16,11 @@ Select, Button, Empty.
 
 ## Estructura: barra superior (dirección visual elegida)
 
-> **Pendiente de diseño (PRD-001 RF-17, CA-28, CA-29, 2026-11-29):** la barra y «Explorar» juntas tienen que ocupar
-> menos. Los desplegables (píldoras, «Filtros (n)» y «Ordenar por») tienen que llevar el mismo icono, centrado con
-> su texto y a la misma distancia del borde; hoy es el carácter «⌄», que queda bajo. Dentro de cada panel, las
-> casillas en una columna y cada texto centrado con su casilla.
+### Barra para RF-17 (PRD-001 RF-17, CA-28, CA-29; elegida el 2026-11-30)
 
-### Propuestas para RF-17 (2026-11-30, pendientes de elegir)
-
-La forma de «Explorar» (A, plegada; B, índice compacto) está en `paginas-catalogo.md`, «Franja «Explorar»», con la
-tabla que las compara. **La barra es la misma en las dos**; lo que sigue vale elija lo que se elija. Prototipos:
-`web/design-proto/explorar-compacto-a.astro` y `-b.astro`, que comparten `a/BarraFiltros.astro`, `a/Chevron.astro` y
-`a/explorar.css`; capturas en `refs/explorar-compacto-{a,b}-{390,1280}.png` (el tercer bloque de cada una es la barra
-con un panel abierto).
+«Explorar» va plegado (propuesta A, `paginas-catalogo.md`, «Franja «Explorar»»). Prototipo:
+`web/design-proto/explorar-compacto-a.astro`, con `a/BarraFiltros.astro`, `a/Chevron.astro` y `a/explorar.css`;
+capturas en `refs/explorar-compacto-a-{390,1280}.png` (el tercer bloque es la barra con un panel abierto).
 
 **Orden en la página:** cabecera oscura → «Explorar» (franja blanca) → barra (`surface-muted`) → chips → pantallas.
 No cambia el orden de foco de arriba.
@@ -35,7 +28,7 @@ No cambia el orden de foco de arriba.
 **Icono de despliegue (CA-29).** Sustituye al carácter «⌄», cuya caja de letra lo deja bajo:
 - Un chevron dibujado en SVG (`viewBox 0 0 16 16`, trazo `currentColor` de 2, puntas redondas), caja
   `--size-icon-disclosure` (1 rem), `aria-hidden="true"` y `focusable="false"`. El mismo en las píldoras de grupo,
-  en «Filtros (n)», en «Ordenar por» y en el `<summary>` de la propuesta A. El Desarrollador lo hace componente
+  en «Filtros (n)», en «Ordenar por» y en el `<summary>` de «Explorar». El Desarrollador lo hace componente
   (`Chevron.astro`) y no lo repite a mano.
 - La píldora es `inline-flex` con `align-items: center` y `gap 2`: como la caja del icono es exacta, queda centrado
   con el texto. Relleno `--spacing-pill-start` (1 rem) a la izquierda y `--spacing-pill-end` (0,75 rem) a la derecha:
