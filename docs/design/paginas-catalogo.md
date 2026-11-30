@@ -148,6 +148,106 @@ autonomía confirmada no aparecen aquí.» (RF-12, CA-15).
 > enlaces en el HTML servido y sin JavaScript. Es un solo componente: la forma nueva vale en `/coches`, en las
 > pregeneradas y en la portada. Mientras no se elija entre las dos propuestas, vale lo que sigue.
 
+### Propuestas para RF-17 (2026-11-30, pendientes de elegir)
+
+Dos formas de la misma franja. Las dos mantienen lo que no cambia de abajo: `<nav aria-labelledby>` con su `h2`
+«Explorar», un `h3` y una `<ul>` por grupo, los mismos grupos y orden, solo páginas que existen (CA-12a), «Rankings»
+solo en `/coches` (CA-19), `aria-current="page"` en la página actual y «Todos los coches» fuera de `/coches`. Ninguna
+añade JavaScript (ADR-0003) ni guarda estado (RNF-5): al recargar, la franja vuelve a su estado inicial. Las dos usan
+la barra de filtros nueva (`filtros-catalogo.md`, «Propuestas para RF-17»). Tokens: `tokens.md`, «Desplegables y
+«Explorar» compacto».
+
+#### Propuesta A: «Explorar» plegado
+
+Prototipo `web/design-proto/explorar-compacto-a.astro` (`a/ExplorarA.astro`). Capturas:
+[`refs/explorar-compacto-a-390.png`](refs/explorar-compacto-a-390.png),
+[`refs/explorar-compacto-a-1280.png`](refs/explorar-compacto-a-1280.png).
+
+```
+Cerrada (estado inicial, en todas las páginas)
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ EXPLORAR    (Marcas, segmentos, precio, autonomía y rankings  ⌵)  Todos los coches │  franja blanca
+└──────────────────────────────────────────────────────────────────────────────┘
+Abierta
+│ EXPLORAR    (Marcas, segmentos, precio y autonomía  ⌃)            Todos los coches │
+│             MARCAS      AION  Alpine  Audi  …  Cupra (actual)  …              │
+│             SEGMENTOS   Berlina  Compacto  …                                  │
+│             PRECIO      Hasta 30.000 €  …                                     │
+│             AUTONOMÍA   Más de 400 km  Más de 500 km                          │
+```
+
+- **Un solo `<details>` nativo**, cerrado al cargar. Su `<summary>` es una píldora desplegable (la de la barra, con
+  fondo `surface` y borde `line`, 4,83) cuyo texto son los nombres de los grupos que se pintan, como lista en español:
+  «Marcas, segmentos, precio, autonomía y rankings» (`Intl.ListFormat("es")` sobre las etiquetas `explorar.*` ya
+  existentes; sin clave nueva). Si mañana desaparece un grupo, desaparece del texto.
+- **Sin JavaScript** el navegador abre y cierra el `<details>`; los enlaces están en el HTML servido siempre, también
+  cerrado (CA-28: el test lee el HTML, no lo visible). Teclado: el `<summary>` está en el orden de foco; `Enter` o
+  `Espacio` lo abren; luego `Tab` recorre los enlaces. Lector: «Explorar, navegación» → «Marcas, segmentos…, botón,
+  contraído/expandido». El `h2` va fuera del `<summary>` para no perder su papel de encabezado.
+- Abierta: los grupos como hoy (fila con línea `line-soft`, `h3` en mayúsculas a la izquierda con
+  `--width-explore-label` desde `md`), enlaces `text-body`, `brand-600`, subrayados, alto `--spacing-touch`. El
+  `<summary>` abierto pasa a `ink-900` con texto `on-dark` y el icono girado, como la píldora abierta de la barra.
+- «Todos los coches» queda fuera del `<details>`, a la derecha de la fila desde `md` y debajo en móvil: es la salida
+  principal de una pregenerada y no se esconde.
+- **Móvil:** «EXPLORAR» y la píldora en una línea; si el texto de la píldora no cabe, parte en dos líneas dentro de la
+  píldora (no se recorta) y el icono sigue centrado con el bloque. Abierta, los grupos ocupan todo el ancho bajo la
+  píldora.
+- **Altura** (cerrada): una fila de 44 px más relleno `3`: 68 px. A 1280 × 800 la primera pantalla de modelo empieza a
+  388 px (captura).
+- **Dato ausente / texto largo:** un grupo sin enlaces no se pinta ni entra en el texto del `<summary>`; nombres de
+  marca largos parten con `overflow-wrap: anywhere`.
+
+#### Propuesta B: índice compacto, siempre abierto
+
+Prototipo `web/design-proto/explorar-compacto-b.astro` (`a/ExplorarB.astro`). Capturas:
+[`refs/explorar-compacto-b-390.png`](refs/explorar-compacto-b-390.png),
+[`refs/explorar-compacto-b-1280.png`](refs/explorar-compacto-b-1280.png).
+
+```
+Escritorio (≥ 1024 px)
+│ EXPLORAR   MARCAS  AION Alpine Audi BMW … (parte línea)                      │
+│                    … Volkswagen Zeekr                                       │
+│            SEGMENTOS  Berlina Compacto …                                    │
+│            PRECIO  Hasta 30.000 € …        AUTONOMÍA  Más de 400 km …       │
+│            RANKINGS  Más baratos  Más autonomía  …                          │
+Móvil (< 1024 px): un grupo por línea, que se desliza en horizontal
+│ EXPLORAR                    │
+│ MARCAS                      │
+│ AION  Alpine  Audi  BMW  BY→│
+│ PRECIO                      │
+│ Hasta 30.000 €  De 30.000 a→│
+```
+
+- **Nada se esconde tras un clic**: todos los enlaces se ven, más juntos. Enlaces `text-small` (no `text-body`),
+  `brand-600`, subrayados; `h3` en `text-small` mayúsculas, `ink-600` (7,53), en línea con sus enlaces.
+- **Escritorio (`lg`):** `h2` en la columna `--width-explore-label`; a su derecha, Marcas en su propia fila (parte
+  línea) y los demás grupos seguidos, partiendo línea cuando no caben. Alto de cada enlace `--size-target-compact`
+  (2 rem, por encima de los 24 px de WCAG 2.5.8) **solo con `pointer: fine`**; con pantalla táctil, `--spacing-touch`.
+  Sin líneas entre grupos.
+- **Móvil:** cada grupo, su `h3` encima y una sola línea de enlaces con `overflow-x: auto` que sangra hasta el borde
+  de la pantalla (el corte del último enlace indica que hay más). Alto de enlace `--spacing-touch`. Teclado: al llegar
+  con `Tab` a un enlace oculto, el navegador lo desplaza a la vista; no hace falta `tabindex` en la lista. Sin scroll
+  horizontal de la página (WCAG 1.4.10: solo se desliza la lista).
+- **Altura:** a 1280 px con 103 modelos y 30 marcas, unos 190 px; la primera pantalla de modelo empieza a 564 px
+  (captura). Crece con las marcas: con unas 60 marcas serían tres filas más (~96 px) y aún cabría en 800.
+- **Página actual:** `aria-current`, `ink-900`, 600, sin subrayado (como arriba). En móvil puede quedar fuera de la
+  vista de su línea: **pregunta abierta** si se desplaza la línea para mostrarla (necesitaría JS, que RF-17 no pide).
+
+#### Comparación
+
+| | A: plegado | B: índice compacto |
+|---|---|---|
+| Alto en `/coches` a 1280 px (cerrado) | 68 px | ~190 px |
+| Primera pantalla de modelo a 1280 × 800 (CA-28) | empieza a 388 px | empieza a 564 px |
+| Alto a 390 px | ~72 px | ~440 px (no crece con las marcas) |
+| Enlaces visibles sin clic | ninguno (solo «Todos los coches») | todos (en móvil, deslizando cada línea) |
+| Sin JS, teclado, lector (RF-17 a) | `<details>` nativo; un `Enter` más | enlaces directos; en móvil, desplazamiento horizontal |
+| En pregeneradas y portada | la navegación entre páginas pide un clic; se pierde de vista dónde se está hasta abrir | se ve todo y la página actual marcada |
+| Crece con el catálogo | no (cerrada) | sí, ~32 px por fila de marcas |
+| Zona táctil | 44 px siempre | 44 px en táctil; 32 px con ratón (token nuevo) |
+| Coherencia con la barra | misma píldora desplegable que los filtros | estilo de enlace, distinto de la barra |
+| Riesgo | menos descubrimiento de las pregeneradas (RF-10) | listas deslizables en móvil: menos evidentes que una lista que parte línea |
+
 La franja existe porque las pregeneradas no tienen filtros (`filtros-catalogo.md`, «Regla de base»); aquí se
 fija su forma y su lugar.
 

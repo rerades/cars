@@ -1,0 +1,46 @@
+---
+import type { ExploreGroup } from "../../src/lib/catalog.ts";
+import { t } from "../../src/lib/i18n.ts";
+import Chevron from "./Chevron.astro";
+
+/**
+ * Proposal A of PRD-001 RF-17 (paginas-catalogo.md, "Propuesta A"): the "Explorar" strip folded into one
+ * native <details>. Closed by default; the links are always in the HTML and the browser opens it without JS.
+ */
+interface Props {
+  id: string;
+  groups: ExploreGroup[];
+  showAll: boolean;
+  open?: boolean;
+}
+const { id, groups, showAll, open = false } = Astro.props;
+// Summary: the group labels as a Spanish list ("Marcas, precio, autonomía y rankings"); no new copy key.
+const list = new Intl.ListFormat("es", { type: "conjunction" }).format(groups.map((g) => g.label.toLocaleLowerCase("es")));
+const summary = list.charAt(0).toLocaleUpperCase("es") + list.slice(1);
+---
+
+<nav class="band-white xa" aria-labelledby={`explorar-${id}`}>
+  <div class="wrap xa-row">
+    <h2 id={`explorar-${id}`} class="xa-title">{t("explorar.titulo")}</h2>
+    <details class="xa-details" open={open}>
+      <summary class="dd xa-summary"><span>{summary}</span><Chevron /></summary>
+      <div class="xa-body">
+        {
+          groups.map((g) => (
+            <div class="xa-group">
+              <h3 class="xa-label">{g.label}</h3>
+              <ul class="xa-links">
+                {g.links.map((l) => (
+                  <li>
+                    <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </details>
+    {showAll && <a class="xa-all" href="/coches/">{t("explorar.todos")}</a>}
+  </div>
+</nav>

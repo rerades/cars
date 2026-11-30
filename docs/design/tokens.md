@@ -225,6 +225,23 @@ salvo los marcados.
 
 `--width-filters` deja de usarse con la barra superior (`filtros-catalogo.md`): no hay columna de filtros.
 
+### Desplegables y «Explorar» compacto (PRD-001 RF-17, propuesto 2026-11-30)
+
+Pendientes de que se elija entre las propuestas A y B (`paginas-catalogo.md`, «Franja «Explorar»»). Los tres primeros
+valen para las dos; `--size-target-compact`, solo para la B. Prototipo: `web/design-proto/a/explorar.css`.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--size-icon-disclosure` | `1rem` | Caja del icono de despliegue (chevron dibujado, `a/Chevron.astro`) en todos los desplegables |
+| `--spacing-pill-start` | `1rem` | Relleno izquierdo de toda píldora desplegable (= `4`) |
+| `--spacing-pill-end` | `0.75rem` | Del icono al borde derecho, igual en botones, `<summary>` y el `<select>` de orden (= `3`) |
+| `--size-target-compact` | `2rem` | Alto de los enlaces de «Explorar» en la B, solo con `lg` y `pointer: fine`; en táctil sigue `--spacing-touch` |
+
+Pares de color nuevos: ninguno. Se usan `ink-900` sobre `surface` (18,86) y `surface-muted` (16,57), `on-dark` sobre
+`ink-900` (18,86, desplegable abierto), `brand-600` sobre `surface` (7,59), `ink-600` sobre `surface` (7,53, etiquetas
+de grupo en la B), `line` sobre `surface` (4,83, contorno de la píldora de «Explorar» en la A) y sobre `surface-muted`
+(4,24, píldoras de la barra). El icono es `currentColor`: el mismo contraste que el texto de su píldora.
+
 ### Tipografía
 
 **Archivo** (OFL, `web/design-proto/fonts/archivo.woff2`, 90 kB, variable en peso 100–900 y anchura 62–125 %). Se

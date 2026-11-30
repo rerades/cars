@@ -21,6 +21,48 @@ Select, Button, Empty.
 > su texto y a la misma distancia del borde; hoy es el carácter «⌄», que queda bajo. Dentro de cada panel, las
 > casillas en una columna y cada texto centrado con su casilla.
 
+### Propuestas para RF-17 (2026-11-30, pendientes de elegir)
+
+La forma de «Explorar» (A, plegada; B, índice compacto) está en `paginas-catalogo.md`, «Franja «Explorar»», con la
+tabla que las compara. **La barra es la misma en las dos**; lo que sigue vale elija lo que se elija. Prototipos:
+`web/design-proto/explorar-compacto-a.astro` y `-b.astro`, que comparten `a/BarraFiltros.astro`, `a/Chevron.astro` y
+`a/explorar.css`; capturas en `refs/explorar-compacto-{a,b}-{390,1280}.png` (el tercer bloque de cada una es la barra
+con un panel abierto).
+
+**Orden en la página:** cabecera oscura → «Explorar» (franja blanca) → barra (`surface-muted`) → chips → pantallas.
+No cambia el orden de foco de arriba.
+
+**Icono de despliegue (CA-29).** Sustituye al carácter «⌄», cuya caja de letra lo deja bajo:
+- Un chevron dibujado en SVG (`viewBox 0 0 16 16`, trazo `currentColor` de 2, puntas redondas), caja
+  `--size-icon-disclosure` (1 rem), `aria-hidden="true"` y `focusable="false"`. El mismo en las píldoras de grupo,
+  en «Filtros (n)», en «Ordenar por» y en el `<summary>` de la propuesta A. El Desarrollador lo hace componente
+  (`Chevron.astro`) y no lo repite a mano.
+- La píldora es `inline-flex` con `align-items: center` y `gap 2`: como la caja del icono es exacta, queda centrado
+  con el texto. Relleno `--spacing-pill-start` (1 rem) a la izquierda y `--spacing-pill-end` (0,75 rem) a la derecha:
+  el icono está a 0,75 rem del borde en todas.
+- **«Ordenar por»** sigue siendo un `<select>` nativo (sin JS que lo sustituya). La píldora envuelve `<label>` y
+  `<select>`; el `<select>` va sin apariencia nativa (`appearance: none`), con `field-sizing: content` (tan ancho como la
+  opción elegida, no como la más larga) y relleno derecho = `--spacing-pill-end` + icono + 0,5 rem. El icono se coloca
+  encima, absoluto, a `--spacing-pill-end` del borde y centrado con `top: 50%` y `translate: 0 -50%`, con
+  `pointer-events: none` para que el clic llegue al `<select>`. Navegadores sin `field-sizing` (Safari < 26, Firefox):
+  el `<select>` mide lo que su opción más larga y la píldora puede bajar de línea a 1024–1200 px; no se rompe nada.
+  Foco: el anillo va en la píldora (`:focus-within`), no en el `<select>`.
+- Abierta: el icono gira 180° (sin transición con `prefers-reduced-motion`). El `<select>` no tiene estado abierto
+  propio: no gira.
+
+**Casillas y radios del panel (CA-29).**
+- **Una columna** en todos los anchos (sustituye a «filas que parten línea» de «Escritorio» más abajo), de ancho máximo
+  24 rem, para que la casilla y su texto no se separen en pantallas anchas. En escritorio el panel de «Marca» se alarga
+  (una fila por marca): empuja los resultados, como ya se decía.
+- Cada opción es una rejilla `1.5rem | 1fr` con `column-gap 3`, alto mínimo `--spacing-touch` y relleno vertical
+  0,625 rem. La casilla mide 1,5 rem, **igual que el alto de línea de `text-body`**, y va arriba (`align-self: start`):
+  queda centrada con la primera línea del texto y, si el texto parte en dos, la segunda línea va bajo el texto, no bajo
+  la casilla. Se quita el margen que el navegador pone a `input[type=checkbox|radio]` (`margin: 0`): es lo que hoy las
+  descoloca.
+- Ayuda del grupo (Tracción) entre la leyenda y la lista, `text-small`.
+
+**Lo que no cambia:** colores y contrastes de la barra, estados de la píldora, foco al abrir, un panel cada vez, `Esc`.
+
 Desde la dirección elegida ([`direccion.md`](direccion.md), «La elegida»; [`propuesta-a.md`](propuesta-a.md)) **no hay
 panel lateral**: los resultados son pantallas a todo el ancho (`tarjeta-modelo.md`) y una columna de filtros al lado
 las estrecharía. Los filtros van en una **barra superior**, una franja clara (`surface-muted`) entre la cabecera oscura

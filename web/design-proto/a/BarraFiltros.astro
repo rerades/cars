@@ -1,0 +1,88 @@
+---
+import type { FilterPanelView } from "../../src/lib/filter-view.ts";
+import Chevron from "./Chevron.astro";
+
+/**
+ * Static copy of the /coches filter bar (CatalogFilters.astro) with the changes of PRD-001 RF-17 (c),
+ * CA-29: the drawn disclosure icon in every dropdown, the same end padding, and the panel options in
+ * one column with each text centred on its box. No script: `open` shows a panel as already opened.
+ * On mobile the "Filtros" panel holds every group; here only Marca, Tracción and Estado, to keep the shot short.
+ */
+interface Props {
+  view: FilterPanelView;
+  count: string;
+  open?: boolean;
+}
+const { view, count, open = false } = Astro.props;
+const L = view.labels;
+const groups = [
+  { key: "marca", label: L.brand },
+  ...(view.segments.length > 0 ? [{ key: "segmento", label: L.segment }] : []),
+  { key: "precio", label: L.price },
+  { key: "autonomia", label: L.range },
+  { key: "traccion", label: L.drivetrain },
+  { key: "estado", label: L.status },
+];
+---
+
+<div class="band-light">
+  <div class="wrap bar">
+    <p class="bar-count" role="status">{count}</p>
+    <button type="button" class="dd only-narrow" aria-expanded={open ? "true" : "false"}>
+      <span>{view.title}</span><Chevron />
+    </button>
+    {
+      groups.map((g) => (
+        <button type="button" class="dd only-wide" aria-expanded={open && g.key === "marca" ? "true" : "false"}>
+          <span>{g.label}</span><Chevron />
+        </button>
+      ))
+    }
+    <div class="dd dd--select">
+      <label for={`orden-${open ? "b" : "a"}`}>{L.sort}</label>
+      <select id={`orden-${open ? "b" : "a"}`}>{view.sorts.map((o) => <option value={o.value}>{o.label}</option>)}</select>
+      <Chevron />
+    </div>
+    {
+      open && (
+        <div class="bar-panel">
+          <fieldset class="opt-group">
+            <legend class="opt-legend">{L.brand}</legend>
+            <div class="opt-list">
+              {view.brands.slice(0, 8).map((o) => (
+                <label class="opt">
+                  <input type="checkbox" checked={o.value === "cupra"} />
+                  <span>{o.label} ({o.count})</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="opt-group only-narrow-block">
+            <legend class="opt-legend">{L.drivetrain}</legend>
+            <p class="opt-help">{L.drivetrainHelp}</p>
+            <div class="opt-list">
+              {view.drivetrains.map((o) => (
+                <label class="opt">
+                  <input type="checkbox" />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="opt-group only-narrow-block">
+            <legend class="opt-legend">{L.status}</legend>
+            <div class="opt-list">
+              <label class="opt"><input type="radio" name="estado-proto" checked /><span>{L.all}</span></label>
+              {view.statuses.map((o) => (
+                <label class="opt">
+                  <input type="radio" name="estado-proto" />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+      )
+    }
+  </div>
+</div>

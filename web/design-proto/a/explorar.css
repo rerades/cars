@@ -1,0 +1,187 @@
+/* Shared by explorar-compacto-a and -b (PRD-001 RF-17). Proposed tokens live in docs/design/tokens.md. */
+:root {
+  --size-icon-disclosure: 1rem;
+  --spacing-pill-start: 1rem;
+  --spacing-pill-end: 0.75rem;
+  --size-target-compact: 2rem;
+}
+
+.wrap {
+  margin-inline: auto;
+  max-width: var(--container-page, 80rem);
+  padding-inline: 1rem;
+}
+@media (min-width: 768px) {
+  .wrap { padding-inline: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .wrap { padding-inline: 2rem; }
+}
+
+.page-head {
+  padding-block: 2rem;
+}
+.page-head h1 {
+  font-size: var(--text-display);
+  font-stretch: var(--font-stretch-wide);
+  font-weight: 700;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+.page-head p {
+  color: var(--color-ink-600);
+  margin-top: 1rem;
+  max-width: var(--container-prose, 42rem);
+}
+
+/* ---------- Disclosure icon and pills (RF-17 c, CA-29) ---------- */
+.disclosure-icon {
+  flex: none;
+  height: var(--size-icon-disclosure);
+  transition: transform 150ms;
+  width: var(--size-icon-disclosure);
+}
+[aria-expanded="true"] > .disclosure-icon,
+details[open] > summary .disclosure-icon {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-icon { transition: none; }
+}
+
+.dd {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink-900);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: var(--text-small);
+  font-weight: 600;
+  gap: 0.5rem;
+  line-height: var(--text-small--line-height);
+  min-height: var(--spacing-touch);
+  padding-inline: var(--spacing-pill-start) var(--spacing-pill-end);
+  white-space: nowrap;
+}
+.dd:hover { border-color: var(--color-ink-900); }
+.dd[aria-expanded="true"],
+details[open] > summary.dd {
+  background: var(--color-ink-900);
+  border-color: var(--color-ink-900);
+  color: var(--color-on-dark);
+}
+.dd:focus-visible,
+.dd--select:focus-within {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+/* The order dropdown: the native select fills the pill; the icon sits in the same place as in the buttons. */
+.dd--select {
+  gap: 0.25rem;
+  padding-inline-end: 0;
+  position: relative;
+}
+.dd--select select {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  field-sizing: content; /* as wide as the chosen option, not the longest one */
+  font: inherit;
+  min-height: calc(var(--spacing-touch) - 2px);
+  outline: none;
+  padding-inline: 0 calc(var(--spacing-pill-end) + var(--size-icon-disclosure) + 0.5rem);
+}
+.dd--select .disclosure-icon {
+  pointer-events: none;
+  position: absolute;
+  right: var(--spacing-pill-end);
+  top: 50%;
+  translate: 0 -50%;
+}
+
+/* ---------- Filter bar ---------- */
+.bar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+.bar-count {
+  flex-basis: 100%;
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: var(--text-small--line-height);
+}
+.only-wide { display: none; }
+.bar-panel {
+  border-top: 1px solid var(--color-line-soft);
+  display: flex;
+  flex-basis: 100%;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-block: 1rem;
+}
+@media (min-width: 1024px) {
+  .bar { flex-wrap: wrap; }
+  .bar-count { flex-basis: auto; margin-right: 0.5rem; white-space: nowrap; }
+  .only-wide { display: inline-flex; }
+  .only-narrow { display: none; }
+  .only-narrow-block { display: none; }
+  .dd--select { margin-left: auto; }
+}
+
+/* Panel options: one column; box and first line share the same 1.5 rem line box (CA-29). */
+.opt-group {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+.opt-legend {
+  font-size: var(--text-section);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.opt-help {
+  font-size: var(--text-small);
+  margin-bottom: 0.5rem;
+}
+.opt-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 24rem;
+}
+.opt {
+  align-items: center;
+  column-gap: 0.75rem;
+  display: grid;
+  font-size: var(--text-body);
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  line-height: var(--text-body--line-height);
+  min-height: var(--spacing-touch);
+  padding-block: 0.625rem;
+}
+.opt input {
+  accent-color: var(--color-brand-600);
+  align-self: start;
+  height: 1.5rem;
+  margin: 0;
+  width: 1.5rem;
+}
+.opt span { overflow-wrap: anywhere; }
+
+/* ---------- Specimen labels (prototype only, not part of the design) ---------- */
+.specimen {
+  background: var(--color-ink-950);
+  color: var(--color-on-dark);
+  font-size: var(--text-small);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+.results { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
