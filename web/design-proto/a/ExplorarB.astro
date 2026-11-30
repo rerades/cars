@@ -1,0 +1,39 @@
+---
+import type { ExploreGroup } from "../../src/lib/catalog.ts";
+import { t } from "../../src/lib/i18n.ts";
+
+/**
+ * Proposal B of PRD-001 RF-17 (paginas-catalogo.md, "Propuesta B"): "Explorar" always open, as a dense index.
+ * Mobile: one line per group that scrolls sideways. Desktop: brands wrap on their own row, the other groups
+ * share one row. No JS; every link visible without a click.
+ */
+interface Props {
+  id: string;
+  groups: ExploreGroup[];
+  showAll: boolean;
+}
+const { id, groups, showAll } = Astro.props;
+---
+
+<nav class="band-white xb" aria-labelledby={`explorar-${id}`}>
+  <div class="wrap xb-grid">
+    <h2 id={`explorar-${id}`} class="xb-title">{t("explorar.titulo")}</h2>
+    <div class="xb-groups">
+      {
+        groups.map((g, i) => (
+          <div class:list={["xb-group", i === 0 && "xb-group--first"]}>
+            <h3 class="xb-label">{g.label}</h3>
+            <ul class="xb-links">
+              {g.links.map((l) => (
+                <li>
+                  <a href={l.href} aria-current={l.current ? "page" : undefined}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      {showAll && <a class="xb-all" href="/coches/">{t("explorar.todos")}</a>}
+    </div>
+  </div>
+</nav>
