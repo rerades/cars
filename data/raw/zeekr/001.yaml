@@ -33,7 +33,8 @@ versions:
     drivetrain: {value: awd, source_id: zeekr-es, url: "https://www.zeekr.es/zeekr-001", retrieved: 2026-11-03, tier: T1}
     price: null
 images:
-  - file: data/images/zeekr/001/frontal.jpg
+  - file: data/images/zeekr/001/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Zeekr_001_2025.jpg/1280px-Zeekr_001_2025.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Zeekr_001_2025.jpg"
     source_id: wikimedia-commons
