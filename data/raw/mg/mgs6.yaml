@@ -32,3 +32,4 @@ open_questions:
   - "Batería, autonomía WLTP y carga DC: la ficha no los publica; vacíos. La potencia '77kW' no se guarda por ambigüedad (batería o potencia)."
   - "El pie legal cita 'Luxury 77kw' como versión del precio y muestra 'Luxury AWD 77kW'; falta aclarar si el precio corresponde a la AWD."
   - "Precio: solo hay PVP con descuento ligado a financiación; falta un PVP limpio (configurador no leído)."
+  - "Imagen (2026-12-01): rechazada, causa `pegado`: rótulo del concesionario «WURST» y su web, legibles en el marco de la matrícula; el script no los tapó (0 matrículas detectadas)."
