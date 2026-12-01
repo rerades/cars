@@ -1,0 +1,118 @@
+---
+/**
+ * The /aviso-legal page (PRD-008 RF-7; docs/design/pie-comun.md, "Página /aviso-legal").
+ * ALL THE BODY TEXT IS FILLER, marked as such. The real text is written by the product owner; no agent writes it
+ * or invents the owner's details (PRD-008, open question 1). Without that text the page is not published.
+ */
+import "../src/styles/global.css";
+import { t } from "../src/lib/i18n.ts";
+import PieComun from "./pie/PieComun.astro";
+
+// Proposed keys (pie-comun.md, "Copy").
+const COPY = { titulo: "Aviso legal" };
+
+// Filler, so the long-text layout can be judged. Not legal text; nothing here describes the site's owner.
+const RELLENO =
+  "Texto de relleno para medir la página: aquí irá un párrafo del aviso legal que escribe el responsable. Este párrafo no dice nada del titular ni de la web y no se publica.";
+const sections = [
+  { h: "[Relleno] Encabezado de un apartado", ps: [RELLENO, RELLENO] },
+  { h: "[Relleno] Un encabezado bastante más largo que los demás, para ver cómo parte línea en móvil", ps: [RELLENO], list: true },
+  { h: "[Relleno] Último apartado", ps: [RELLENO], link: true },
+];
+const built = new Date();
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{COPY.titulo} · {t("sitio.nombre")}</title>
+  </head>
+  <body>
+    <header class="band-dark">
+      <div class="mx-auto max-w-page px-4 py-8 md:px-6 lg:px-8">
+        <h1 class="text-display font-bold leading-[0.98] [font-stretch:var(--font-stretch-wide)] [overflow-wrap:anywhere]">{COPY.titulo}</h1>
+      </div>
+    </header>
+    <main class="band-white">
+      <div class="mx-auto max-w-page px-4 py-8 md:px-6 lg:px-8">
+        <p class="proto-filler">Prototipo · todo el texto de esta página es de relleno</p>
+        <div class="legal">
+          {sections.map((s) => (
+            <section>
+              <h2>{s.h}</h2>
+              {s.ps.map((p) => <p>{p}</p>)}
+              {s.list && (
+                <ul>
+                  <li>[Relleno] Primer punto de una lista.</li>
+                  <li>[Relleno] Segundo punto, con una dirección larga sin espacios: https://ejemplo.invalid/una/ruta/muy/larga/sin/espacios/para/probar/el/corte</li>
+                </ul>
+              )}
+              {s.link && (
+                <p>[Relleno] Un párrafo con <a href="/coches">un enlace dentro del texto</a> para ver su subrayado.</p>
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+    </main>
+    <PieComun built={built} legal={true} current="/aviso-legal" />
+  </body>
+</html>
+
+<style is:global>
+  /* Prototype only: marks the filler. Not part of the design. */
+  .proto-filler {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 2px dashed var(--color-ink-900);
+    font-size: var(--text-small);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* Long text (pie-comun.md, "Cuerpo"). */
+  .legal {
+    max-width: var(--container-prose); /* --width-prose in tokens.md */
+    font-size: var(--text-body);
+    line-height: 1.625; /* a little more air than --text-body for long reading */
+    color: var(--color-ink-900);
+    overflow-wrap: anywhere;
+  }
+  .legal section + section {
+    margin-top: 2rem; /* 8 */
+  }
+  .legal h2 {
+    margin: 0 0 0.75rem; /* 3 */
+    font-size: var(--text-version);
+    line-height: 1.15;
+    font-weight: 800;
+    font-stretch: var(--font-stretch-wide);
+    letter-spacing: -0.035em;
+  }
+  .legal p,
+  .legal ul {
+    margin: 0;
+  }
+  .legal p + p,
+  .legal p + ul,
+  .legal ul + p {
+    margin-top: 1rem; /* 4 */
+  }
+  .legal ul {
+    padding-left: 1.5rem; /* 6 */
+    list-style: disc; /* Tailwind's preflight removes it */
+  }
+  .legal li + li {
+    margin-top: 0.5rem; /* 2 */
+  }
+  .legal a {
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .legal a:hover {
+    color: var(--color-brand-800);
+  }
+</style>
