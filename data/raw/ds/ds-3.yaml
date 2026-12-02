@@ -21,6 +21,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-02): rechazada, causa `angulo`: la foto es una vista trasera tres cuartos del DS 3 (Zúrich 2023); se busca un tres cuartos delantero o, si no, lateral."
   - "Refresco 2026-11-08: dsautomobiles.es sigue dando HTTP 403 con fetch-page.ts; status y segment (T3) conservan su fecha. IDAE releído con fetch-idae.ts DS: valores sin cambios, fecha actualizada."
   - "Web oficial dsautomobiles.es devuelve 403: precio, versiones y acabados vigentes sin confirmar con T1. El medio (T3) da una versión «Standard» desde 39.975 €, que no se guarda como precio."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."

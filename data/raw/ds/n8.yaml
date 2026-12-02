@@ -26,7 +26,8 @@ versions:
     drivetrain: {value: awd, note: "«AWD» en el nombre de la versión del IDAE", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-08, tier: T2}
     price: null
 images:
-  - file: data/images/ds/n8/frontal.jpg
+  - file: data/images/ds/n8/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/DS_No_8_Auto_Zuerich_2025_DSC_3340.jpg/1280px-DS_No_8_Auto_Zuerich_2025_DSC_3340.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:DS_No_8_Auto_Zuerich_2025_DSC_3340.jpg"
     source_id: wikimedia-commons
