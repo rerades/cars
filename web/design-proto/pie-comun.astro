@@ -1,0 +1,43 @@
+---
+/**
+ * The end of a catalog page with the common footer (PRD-008; docs/design/pie-comun.md).
+ * Worst case for the footer: the page ends on a dark screen (a model with a photo), so the footer sits on dark
+ * after dark. Shows the footer as it is today, without "Aviso legal" (RF-7: no text yet, so no link).
+ * Real data and the real ModelCard; only the footer is new (pie/PieComun.astro).
+ */
+import "../src/styles/global.css";
+import ModelCard from "../src/components/ModelCard.astro";
+import { cardView } from "../src/lib/card.ts";
+import { loadModels } from "../src/lib/data.ts";
+import { t } from "../src/lib/i18n.ts";
+import PieComun from "./pie/PieComun.astro";
+
+const { models } = loadModels();
+const cards = models.map(cardView);
+// One without a photo (light band) and, last, one with a photo (dark band): the footer comes right after it.
+const light = cards.find((c) => !c.image);
+const dark = cards.find((c) => c.image);
+const shown = [light, dark].filter((c) => c !== undefined);
+const built = new Date();
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t("pagina.coches.titulo")} · {t("sitio.nombre")}</title>
+  </head>
+  <body>
+    <header class="band-dark">
+      <div class="mx-auto max-w-page px-4 py-8 md:px-6 lg:px-8">
+        <h1 class="text-display font-bold leading-[0.98] [font-stretch:var(--font-stretch-wide)] [overflow-wrap:anywhere]">{t("pagina.coches.titulo")}</h1>
+      </div>
+    </header>
+    <main>
+      <ul class="list-none p-0" aria-label={t("resultados.titulo")}>
+        {shown.map((card) => <ModelCard card={card} href={`/marcas/${card.key}/`} />)}
+      </ul>
+    </main>
+    <PieComun built={built} legal={false} />
+  </body>
+</html>

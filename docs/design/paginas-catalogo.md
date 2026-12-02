@@ -44,7 +44,7 @@ Orden del DOM = orden visual = orden de lectura (WCAG 1.3.2, RNF-3), el mismo qu
       `/coches` lleva también el contador del punto 3; sin JS, solo el contador y `filtros.sinJs`.
    6. **Resultados** — `<section>` con `h2` «Modelos», el selector de orden y los chips (solo `/coches` con JS),
       y la lista de tarjetas (`tarjeta-modelo.md`), o el estado vacío en su lugar.
-4. Pie del sitio (fuera de esta especificación).
+4. Pie del sitio, común a todas las páginas: [`pie-comun.md`](pie-comun.md) (PRD-008).
 
 ### Jerarquía de encabezados
 - `h1`: el título de la página. Uno solo.

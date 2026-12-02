@@ -1,0 +1,182 @@
+---
+/**
+ * Common site footer (PRD-008 RF-1 to RF-7; docs/design/pie-comun.md). Prototype only: web/src/ gets its own.
+ * Static HTML, no JavaScript, no images (RNF-4). One <footer> per page, after </main> (RF-1).
+ * Copy proposed in pie-comun.md, "Copy"; in web/src/ it goes to i18n.ts.
+ */
+import { t } from "../../src/lib/i18n.ts";
+
+interface Props {
+  /** Build date (RF-6). In web/src/ it is computed once per build, not per page. */
+  built: Date;
+  /** RF-7: only true when /aviso-legal exists in the build. */
+  legal: boolean;
+  /** The current page, to mark its link with aria-current (only /coches, /comparar, /aviso-legal). */
+  current?: "/coches" | "/comparar" | "/aviso-legal";
+}
+const { built, legal, current } = Astro.props;
+
+// Proposed keys (pie-comun.md, "Copy").
+const COPY = {
+  navegacion: "Secciones del sitio", // not "Secciones de la página" (ficha.menu.nombre)
+  coches: "Coches",
+  comparar: "Comparar",
+  fuentes: "Los datos salen de las webs oficiales de las marcas y de otras fuentes registradas. Cada dato lleva su fuente y su fecha.",
+  idae: "Fuente: IDAE",
+  privacidad: "Esta web no usa cookies ni guarda datos personales.",
+  actualizada: "Web actualizada el {fecha}.",
+  actualizadaNota: "Es la fecha de la última publicación de la web, no la de los datos.",
+  avisoLegal: "Aviso legal",
+};
+
+const fecha = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "Europe/Madrid" }).format(built);
+const iso = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(built); // YYYY-MM-DD
+const [antes, despues] = COPY.actualizada.split("{fecha}");
+const links = [
+  { href: "/coches", label: COPY.coches },
+  { href: "/comparar", label: COPY.comparar },
+] as const;
+---
+
+<footer class="band-dark site-footer" data-site-footer>
+  <div class="mx-auto max-w-page px-4 md:px-6 lg:px-8">
+    <div class="foot-top">
+      <div class="foot-id">
+        <a href="/" class="foot-name">{t("sitio.nombre")}</a>
+        <nav aria-label={COPY.navegacion}>
+          <ul class="foot-nav">
+            {links.map((l) => (
+              <li><a href={l.href} aria-current={current === l.href ? "page" : undefined}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div class="foot-text">
+        <p>{COPY.fuentes}</p>
+        <p><a href="https://coches.idae.es/" class="foot-link">{COPY.idae}</a></p>
+        <p>{COPY.privacidad}</p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <p>{antes}<time datetime={iso}>{fecha}</time>{despues} {COPY.actualizadaNota}</p>
+      {legal && (
+        <p><a href="/aviso-legal" class="foot-link" aria-current={current === "/aviso-legal" ? "page" : undefined}>{COPY.avisoLegal}</a></p>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  .site-footer {
+    /* Decorative rule: separates the footer from a dark last screen. Nothing depends on seeing it. */
+    border-top: 1px solid var(--color-line-soft);
+    padding-block: 2rem; /* 8 */
+  }
+  .foot-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* 6 */
+  }
+  .foot-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-touch);
+    font-size: var(--text-block);
+    font-weight: 800;
+    font-stretch: var(--font-stretch-wide);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--color-ink-900);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .foot-name:hover {
+    color: var(--color-brand-800);
+  }
+  .foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem; /* 6 */
+    margin: 0.5rem 0 0; /* 2 */
+    padding: 0;
+    list-style: none;
+  }
+  .foot-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-touch);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 600;
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .foot-nav a:hover,
+  .foot-link:hover {
+    color: var(--color-brand-800);
+  }
+  .foot-nav a[aria-current="page"] {
+    text-decoration: none;
+    color: var(--color-ink-900);
+  }
+  .foot-text {
+    max-width: var(--container-prose); /* --width-prose in tokens.md */
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink-600);
+  }
+  .foot-text p,
+  .foot-meta p {
+    margin: 0;
+  }
+  .foot-text p + p {
+    margin-top: 0.5rem; /* 2 */
+  }
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-touch);
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .foot-link[aria-current="page"] {
+    text-decoration: none;
+    color: var(--color-ink-900);
+  }
+  /* The text paragraphs lose the extra air of the 44 px link box above and below. */
+  .foot-text p:has(.foot-link) {
+    margin-block: -0.25rem;
+  }
+  .foot-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* 2 */
+    margin-top: 2rem; /* 8 */
+    padding-top: 1rem; /* 4 */
+    border-top: 1px solid var(--color-line-soft);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink-600);
+  }
+  .site-footer a:focus-visible {
+    outline: 3px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    .foot-top {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem; /* 8 */
+    }
+    .foot-meta {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+</style>

@@ -323,6 +323,14 @@ Reglas:
   `(min-width: 1440px) 1440px, 100vw`), para no pedir imágenes más grandes de lo que se pintan.
 - Sin sombra ni borde en el marco: el cambio de fondo basta.
 
+### Pie común (PRD-008, 2026-12-01)
+
+Franja oscura al final de cada página ([`pie-comun.md`](pie-comun.md)). **Ningún token nuevo**: usa los de arriba a
+través de `.band-dark`. Pares: `on-dark` sobre `ink-950` (18,86: enlaces, «siete3», foco), `on-dark-muted` sobre
+`ink-950` (10,61: textos de 14 px), `signal` sobre `ink-950` (14,56: hover) y `line-soft` oscuro (1,77, rayas
+decorativas). Uno nuevo, calculado allí: `on-dark` frente a `on-dark-muted`, **1,78**, que no basta para distinguir un
+enlace del texto de alrededor → los enlaces del pie van subrayados siempre.
+
 ## Pendientes (no se deciden en diseño)
 1. **Verificar las ratios con herramienta.** Están calculadas a mano (sin ejecutar nada en esta revisión);
    el Desarrollador las confirma y axe en CI (ADR-0006) las vigila. Ninguna está a menos de 0,4 de su umbral.
