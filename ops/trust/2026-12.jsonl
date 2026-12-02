@@ -1,0 +1,1 @@
+{"id":"clean:web/:1250","at":"2026-12-02T06:30:09.433Z","agent":"developer","area":"web/","pr":1250,"type":"clean","run_id":"20261123-011507-329c6c","merged_at":"2026-11-24T11:32:00Z","merged_by":"human","reason":"7 days without review:changes, red CI or escaped defect"}
