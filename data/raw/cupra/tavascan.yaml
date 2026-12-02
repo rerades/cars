@@ -56,6 +56,7 @@ reviews:
     tier: T3
     version: Tavascan VZ
 open_questions:
+  - "Imagen (2026-12-02): rechazada sin retocar, causa `angulo`: es una foto del interior (volante y pantalla), no del coche entero."
   - "Sin PVP limpio: la web solo muestra precio con oferta (válida hasta el 30/11/2026, leída el 2026-11-05), y solo para la versión de acceso."
   - "Batería de Endurance y VZ: la web no la publica. El IDAE (T2, filas MY27, ids 610109 y 610111) da 77 kWh en el nombre y 82 en el campo de batería; al no saber cuál es la comercial ni la base, no se guarda. La WLTP (557 y 533 km) y la potencia de la web coinciden con el IDAE. Carga AC no publicada en la web ni en el IDAE."
   - "Tracción de Tavascan (58 kWh, 140 kW): 'fwd' viene de la lectura del 2026-09-24; la del 2026-11-08 no la muestra y el IDAE no da tracción. Sin confirmar; tampoco se publica la de Endurance. VZ: 'tracción integral AWD' confirmada el 2026-11-08."
