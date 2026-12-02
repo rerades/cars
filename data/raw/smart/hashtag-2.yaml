@@ -40,7 +40,8 @@ versions:
     ac_max_kw: {value: 11, source_id: smart-es, url: "https://es.smart.com/es/models/hashtag-two/specifications/", retrieved: 2026-11-02, tier: T1}
     price: null
 images:
-  - file: data/images/smart/hashtag-2/frontal.jpg
+  - file: data/images/smart/hashtag-2/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Smart_2_-_01.jpg/1280px-Smart_2_-_01.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Smart_2_-_01.jpg"
     source_id: wikimedia-commons

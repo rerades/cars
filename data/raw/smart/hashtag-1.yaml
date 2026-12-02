@@ -69,3 +69,4 @@ open_questions:
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir el #1 en España."
   - "Gama de 2027 (motor.es cita que el #1 pierde dos versiones): conviene confirmar qué versiones se venden hoy; la ficha oficial aún lista Pure, Pro, Pro+, Pro+ Black Collection, Premium y BRABUS."
   - "La imagen de Commons es un #1 BRABUS."
+  - "Imagen (2026-12-01): rechazada, causa `cortado`: el script falla porque el coche toca el borde de la foto (el morro llega al borde derecho, con otro coche pegado). Además es un negro, que pierde la forma sobre fondo liso."

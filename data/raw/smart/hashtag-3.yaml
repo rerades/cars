@@ -59,3 +59,4 @@ open_questions:
   - "Precios (2026-10-24, con fetch-page.ts y palabras PVP, Precio, Oferta válida, €): leídas es.smart.com customizer, latest-offers, stock-search y campaign/mainland: sin ningún párrafo con precio ni letra pequeña (JavaScript), ni PDF de tarifas; price: null."
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir el #3 en España."
   - "segment: la web lo titula «coupé eléctrico», término que no está en la lista de RF-11; null."
+  - "Imagen (2026-12-01): rechazada sin retocar, causa `pegado`: vinilo publicitario con texto legible en el lateral derecho («Autonom... Fertig! Los!») y, además, el coche está pegado a otro."
