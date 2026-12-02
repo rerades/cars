@@ -55,10 +55,15 @@ describe("/coches: needs_review (PRD-001 CA-18) and editorial segment (PRD-001 C
     const html = read("coches");
     assert.deepEqual([...new Set([...results(html).matchAll(/data-name="([^"]+)"/g)].map((m) => m[1]))].sort(), ["Edit", "Volta"]);
     assert.doesNotMatch(html, /data-name="Held"/);
-    assert.doesNotMatch(html, /\/marcas\/acme\/Held\//);
     const counter = /<p[^>]*data-count[^>]*>([\s\S]*?)<\/p>/.exec(html)![1];
     assert.equal(text(counter), "2 modelos");
+    // Control: the published models have their page at /marcas/acme/<file>/, so the missing Held page means something.
+    for (const m of ["Volta", "Edit"]) {
+      assert.ok(readFileSync(join(out, "marcas", "acme", m, "index.html"), "utf8").includes(m));
+      assert.match(html, new RegExp(`href="/marcas/acme/${m}/"`));
+    }
     assert.throws(() => readFileSync(join(out, "marcas", "acme", "Held", "index.html")));
+    assert.doesNotMatch(html, /href="\/marcas\/acme\/Held\/"/);
     // No other page mentions it either: the segment page and the brand page.
     for (const p of ["segmentos/suv-compacto", "marcas/acme"]) assert.doesNotMatch(read(p), /Held/);
   });
