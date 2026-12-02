@@ -47,6 +47,7 @@ reviews:
     tier: T3
     version: Born VZ
 open_questions:
+  - "Imagen (2026-12-02): rechazada, causa `cortado`: el script falla porque el coche toca el borde derecho de la foto (la base de la plataforma de exposición llega al borde)."
   - "reviews: sin prueba del Born actual en diariomotor-es (solo un análisis en vídeo de 2021, de la generación anterior)."
   - "Precio: Born+ con la oferta financiada vigente hasta el 30/11/2026 (leída el 2026-11-05); sin PVP limpio. Releer en el refresco de diciembre."
   - "Sin PVP limpio: el 'Precio al contado' de las condiciones pertenece a la misma oferta (incluye descuento de marca y concesionario), así que no es PVP oficial y no se guarda como pvp."
