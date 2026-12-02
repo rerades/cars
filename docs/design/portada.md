@@ -20,8 +20,8 @@ ninguna atribución propia.
 ## Bloque «Próximamente» (RF-9, CA-11)
 
 Añadido a PRD-004 el 2026-11-25; diseñado el 2026-11-26 en la dirección «Pantalla» (`direccion.md`, «La elegida»).
-Prototipo `web/design-proto/portada-proximamente.astro`, con datos y componentes reales (`ModelCard`, `ExploreStrip`,
-`loadModels`); capturas [`refs/portada-proximamente-390.png`](refs/portada-proximamente-390.png) y
+Implementado en `web/src/pages/index.astro` (con `web/src/lib/soon.ts` para el orden; historia #1338), que sustituye al
+prototipo de `web/design-proto/` (borrado, ADR-0024); capturas de referencia [`refs/portada-proximamente-390.png`](refs/portada-proximamente-390.png) y
 [`refs/portada-proximamente-1280.png`](refs/portada-proximamente-1280.png). Hoy salen dos tarjetas: Mercedes-Benz GLA y
 smart #2 (el Audi A2 e-tron también está anunciado, pero lleva `needs_review: true` y no sale, PRD-001 RF-13).
 

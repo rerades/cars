@@ -12,6 +12,8 @@ export const es = {
   // Plural forms of `portada.contador`, picked with Intl.PluralRules (see homeCountLabel).
   "portada.contador.one": "{n} modelo en el catálogo",
   "portada.contador.other": "{n} modelos en el catálogo",
+  "portada.proximamente.titulo": "Próximamente",
+  "portada.proximamente.entrada": "Modelos anunciados que aún no están a la venta en España. Primero, los que llegan antes.",
   "pagina.coches.titulo": "Coches eléctricos",
   "pagina.coches.entrada":
     "Todos los modelos eléctricos del mercado español: los que están a la venta, los anunciados y los descatalogados. Precio de la marca en España sin ayudas y autonomía WLTP.",

@@ -17,6 +17,7 @@ interface Spec {
   status?: "on_sale" | "announced" | "discontinued";
   segment?: string;
   review?: boolean;
+  launch?: string;
 }
 
 const doc = (s: Spec) => ({
@@ -25,6 +26,7 @@ const doc = (s: Spec) => ({
   model: s.model,
   status: sourced(s.status ?? "on_sale"),
   needs_review: s.review === true,
+  ...(s.launch ? { launch: sourced(s.launch) } : {}),
   ...(s.segment ? { segment: sourced(s.segment) } : {}),
   versions: [
     {
@@ -75,6 +77,9 @@ test("homeCountLabel: plural by Intl.PluralRules, es-ES number format", () => {
   assert.equal(homeCountLabel(1234), "1.234 modelos en el catálogo");
 });
 
+const SOON_BLOCK = /<section\b[^>]*aria-labelledby="proximamente"[\s\S]*?<\/section>/;
+const withoutSoon = (html: string) => html.replace(SOON_BLOCK, "");
+
 describe("home page with models", () => {
   const SPECS: Spec[] = [
     { brand: "acme", model: "sale", status: "on_sale", segment: "suv_compacto" },
@@ -116,7 +121,8 @@ describe("home page with models", () => {
     const cards = [...results.matchAll(/<h3\b/g)].length;
     assert.equal(cards, 3);
     assert.match(text(/<p[^>]*data-count[^>]*>([\s\S]*?)<\/p>/.exec(home)![1]), /^3 modelos/);
-    assert.doesNotMatch(home, /hidden|GHOST/i);
+    // (aria-hidden is in the silhouette of the block's card, so look for the model itself)
+    assert.doesNotMatch(home, /ghost|\/hidden\/|>hidden</i);
   });
 
   test("CA-3: same strip as /coches plus «Todos los coches» to /coches, no aria-current, only existing pages", () => {
@@ -140,7 +146,8 @@ describe("home page with models", () => {
     for (const href of links) assert.ok(existsSync(join(out, href, "index.html")), `${href} is not built`);
     assert.ok(!links.includes("/marcas/ghost/"));
     assert.ok(!links.includes("/segmentos/berlina/"));
-    assert.equal(home.match(/<h2\b/g)?.length, 1);
+    assert.equal(home.match(/<h2\b/g)?.length, 2);
+    assert.doesNotMatch(nav, /Próximamente/);
   });
 
   test("CA-4: every published model is reachable as / -> /marcas/{brand}/ -> its sheet", () => {
@@ -155,10 +162,13 @@ describe("home page with models", () => {
     }
   });
 
-  test("CA-5: no prices, ranges, versions, statuses, source_id or read-error notice on the page; the notice goes to the build log", () => {
+  test("CA-5: outside the Próximamente block, no prices, ranges, versions, statuses, source_id or read-error notice; the notice goes to the build log", () => {
+    const rest = withoutSoon(home);
+    assert.notEqual(rest, home, "the block is not on the page");
     // The band links of the strip ("Hasta 30.000 €", "Más de 400 km") are not car data: look for the fixture's values.
-    assert.doesNotMatch(text(home), /39\.?990|\b470\b|Precio desde|WLTP máxima|Hasta \d+ km|acme-es|retrieved/);
-    assert.doesNotMatch(home, /acme-es|No se pudieron leer|Próximamente|Descatalogado|A la venta|<img|<svg/);
+    assert.doesNotMatch(text(rest), /39\.?990|\b470\b|Precio desde|WLTP máxima|Hasta \d+ km|acme-es|retrieved/);
+    assert.doesNotMatch(rest, /acme-es|No se pudieron leer|Próximamente|Descatalogado|A la venta|<img|<svg/);
+    assert.doesNotMatch(home, /acme-es|No se pudieron leer/);
     assert.match(log, /No se pudieron leer 1 ficheros/);
   });
 
@@ -209,5 +219,78 @@ describe("home page with no published models", () => {
     assert.match(home, new RegExp(`<p[^>]*>\\s*${t("vacio.catalogo.texto")}\\s*</p>`));
     assert.doesNotMatch(home, /<nav\b|data-explore|data-count|<a\b|<h2\b|Explorar|modelos en el catálogo/);
     assert.doesNotMatch(home, /<(form|input|button)\b/i);
+  });
+});
+
+describe("home page, Próximamente block (RF-9, CA-11)", () => {
+  const SPECS: Spec[] = [
+    { brand: "acme", model: "march", status: "announced", launch: "2027-03" },
+    { brand: "acme", model: "december", status: "announced", launch: "2026-12" },
+    { brand: "acme", model: "undated", status: "announced" },
+    { brand: "acme", model: "review", status: "announced", launch: "2026-11", review: true },
+    { brand: "acme", model: "sale", status: "on_sale", segment: "suv_compacto" },
+  ];
+  let root: string;
+  let home: string;
+  let coches: string;
+
+  before(() => {
+    root = mkdtempSync(join(tmpdir(), "cars-home-soon-"));
+    const { out } = build(root, SPECS);
+    home = readFileSync(join(out, "index.html"), "utf8");
+    coches = readFileSync(join(out, "coches", "index.html"), "utf8");
+  });
+  after(() => rmSync(root, { recursive: true, force: true }));
+
+  const block = () => SOON_BLOCK.exec(home)?.[0] ?? "";
+  const cardsOf = (html: string) => [...html.matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => squash(m[0]));
+  const nameOf = (li: string) => text(/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(li)?.[1] ?? "");
+
+  test("three cards in the order 2026-12, 2027-03, undated; the needs_review one is left out", () => {
+    assert.deepEqual(cardsOf(block()).map(nameOf), ["ACME december", "ACME march", "ACME undated"]);
+    assert.doesNotMatch(home, /ACME review/i);
+  });
+
+  test("each card is the same as its card in /coches", () => {
+    const inCoches = cardsOf(coches.slice(coches.indexOf('id="resultados"')));
+    // The card in /coches carries filter attributes and may differ in image loading; compare the content.
+    const body = (li: string) =>
+      li
+        .replace(/<li\b[^>]*>/, "")
+        .replace(/\s(data-[a-z-]+|loading|fetchpriority|decoding)="[^"]*"/g, "");
+    const cards = cardsOf(block());
+    assert.equal(cards.length, 3);
+    for (const li of cards) {
+      const twin = inCoches.find((c) => nameOf(c) === nameOf(li));
+      assert.ok(twin, `${nameOf(li)} is not in /coches`);
+      assert.equal(body(li), body(twin));
+    }
+  });
+
+  test("h2 «Próximamente» labels section and list, between the header and Explorar; no script", () => {
+    const b = block();
+    assert.match(b, /<section[^>]*aria-labelledby="proximamente"/);
+    assert.match(b, /<h2 id="proximamente"[^>]*>Próximamente<\/h2>/);
+    assert.ok(b.includes(t("portada.proximamente.entrada")));
+    assert.match(b, /<ul[^>]*aria-labelledby="proximamente"/);
+    assert.ok(home.indexOf("</header>") < home.indexOf('id="proximamente"'));
+    assert.ok(home.indexOf('id="proximamente"') < home.indexOf('id="explorar"'));
+    assert.doesNotMatch(home, /<script\b/i);
+  });
+
+  test("a build with no published announced model has neither the block nor its heading nor its text", () => {
+    const r = mkdtempSync(join(tmpdir(), "cars-home-nosoon-"));
+    try {
+      const specs: Spec[] = [
+        { brand: "acme", model: "sale", segment: "suv_compacto" },
+        { brand: "acme", model: "hidden", status: "announced", review: true },
+      ];
+      const { out } = build(r, specs);
+      const page = readFileSync(join(out, "index.html"), "utf8");
+      assert.doesNotMatch(page, /proximamente|Próximamente|Modelos anunciados/);
+      assert.match(page, /<h2 id="explorar"/);
+    } finally {
+      rmSync(r, { recursive: true, force: true });
+    }
   });
 });
