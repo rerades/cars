@@ -13,7 +13,8 @@ versions:
     power_kw: {value: 157, note: "IDAE id 610016; el medio (T3) publica 215 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-08, tier: T2}
     price: null
 images:
-  - file: data/images/ds/n4/frontal.jpg
+  - file: data/images/ds/n4/frontal.png
+    edits: [background]
     source_url: "https://upload.wikimedia.org/wikipedia/commons/b/b6/DS_N%CB%9A4.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:DS_N%CB%9A4.jpg"
     source_id: wikimedia-commons
