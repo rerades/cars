@@ -56,7 +56,7 @@ describe("entry to the rankings from /coches (#375, PRD-001 RF-14, CA-19)", () =
     assert.match(nav, /^<nav[^>]*class="band-white"/);
     assert.ok(coches.indexOf("band-dark") < coches.indexOf('class="band-white"'));
     assert.ok(coches.indexOf('class="band-white"') < coches.indexOf("data-bar"));
-    const groupDivs = [...nav.matchAll(/<div class="(border-t[^"]*)">\s*<h3 class="([^"]*)"/g)];
+    const groupDivs = [...nav.matchAll(/<div class="(explore-group[^"]*)">\s*<h3 class="([^"]*)"/g)];
     assert.equal(groupDivs.length, 5);
     assert.equal(new Set(groupDivs.map((m) => m[1])).size, 1);
     assert.equal(new Set(groupDivs.map((m) => m[2])).size, 1);

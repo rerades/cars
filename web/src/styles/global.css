@@ -91,6 +91,10 @@
 /* Plain custom property, not in @theme: Tailwind would drop an unused theme variable. */
 :root {
   --size-segment-icon: 3rem;
+  /* Disclosure pills and the chevron inside them (tokens.md, "Desplegables y «Explorar» compacto"). */
+  --size-icon-disclosure: 1rem;
+  --spacing-pill-start: 1rem;
+  --spacing-pill-end: 0.75rem;
   /* Versions table of the model page (tokens.md). */
   --width-version-label: 11rem;
   --width-version-col: 9rem;
@@ -324,5 +328,82 @@
     margin-top: 0;
     border-top: 0;
     padding-top: 0;
+  }
+}
+
+/* Disclosure icon (components/Chevron.astro): the box is the token, it turns when its opener is open. */
+.disclosure-icon {
+  flex: none;
+  height: var(--size-icon-disclosure);
+  transition: transform 150ms;
+  width: var(--size-icon-disclosure);
+}
+[aria-expanded="true"] > .disclosure-icon,
+details[open] > summary .disclosure-icon {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-icon {
+    transition: none;
+  }
+}
+
+/* "Explorar" folded into one <details> (ExploreStrip.astro, paginas-catalogo.md "Propuesta A"). */
+.explore-row {
+  align-items: center;
+  column-gap: 1rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  padding-block: 0.75rem;
+}
+.explore-details {
+  justify-self: start;
+  min-width: 0;
+}
+.explore-details[open] {
+  grid-column: 1 / -1;
+  justify-self: stretch;
+}
+.explore-details[open] > summary {
+  justify-self: start;
+}
+.explore-summary {
+  list-style: none;
+  max-width: 100%;
+}
+.explore-summary::-webkit-details-marker {
+  display: none;
+}
+.explore-summary > span {
+  white-space: normal;
+}
+.explore-all {
+  grid-column: 1 / -1;
+}
+@media (min-width: 48rem) {
+  .explore-row {
+    grid-template-columns: var(--width-explore-label) minmax(0, 1fr) auto;
+  }
+  .explore-all {
+    grid-column: auto;
+  }
+  .explore-details[open] {
+    grid-column: 2;
+  }
+  .explore-row:has(.explore-details[open]) {
+    align-items: start;
+  }
+  .explore-row:has(.explore-details[open]) .explore-title {
+    line-height: var(--spacing-touch);
+  }
+  .explore-group {
+    align-items: baseline;
+    column-gap: 1.5rem;
+    display: grid;
+    grid-template-columns: var(--width-explore-label) minmax(0, 1fr);
+    padding-block: 0;
+  }
+  .explore-label {
+    padding-top: 0.75rem;
   }
 }

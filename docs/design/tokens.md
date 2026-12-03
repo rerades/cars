@@ -227,11 +227,11 @@ salvo los marcados.
 
 ### Desplegables y «Explorar» compacto (PRD-001 RF-17, elegida la propuesta A el 2026-11-30)
 
-De la propuesta A (`paginas-catalogo.md`, «Franja «Explorar»»). Prototipo: `web/design-proto/a/explorar.css`.
+De la propuesta A (`paginas-catalogo.md`, «Franja «Explorar»»). Implementados en `web/src/styles/global.css` (historia #1359).
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--size-icon-disclosure` | `1rem` | Caja del icono de despliegue (chevron dibujado, `a/Chevron.astro`) en todos los desplegables |
+| `--size-icon-disclosure` | `1rem` | Caja del icono de despliegue (chevron dibujado, `web/src/components/Chevron.astro`) en todos los desplegables |
 | `--spacing-pill-start` | `1rem` | Relleno izquierdo de toda píldora desplegable (= `4`) |
 | `--spacing-pill-end` | `0.75rem` | Del icono al borde derecho, igual en botones, `<summary>` y el `<select>` de orden (= `3`) |
 

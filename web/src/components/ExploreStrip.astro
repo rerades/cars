@@ -1,13 +1,16 @@
 ---
 import type { ExploreGroup } from "../lib/catalog.ts";
 import { t } from "../lib/i18n.ts";
+import Chevron from "./Chevron.astro";
 
 /**
- * "Explorar" strip (docs/design/paginas-catalogo.md, "Franja Explorar"), shared by the catalog pages
- * and the home page (PRD-004, RF-3). It is a white band of its own: the caller must not wrap it.
+ * "Explorar" strip (docs/design/paginas-catalogo.md, "Franja Explorar", proposal A of PRD-001 RF-17), shared
+ * by the catalog pages and the home page (PRD-004, RF-3). It is a white band of its own: the caller must not
+ * wrap it. The groups sit in one native <details>, closed on load, whose <summary> is the disclosure pill;
+ * the links are always in the HTML, so they exist without JavaScript (CA-28). No state is kept (RNF-5).
  * `groups` comes from `exploreGroups` (plus "Rankings" as the last group on /coches), so it only links
  * pages that exist (CA-12a). Every group, "Rankings" included, gets exactly the same style.
- * `showAll` adds "Todos los coches": every page but /coches itself.
+ * `showAll` adds "Todos los coches" outside the <details>: every page but /coches itself.
  */
 interface Props {
   groups: ExploreGroup[];
@@ -15,42 +18,56 @@ interface Props {
 }
 const { groups, showAll } = Astro.props;
 
+// Summary text: the group labels as a Spanish list ("Marcas, segmentos, precio y autonomía"); no new copy key.
+const list = new Intl.ListFormat("es", { type: "conjunction" }).format(groups.map((g) => g.label.toLocaleLowerCase("es")));
+const summary = list.charAt(0).toLocaleUpperCase("es") + list.slice(1);
+
 const linkClass = "inline-flex min-h-touch items-center text-body text-brand-600 underline hover:text-brand-800 [overflow-wrap:anywhere]";
+const pill =
+  "inline-flex min-h-touch cursor-pointer items-center gap-2 rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] pr-[var(--spacing-pill-end)] text-small font-semibold text-ink-900 hover:border-ink-900 group-open:border-ink-900 group-open:bg-ink-900 group-open:text-on-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
 ---
 
 <nav class="band-white" aria-labelledby="explorar" data-explore>
-  <div class="mx-auto max-w-page px-4 py-8 md:px-6 lg:px-8">
+  <div class="explore-row mx-auto max-w-page px-4 md:px-6 lg:px-8">
     <h2
       id="explorar"
-      class="mb-4 text-block font-bold [font-stretch:var(--font-stretch-wide)] [overflow-wrap:anywhere]"
+      class="explore-title text-small font-bold uppercase tracking-[0.04em] [overflow-wrap:anywhere]"
     >{t("explorar.titulo")}</h2>
-    {
-      groups.map((group) => (
-        <div class="border-t border-line-soft py-3 md:grid md:grid-cols-[var(--width-explore-label)_minmax(0,1fr)] md:items-baseline md:gap-x-6 md:py-1">
-          <h3 class="text-small font-bold uppercase tracking-[0.04em] md:pt-3">{group.label}</h3>
-          <ul class="flex flex-wrap gap-x-5">
-            {group.links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  aria-current={link.current ? "page" : undefined}
-                  class:list={[
-                    linkClass,
-                    "aria-[current=page]:font-semibold aria-[current=page]:text-ink-900 aria-[current=page]:no-underline",
-                  ]}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
+    <details class="explore-details group" data-explore-details>
+      <summary class:list={["explore-summary", pill]} data-explore-summary>
+        <span>{summary}</span>
+        <Chevron />
+      </summary>
+      <div class="mt-3">
+        {
+          groups.map((group) => (
+            <div class="explore-group border-t border-line-soft py-2">
+              <h3 class="explore-label text-small font-bold uppercase tracking-[0.04em]">{group.label}</h3>
+              <ul class="flex flex-wrap gap-x-5">
+                {group.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={link.current ? "page" : undefined}
+                      class:list={[
+                        linkClass,
+                        "aria-[current=page]:font-semibold aria-[current=page]:text-ink-900 aria-[current=page]:no-underline",
+                      ]}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </details>
     {
       showAll && (
-        <div class="border-t border-line-soft py-1">
-          <a href="/coches/" class={linkClass}>
+        <div class="explore-all">
+          <a href="/coches/" class={`${linkClass} text-small font-semibold`}>
             {t("explorar.todos")}
           </a>
         </div>

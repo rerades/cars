@@ -18,9 +18,9 @@ Select, Button, Empty.
 
 ### Barra para RF-17 (PRD-001 RF-17, CA-28, CA-29; elegida el 2026-11-30)
 
-«Explorar» va plegado (propuesta A, `paginas-catalogo.md`, «Franja «Explorar»»). Prototipo:
-`web/design-proto/explorar-compacto-a.astro`, con `a/BarraFiltros.astro`, `a/Chevron.astro` y `a/explorar.css`;
-capturas en `refs/explorar-compacto-a-{390,1280}.png` (el tercer bloque es la barra con un panel abierto).
+«Explorar» va plegado (propuesta A, `paginas-catalogo.md`, «Franja «Explorar»»). Implementado en
+`web/src/components/CatalogFilters.astro` y `web/src/components/Chevron.astro` (historia #1359; el prototipo se borró, ADR-0024);
+capturas de referencia en `refs/explorar-compacto-a-{390,1280}.png` (el tercer bloque es la barra con un panel abierto).
 
 **Orden en la página:** cabecera oscura → «Explorar» (franja blanca) → barra (`surface-muted`) → chips → pantallas.
 No cambia el orden de foco de arriba.
