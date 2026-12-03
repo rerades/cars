@@ -159,7 +159,7 @@ la barra de filtros nueva (`filtros-catalogo.md`, «Barra para RF-17»). Tokens:
 
 #### Propuesta A: «Explorar» plegado
 
-Prototipo `web/design-proto/explorar-compacto-a.astro` (`a/ExplorarA.astro`). Capturas:
+Implementada en `web/src/components/ExploreStrip.astro` (historia #1359; el prototipo se borró, ADR-0024). Capturas de referencia:
 [`refs/explorar-compacto-a-390.png`](refs/explorar-compacto-a-390.png),
 [`refs/explorar-compacto-a-1280.png`](refs/explorar-compacto-a-1280.png).
 
