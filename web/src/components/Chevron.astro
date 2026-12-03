@@ -1,0 +1,12 @@
+---
+/**
+ * Disclosure icon shared by every dropdown of the filter bar and by "Explorar" (docs/design/tokens.md,
+ * "Desplegables y «Explorar» compacto"). A drawn chevron, not the "⌄" character: its box is exactly
+ * --size-icon-disclosure, so `align-items: center` centres it with the text. Decorative: the state is read
+ * from aria-expanded (or from <details open>); the rotation lives in global.css (.disclosure-icon).
+ */
+---
+
+<svg class="disclosure-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>

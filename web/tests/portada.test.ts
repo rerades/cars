@@ -130,7 +130,9 @@ describe("home page with models", () => {
     const withoutAll = squash(nav.replace(/<div\b[^>]*>\s*<a[^>]*href="\/coches\/"[\s\S]*?<\/div>/, ""));
     // The home page does not change with the rankings entry (PRD-005, decision 8): /coches has one more group.
     const cochesNav = navOf(coches).replace(/<div\b(?:(?!<div\b)[\s\S])*?<h3[^>]*>Rankings<\/h3>[\s\S]*?<\/ul>\s*<\/div>/, "");
-    assert.equal(withoutAll, squash(cochesNav));
+    // The summary pill lists the group labels, so it differs by the word "rankings": compare the groups, not that text.
+    const noSummary = (s: string) => s.replace(/(<summary[^>]*><span>)[^<]*/, "$1");
+    assert.equal(noSummary(withoutAll), noSummary(squash(cochesNav)));
     assert.match(nav, /<h2 id="explorar"[^>]*>Explorar<\/h2>/);
     assert.match(nav, /aria-labelledby="explorar"/);
     assert.deepEqual([...nav.matchAll(/<h3[^>]*>([^<]*)<\/h3>/g)].map((m) => m[1]), [
@@ -167,7 +169,7 @@ describe("home page with models", () => {
     assert.notEqual(rest, home, "the block is not on the page");
     // The band links of the strip ("Hasta 30.000 €", "Más de 400 km") are not car data: look for the fixture's values.
     assert.doesNotMatch(text(rest), /39\.?990|\b470\b|Precio desde|WLTP máxima|Hasta \d+ km|acme-es|retrieved/);
-    assert.doesNotMatch(rest, /acme-es|No se pudieron leer|Próximamente|Descatalogado|A la venta|<img|<svg/);
+    assert.doesNotMatch(rest, /acme-es|No se pudieron leer|Próximamente|Descatalogado|A la venta|<img|<svg(?![^>]*disclosure-icon)/);
     assert.doesNotMatch(home, /acme-es|No se pudieron leer/);
     assert.match(log, /No se pudieron leer 1 ficheros/);
   });

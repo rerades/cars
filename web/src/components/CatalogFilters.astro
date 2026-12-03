@@ -1,5 +1,6 @@
 ---
 import type { FilterPanelView } from "../lib/filter-view.ts";
+import Chevron from "./Chevron.astro";
 
 /**
  * Filter controls of the top bar of /coches (docs/design/filtros-catalogo.md, "Estructura: barra
@@ -15,15 +16,16 @@ interface Props {
 }
 const { view } = Astro.props;
 const L = view.labels;
-const box = "h-6 w-6 shrink-0 accent-brand-600";
+const box = "m-0 h-6 w-6 shrink-0 accent-brand-600";
 const legend = "text-section";
 const field = "min-h-11 w-full rounded-card border border-line bg-surface px-3 text-body text-ink-900";
+// Every disclosure pill: same start/end padding (tokens), icon drawn by Chevron (CA-29).
 const pill =
-  "group inline-flex min-h-touch items-center gap-2 whitespace-nowrap rounded-pill border border-line bg-surface px-4 text-small font-semibold text-ink-900 hover:border-ink-900 aria-expanded:bg-ink-900 aria-expanded:text-on-dark";
-const chevron = "text-small leading-none transition-transform group-aria-expanded:rotate-180";
-const row = "flex flex-col gap-1 lg:flex-row lg:flex-wrap lg:gap-x-6";
+  "inline-flex min-h-touch items-center gap-2 whitespace-nowrap rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] pr-[var(--spacing-pill-end)] text-small font-semibold text-ink-900 hover:border-ink-900 aria-expanded:border-ink-900 aria-expanded:bg-ink-900 aria-expanded:text-on-dark";
+// Panel options: one column, a 1.5 rem box column and the text centred on the box (CA-29).
+const row = "flex max-w-sm flex-col";
 const fieldset = "mb-4 min-w-0 border-0 p-0";
-const option = "flex min-h-11 items-start gap-2 text-body";
+const option = "grid min-h-touch grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 py-2.5 text-body";
 // Same order as the panel and the pills (filtros-catalogo.md, "Controles"); no segments, no group.
 const groups = [
   { key: "marca", label: L.brand },
@@ -44,7 +46,7 @@ const groups = [
     class={`${pill} lg:hidden`}
   >
     <span data-label>{view.title}</span>
-    <span aria-hidden="true" class={chevron}>⌄</span>
+    <Chevron />
   </button>
   {
     groups.map((g) => (
@@ -57,21 +59,21 @@ const groups = [
         class={`${pill} max-lg:hidden`}
       >
         <span data-label>{g.label}</span>
-        <span aria-hidden="true" class={chevron}>⌄</span>
+        <Chevron />
       </button>
     ))
   }
-  <div data-sort-row class="relative inline-flex min-h-touch items-center gap-2 rounded-pill border border-line bg-surface px-4 text-small font-semibold text-ink-900 hover:border-ink-900 lg:ml-auto">
+  <div data-sort-row class="relative inline-flex min-h-touch items-center gap-1 rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] pr-0 text-small font-semibold text-ink-900 hover:border-ink-900 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand-600 lg:ml-auto">
     <label for="orden">{L.sort}</label>
     <select
       id="orden"
       name="orden"
       data-sort
-      class="min-h-touch cursor-pointer appearance-none bg-transparent pr-6 text-small font-semibold text-ink-900"
+      class="min-h-[calc(var(--spacing-touch)-2px)] cursor-pointer appearance-none border-0 bg-transparent pl-0 pr-[calc(var(--spacing-pill-end)+var(--size-icon-disclosure)+0.5rem)] font-[inherit] text-[length:inherit] text-inherit outline-none [field-sizing:content]"
     >
       {view.sorts.map((o) => <option value={o.value}>{o.label}</option>)}
     </select>
-    <span aria-hidden="true" class="pointer-events-none absolute right-4 text-small leading-none">⌄</span>
+    <span class="pointer-events-none absolute right-[var(--spacing-pill-end)] top-1/2 flex -translate-y-1/2"><Chevron /></span>
   </div>
 
   <div id="filtros-cuerpo" data-panel hidden class="basis-full border-t border-line-soft py-4 max-lg:min-h-screen">
@@ -107,7 +109,7 @@ const groups = [
       }
       <fieldset id="panel-precio" data-group="precio" class={fieldset}>
         <legend class={legend} tabindex="-1">{L.price}</legend>
-        <div class={`${row} lg:max-w-xl`}>
+        <div class="flex flex-col gap-1 lg:max-w-xl lg:flex-row lg:gap-x-6">
           <label class="flex flex-col gap-1 text-body lg:flex-1">
             {L.priceFrom}
             <input type="text" inputmode="numeric" name="precio_min" autocomplete="off" aria-describedby="filtros-error-rango" class={field} />
