@@ -49,6 +49,7 @@ reviews:
     version: Macan GTS
 open_questions:
   - "segment: autonomiacocheselectricos.es respondió HTTP 403 a fetch-page.ts el 2026-11-02; el valor y su fecha (2026-10-15) se quedan como estaban hasta el siguiente refresco."
+  - "Imagen (2026-12-03): rechazada, causa `pegado`: bajo la placa sin matrícula se lee «Porsche Zentrum Böblingen», rótulo del concesionario (fotos-modelos.md, «El rótulo del concesionario»). Máscara correcta; el script no tapó nada."
   - "reviews: diariomotor-es no tiene una prueba del Macan eléctrico (solo noticias y la ficha del modelo); no se enlaza."
   - "launch: la web de Porsche España y el medio no dan la fecha desde la que se puede pedir el Macan eléctrico; queda null."
   - "Batería (kWh): la web de Porsche España no la publica por versión; no se toma del IDAE porque sus filas son de homologaciones anteriores al MY2027 (WLTP e hasta potencia distintos)."
