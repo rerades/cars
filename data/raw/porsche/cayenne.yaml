@@ -32,7 +32,8 @@ versions:
     power_kw: {value: 850, note: "potencia overboost con Launch Control; publicado: 1.156 CV", source_id: porsche-es, url: "https://www.porsche.com/spain/models/cayenne", retrieved: 2026-11-02, tier: T1}
     price: {value: 172233, unit: EUR, price_kind: pvp, note: "PVP recomendado península y Baleares, con transporte, IVA e IEDMT; precio desde", source_id: porsche-es, url: "https://www.porsche.com/spain/models/cayenne", retrieved: 2026-11-02, tier: T1}
 images:
-  - file: data/images/porsche/cayenne/frontal.jpg
+  - file: data/images/porsche/cayenne/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Porsche_Cayenne_Electric_IMG_6129.jpg/1280px-Porsche_Cayenne_Electric_IMG_6129.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_Electric_IMG_6129.jpg"
     source_id: wikimedia-commons

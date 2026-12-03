@@ -133,6 +133,7 @@ reviews:
     tier: T3
     version: Taycan GTS
 open_questions:
+  - "Imagen (2026-12-03): rechazada sin retocar, causa `angulo`: la foto es trasera (tres cuartos trasero) y además el coche toca el borde derecho (`cortado`); hace falta un tres cuartos delantero o un lateral entero."
   - "reviews: las pruebas de diariomotor-es son del Taycan anterior al restyling (por ejemplo, GTS de 598 CV frente a los 700 CV de la ficha); no se enlazan."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir el Taycan MY2027 en España; queda null."
   - "Batería (kWh): la web no la publica; no se toma del IDAE porque sus filas son de homologaciones anteriores (potencia y WLTP distintos de la web)."
