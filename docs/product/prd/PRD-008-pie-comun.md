@@ -5,7 +5,7 @@ status: ready
 priority: P1
 depends_on: [PRD-001, PRD-002, PRD-003, PRD-004, PRD-005]
 epic: ""
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # PRD-008 — Pie de página común
@@ -95,12 +95,25 @@ Ninguno de `data/`. Los textos son fijos, con su clave de i18n. La fecha de RF-6
    Alternativa descartada: los cinco enlaces en el pie, que lo alargan y repiten «Explorar».
 5. **Aviso legal:** sí, como página propia (RF-7).
 
+### Resueltas (2026-12-03, responsable)
+6. **Formato del texto del aviso legal (RF-7):** Markdown, en un fichero de ruta fija,
+   `web/src/content/aviso-legal.md`, con solo títulos de apartado y subapartado (`##`, `###`),
+   párrafos, listas y enlaces: lo que ya cubre el diseño (`docs/design/pie-comun.md`, «Cuerpo»). Sin
+   tablas ni HTML. Si el fichero existe, se publican la página y el enlace del pie; si no, ninguno de
+   los dos (RF-7, CA-6). Alternativas descartadas: el texto en claves de i18n (un texto largo con
+   apartados no cabe bien en claves sueltas) y HTML (abre la puerta a formas que el diseño no cubre).
+   El repositorio es público: lo que el responsable ponga del titular se verá también ahí.
+7. **«siete3» como página actual en la portada:** sí, con `aria-current="page"`, igual que los demás
+   enlaces del pie (`pie-comun.md`, «Página actual»). No lo pedía ningún RF; se mantiene por coherencia.
+
 ### Abiertas
 1. **Texto del aviso legal (RF-7).** Lo da el responsable, con los datos del titular que quiera
-   publicar. No bloquea el diseño del pie ni el de la página, solo su publicación.
+   publicar, en el formato de la decisión 6. No bloquea el diseño ni la construcción de la página,
+   solo su publicación.
 
 ## 9. Historial de cambios
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-11-29 | Borrador inicial, a petición del responsable al revisar `/coches` | responsable + Claude |
 | 2026-11-29 | Resueltas las preguntas 1 a 4: «siete3», fecha de la última publicación de la web, «Fuente: IDAE» con enlace, sin rankings y con página de aviso legal. Añadidos RF-5 a RF-7, CA-5 y CA-6. Pasa a ready | responsable + Claude |
+| 2026-12-03 | Resueltas dos preguntas del diseño: el aviso legal en Markdown en `web/src/content/aviso-legal.md` (su existencia publica la página y el enlace) y «siete3» con `aria-current` en la portada (decisiones 6 y 7) | responsable + Claude |
