@@ -267,7 +267,9 @@ Espaciado: pasos `2`, `3`, `4`, `6`, `8`. **Ningún token nuevo.**
 
 ## Preguntas abiertas para Producto
 
-1. **Formato del texto del aviso legal** (no bloquea el diseño): ¿lo entrega el responsable en Markdown? El cuerpo está
-   diseñado para títulos, párrafos, listas y enlaces; si trae tablas u otra cosa, hay que ampliarlo.
-2. **Que «siete3» marque la página actual en la portada** se ha resuelto aquí por coherencia con los demás enlaces; no lo
-   pide ningún RF explícitamente. Si se prefiere sin marca, se quita `aria-current` y no cambia nada más.
+Resueltas el 2026-12-03 por el responsable (PRD-008, decisiones 6 y 7):
+
+1. ~~**Formato del texto del aviso legal**~~ → Markdown en `web/src/content/aviso-legal.md`, solo con `##`, `###`,
+   párrafos, listas y enlaces (lo que cubre «Cuerpo»); sin tablas ni HTML. Si el fichero existe, se publican la página y
+   el enlace del pie; si no, ninguno de los dos.
+2. ~~**Que «siete3» marque la página actual en la portada**~~ → sí, se queda `aria-current="page"` como está.
