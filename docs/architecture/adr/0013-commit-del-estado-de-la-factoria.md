@@ -6,6 +6,10 @@
   de [ADR-0022](0022-escalera-de-confianza-y-agente-retro.md) (propuesta el 2026-10-29, aceptada el 2026-10-30): la regla
   del punto 6 admite también líneas añadidas a `ops/trust/*.jsonl`, que escribe solo el paso de
   fusión; una PR `agent/*` que toque `ops/trust/` va a `merger:needs-human` (punto 7).
+  Enmienda del 2026-12-04 (punto 1): `--next` ya no coge la primera pendiente, sino la primera cuyo
+  agente puede ejecutarse ahora (límite diario y presupuesto de `checkCanRun`). Un agente que ya ha llegado
+  a su tope deja sus tareas para el día siguiente y no para la noche; si no se puede ejecutar ninguna, se
+  intenta la primera para que el bloqueo diga su motivo. `--task <id>` no cambia.
 - **Fecha:** 2026-10-06
 
 ## Contexto

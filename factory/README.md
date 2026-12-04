@@ -29,7 +29,7 @@ la factoría no la reescribe nunca (ADR-0013). Cada tarea lleva un `id` único:
 ```
 
 ```bash
-node factory/run.ts --next             # lanza la primera tarea pendiente
+node factory/run.ts --next             # lanza la primera pendiente cuyo agente no ha llegado a su tope
 node factory/run.ts --next --dry-run   # muestra el comando y no lanza nada
 node factory/run.ts --status           # pendientes, fallidas y presupuesto
 ```
