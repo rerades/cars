@@ -13,7 +13,8 @@ versions:
     power_kw: {value: 572.4, note: "IDAE id 601641; motor.es publica 560 kW (761 CV)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     price: null
 images:
-  - file: data/images/maserati/granturismo/frontal.jpg
+  - file: data/images/maserati/granturismo/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3319.jpg/1280px-Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3319.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Maserati_GranTurismo_Folgore_Auto_Zuerich_2025_DSC_3319.jpg"
     source_id: wikimedia-commons
@@ -28,4 +29,3 @@ open_questions:
   - "segment: ninguna fuente usa un término literal de RF-11 (motor.es solo etiqueta «Deportivos»)."
   - "WLTP: el IDAE tiene también una homologación de 541 km sin fecha; no se puede saber cuál es la vigente."
   - "Imágenes: no se han buscado en Wikimedia Commons en esta ejecución."
-  - "Imagen (2026-12-04): rechazada, causa `recorte`: la máscara deja restos de colores del cartel publicitario de detrás pegados al borde superior derecho del techo."
