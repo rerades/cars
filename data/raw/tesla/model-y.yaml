@@ -31,7 +31,8 @@ versions:
     drivetrain: {value: awd, note: "el nombre del IDAE dice «Tracción a las cuatro ruedas»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-05, tier: T2}
     price: null
 images:
-  - file: data/images/tesla/model-y/frontal.jpg
+  - file: data/images/tesla/model-y/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Tesla_Model_Y_Juniper_Stealth_Grey_%282%29.jpg/1280px-Tesla_Model_Y_Juniper_Stealth_Grey_%282%29.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Juniper_Stealth_Grey_(2).jpg"
     source_id: wikimedia-commons
