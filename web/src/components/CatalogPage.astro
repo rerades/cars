@@ -92,7 +92,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
         )
       }
 
-      <div class:list={[!filters && "pb-[var(--menu-clearance)]", filters && "mx-auto max-w-page px-4 md:px-6 lg:px-8"]}>
+      <div class="pb-[var(--menu-clearance)]">
         <section aria-labelledby="resultados">
           <h2 id="resultados" tabindex="-1" class="sr-only">{t("resultados.titulo")}</h2>
           {
@@ -107,7 +107,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
                 ))}
               </ul>
             ) : (
-              <div class:list={["mt-4", !filters && "mx-auto max-w-page px-4 md:px-6 lg:px-8"]}>
+              <div class="mx-auto mt-4 max-w-page px-4 md:px-6 lg:px-8">
                 <p class="text-body text-ink-900">{emptyText}</p>
                 {emptyLink && (
                   <a
@@ -122,7 +122,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
           }
           {
             filters && cards.length > 0 && (
-              <div data-empty hidden role="status" class="mt-4 flex flex-col items-start gap-2">
+              <div data-empty hidden role="status" class="mx-auto mt-4 flex max-w-page flex-col items-start gap-2 px-4 md:px-6 lg:px-8">
                 <h2 class="text-section">{filters.view.labels.emptyTitle}</h2>
                 <p class="text-body text-ink-900">{filters.view.labels.emptyText}</p>
                 <button
