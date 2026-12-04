@@ -24,6 +24,8 @@ test.beforeAll(async () => {
   const out = join(tmp, "out");
   mkdirSync(join(data, "acme"), { recursive: true });
   writeFileSync(join(data, "acme", "Volta.yaml"), stringify(acme()));
+  // A long model name, so the 320 px check catches an overflow caused by the name (review of #1396).
+  writeFileSync(join(data, "acme", "Kangoo.yaml"), stringify({ ...acme(), model: "Kangoo Furgón E-Tech eléctrico" }));
   buildSite(out, { CARS_DATA_DIR: data });
   server = createServer((req, res) => {
     let f = join(out, normalize(decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname)));
@@ -77,6 +79,19 @@ test("CA-30: the filtered-out state keeps the page column, and the screens stay 
   }));
   expect(emptyLeft - bodyLeft).toBeGreaterThanOrEqual(24);
 });
+
+for (const width of [390, 1280]) {
+  test(`RF-18: at ${width} px the first screen starts right under the filter bar when no chip is active`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${base}/coches/`);
+    const gap = await page.evaluate(
+      () =>
+        document.querySelector("[data-results] > li")!.getBoundingClientRect().top -
+        document.querySelector("[data-bar]")!.getBoundingClientRect().bottom,
+    );
+    expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+  });
+}
 
 test("CA-30: no sideways scroll at 320 px on /coches", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
