@@ -19,7 +19,8 @@ versions:
     power_kw: {value: 358, note: "IDAE id 607457", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-06, tier: T2}
     price: null
 images:
-  - file: data/images/xpeng/g6/frontal.jpg
+  - file: data/images/xpeng/g6/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/XPeng_G6_%282025%29_IAA_2025_DSC_2057.jpg/1280px-XPeng_G6_%282025%29_IAA_2025_DSC_2057.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:XPeng_G6_(2025)_IAA_2025_DSC_2057.jpg"
     source_id: wikimedia-commons

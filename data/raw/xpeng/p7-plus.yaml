@@ -23,7 +23,8 @@ versions:
     power_kw: {value: 370, note: "IDAE id 611863", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-06, tier: T2}
     price: null
 images:
-  - file: data/images/xpeng/p7-plus/iaa-2025.jpg
+  - file: data/images/xpeng/p7-plus/iaa-2025.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/XPeng_P7%2B_IAA_2025_DSC_2059.jpg/1280px-XPeng_P7%2B_IAA_2025_DSC_2059.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:XPeng_P7%2B_IAA_2025_DSC_2059.jpg"
     source_id: wikimedia-commons
