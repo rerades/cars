@@ -39,7 +39,7 @@ agents:
   # suma asignada: 200 USD de los 200 del tope global (0 sin asignar): ningún agente puede agotarlo solo
   researcher:
     max_runs_per_day: 10   # 12 marcas en cola a ~0,24 USD cada una: el tope mensual no se mueve
-    max_usd_per_period: 38   # 53 -> 38 on 2026-11-17: 15 to the designer, 31.05 spent, UX first (2026-11-06); 50 -> 53 on 2026-10-28: six price and page_name tasks queued with 8.43 left, from the unassigned 15; 40 -> 50 on 2026-10-21: six tasks queued for one night (prices, images, reviews) at up to 1.50 each, with 8.06 left; from the unassigned 25. 7 -> 40 on 2026-10-08: brand data, per-brand image migration and the monthly refresh (ADR-0010); earlier: 2026-09-26: 1 USD al designer y 1 al architect; 2026-09-27: otro al designer, y 2 al reviewer; 5 -> 7 on 2026-09-29, taken from architect
+    max_usd_per_period: 33   # 38 -> 33 on 2026-12-04: 5 to the retoucher, 22 brand passes queued; 53 -> 38 on 2026-11-17: 15 to the designer, 31.05 spent, UX first (2026-11-06); 50 -> 53 on 2026-10-28: six price and page_name tasks queued with 8.43 left, from the unassigned 15; 40 -> 50 on 2026-10-21: six tasks queued for one night (prices, images, reviews) at up to 1.50 each, with 8.06 left; from the unassigned 25. 7 -> 40 on 2026-10-08: brand data, per-brand image migration and the monthly refresh (ADR-0010); earlier: 2026-09-26: 1 USD al designer y 1 al architect; 2026-09-27: otro al designer, y 2 al reviewer; 5 -> 7 on 2026-09-29, taken from architect
     max_usd_per_run: 1.50   # 1.00 -> 1.50 on 2026-09-29: Mercedes-Benz (8 models) was cut at 1.02
     max_turns_per_run: 40   # 25 -> 40 on 2026-11-12: furgonetas-renault was cut at 26 turns and 0.81 USD
     api_key_env: RESEARCHER_API_KEY   # solo en fase 2 (workspace propio en Anthropic Console)
@@ -90,7 +90,7 @@ agents:
 
   retoucher:
     max_runs_per_day: 2
-    max_usd_per_period: 7   # ADR-0025, point 7: taken from developer on 2026-11-14; to be set from the pilot's real cost
+    max_usd_per_period: 12   # 7 -> 12 on 2026-12-04, from the researcher: 22 brand passes queued at ~0.30 each, 1.58 spent; ADR-0025, point 7: taken from developer on 2026-11-14; to be set from the pilot's real cost
     max_usd_per_run: 1.50   # a pilot of five photos: one script run and one sheet read per photo
     max_turns_per_run: 40
     api_key_env: RETOUCHER_API_KEY
