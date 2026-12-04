@@ -35,7 +35,7 @@ Orquestador de la factoría
   --dry-run        no ejecuta; muestra el comando
   --ignore-window  ignora el horario permitido
   --status         muestra el estado del presupuesto
-  --next           lanza la primera tarea pendiente de factory/queue.yaml
+  --next           lanza la primera tarea pendiente de factory/queue.yaml cuyo agente puede ejecutarse
   --task <id>      lanza esa tarea de factory/queue.yaml, si está pendiente
   --merge-state    fusiona la PR de estado si cumple la regla de ADR-0013
   --merge          fusiona las PR de agente que cumplen ADR-0011 y avisa de las demás
@@ -171,8 +171,10 @@ function runTask(cfg: Config, agent: string, task: string, ignoreWindow: boolean
 }
 
 /**
- * Runs the first pending task: the first one in the queue without a ledger row (ADR-0013),
- * or the pending task with that id.
+ * Runs the first pending task whose agent may run now (ADR-0013, amended 2026-12-04), or the
+ * pending task with that id. A capped agent at the head no longer stalls the night: its tasks
+ * wait for the next day and the ones behind it run. With none runnable, the head, so runTask
+ * prints why it is blocked.
  * A blocked run writes no row, so the task stays pending; a failed one is consumed and listed
  * by --status, so it is neither lost nor retried in a loop.
  */
@@ -183,7 +185,11 @@ function cmdNext(cfg: Config, ignoreWindow: boolean, dryRun: boolean, id?: strin
     return 3;
   }
   const { pending } = queueState(readQueue(), readAllLedger());
-  const item = id ? pending.find((t) => t.id === id) : pending[0];
+  const now = nowInTz(cfg);
+  const rows = readLedger(now.day.slice(0, 7));
+  const item = id
+    ? pending.find((t) => t.id === id)
+    : pending.find((t) => checkCanRun(cfg, t.agent, now, rows, ignoreWindow).allowed) ?? pending[0];
   if (id && !item) {
     console.error(`la tarea ${id} no está pendiente en la cola (ver --status)`);
     return 2;

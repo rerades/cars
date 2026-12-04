@@ -456,6 +456,24 @@ describe("cola (ADR-0013)", () => {
     assert.equal(after, before);
   });
 
+  test("a capped agent at the head does not stall the queue: the next runnable task goes", () => {
+    const today = orq.clock(new Date(), TZ).day;
+    const dir = stateDir("- id: tope\n  agent: retoucher\n  task: espera a mañana\n" +
+      "- id: sigue\n  agent: developer\n  task: va esta noche\n");
+    const cap = orq.loadConfig().agents?.retoucher?.max_runs_per_day ?? 0;
+    for (let i = 0; i < cap; i++) {
+      orq.appendLedger({ agent: "retoucher", task_id: `hoy-${i}`, outcome: "success", started: new Date().toISOString() },
+        today.slice(0, 7), join(dir, "ops", "runs"));
+    }
+    const r = spawnSync(process.execPath, [join(orq.REPO, "factory", "run.ts"), "--next", "--dry-run", "--ignore-window"], {
+      encoding: "utf8", env: { ...process.env, FACTORY_STATE_DIR: dir },
+    });
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /va esta noche/);
+    assert.doesNotMatch(r.stdout, /espera a mañana/);
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   test("cola vacía no ejecuta nada", () => {
     const dir = stateDir("[]\n");
     const r = runNext(dir);
