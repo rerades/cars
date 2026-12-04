@@ -2,7 +2,8 @@
 
 - **Estado:** aceptada (2026-10-21), con dos cambios de la persona al aceptarla: solo desbloquea
   una dependencia cerrada como completada (punto 3) y `factory:ready` la pone solo una persona
-  (punto 1). Enmienda ADR-0013.
+  (punto 1). Enmienda ADR-0013. Implementada el 2026-12-04 (`factory/feeder.ts`, `run.ts --next` y
+  `--status`), sin cambios sobre lo decidido.
 - **Fecha:** 2026-10-21
 
 ## Contexto
@@ -274,8 +275,9 @@ la línea con ese formato, ponga la etiqueta `agent:` y no ponga nunca `factory:
   exigir que la historia ya no tenga la etiqueta `agente` (sin revisar, `planner.md`)? PRD-007 no lo
   dice.~~ Resuelta (2026-10-21): solo una persona (punto 1). Como la pone una persona, poner la
   etiqueta ya es revisar la historia; el alimentador no mira `agente`.
-- ¿Debe `--next` saltar las tareas cuyo agente ha llegado a su tope y probar la siguiente, en vez de
-  terminar la pasada? Afecta a las dos fuentes y es una enmienda de ADR-0013 aparte.
+- ~~¿Debe `--next` saltar las tareas cuyo agente ha llegado a su tope y probar la siguiente, en vez de
+  terminar la pasada? Afecta a las dos fuentes y es una enmienda de ADR-0013 aparte.~~ Resuelta el
+  2026-12-04 con la enmienda de ADR-0013 (PR #1405): sí, salta las dos fuentes.
 - ¿Se reintenta una historia fallida de forma automática (por ejemplo, con una etiqueta
   `factory:retry`) o siempre por `queue.yaml`? Puede chocar con el bucle de corrección de RF-5.
 - ¿Se pasa a las dependencias nativas de GitHub (B2) cuando se compruebe que `gh` las crea y que la

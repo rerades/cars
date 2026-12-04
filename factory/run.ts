@@ -16,13 +16,14 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { evalsConfig, readSummaries, spentInMonth } from "./eval-run.ts";
+import { runFeeder } from "./feeder.ts";
 import { exportRun, exportTrust } from "./langfuse.ts";
 import { mergePass, waitingPrs } from "./merge.ts";
 import { readTrust, trustAreas, trustPass, trustState } from "./trust.ts";
 import { datasetAgents, labeledPrs, MIN_SIGNALS, RETRO, retroBlocker, retroSignals, retroSince, retroTask } from "./retro.ts";
 import {
   appendLedger, checkCanRun, LOCK, commitState, execute, formatTrace, loadConfig, mergeStatePr, nowInTz, pruneMergedBranches, queueState, readAllLedger,
-  readLedger, readQueue, REPO, runsToday, spentInPeriod, STATE_BRANCH, syncState, TRACE_DIR,
+  readLedger, readQueue, REPO, runsToday, spentInPeriod, STATE_BRANCH, STATE_IN_GIT, syncState, TRACE_DIR,
   type Config,
 } from "./orchestrator.ts";
 
@@ -61,9 +62,17 @@ function cmdStatus(cfg: Config): number {
       `${runsToday(rows, now.day, agent)}/${a?.max_runs_per_day} ejecuciones hoy` +
       (evaluated.length ? ` · evals ${passed}/${evaluated.length}` : ""));
   }
-  const { pending, failed } = queueState(readQueue(), readAllLedger());
+  const { queue, feeder } = fullQueue(cfg, false);
+  const { pending, failed } = queueState(queue, readAllLedger());
   console.log(`  cola: ${pending.length} pendientes`);
   for (const t of pending) console.log(`    - ${t.id} (${t.agent})`);
+  const waitingStories = feeder?.current.filter((r) => r.decision !== "ready") ?? [];
+  if (waitingStories.length) {
+    console.log(`  historias con factory:ready que aún no entran (ADR-0018):`);
+    for (const r of waitingStories) {
+      console.log(`    - #${r.issue} · ${r.decision === "blocked" ? `espera a ${r.deps_open.map((d) => `#${d}`).join(", ")}` : r.reason}`);
+    }
+  }
   if (failed.length) {
     console.log(`  fallidas (no se reintentan; para repetir, encolar con un id nuevo):`);
     for (const r of failed) console.log(`    - ${r.task_id} · ${r.outcome} · ${r.run_id}`);
@@ -171,6 +180,20 @@ function runTask(cfg: Config, agent: string, task: string, ignoreWindow: boolean
 }
 
 /**
+ * queue.yaml followed by the stories the feeder finds ready on GitHub (ADR-0018, point 7). The
+ * feeder is off with the STOP file and in tests (FACTORY_STATE_DIR), so they never ask GitHub.
+ * With `write`, its trail rows are committed right away: syncState could reset uncommitted ones.
+ */
+function fullQueue(cfg: Config, write: boolean) {
+  const queue = readQueue();
+  if (!STATE_IN_GIT || existsSync(join(REPO, cfg.global?.stop_file || "factory/STOP"))) return { queue, feeder: null };
+  const feeder = runFeeder(cfg, queue, write);
+  if (feeder.warning) console.error(`[aviso] ${feeder.warning}`);
+  if (write && feeder.rows.length) commitState("feeder");
+  return { queue: [...queue, ...feeder.stories], feeder };
+}
+
+/**
  * Runs the first pending task whose agent may run now (ADR-0013, amended 2026-12-04), or the
  * pending task with that id. A capped agent at the head no longer stalls the night: its tasks
  * wait for the next day and the ones behind it run. With none runnable, the head, so runTask
@@ -184,7 +207,7 @@ function cmdNext(cfg: Config, ignoreWindow: boolean, dryRun: boolean, id?: strin
     console.error(`[bloqueado] ${blocked}`);
     return 3;
   }
-  const { pending } = queueState(readQueue(), readAllLedger());
+  const { pending } = queueState(fullQueue(cfg, !dryRun).queue, readAllLedger());
   const now = nowInTz(cfg);
   const rows = readLedger(now.day.slice(0, 7));
   const item = id

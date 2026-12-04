@@ -33,7 +33,7 @@ export function mainCheckout(dir: string): string {
   }
 }
 export const STATE_DIR = process.env.FACTORY_STATE_DIR || join(mainCheckout(REPO), "ops", "worktrees", "factory-state");
-const STATE_IN_GIT = !process.env.FACTORY_STATE_DIR;
+export const STATE_IN_GIT = !process.env.FACTORY_STATE_DIR;
 export const LEDGER_DIR = join(STATE_DIR, "ops", "runs");
 export const QUEUE = join(STATE_DIR, "factory", "queue.yaml");
 /** Full stream-json output of each run; not versioned (see ADR-0004). */
@@ -248,7 +248,7 @@ export function syncState(repo = REPO, dir = STATE_DIR): string | null {
 export function commitState(what: string, repo = REPO, dir = STATE_DIR): string | null {
   if (!STATE_IN_GIT) return null;
   try {
-    git(["add", ...["ops/runs", "ops/merges", "ops/trust"].filter((p) => existsSync(join(dir, p)))], dir);
+    git(["add", ...["ops/runs", "ops/merges", "ops/trust", "ops/feeder"].filter((p) => existsSync(join(dir, p)))], dir);
     git(["commit", "-q", "-m", `chore(factory): record ${what}`], dir);
     git(["push", "-q", "-u", "origin", STATE_BRANCH], dir);
     const open = execFileSync("gh", ["pr", "list", "--head", STATE_BRANCH, "--state", "open", "--json", "url",
@@ -279,7 +279,7 @@ export interface StatePr {
 
 /**
  * Why the state PR cannot be merged by the factory, or null when it can (ADR-0013, point 6):
- * the state branch, the automerge label, only added lines in ops/runs/, ops/merges/ or ops/trust/*.jsonl, every check
+ * the state branch, the automerge label, only added lines in ops/runs/, ops/merges/, ops/trust/ or ops/feeder/*.jsonl, every check
  * finished and green, no conflicts, and no STOP file. No review needed.
  */
 export function stateMergeBlocker(pr: StatePr, stopped: boolean): string | null {
@@ -287,8 +287,8 @@ export function stateMergeBlocker(pr: StatePr, stopped: boolean): string | null 
   if (pr.headRefName !== STATE_BRANCH) return `la rama no es ${STATE_BRANCH}`;
   if (!pr.labels.some((l) => l.name === AUTOMERGE_LABEL)) return `sin la etiqueta ${AUTOMERGE_LABEL}`;
   if (!pr.files.length) return "no cambia nada";
-  // ADR-0022 amends point 6: the trust ladder's events too.
-  const odd = pr.files.find((f) => !/^ops\/(runs|merges|trust)\/[^/]+\.jsonl$/.test(f.path) || f.deletions > 0);
+  // ADR-0022 amends point 6: the trust ladder's events too; ADR-0018, the feeder's trail.
+  const odd = pr.files.find((f) => !/^ops\/(runs|merges|trust|feeder)\/[^/]+\.jsonl$/.test(f.path) || f.deletions > 0);
   if (odd) return `toca algo más que añadir filas al registro (${odd.path})`;
   // UNKNOWN is GitHub still computing it (right after main moves); the merge itself refuses conflicts.
   if (pr.mergeable === "CONFLICTING") return "tiene conflictos con main";
