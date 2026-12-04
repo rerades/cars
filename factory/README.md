@@ -42,6 +42,14 @@ resultado: una tarea fallida no se reintenta en bucle, y `--status` la lista ent
 Para reintentarla, se revisa el fallo (el issue de la alerta de Langfuse y la traza) y se encola
 otra vez con un `id` nuevo. Las consumidas se pueden borrar de `queue.yaml` cuando se quiera.
 
+**Historias desde las issues (ADR-0018).** Detrás de `queue.yaml`, `--next` añade las issues
+abiertas con `story`, `factory:ready` y una sola `agent:<agente>`, la más antigua primero, como
+tareas `issue-N`. Entran cuando todas las de su línea `**Depende de:** #N` están cerradas como
+completadas; mientras tanto, `--status` dice a cuál esperan o por qué se rechazan. `factory:ready`
+la pone una persona: es la decisión de gastar. Cada cambio de decisión deja una fila en
+`ops/feeder/` de la rama de estado. Con `STOP` no se consulta GitHub. Una historia ya encolada a
+mano (`issue-N` o `issue-N-2` en `queue.yaml`) no se genera otra vez.
+
 **Dónde vive el estado.** La factoría no escribe en la copia de trabajo de la persona. Lee la
 cola y escribe el registro en el worktree `ops/worktrees/factory-state`, rama
 `chore/factory-state`: antes de cada ejecución lo pone al día con `origin/main`, y después hace

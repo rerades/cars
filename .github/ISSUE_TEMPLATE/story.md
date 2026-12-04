@@ -8,6 +8,7 @@ labels: story
 **Épica:** #
 **PRD:** docs/product/prd/PRD-NNN-slug.md
 **Cubre:** RF-, CA-
+**Depende de:** #
 
 ## Qué hay que hacer
 

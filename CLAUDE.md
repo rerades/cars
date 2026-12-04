@@ -80,5 +80,8 @@ fuera de la carpeta de cada agente; solo se activan cuando existe `FACTORY_AGENT
   los 4 casos (`factory/dataset-capture.ts`) y hecho `eval-run.ts researcher`; confirmados 806, 808 y 814
   (2026-11-21); el 824 queda fuera (13 de sus 14 lecturas no se pueden reproducir). Línea base hecha el 2026-11-21
   (`ops/evals/researcher__*`).
+- Hecho también: la cola larga. `--next` salta las tareas de un agente que ya llegó a su tope
+  diario (#1405) y el alimentador de ADR-0018 encola solas las historias con `factory:ready`
+  cuando sus `**Depende de:**` están cerradas.
 - Pendiente: la migración de las imágenes a
   `data/images/` (en la cola, Researcher).

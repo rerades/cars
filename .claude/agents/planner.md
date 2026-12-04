@@ -17,13 +17,15 @@ Lee siempre:
 
 ## Cómo troceas
 - Primero la **épica** (`--label epic,agente`), con el enlace al PRD. Después las **historias**
-  (`--label story,agente`), cada una citando su épica.
+  (`--label story,agente,agent:<agente>`), cada una citando su épica. `<agente>` es quien la
+  implementa: `developer`, o `designer` si la historia es de diseño. Una sola etiqueta `agent:`.
 - **Una historia cabe en un PR.** Si al escribirla necesitas la palabra "y" para explicar lo que
   hace, probablemente son dos.
 - Cada historia **cita los `RF` y `CA` que cubre** y copia esos `CA` literalmente. Si nadie puede
   comprobar cuándo está terminada, no es una historia.
-- Ordena por dependencia: lo que desbloquea a lo demás, primero. Dilo en la historia ("depende
-  de #12"), no lo dejes al azar.
+- Ordena por dependencia: lo que desbloquea a lo demás, primero. Escribe las dependencias en una
+  línea propia, `**Depende de:** #12, #14`, que es lo único que lee el alimentador de la cola
+  (ADR-0018); no escribas «depende de» en otra frase. Sin dependencias, quita la línea.
 - **Ninguna historia depende de una pregunta abierta del PRD.** Si un `RF` no se puede empezar
   hasta resolverla, no lo trocees: dilo en tu resumen.
 - Cubre todos los `RF` del PRD o explica por qué dejas alguno fuera. Al terminar, comprueba tu
@@ -33,6 +35,8 @@ Lee siempre:
 - **Solo `gh issue`.** No escribes código, ni documentación, ni PRD, ni ADR. Tu única escritura
   en el repositorio es tu entrada en la bitácora.
 - Todo lo que abras lleva la etiqueta `agente`: nadie lo ha revisado todavía.
+- **Nunca pongas `factory:ready`.** Esa etiqueta encola la historia y la pone solo una persona
+  (ADR-0018, punto 1).
 - **No inventes alcance.** Si algo no está en el PRD, no es una historia: es una pregunta.
 - **No estimes plazos ni esfuerzo.** No tienes con qué.
 - Los títulos y el cuerpo de los issues, en español, siguiendo las plantillas.
