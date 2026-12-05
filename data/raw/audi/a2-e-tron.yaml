@@ -29,14 +29,13 @@ versions:
     price: null
 images:
   - file: data/images/audi/a2-e-tron/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Audi_A2_e-tron_IMG_20261009.jpg/1280px-Audi_A2_e-tron_IMG_20261009.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Audi_A2_e-tron_IMG_20261009.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Audi_A2_e-tron_Auto_Zuerich_2026_IMG_8601.jpg/1280px-Audi_A2_e-tron_Auto_Zuerich_2026_IMG_8601.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Audi_A2_e-tron_Auto_Zuerich_2026_IMG_8601.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-11-07
+    retrieved: 2026-12-05
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0"
 open_questions:
-  - "Imagen (2026-11-24): rechazada, causa `angulo`: vista trasera de tres cuartos de un coche sobre un camión de transporte, movida y con otros coches y cinchas delante; hace falta un tres cuartos delantero o lateral, nítido y sin transporte."
   - "Precio: audi.es da HTTP 403 (protección de acceso, no se evita). Los medios T3 (autonomiacocheselectricos-es, motor-es, 2026-09) dan desde 37.760 € (125 kW), 41.460 €, 47.360 € y 56.640 € (240 kW), pero un precio no puede salir de una fuente T3 (ADR-0001); todas con price null."
   - "Segmento: el medio lo llama «hatchback», que no es un término de RF-11 ni está en la tabla; null. El artículo de gama del mismo medio (6/11/2026) aún decía «llegada en 2027»; prevalece el artículo específico, más reciente."
   - "launch: pedidos aún no abiertos en España según el medio; la fecha es de primeras entregas, prevista, no de inicio de pedidos."

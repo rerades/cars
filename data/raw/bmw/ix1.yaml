@@ -19,14 +19,13 @@ versions:
     price: null
 images:
   - file: "data/images/bmw/ix1/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/2023-04_BMW_iX1_U11_front_view.jpg/1280px-2023-04_BMW_iX1_U11_front_view.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:2023-04_BMW_iX1_U11_front_view.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/BMW_iX1_xDrive30_%28U11%29_%E2%80%93_f_05052024.jpg/1280px-BMW_iX1_xDrive30_%28U11%29_%E2%80%93_f_05052024.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:BMW_iX1_xDrive30_(U11)_%E2%80%93_f_05052024.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-11-07
-    license: CC-BY-SA-4.0
-    attribution: "Wikisympathisant, CC BY-SA 4.0, vía Wikimedia Commons (https://commons.wikimedia.org/wiki/File:2023-04_BMW_iX1_U11_front_view.jpg)"
+    retrieved: 2026-12-05
+    license: CC-BY-SA-3.0-DE
+    attribution: "© M 93, CC BY-SA 3.0 de"
 open_questions:
-  - "Imagen (2026-11-21): rechazada, causa `recorte`: foto oscura de frente en una sala; la máscara deja pegada la sombra negra del suelo bajo el coche y el borde izquierdo y las ruedas salen dentados. Hace falta un tres cuartos delantero bien iluminado."
   - "Precio: bmw.es y press.bmwgroup.com no se pueden leer (fetch failed / HTTP 403); sin PVP T1, price null en todas las versiones."
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3; confirmar en bmw.es qué versiones se venden y desde cuándo."
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída."
