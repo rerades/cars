@@ -1,0 +1,30 @@
+# Researcher — Kia PV5 WAV. Fuente: kia-es (T1). Consultado 2026-12-05.
+brand: kia
+brand_name: Kia
+model: PV5 WAV
+status: {value: announced, note: "la ficha no ofrece configurarlo ni pedirlo y dice que «Todos los datos técnicos y las cifras de autonomía son valores previstos» pendientes de «desarrollo y el proceso de homologación»", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+launch: null
+segment: null
+needs_review: true
+specs:
+  wltp_max_km: {value: 391, note: "«La autonomía puede alcanzar los 391 km (WLTP)», con la batería de 71,2 kWh; valor previsto", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+versions:
+  - name: PV5 WAV SR
+    battery_kwh: {value: 51.5, basis: unknown, note: "«Tracción delantera SR (51,5 kWh)»", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+    power_kw: {value: 89.4, note: "«Potencia del motor, kW» 89,4", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+    drivetrain: {value: fwd, note: "«Tracción delantera SR (51,5 kWh)»", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+    price: null
+  - name: PV5 WAV LR
+    battery_kwh: {value: 71.2, basis: unknown, note: "«Tracción delantera LR (71,2 kWh)»", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+    wltp_km: {value: 391, note: "«Autonomía máxima (WLTP)» 391 km, «Datos correspondientes a la versión con batería de 71,2 kWh»; valor previsto", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+    power_kw: {value: 120, note: "«Potencia del motor, kW» 120", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+    drivetrain: {value: fwd, note: "«Tracción delantera LR (71,2 kWh)»", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/", retrieved: 2026-12-05, tier: T1}
+    price: null
+images: []
+open_questions:
+  - "status: announced porque la ficha no permite pedirlo y da cifras previstas; tampoco dice con palabras que sea un lanzamiento futuro. Una persona debe confirmarlo (needs_review: true)."
+  - "launch: sin fecha en la fuente leída."
+  - "Precio: la ficha no publica PVP; price: null."
+  - "segment: la ficha no llama furgoneta ni usa otro término de RF-11 para el WAV; sin valor."
+  - "Autonomía de la versión SR: la tabla solo trae cifras en millas sin asignación legible; sin valor. El listado del IDAE para KIA no trae ninguna fila WAV. Carga DC/AC máxima en kW no publicada."
+  - "Imagen: buscado en Wikimedia Commons «Kia PV5». Descargadas y descartadas las tres «Kia PV5 (SW1) WAV – Seoul Mobility Show 2025» (01), (02) y (03), CC BY-SA 4.0: puerta abierta, rampa desplegada, cordón, maletas y figuras delante del coche."

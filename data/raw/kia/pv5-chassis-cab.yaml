@@ -1,0 +1,28 @@
+# Researcher — Kia PV5 Chassis Cab. Fuentes: kia-es (T1), idae-es (T2), wikimedia-commons. Consultado 2026-12-05.
+brand: kia
+brand_name: Kia
+model: PV5 Chassis Cab
+status: {value: on_sale, note: "la ficha ofrece «Configura tu PV5 Chasis Cabina» y «Solicita tu oferta»; no dice con palabras que se pueda pedir o entregar ya, y avisa de cifras pendientes de homologación", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-chasis-cabina/descubrelo/", retrieved: 2026-12-05, tier: T1}
+launch: null
+segment: null
+needs_review: true
+versions:
+  - name: PV5 Chassis Cab Medium Range
+    battery_kwh: {value: 51, basis: unknown, note: "IDAE ids 613733 y 613734 (PV5 (MY27) Chasis Medium Range Essential/Plus)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-05, tier: T2}
+    wltp_km: {value: 182, note: "IDAE ids 613733 y 613734 (MY27). La ficha de Kia dice «Hasta 350 km de larga autonomía», sin asignarlo a una versión y con la gama WLTP «pendiente de homologación oficial»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-05, tier: T2}
+    power_kw: {value: 89, note: "IDAE ids 613733 y 613734", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-05, tier: T2}
+    price: null   # la ficha no publica PVP
+images:
+  - file: "data/images/kia/pv5-chassis-cab/frontal.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kia_PV5_Chassis_Cab_IAA_Transportation_2026_%28DSC8237%29.jpg/1280px-Kia_PV5_Chassis_Cab_IAA_Transportation_2026_%28DSC8237%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Kia_PV5_Chassis_Cab_IAA_Transportation_2026_(DSC8237).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-05
+    license: CC-BY-SA-4.0
+    attribution: "MarcelX42, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Autonomía: Kia publica «Hasta 350 km» (cifra de gama, pendiente de homologación) y el IDAE 182 km para el Medium Range MY27. No se escribe specs.wltp_max_km; una persona debe decidir cuál se muestra."
+  - "Precio: la ficha no publica PVP; price: null."
+  - "launch: ninguna fuente leída da la fecha de inicio de pedidos en España. status on_sale deducido de «Configura tu PV5 Chasis Cabina» / «Solicita tu oferta»; por eso needs_review: true."
+  - "segment: la ficha no llama furgoneta al chasis cabina ni usa otro término de RF-11; sin valor."
+  - "Versiones: la ficha solo nombra «Chasis cabina sin terminar (standard range)»; el IDAE lista Medium Range Essential y Plus. Tracción y carga DC/AC no publicadas en el texto leído."
