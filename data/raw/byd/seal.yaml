@@ -32,14 +32,13 @@ versions:
     price: null   # sin precio en fuente T1
 images:
   - file: "data/images/byd/seal/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/BYD_Seal_IAA_2023_1X7A0371.jpg/1280px-BYD_Seal_IAA_2023_1X7A0371.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:BYD_Seal_IAA_2023_1X7A0371.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/BYD_Seal_IAA_2023_1X7A0026.jpg/1280px-BYD_Seal_IAA_2023_1X7A0026.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:BYD_Seal_IAA_2023_1X7A0026.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-11-07
+    retrieved: 2026-12-05
     license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons (File:BYD Seal IAA 2023 1X7A0371.jpg)"
+    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons (File:BYD Seal IAA 2023 1X7A0026.jpg)"
 open_questions:
-  - "Imagen (2026-11-21): rechazada, causa `recorte`: el fondo del stand (rosa y rojo) queda pegado como halo en el techo y en la zaga, y el contorno trasero es irregular."
   - "launch: ninguna fuente da la fecha de inicio de venta en España."
   - "Precios: la promoción de Seal Comfort (color Indigo grey) solo da entrada, cuotas y última cuota, sin PVPR; no hay PVP. Sin precio en ninguna versión."
   - "Comfort: potencia de carga CC no publicada."
