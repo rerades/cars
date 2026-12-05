@@ -1,0 +1,23 @@
+# Researcher — Kia PV7. Fuentes: kia-es (T1), wikimedia-commons. Consultado 2026-12-05.
+brand: kia
+brand_name: Kia
+model: PV7
+status: {value: announced, note: "«Presentación mundial del modelo Kia PV7», «Lunes 14 de septiembre de 2026»; «Mantente en contacto para saber cuándo estará disponible el PV7 para pruebas de manejo y conocer su precio»", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv7/premiere/", retrieved: 2026-12-05, tier: T1}
+launch: null
+segment: null
+needs_review: false
+versions: []
+images:
+  - file: "data/images/kia/pv7/frontal.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kia_PV7_Cargo_IAA_Transportation_2026_%28DSC8219%29.jpg/1280px-Kia_PV7_Cargo_IAA_Transportation_2026_%28DSC8219%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Kia_PV7_Cargo_IAA_Transportation_2026_(DSC8219).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-05
+    license: CC-BY-SA-4.0
+    attribution: "MarcelX42, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "launch: la web no da fecha de venta ni de pedidos en España; el 14 de septiembre de 2026 es la presentación mundial, no el inicio de venta."
+  - "Autonomía: la web dice «autonomía prevista de más de 460 km», sin decir que sea WLTP; no se guarda. Tampoco publica batería ni potencia; la página avisa de que presenta «un modelo con especificaciones globales»."
+  - "Versiones: la web no nombra ninguna para España."
+  - "segment: la página no llama furgoneta al PV7 ni usa otro término de RF-11; sin valor."
+  - "Imagen: es la variante PV7 Cargo en el salón IAA 2026."

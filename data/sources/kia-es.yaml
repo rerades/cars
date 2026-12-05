@@ -10,8 +10,12 @@ urls:
   prices: https://www.kia.com/es/quiero-un-kia/configurador/ # configurador (interactivo, no leído)
   pv5_cargo: https://www.kia.com/es/pbv/vehiculos/pv5-cargo/descubrelo/
   offers: https://www.kia.com/es/quiero-un-kia/oferta-comercial/ # solo formulario de oferta personalizada
+  pv5_chassis_cab: https://www.kia.com/es/pbv/vehiculos/pv5-chasis-cabina/descubrelo/
+  pv5_wav: https://www.kia.com/es/pbv/vehiculos/pv5-wav/descubrelo/
+  pv5_combi: https://www.kia.com/es/pbv/vehiculos/pv5-combi/
+  pv7: https://www.kia.com/es/pbv/vehiculos/pv7/premiere/ # también /pbv/vehiculos/kia-pv7/
 image_license: "" # sin licencia clara registrada: no publicar imágenes de esta web
 notes: >
-  Verificado (2026-10-05): home y fichas /descubrelo/ de EV2, EV3, EV4, EV5, EV6 y EV9 responden. robots.txt (kia.com) solo bloquea */search/ y rutas de Francia: modelos permitidos. BEV de turismo en la home: EV2, EV3, EV4 (hatchback y Fastback), EV5, EV6, EV9 (además PV5 comercial, no registrado). Las fichas NO publican PVP: remiten al configurador o a pedir oferta. Las páginas de concesionarios (kia.com/es/concesionarios/<id>/...gama-electrico-ev/) muestran un "Desde" que varía según el concesionario (p. ej. EV3 23.570 € frente a 24.530 €), sin condiciones legibles: no se usa como precio. /modelos/ev3/precios/ y /sala-de-prensa/ dan 404; prensa.kia.es no resuelve. Sin sala de prensa oficial española localizada. Pendiente: leer el configurador para un PVP sin ayudas y localizar la prensa.
-last_verified: 2026-11-23
+  Verificado (2026-10-05): home y fichas /descubrelo/ de EV2, EV3, EV4, EV5, EV6 y EV9 responden. robots.txt (kia.com) solo bloquea */search/ y rutas de Francia: modelos permitidos. BEV de turismo en la home: EV2, EV3, EV4 (hatchback y Fastback), EV5, EV6, EV9 (además PV5 comercial, no registrado). Las fichas NO publican PVP: remiten al configurador o a pedir oferta. Las páginas de concesionarios (kia.com/es/concesionarios/<id>/...gama-electrico-ev/) muestran un "Desde" que varía según el concesionario (p. ej. EV3 23.570 € frente a 24.530 €), sin condiciones legibles: no se usa como precio. /modelos/ev3/precios/ y /sala-de-prensa/ dan 404; prensa.kia.es no resuelve. Sin sala de prensa oficial española localizada. 2026-12-05: leídas con fetch-page.ts las páginas PBV del PV5 Chasis Cabina, PV5 WAV, PV5 Combi y PV7 (premiere y kia-pv7); /pbv/vehiculos/pv5-combi/descubrelo/ y /pbv/vehiculos/pv7/descubrelo/ dan 404. Pendiente: leer el configurador para un PVP sin ayudas y localizar la prensa.
+last_verified: 2026-12-05
 status: active

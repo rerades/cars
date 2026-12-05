@@ -1,0 +1,16 @@
+# Researcher — Kia PV5 Combi. Fuente: kia-es (T1). Consultado 2026-12-05.
+brand: kia
+brand_name: Kia
+model: PV5 Combi
+status: {value: announced, note: "«La Kia PV5 Combi que se muestra aún no está a la venta en el mercado europeo»", source_id: kia-es, url: "https://www.kia.com/es/pbv/vehiculos/pv5-combi/", retrieved: 2026-12-05, tier: T1}
+launch: null
+segment: null
+needs_review: true
+versions: []
+images: []
+open_questions:
+  - "status: la página solo dice que aún no está a la venta en Europa; no da fecha ni confirma que vaya a venderse en España, y puede estar desactualizada. Una persona debe decidirlo (needs_review: true)."
+  - "launch: sin fecha en la fuente leída."
+  - "Versiones y especificaciones: la página no nombra ninguna versión ni publica batería, autonomía o potencia; avisa de que lo mostrado puede no corresponder a la especificación de la UE. /pbv/vehiculos/pv5-combi/descubrelo/ da 404."
+  - "segment: la palabra «furgoneta» de la página se aplica a «Kia PV5 Crew», no al Combi; sin valor."
+  - "Imagen: buscado en Wikimedia Commons «Kia PV5» (primeros 60 de 126 resultados) y «Kia PV5 Combi OR Crew»; ningún fichero visto se identifica como Combi."
