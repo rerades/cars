@@ -350,6 +350,18 @@ export const es = {
   "ranking.resumen.ninguna": "Ninguna versión",
   "ranking.vacio.titulo": "Ninguna versión",
   "ranking.vacio.texto": "Todavía no hay ninguna versión a la venta que tenga publicado {dato}.",
+  // Common footer (docs/design/pie-comun.md, "Copy").
+  "pie.navegacion": "Secciones del sitio",
+  "pie.coches": "Coches",
+  "pie.comparar": "Comparar",
+  "pie.fuentes":
+    "Los datos salen de las webs oficiales de las marcas y de otras fuentes registradas. Cada dato lleva su fuente y su fecha.",
+  "pie.idae": "Fuente: IDAE",
+  "pie.privacidad": "Esta web no usa cookies ni guarda datos personales.",
+  "pie.actualizada": "Web actualizada el {fecha}.",
+  "pie.actualizadaNota": "Es la fecha de la última publicación de la web, no la de los datos.",
+  "pie.avisoLegal": "Aviso legal",
+  "avisoLegal.titulo": "Aviso legal",
 } as const;
 
 export type MessageKey = keyof typeof es;

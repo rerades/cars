@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import ExploreStrip from "../components/ExploreStrip.astro";
 import ModelCard from "../components/ModelCard.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { cardView } from "../lib/card.ts";
 import { exploreGroups, homeCountLabel } from "../lib/catalog.ts";
 import { loadModels } from "../lib/data.ts";
@@ -61,5 +62,7 @@ if (errors.length > 0) {
         )
       }
     </main>
+    {/* No /aviso-legal in the build yet (PRD-008 RF-7, #1386). */}
+    <SiteFooter legal={false} current="/" />
   </body>
 </html>

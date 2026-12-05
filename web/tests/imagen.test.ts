@@ -82,7 +82,8 @@ describe("model card image or silhouette (built HTML)", () => {
   after(() => rmSync(root, { recursive: true, force: true }));
 
   test("CA-1 (image field): every card has an image or a silhouette, never an empty slot", () => {
-    const cards = [...html.slice(html.indexOf('id="resultados"')).matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    const results = html.slice(html.indexOf('id="resultados"'), html.indexOf("</main>")); // not the footer's list
+    const cards = [...results.matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => m[0]);
     assert.equal(cards.length, 18);
     for (const c of cards) assert.match(c, /<img\b|<svg\b/);
     assert.match(card("WithImage"), /<img\b/);

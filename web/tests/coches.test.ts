@@ -106,7 +106,8 @@ describe("cardView (formatting of the derived model)", () => {
 });
 
 /** The part of the page after the "Modelos" heading: the results, not the Explorar strip. */
-const resultsOf = (html: string) => html.slice(html.indexOf('id="resultados"'));
+// Up to </main>: the common footer after it has its own list items (PRD-008).
+const resultsOf = (html: string) => html.slice(html.indexOf('id="resultados"'), html.indexOf("</main>"));
 
 describe("/coches built page", () => {
   let root: string;
