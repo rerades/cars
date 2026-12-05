@@ -114,8 +114,10 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
 
 <style>
   /* The li is the size container; the box inside it does the layout, so container queries can style it. */
+  /* Its own stacking context, so the photo (z-index -1) stays above the band but under the outline of the mark. */
   .screen {
     container-type: inline-size;
+    isolation: isolate;
   }
   .screen-box {
     --scrim-rgb: 11 18 23; /* ink-950, the dark band */
@@ -127,10 +129,29 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
     position: relative;
   }
 
-  /* Focus ring inside the screen (tarjeta-modelo.md): brand-600 on light, on-dark on dark (band-dark remaps it). */
+  /* Mark of the screen (tarjeta-modelo.md, RF-19): the same on keyboard focus and on hover of the ficha link.
+     Inner ring of --size-focus-ring (3 px) plus the underlined name; brand-600 on light, on-dark on dark
+     (band-dark remaps it). Outline only, so nothing moves, and no transition. Hover needs a fine pointer, so a
+     tap leaves no mark behind. */
   .screen:has(.enlace-ficha:focus-visible) {
     outline: 3px solid var(--color-brand-600);
     outline-offset: -6px;
+  }
+  .screen:has(.enlace-ficha:focus-visible) .screen-model {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.08em;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .screen:has(.enlace-ficha:hover) {
+      outline: 3px solid var(--color-brand-600);
+      outline-offset: -6px;
+    }
+    .screen:has(.enlace-ficha:hover) .screen-model {
+      text-decoration: underline;
+      text-decoration-thickness: 0.06em;
+      text-underline-offset: 0.08em;
+    }
   }
   .enlace-ficha:focus-visible {
     outline: none;
@@ -143,6 +164,7 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
     inset: 0 0 auto;
     overflow: hidden;
     position: absolute;
+    z-index: -1; /* an opaque positioned box would otherwise paint over the screen's outline */
   }
 
   /* Retouched image (tarjeta-modelo.md): the car whole in the top 12 rem on mobile, the text 1 rem below it. */
@@ -182,9 +204,11 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
     vector-effect: non-scaling-stroke;
   }
 
+  /* Above the photo by z-index alone (it is a flex item), never positioned: the link's ::after must resolve
+     against .screen-box so that it covers the whole screen, also beside the text on a wide one. */
   .screen-text {
     padding: 12.5rem 1.25rem 0.5rem;
-    position: relative;
+    z-index: 1;
   }
 
   .screen-name {
@@ -193,11 +217,6 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
   .enlace-ficha {
     color: var(--color-ink-900);
     display: block;
-  }
-  .enlace-ficha:hover .screen-model {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.08em;
   }
   .screen-brand {
     display: block;
