@@ -19,12 +19,12 @@ versions:
     price: null
 images:
   - file: data/images/toyota/bz4x/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Toyota_bZ4X.jpg/1280px-Toyota_bZ4X.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Toyota_bZ4X.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/2025_Toyota_bZ4X_Z_4WD.jpg/1280px-2025_Toyota_bZ4X_Z_4WD.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:2025_Toyota_bZ4X_Z_4WD.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-14
-    license: CC-BY-SA-4.0
-    attribution: "UltraTech66, Toyota bZ4X, vía Wikimedia Commons"
+    retrieved: 2026-12-05
+    license: CC0
+    attribution: "TTTNIS"
 open_questions:
   - "Precio (revisado 2026-10-24): leídas https://www.toyota.es/coches/precios y https://www.toyota.es/coches/bz4x. El texto legal de Advance dice «Precio por financiar: 37.175,01€. PVP al contado: 38.875,01€.» (con promoción y aportaciones incluidas, Oferta válida hasta el 31/10/2026), pero la lista y la cabecera muestran «Desde 39.375,00 €» con la misma cuota de 339,75 €/mes; los dos importes discrepan en 500 € y no se sabe cuál es el de la oferta, así que price: null. No hay PVP limpio sin promoción. Spirit: sin texto legal ni precio asociado con certeza."
   - "Precio (refresco 2026-11-02): el texto legal del Advance sigue con «Oferta válida hasta el 31/10/2026» (ya pasada) y los mismos importes (Precio por financiar 37.175,01 €, PVP al contado 38.875,01 €) frente a «Desde 39.375,00 €» en la lista; la discrepancia de 500 € persiste, así que price: null."
@@ -32,5 +32,4 @@ open_questions:
   - "segment: la web dice 'SUV', término que no está en la lista de RF-11; null."
   - "Versiones: la web cita los acabados Advance y Spirit (468-569 km, 224-343 CV) sin ficha por versión; los datos salen del IDAE. Discrepan las homologaciones MC26 (478 y 436 km) y MY27 (569 y 468 km); el IDAE no da su fecha y se usa MY27, que es la que coincide con la web (T1) y no se escribe specs.wltp_max_km."
   - "IDAE homologa también un bZ4X 4x2 Advance de 58 kWh (id 614148, 385 km, MC26) que la web no muestra: no incluido."
-  - "Imagen (2026-11-22): rechazada, causa `modelo`: es el bZ4X de 2023 («First-ever 2023 bZ4X» en el cartel), anterior al restyling que vende Toyota hoy (homologaciones MY27). Se pasó el script y la máscara era buena; hace falta una foto del bZ4X actual."
   - "Tracción: la web dice 4x2 y AWD-i 4x4; sin drivetrain por versión."
