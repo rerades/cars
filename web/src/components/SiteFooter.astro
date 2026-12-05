@@ -1,0 +1,150 @@
+---
+/**
+ * Common site footer (PRD-008 RF-2 to RF-6; docs/design/pie-comun.md). Static HTML, no scripts, no images.
+ * One per page, a direct child of <body> after </main>, so it gets the `contentinfo` role on its own.
+ */
+import { buildDate } from "../lib/build-date.ts";
+import { t } from "../lib/i18n.ts";
+
+interface Props {
+  /** True only when /aviso-legal exists in the build (RF-7); the footer does not check it. */
+  legal: boolean;
+  /** The current page, to mark its link with aria-current. Left out on pages the footer does not link. */
+  current?: "/" | "/coches" | "/comparar" | "/aviso-legal";
+}
+const { legal, current } = Astro.props;
+
+const IDAE_URL = "https://coches.idae.es/";
+
+const date = buildDate(new Date(import.meta.env.BUILD_TIME));
+// The message keeps its {fecha} slot so the date can be wrapped in <time>.
+const [beforeDate, afterDate] = t("pie.actualizada", { fecha: "\n" }).split("\n");
+const sections = [
+  { href: "/coches", label: t("pie.coches") },
+  { href: "/comparar", label: t("pie.comparar") },
+] as const;
+const mark = (href: Props["current"]) => (current === href ? "page" : undefined);
+---
+
+<footer class="band-dark site-footer" data-site-footer>
+  <div class="mx-auto max-w-page px-4 md:px-6 lg:px-8">
+    <div class="foot-top">
+      <div>
+        <a href="/" class="foot-name" aria-current={mark("/")}>{t("sitio.nombre")}</a>
+        <nav aria-label={t("pie.navegacion")}>
+          <ul class="foot-nav">
+            {sections.map((s) => (
+              <li><a href={s.href} aria-current={mark(s.href)}>{s.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div class="foot-text">
+        <p>{t("pie.fuentes")}</p>
+        <p class="foot-own-line"><a href={IDAE_URL} class="foot-link">{t("pie.idae")}</a></p>
+        <p>{t("pie.privacidad")}</p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <p>{beforeDate}<time datetime={date.iso}>{date.text}</time>{afterDate} {t("pie.actualizadaNota")}</p>
+      {legal && (
+        <p><a href="/aviso-legal" class="foot-link" aria-current={mark("/aviso-legal")}>{t("pie.avisoLegal")}</a></p>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style is:global>
+  .site-footer {
+    /* Decorative rule: separates the footer from a dark last screen. Nothing depends on seeing it. */
+    border-top: 1px solid var(--color-line-soft);
+    padding-block: 2rem; /* 8 */
+  }
+  .foot-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* 6 */
+  }
+  .foot-name {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-touch);
+    font-size: var(--text-block);
+    font-weight: 800;
+    font-stretch: var(--font-stretch-wide);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--color-ink-900);
+    overflow-wrap: anywhere;
+  }
+  .foot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem; /* 6 */
+    margin-top: 0.5rem; /* 2 */
+  }
+  .foot-nav a,
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-touch);
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .foot-nav a {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 600;
+  }
+  .foot-name:hover,
+  .foot-nav a:hover,
+  .foot-link:hover {
+    color: var(--color-brand-800);
+  }
+  /* Current page: marked without relying on colour alone (pie-comun.md, "Página actual"). */
+  .foot-nav a[aria-current="page"],
+  .foot-link[aria-current="page"] {
+    color: var(--color-ink-900);
+    text-decoration: none;
+  }
+  .foot-text {
+    max-width: var(--container-prose);
+  }
+  .foot-text,
+  .foot-meta {
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink-600);
+  }
+  .foot-text p + p {
+    margin-top: 0.5rem; /* 2 */
+  }
+  /* The paragraph around a lone link gives back part of the air of its 44 px touch box. */
+  .foot-text p.foot-own-line {
+    margin-block: -0.25rem;
+  }
+  .foot-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem; /* 2 */
+    margin-top: 2rem; /* 8 */
+    padding-top: 1rem; /* 4 */
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  @media (min-width: 1024px) {
+    .foot-top {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem; /* 8 */
+    }
+    .foot-meta {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem; /* 8 */
+    }
+  }
+</style>

@@ -66,6 +66,8 @@ const introOf = (html: string) => /<p[^>]*data-intro[^>]*>([\s\S]*?)<\/p>/.exec(
 const titleOf = (html: string) => /<title>([^<]*)<\/title>/.exec(html)![1];
 const navOf = (html: string) => /<nav[\s\S]*?<\/nav>/.exec(html)?.[0] ?? "";
 const hrefs = (html: string) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+// The page itself: <body> without the common footer, which has its own links and aria-current (pie-comun.test.ts).
+const contentOf = (html: string) => /<body[\s\S]*<\/body>/.exec(html)![0].replace(/<footer\b[\s\S]*?<\/footer>/, "");
 const allPages = (out: string) =>
   (readdirSync(out, { recursive: true, encoding: "utf8" }) as string[])
     .filter((f) => f.endsWith("index.html") && !f.startsWith("_astro"))
@@ -144,7 +146,7 @@ describe("home page with models", () => {
     const links = hrefs(nav);
     assert.equal(links.at(-1), "/coches/");
     assert.match(nav, /<a[^>]*>\s*Todos los coches\s*<\/a>/);
-    assert.doesNotMatch(home, /aria-current/);
+    assert.doesNotMatch(contentOf(home), /aria-current/);
     for (const href of links) assert.ok(existsSync(join(out, href, "index.html")), `${href} is not built`);
     assert.ok(!links.includes("/marcas/ghost/"));
     assert.ok(!links.includes("/segmentos/berlina/"));
@@ -219,7 +221,7 @@ describe("home page with no published models", () => {
     assert.deepEqual(h1s(home), [t("sitio.nombre")]);
     assert.equal(text(introOf(home)!), t("pagina.portada.entrada"));
     assert.match(home, new RegExp(`<p[^>]*>\\s*${t("vacio.catalogo.texto")}\\s*</p>`));
-    assert.doesNotMatch(home, /<nav\b|data-explore|data-count|<a\b|<h2\b|Explorar|modelos en el catálogo/);
+    assert.doesNotMatch(contentOf(home), /<nav\b|data-explore|data-count|<a\b|<h2\b|Explorar|modelos en el catálogo/);
     assert.doesNotMatch(home, /<(form|input|button)\b/i);
   });
 });

@@ -14,6 +14,9 @@ export default defineConfig({
   // The toolbar would show up in the design screenshots (ADR-0024).
   devToolbar: { enabled: process.env.DESIGN_PROTO !== "1" },
   vite: {
+    // Build instant of the footer date (PRD-008 RF-6): the config is evaluated once, so every page gets
+    // the same value even if the build crosses midnight.
+    define: { "import.meta.env.BUILD_TIME": JSON.stringify(new Date().toISOString()) },
     plugins: [tailwindcss()],
     // `data/images/` lives outside web/ (ADR-0012); components glob it through this alias.
     resolve: { alias: { "@images": process.env.CARS_IMAGES_DIR } },

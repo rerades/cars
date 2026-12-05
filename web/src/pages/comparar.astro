@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import ComparisonTable from "../components/ComparisonTable.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { t } from "../lib/i18n.ts";
 
 // Static shell of /comparar/ (PRD-003, RF-14, RNF-6). The script of ComparisonTable removes the
@@ -82,6 +83,8 @@ const messages = {
 
       <div role="status" aria-live="polite" class="sr-only" data-status></div>
     </main>
+    {/* No /aviso-legal in the build yet (PRD-008 RF-7, #1386). */}
+    <SiteFooter legal={false} current="/comparar" />
   </body>
 </html>
 
