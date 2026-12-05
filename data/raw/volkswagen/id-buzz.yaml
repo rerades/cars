@@ -33,12 +33,12 @@ versions:
     price: null
 images:
   - file: "data/images/volkswagen/id-buzz/lateral.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Volkswagen_ID._Buzz_1X7A6263.jpg/1280px-Volkswagen_ID._Buzz_1X7A6263.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Buzz_1X7A6263.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Volkswagen_ID._Buzz_1X7A7003.jpg/1280px-Volkswagen_ID._Buzz_1X7A7003.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Buzz_1X7A7003.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-11-12
+    retrieved: 2026-12-05
     license: "CC-BY-SA-4.0"
-    attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "Versiones: el IDAE (fetch-idae.ts «Volkswagen Vehículos Comerciales») no dice cuáles se venden hoy. Se guardan e-Motion (oferta de la ficha), Pro Batalla larga (467 km, cifra de la ficha) y GTX (la ficha lo lista); otras filas del IDAE (1st Edition, Pro 150 kW, Origin, e-Motion 86 kWh) no se añaden sin fuente que diga que se venden."
   - "e-Motion 210 kW: la oferta de la ficha dice 79 kWh, pero el IDAE solo tiene e-Motion 210 kW con 86 kWh (ids 611844 y 612026); no se guarda batería ni WLTP para esta versión. La ficha cita también «hasta 443 km» (e-Motion) y «hasta 469 km» (Pro 7 plazas), que no coinciden con ninguna fila del IDAE."
@@ -47,4 +47,3 @@ open_questions:
   - "segment: volkswagen-comerciales.es no lo clasifica con un término de la lista de RF-11."
   - "Tracción: ni el IDAE ni la ficha la publican como campo; el nombre 4MOTION de GTX no se traduce a awd sin fuente."
   - "Reviews: no se añaden (no pedidas en esta tarea)."
-  - "Imagen (2026-11-20): rechazada, causa `recorte`: la máscara deja pegada al techo la caja de un punto de carga que hay detrás del coche. Hoja en ops/retouch/20261120-011507-5c88fb/volkswagen-id-buzz-lateral.jpg; buscar otra foto sin objetos sobre el techo."
