@@ -22,14 +22,13 @@ versions:
     price: null
 images:
   - file: "data/images/kia/pv5-cargo/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kia_PV5_%28SW1%29_Cargo_%E2%80%93_Seoul_Mobility_Show_2025_%2807%29.jpg/1280px-Kia_PV5_%28SW1%29_Cargo_%E2%80%93_Seoul_Mobility_Show_2025_%2807%29.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Kia_PV5_(SW1)_Cargo_%E2%80%93_Seoul_Mobility_Show_2025_(07).jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kia_PV5_Cargo_IMG_7825.jpg/1280px-Kia_PV5_Cargo_IMG_7825.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Kia_PV5_Cargo_IMG_7825.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-11-13
+    retrieved: 2026-12-05
     license: CC-BY-SA-4.0
-    attribution: "Treeinkr, CC BY-SA 4.0, via Wikimedia Commons"
+    attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-19): rechazada, causa `pegado`: puerta lateral corredera abierta, cartel pegado a la puerta y cordones de feria delante del coche."
   - "Precio: la ficha no publica PVP y el configurador no se lee con fetch-page.ts; price: null en todas las versiones."
   - "launch: ninguna fuente leída da la fecha de inicio de pedidos en España. status on_sale deducido de «Configura tu PV5 Cargo» / «Solicita tu oferta»; por eso needs_review: true."
   - "Versiones: se agrupan por batería (Medium/Long Range). El IDAE añade acabados Essential, Plus y Elite; la ficha no los presenta con datos. Variantes Largo/Tech Alto de la ficha (4.495/4.695 mm) sin cifras por versión. Carga DC y AC no publicadas en el texto leído. PV5 Chasis no se registra."
