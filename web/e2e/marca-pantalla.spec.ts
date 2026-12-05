@@ -87,14 +87,16 @@ async function expectOnlyMarked(page: Page, target: Locator | null) {
   });
 }
 
-/** Position and size of every screen and every box inside it, in page coordinates. */
+/** Position and size of every screen and every box inside it, in page coordinates. Waits for the web
+ * fonts first: they load with font-display: swap, and a swap between two measures moves the text. */
 const layout = (page: Page) =>
-  page.evaluate(() =>
-    [...document.querySelectorAll("li.screen, li.screen *")].map((el) => {
+  page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.querySelectorAll("li.screen, li.screen *")].map((el) => {
       const r = el.getBoundingClientRect();
       return [r.x + scrollX, r.y + scrollY, r.width, r.height].map((n) => Math.round(n * 10) / 10);
-    }),
-  );
+    });
+  });
 
 /** Moves the pointer out of the window. Headless Chromium on Linux starts it at (0, 0), so once the page scrolls it
  * hovers whatever screen comes under that corner, and a keyboard test would see two marks. */
