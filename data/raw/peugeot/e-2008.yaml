@@ -24,12 +24,12 @@ versions:
       tier: T1
 images:
   - file: "data/images/peugeot/e-2008/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9288.jpg/1280px-Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9288.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9288.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9302.jpg/1280px-Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9302.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9302.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
+    retrieved: 2026-12-05
     license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, Wikimedia Commons"
+    attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 reviews:
   - title: "Probamos el nuevo Peugeot e-2008: el SUV eléctrico sube de potencia y autonomía y mantiene sus cotas de confort"
     url: "https://www.motorpasion.com/pruebas-de-coches/peugeot-e-2008-2023-prueba-contacto"
@@ -37,7 +37,6 @@ reviews:
     retrieved: 2026-10-31
     tier: T3
 open_questions:
-  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero). Buscar tres cuartos delantero o lateral."
   - "reviews: la toma de contacto de diariomotor-es (peugeot-e-2008-prueba-video) es del e-2008 de 50 kWh y 136 CV, anterior a los 115 kW de la ficha; no se enlaza."
   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (hibridosyelectricos-es, B-SUV). El título de buscador de la web de la marca ('SUV Compacto') no se ha leído y no se usa."
   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."

@@ -23,12 +23,12 @@ versions:
       tier: T1
 images:
   - file: "data/images/peugeot/e-3008/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Peugeot_e-3008_Autofr%C3%BChling_Ulm_IMG_9294.jpg/1280px-Peugeot_e-3008_Autofr%C3%BChling_Ulm_IMG_9294.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-3008_Autofr%C3%BChling_Ulm_IMG_9294.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Peugeot_e-3008_Auto_Zuerich_2023_1X7A1030.jpg/1280px-Peugeot_e-3008_Auto_Zuerich_2023_1X7A1030.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-3008_Auto_Zuerich_2023_1X7A1030.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
+    retrieved: 2026-12-05
     license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, Wikimedia Commons"
+    attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 reviews:
   - title: "La peor pesadilla del Hyundai Tucson acaba de llegar, y ya lo hemos probado"
     url: "https://www.diariomotor.com/noticia/prueba-peugeot-3008-2024/"
@@ -41,7 +41,6 @@ reviews:
     retrieved: 2026-10-31
     tier: T3
 open_questions:
-  - "Imagen (2026-11-18): rechazada, causa `pegado`: rotulación de concesionario (Autohaus Sayler, «Der neue Peugeot E-3008») en los laterales y el capó."
   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (diariomotor-es)."
   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/particulares (caduca hoy) para el E-3008 Style Eléctrico 210 (157 kW), precio al contado 41.890 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (157 kW) solo en el nombre de la oferta, no se guarda como dato."
