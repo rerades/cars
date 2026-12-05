@@ -27,12 +27,12 @@ versions:
     price: null
 images:
   - file: data/images/hyundai/kona-electrico/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Hyundai_Kona_Electric_%28SX2%29_1X7A1554.jpg/1280px-Hyundai_Kona_Electric_%28SX2%29_1X7A1554.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_Electric_(SX2)_1X7A1554.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/23_Hyundai_Kona_Electric_%28SX2%29_1.jpg/1280px-23_Hyundai_Kona_Electric_%28SX2%29_1.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:23_Hyundai_Kona_Electric_(SX2)_1.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
+    retrieved: 2026-12-05
     license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
+    attribution: "Benespit, CC BY-SA 4.0, via Wikimedia Commons"
 reviews:
   - title: "Probamos el Hyundai Kona Eléctrico: un SUV eléctrico familiar al que le vendría bien más batería para viajar"
     url: "https://www.motorpasion.com/pruebas-de-coches/prueba-hyundai-kona-electrico-2024"
@@ -40,7 +40,6 @@ reviews:
     retrieved: 2026-10-23
     tier: T3
 open_questions:
-  - "Imagen (2026-11-20): rechazada, causa `cortado`: la rueda delantera derecha toca el borde derecho de la foto y otros coches se solapan con el morro; no se retocó."
   - "reviews: diariomotor-es no tiene una prueba del Kona Eléctrico de la generación actual (la que hay es de la primera generación); solo hay review de motorpasion-es."
   - "launch: la ficha no da fecha de inicio de venta en España (solo menciona 2024)."
   - "Precio solo de la versión BLACK LINE de 65 kWh; la versión de 48 kWh y el resto de acabados, sin precio T1 localizado. El configurador no se pinta sin scripts."
