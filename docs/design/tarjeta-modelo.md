@@ -104,7 +104,7 @@ por color del texto de alrededor.
 
 ### Marca de la pantalla: ratón y teclado (PRD-001 RF-19, CA-31) — 2026-11-30
 
-Prototipo `web/design-proto/catalogo-sangre.astro` (la segunda pantalla, sin foto, lleva la marca fija para la
+Prototipo `web/design-proto/catalogo-sangre.astro`, borrado al llevarlo a `web/src/` en la historia #1361 (PR #1409) (la segunda pantalla, sin foto, lleva la marca fija para la
 captura): [`refs/catalogo-sangre-390.png`](refs/catalogo-sangre-390.png),
 [`refs/catalogo-sangre-1280.png`](refs/catalogo-sangre-1280.png). Sustituye a «Hover: borde `brand-600` y nombre del
 modelo subrayado» de «Estructura» y amplía el «Foco» de «Dirección visual».

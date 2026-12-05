@@ -96,6 +96,10 @@ const layout = (page: Page) =>
     }),
   );
 
+/** Moves the pointer out of the window. Headless Chromium on Linux starts it at (0, 0), so once the page scrolls it
+ * hovers whatever screen comes under that corner, and a keyboard test would see two marks. */
+const parkPointer = (page: Page) => page.mouse.move(-1, -1);
+
 /** Moves the mouse over a point of the screen given as a fraction of its box. */
 async function hoverAt(page: Page, screen: Locator, fx: number, fy: number) {
   await screen.scrollIntoViewIfNeeded();
@@ -159,6 +163,7 @@ for (const width of [390, 1280]) {
   test(`CA-31: at ${width} px, tabbing to a ficha link marks that screen the same way and moves nothing`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${base}/marcas/acme/`);
+    await parkPointer(page);
     const before = await layout(page);
     const seen = new Set<number>();
     for (let i = 0; i < 60 && seen.size < KINDS.length; i++) {
@@ -194,6 +199,7 @@ test("CA-31: 'Comparar' and the photo credit do not mark the screen, by mouse or
   const tab = await page.context().newPage();
   await tab.setViewportSize({ width: 1280, height: 900 });
   await tab.goto(`${base}/coches/`);
+  await parkPointer(tab);
   const same = screenOf(tab, "photo");
   await same.locator(".enlace-ficha").focus();
   for (const link of [same.locator(".enlace-comparar"), same.locator(".screen-foot a:not(.enlace-comparar)")]) {

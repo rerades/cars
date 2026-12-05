@@ -320,7 +320,7 @@ Móvil (< 768 px)                 Escritorio (≥ 1024 px)
 
 #### Qué va a todo el marco y qué conserva los márgenes (PRD-001 RF-18, CA-30) — 2026-11-30
 
-Prototipo `web/design-proto/catalogo-sangre.astro`, capturas [`refs/catalogo-sangre-390.png`](refs/catalogo-sangre-390.png)
+Prototipo `web/design-proto/catalogo-sangre.astro`, borrado al llevarlo a `web/src/` en la historia #1361 (PR #1409); capturas [`refs/catalogo-sangre-390.png`](refs/catalogo-sangre-390.png)
 y [`refs/catalogo-sangre-1280.png`](refs/catalogo-sangre-1280.png). La regla es la de «Marco de página» (`tokens.md`):
 **el fondo de cada franja y cada pantalla llega a los bordes del marco (`--width-frame`); el texto y los controles
 van en la columna de la página** (`mx-auto max-w-page` con `px-4 md:px-6 lg:px-8`). En `/coches`, de arriba abajo:
