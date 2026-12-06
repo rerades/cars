@@ -19,5 +19,8 @@ notes: >
   limpios; las páginas de promociones dan precio al contado y financiado con condiciones resumidas y fechas de
   validez contradictorias (31/10 y 31/12/2026). La autonomía que muestra la web es "urbana", no WLTP combinado.
   www.changan.es y www.deepal.es no son de la marca / no resuelven.
-last_verified: 2026-11-06
+  2026-12-06: la web lista además el «Nuevo Changan NEVO Q05», SUV 100 % eléctrico, con «Mantenerme informado»
+  (https://www.changaneurope.com/es/modelos/nuevo-changan-nevo-q05); es Changan Nevo, no Deepal. El selector de
+  modelos (urls.configurator) dio timeout en esa fecha.
+last_verified: 2026-12-06
 status: active
