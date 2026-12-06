@@ -130,11 +130,11 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
   }
 
   /* Mark of the screen (tarjeta-modelo.md, RF-19): the same on keyboard focus and on hover of the ficha link.
-     Inner ring of --size-focus-ring (3 px) plus the underlined name; brand-600 on light, on-dark on dark
+     Inner ring of --size-focus-ring plus the underlined name; brand-600 on light, on-dark on dark
      (band-dark remaps it). Outline only, so nothing moves, and no transition. Hover needs a fine pointer, so a
      tap leaves no mark behind. */
   .screen:has(.enlace-ficha:focus-visible) {
-    outline: 3px solid var(--color-brand-600);
+    outline: var(--size-focus-ring) solid var(--color-brand-600);
     outline-offset: -6px;
   }
   .screen:has(.enlace-ficha:focus-visible) .screen-model {
@@ -144,7 +144,7 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
   }
   @media (hover: hover) and (pointer: fine) {
     .screen:has(.enlace-ficha:hover) {
-      outline: 3px solid var(--color-brand-600);
+      outline: var(--size-focus-ring) solid var(--color-brand-600);
       outline-offset: -6px;
     }
     .screen:has(.enlace-ficha:hover) .screen-model {
