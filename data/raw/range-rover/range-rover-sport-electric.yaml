@@ -1,0 +1,66 @@
+# Researcher — Range Rover Sport Electric. Fuentes: range-rover-es (T1), motor-es (T3), autonomiacocheselectricos-es (T3). Consultado 2026-12-06.
+brand: range-rover
+brand_name: Range Rover
+model: Range Rover Sport Electric
+status: {value: on_sale, note: "motor.es: «se anuncia como ya disponible para pedidos»; autonomiacocheselectricos: «JLR abre en España los pedidos del Range Rover Sport Electric»; la web oficial ofrece configurar el coche, sin decir que los pedidos estén abiertos", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
+launch: null
+segment: null
+needs_review: true
+specs:
+  wltp_max_km: {value: 609, note: "«Hasta 609 km de autonomía combinada*»", source_id: range-rover-es, url: "https://www.rangerover.com/es-es/range-rover-sport/electric.html", retrieved: 2026-12-06, tier: T1}
+versions:
+  - name: Dynamic SE EV450
+    battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    wltp_km: {value: 609, note: "EV450", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    power_kw: {value: 331, note: "publicado: 331 kW (450 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
+    price: null
+  - name: Dynamic HSE EV450
+    battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    wltp_km: {value: 609, note: "EV450", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    power_kw: {value: 331, note: "publicado: 331 kW (450 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
+    price: null
+  - name: Dynamic HSE EV550
+    battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    wltp_km: {value: 601, note: "EV550", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    power_kw: {value: 405, note: "publicado: 405 kW (550 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
+    price: null
+  - name: Autobiography EV450
+    battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    wltp_km: {value: 609, note: "EV450", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    power_kw: {value: 331, note: "publicado: 331 kW (450 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
+    price: null
+  - name: Autobiography EV550
+    battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    wltp_km: {value: 601, note: "EV550", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    power_kw: {value: 405, note: "publicado: 405 kW (550 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
+    price: null
+  - name: First Edition EV550
+    battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    wltp_km: {value: 601, note: "EV550", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    power_kw: {value: 405, note: "publicado: 405 kW (550 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
+    drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
+    price: null
+images:
+  - file: data/images/range-rover/range-rover-sport-electric/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Range_Rover_Sport_Electric_Auto_Zuerich_2026_IMG_8928.jpg/1280px-Range_Rover_Sport_Electric_Auto_Zuerich_2026_IMG_8928.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Range_Rover_Sport_Electric_Auto_Zuerich_2026_IMG_8928.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-06
+    license: CC-BY-SA-4.0
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
+open_questions:
+  - "status: la web oficial (electric.html) ofrece «CONFIGURA TU VEHÍCULO» y «CONDÚCELO EN PRIMICIA» pero no dice que se pueda pedir; la apertura de pedidos en España la dicen solo dos medios T3. motor.es añade que no debería llegar a las carreteras hasta comienzos de 2027 (entregas). Confirmar con T1."
+  - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (el artículo de autonomiacocheselectricos es del 2026-10-01 y dice «un mes después del Range Rover Electric», sin fecha)."
+  - "segment: motor.es lo llama «SUV deportivo eléctrico de lujo», sin tamaño ni letra de segmento; no es un término de RF-11. segment null."
+  - "Precio: la web oficial no muestra PVP del eléctrico (models-and-specifications.html da «Precio desde 101.250 €» sin separar motorización y su selector de motor solo lista PHEV y microhíbrido; el configurador no se lee). autonomiacocheselectricos (T3, no vale como precio) cita 120.450 € (Dynamic SE EV450), 128.700 € (Dynamic HSE EV450), 140.600 € (Dynamic HSE EV550) y 153.350 € (First Edition EV550). Todos price: null."
+  - "Versiones: la lista Dynamic SE/HSE/Autobiography/First Edition y su combinación con EV450/EV550 sale de autonomiacocheselectricos (T3); la web oficial no las lista. Dynamic SE EV550 y First Edition EV450 aparecen como «—» (no existen). Falta el PVP de Autobiography EV450/EV550 para confirmarlas (solo se deduce del salto de 12.100 €); mantener needs_review hasta confirmar con T1."
+  - "Potencia: la web oficial (cita de Revista Car) y motor.es hablan de «dos motores de 260 kW, 550 CV»; el artículo de autonomiacocheselectricos da 331 kW (EV450) y 405 kW (EV550). Se usa este último, que es el único con cifra por versión; no concuerda con 2 x 260 kW."
+  - "wltp: la web oficial pone 609 km con asterisco («estimaciones del fabricante… se actualizarán con los resultados de las pruebas certificadas»); el IDAE no tiene datos de Range Rover (fetch-idae.ts falla). 601 km del EV550 solo en T3."
+  - "dc_max_kw: la web solo da cargadores de 350 kW (10-80 % en 22 min), no la potencia máxima de carga del coche; no se guarda."
+  - "Imágenes: descargadas 8656, 8927 y 8928 (Auto Zürich 2026, CC BY-SA 4.0); las dos primeras son vistas traseras, se usa la 8928 (3/4 delantera, en un salón con otros coches al fondo)."
+  - "Otros modelos buscados y descartados: Omoda 4 EV (motor.es/testcoches: llegada a España en el primer semestre de 2027, sin pedidos); Mobilize Bento (cuadriciclo utilitario, sin fuente que confirme su venta en España); Jaecoo, KG Mobility y Mitsubishi: sus webs solo muestran los BEV que ya tienen fichero."
