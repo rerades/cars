@@ -15,14 +15,13 @@ versions:
     price: null   # la oferta de 81.900 € caducó el 30/09/2026 (ver open_questions)
 images:
   - file: "data/images/polestar/polestar-3/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Polestar_3_Auto_Zuerich_2024_DSC_6366.jpg/1280px-Polestar_3_Auto_Zuerich_2024_DSC_6366.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Polestar_3_Auto_Zuerich_2024_DSC_6366.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Polestar_3_001.jpg/1280px-Polestar_3_001.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Polestar_3_001.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
+    retrieved: 2026-12-06
     license: "CC-BY-SA-4.0"
-    attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, via Wikimedia Commons"
+    attribution: "JustAnotherCarDesigner, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-29): rechazada, causa `pegado`: rotulación de prueba de conducción («Polestar 3 Test drive») en la puerta lateral; sin retocar. Buscar otra foto sin rótulos."
   - "precio: las condiciones que lee fetch-page.ts (2026-11-05) son las del km0 MY2025, 'Oferta válida hasta el 30/09/2026', vencidas (ADR-0010, punto 8). La cabecera muestra ahora 'Precio al contado 69 900€⁶', pero el texto de la nota 6 no sale en la lectura (no se sabe versión, año modelo ni condiciones), así que no se guarda. Precio a null."
   - "Batería útil y carga AC no figuran en la ficha."
   - "launch: fecha de inicio de comercialización en España no publicada en la ficha (verificado 2026-11-05)."
