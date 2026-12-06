@@ -1,0 +1,18 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: xpeng-es
+brand: Xpeng
+tier: T1
+market: ES
+kind: [ prices, specs, announcements ]
+urls:
+  home: https://www.xpeng-auto.es/
+image_license: "" # sin términos de uso de imágenes verificados: no publicar imágenes de esta web
+notes: >
+  Alta (2026-12-06). El pie de la web dice «COPYRIGHT © XPeng European Holding B.V.» y el responsable del tratamiento de datos es
+  Caetano Automotive España Distribución, S.L.U. (leído con WebFetch). La gama del pie es G6, G9, P7+, L03 y G9L. Los datos de
+  data/raw/xpeng/ siguen citando idae-es y motor-es: revisarlos contra esta web queda para otra tarea. La portada publica para G6, G9,
+  P7+ y L03 un «Precio al contado» en notas de financiación («Oferta válida hasta el 31/12/2026»); falta comprobar qué descuentos o
+  ayudas incluye. El L03 que se ofrece es «RWD POWERX Long Range» (autonomía extendida, no BEV). /g9l dice «Próximamente» (G9L no se
+  vende aún). /l03 da 404. El X9 no está en la gama de la web.
+last_verified: 2026-12-06
+status: active
