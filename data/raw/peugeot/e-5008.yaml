@@ -23,13 +23,12 @@ versions:
       tier: T1
 images:
   - file: "data/images/peugeot/e-5008/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Peugeot_e-5008_Automesse_Ludwigsburg_2025_DSC_2651.jpg/1280px-Peugeot_e-5008_Automesse_Ludwigsburg_2025_DSC_2651.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-5008_Automesse_Ludwigsburg_2025_DSC_2651.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Peugeot_e-5008_Automesse_Ludwigsburg_2025_DSC_2647.jpg/1280px-Peugeot_e-5008_Automesse_Ludwigsburg_2025_DSC_2647.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-5008_Automesse_Ludwigsburg_2025_DSC_2647.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
+    retrieved: 2026-12-06
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl, CC BY-SA 4.0, Wikimedia Commons"
+    attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero), con un poste de carga delante. Buscar tres cuartos delantero o lateral."
   - "segment: sale de una fuente T3 (motor-es, D-SUV); www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fuente."
   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/coches-electricos-hibridos para el E-5008 Style Eléctrico 210 (157 kW), precio al contado 43.740 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (157 kW) solo en el nombre de la oferta, no se guarda como dato."

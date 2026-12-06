@@ -15,14 +15,13 @@ versions:
     price: null
 images:
   - file: data/images/mg/cyberster/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/MG_Cyberster_IAA_2023_1X7A0184.jpg/1280px-MG_Cyberster_IAA_2023_1X7A0184.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:MG_Cyberster_IAA_2023_1X7A0184.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/MG_Cyberster_Auto_Zuerich_2024_DSC_6356.jpg/1280px-MG_Cyberster_Auto_Zuerich_2024_DSC_6356.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:MG_Cyberster_Auto_Zuerich_2024_DSC_6356.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
+    retrieved: 2026-12-06
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0"
+    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "launch: la web no publica fecha de inicio de venta en España."
   - "Precio: la ficha no lo publica; el configurador no se leyó."
   - "Versiones, batería y tracción: no publicadas en la ficha; se registra una sola versión genérica."
-  - "Imagen (2026-12-01): rechazada, causa `pegado`: puerta y maletero abiertos, con varias personas delante y pegadas al coche (feria); no se retocó."
