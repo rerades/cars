@@ -2,7 +2,10 @@
 
 - **Estado:** aceptada. Enmendada el 2026-10-06 (#164) y el 2026-10-20 (ADR-0017). Enmienda
   aceptada de [ADR-0021](0021-segmento-editorial.md) (2026-10-27): regla 8 nueva, el segmento
-  puede ser una clasificación editorial (`tier: E`) escrita solo por una persona
+  puede ser una clasificación editorial (`tier: E`) escrita solo por una persona. **Enmienda
+  propuesta (2026-12-05, escrita el 2026-12-06), por [PRD-001](../../product/prd/PRD-001-catalogo-modelos.md)
+  RF-16:** precio de prensa de un solo medio T3 admitido cuando no hay precio T1 (ver «Enmienda
+  (2026-12-05)», al final). Hasta que se acepte, rige el texto de arriba
 - **Fecha:** 2026-09-19
 
 ## Contexto
@@ -44,3 +47,100 @@ Un agente **Researcher** mantiene un **registro de fuentes** (un fichero por fue
   confirmar» sigue valiendo para los valores que compiten con los de la marca; un enlace no compite
   con ninguno. No hay nivel nuevo: el eval sigue aceptando solo T1, T2 y T3. La regla 6 (términos de
   uso) es la que decide si un medio u organismo se puede enlazar.
+
+## Enmienda (2026-12-05)
+
+- **Estado:** propuesta. Escrita el 2026-12-06 por la decisión del responsable del producto del
+  2026-12-05.
+- **Fecha:** 2026-12-06
+
+### Contexto
+[PRD-001](../../product/prd/PRD-001-catalogo-modelos.md) **RF-16** y **CA-24 a CA-27** (sección 8,
+«Resueltas (2026-12-05)»): cuando una versión no tiene precio T1 (ni PVP ni `financed`, RF-9), la web
+puede mostrar un **precio de prensa**: la cifra que un medio del motor admitido da para esa versión
+como precio sin descuentos ni promociones, con la fecha de la tarifa en su texto. **Basta un medio**,
+con la etiqueta «precio según prensa», el medio, su enlace, la fecha y una nota de **fuente única**
+que dice que no es el PVP de la marca. Un precio T1 lo sustituye (CA-27). Si varios medios leídos dan
+cifras distintas, no se publica ninguna y el modelo **sigue publicado** (CA-25). No da puesto en
+rankings (CA-26). Un medio es admitido si su registro en `data/sources/` cita términos de uso que no
+excluyen usar su información (regla 6).
+
+Eso choca con tres frases de esta ADR, que se dejan arriba tal cual para que se vea qué decían:
+- **Fila T3:** «Solo para confirmar datos o para anuncios. **Nunca como única fuente de precio.**»
+- **Regla 1:** «PVP oficial de la marca en España, sin ayudas […]. **Solo desde T1.**» y «Si no hay ni
+  PVP ni precio financiado de una T1, el campo queda vacío.»
+- **Regla 3:** «Si discrepan dos del mismo nivel, **se marca `needs_review` y no se publica**.» Con
+  RF-13 eso oculta el modelo entero, que es lo que CA-25 prohíbe.
+
+También choca con la opción 5 de [ADR-0027](0027-fuentes-alternativas-del-precio.md), descartada; esa
+ADR se enmienda aparte.
+
+### Opciones consideradas
+La decisión de producto viene dada (un medio basta); lo que se elige aquí es cómo encaja en esta ADR.
+- **Un `tier` nuevo para el precio de prensa (por ejemplo, `P`).** Descartada: `tier` dice qué es la
+  fuente, y el medio ya es T3 en su registro; un nivel nuevo rompería la regla «el `tier` del valor es
+  el de la fuente» y obligaría a tocar el eval de ADR-0004, que solo acepta T1, T2, T3 (y `E`).
+- **Un campo aparte junto a `price` (por ejemplo, `press_price`).** Descartada: permitiría guardar a
+  la vez un precio T1 y uno de prensa de la misma versión, cuando CA-27 pide que el T1 lo sustituya
+  sin rastro, y cada consumidor (catálogo, ficha, comparador, rankings) tendría que leer dos campos.
+- **Marcarlo solo con `tier: T3` o con una `note`.** Descartada: PRD-001 pide que la web lo distinga
+  sin interpretar texto, y `tier: T3` dice que la fuente no es la marca, no que la cifra no sea su
+  PVP (PRD-001, sección 8, valoración del 2026-11-18).
+- **Mantener la regla 3 tal cual para los precios de prensa.** Descartada por PRD-001 (CA-25): una
+  discrepancia entre medios ocultaría el modelo y sus datos T1 por una cifra que no se iba a publicar.
+
+### Decisión
+**Un medio T3 admitido puede ser la única fuente del precio de una versión que no tiene precio T1,
+guardado como `price_kind: press` y tratado siempre como precio de prensa, nunca como PVP.**
+
+Cambios sobre el texto de arriba (el anterior sigue vigente en todo lo demás):
+1. **Fila T3**, en lugar de «Nunca como única fuente de precio»: «Fuente del **precio de prensa**
+   (regla 1 bis) cuando ninguna T1 da precio de esa versión; nunca como PVP».
+2. **Regla 1 bis (nueva):** si ninguna T1 publica PVP ni precio `financed` de una versión, se puede
+   guardar el precio que da **un** medio T3 admitido para esa versión, si su página dice que es el
+   precio sin descuentos ni promociones y da la fecha de la tarifa. Se guarda con
+   `price_kind: press`, `tier: T3` y el medio en `source_id`, `url` y `retrieved` (regla 2); la forma
+   exacta y su validación están en [data-model.md](../data-model.md), «Precio». Un precio T1 de la
+   misma versión lo sustituye: la versión tiene un solo `price`. La frase «Si no hay ni PVP ni
+   precio financiado de una T1, el campo queda vacío» pasa a ser «… ni precio de prensa».
+3. **Medio admitido:** un medio cuyo fichero `data/sources/<id>.yaml` tiene `tier: T3`, `prices` en
+   `kind` y `name`, `terms_url` y `terms_checked`, y cuyos términos leídos no excluyen usar su
+   información (regla 6). Según la medición del 2026-11-20 (bitácora,
+   `docs/bitacora/2026-11/2026-11-20T0132-0c321434.md`), **motor.es y Motor1 quedan fuera** (sus
+   términos prohíben la comunicación pública o la republicación sin permiso) y **Diariomotor y
+   Motorpasión no lo prohíben**. Los que no tienen términos leídos y registrados (coches.com,
+   quecochemecompro.com en esa medición) no valen hasta que se lean.
+4. **Regla 3, excepción:** si dos o más medios admitidos leídos dan cifras distintas para la misma
+   versión, esa versión queda con `price: null` y la discrepancia se anota en `open_questions`;
+   **no se marca `needs_review`** y el modelo se publica. No se elige una cifra (regla 7). Entre un
+   precio T1 y uno de prensa no hay discrepancia que resolver: manda el T1 (primera frase de la regla 3).
+
+### Consecuencias
+- **Lo bueno:** recupera precio en versiones que hoy dicen «Precio por confirmar» (175 de 231 modelos
+  sin precio, según PRD-001, sección 8), sin presentar ninguna cifra de prensa como PVP: el tipo
+  `press` deja que la web ponga la etiqueta y la nota sin leer texto.
+- **Lo malo: se publica una cifra que solo dice un tercero.** Con la regla de un medio, la cifra que
+  se ve depende del medio que se haya leído: en el Fiat Grande Panda los medios daban 25.450, 23.967
+  y 26.787 € (ADR-0027, opción 5). La etiqueta y la nota de fuente única avisan, pero no lo arreglan.
+- **Lo malo: leer más medios puede quitar precios.** Por la regla 4, leer un segundo medio que
+  discrepa deja la versión sin precio. La regla no exige leer más de uno ni dice qué hacer con un
+  artículo antiguo que da otra cifra (la medición vio que Motorpasión casi no actualiza sus precios);
+  sin una antigüedad máxima de la tarifa, un artículo viejo anula a uno actual. Es pregunta abierta.
+- **Lo malo: la admisión de un medio es un juicio**, no algo que el validador pueda comprobar: solo
+  comprueba que el registro tiene `terms_url` y `terms_checked`; si los términos permiten el uso lo
+  decide quien lee (regla 6).
+- **Lo malo: arrastra otras ADR**, que no se tocan aquí: ADR-0014 (la lista blanca del comparador
+  tiene que admitir `press`), ADR-0015 (el tramo y el puesto de los rankings salen solo de T1; una
+  versión con precio de prensa cuenta como fuera) y ADR-0020 (el verificador tiene que aceptar
+  `tier: T3` en un precio `press` y buscar también el texto que lo respalda). Y el validador
+  (`factory/evals.ts`, hoy «`price.tier: must be T1`») lo cambia el Desarrollador según data-model.md.
+- Hasta que esta enmienda se acepte, el Researcher no escribe precios de prensa en `data/` (PRD-001,
+  sección 8).
+
+**Preguntas abiertas:**
+1. Antigüedad máxima de la tarifa citada por el medio: la decide una persona (PRD-001, sección 8).
+   Hasta entonces no hay límite y la fecha va a la vista.
+2. ¿Cuántos medios tiene que leer el Researcher por versión? PRD-001 no lo fija («Si se leen
+   varios…»). Es criterio de su tarea, no de esta ADR.
+3. ¿Una discrepancia con un artículo cuya tarifa es claramente anterior también deja la versión
+   vacía? RF-16 dice que sí, sin excepciones; si se quiere otra cosa, es un cambio de PRD.
