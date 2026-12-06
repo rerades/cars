@@ -1,0 +1,21 @@
+# Researcher — Subaru E-Outback. Fuente: motor16-es (T3). Consultado 2026-12-06.
+brand: subaru
+brand_name: Subaru
+model: E-Outback
+status: {value: announced, note: "motor16-es (T3): preventa, comercialización oficial a principios de 2027", source_id: motor16-es, url: "https://www.motor16.com/electrico/subaru-electrico-espana-preventa/", retrieved: 2026-12-06, tier: T3}
+launch: null
+segment: null
+needs_review: true
+versions: []
+images:
+  - file: data/images/subaru/e-outback/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Subaru_E-Outback_IMG_8893.jpg/1280px-Subaru_E-Outback_IMG_8893.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Subaru_E-Outback_IMG_8893.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-06
+    license: CC-BY-SA-4.0
+    attribution: "Alexander Migl"
+open_questions:
+  - "subaru.es no tiene ficha ni precio del E-Outback (solo aparece en los formularios): sin versiones ni precio T1. El IDAE no tiene el modelo."
+  - "Segmento: motor16-es lo llama «familiar eléctrico» sin ser el término de una versión confirmada por la marca; no se asigna."
+  - "launch: sin fecha concreta (solo «principios de 2027»)."

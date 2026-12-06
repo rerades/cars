@@ -1,0 +1,20 @@
+# data/sources/subaru-es.yaml — Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: subaru-es
+brand: Subaru
+tier: T1
+market: ES
+kind: [ prices, specs, announcements ]
+urls:
+  home: https://www.subaru.es/
+  models: https://www.subaru.es/vehiculos/uncharted
+  configurator: https://www.subaru.es/configurador/uncharted/13-electrico
+  robots: https://www.subaru.es/robots.txt
+  sitemap: https://www.subaru.es/sitemap.xml
+image_license: "" # sin términos de uso de imágenes leídos: no se publican imágenes de esta fuente
+notes: >
+  Web oficial de Subaru España (dominio subaru.es, responde; robots.txt solo bloquea URL con «attachment»;
+  comprobado el 2026-12-06). La home muestra el Uncharted eléctrico con «desde 27.875€» y su configurador;
+  Solterra y E-Outback aparecen solo en los formularios de oferta y prueba, sin ficha ni precio. Sin sala de
+  prensa localizada.
+last_verified: 2026-12-06
+status: active

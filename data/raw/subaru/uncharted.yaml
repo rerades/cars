@@ -1,0 +1,32 @@
+# Researcher — Subaru Uncharted. Fuentes: subaru-es (T1), motor16-es (T3). Consultado 2026-12-06.
+brand: subaru
+brand_name: Subaru
+model: Uncharted
+status: {value: announced, note: "motor16-es (T3): preventa abierta, primeras unidades a finales de 2026 y comercialización oficial a principios de 2027. La web oficial ya muestra configurador y «desde» con campaña, pero no dice que se entregue.", source_id: motor16-es, url: "https://www.motor16.com/electrico/subaru-electrico-espana-preventa/", retrieved: 2026-12-06, tier: T3}
+launch: null
+segment: {value: suv_compacto, note: "motor16-es: «el inédito SUV compacto Uncharted»", source_id: motor16-es, url: "https://www.motor16.com/electrico/subaru-electrico-espana-preventa/", retrieved: 2026-12-06, tier: T3}
+needs_review: true
+specs:
+  wltp_max_km: {value: 592, note: "hasta 592km (WLTP)", source_id: subaru-es, url: "https://www.subaru.es/vehiculos/uncharted", retrieved: 2026-12-06, tier: T1}
+  drivetrains: {value: [fwd, awd], note: "la página dice «4x2/4x4»", source_id: subaru-es, url: "https://www.subaru.es/vehiculos/uncharted", retrieved: 2026-12-06, tier: T1}
+versions:
+  - name: Active
+    price: null
+  - name: Field
+    battery_kwh: {value: 77, basis: unknown, note: "la página titula «Uncharted 77 kWh Field»", source_id: subaru-es, url: "https://www.subaru.es/vehiculos/uncharted", retrieved: 2026-12-06, tier: T1}
+    price: null
+  - name: Touring
+    price: null
+images:
+  - file: data/images/subaru/uncharted/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Subaru_Uncharted_IMG_6922.jpg/1280px-Subaru_Uncharted_IMG_6922.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Subaru_Uncharted_IMG_6922.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-06
+    license: CC-BY-SA-4.0
+    attribution: "Alexander Migl"
+open_questions:
+  - "Estado: motor16-es (17-10-2026) habla de preventa y venta oficial a principios de 2027; testcoches y carnovo dicen «a la venta». Sin fuente T1 que diga que se pide o entrega, queda announced y needs_review."
+  - "launch: sin fecha concreta (solo «principios de 2027»)."
+  - "Precios: subaru.es publica «desde 30.125€» (Active), «34.375€» (Field) y «39.525€» (Touring) con campaña de marca y concesionario; la nota de Field incluye además un descuento de 3.375€ del Plan Auto+ (ayuda estatal), y no se sabe cuál de las otras lo incluye. Sin PVP limpio ni oferta sin ayuda: price null."
+  - "Potencia, batería (salvo Field), tracción y carga DC por versión: la web no los publica en texto; motor16-es (T3) da 169/227/343 CV y 58 kWh en la de acceso, sin asociarlos a Active/Field/Touring. El IDAE no tiene el Uncharted."
