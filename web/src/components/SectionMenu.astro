@@ -19,13 +19,15 @@ const { label, items } = Astro.props;
 </nav>
 
 <style is:global>
-  /* Nothing hides under the menu: free space under the content, and room above/below anchor targets. */
+  /* Nothing hides under the menu: room above/below anchor targets, and the free space at the end of the page goes
+     inside the common footer, so the menu floats over its dark band instead of a white strip below it
+     (pie-comun.md, "Disposición"). */
   html {
     scroll-padding-bottom: var(--menu-clearance);
     scroll-padding-top: 1rem;
   }
-  body {
-    padding-bottom: var(--menu-clearance);
+  body:has(> .section-menu) > .site-footer {
+    padding-bottom: calc(2rem + var(--menu-clearance)); /* 8 + clearance */
   }
   .section-menu {
     bottom: 1rem;
