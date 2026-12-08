@@ -23,7 +23,8 @@ versions:
     power_kw: {value: 160, note: "IDAE id 611772", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-04, tier: T2}
     price: null
 images:
-  - file: data/images/geely/e5/frontal.jpg
+  - file: data/images/geely/e5/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Geely_Galaxy_E5_001.jpg/1280px-Geely_Galaxy_E5_001.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Geely_Galaxy_E5_001.jpg"
     source_id: wikimedia-commons
