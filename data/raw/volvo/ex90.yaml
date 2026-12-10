@@ -27,15 +27,14 @@ versions:
     price: null
 images:
   - file: data/images/volvo/ex90/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Volvo_EX90%2C_Auto_2024%2C_Zurich_%28PANA0993%29.jpg/1280px-Volvo_EX90%2C_Auto_2024%2C_Zurich_%28PANA0993%29.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Volvo_EX90,_Auto_2024,_Zurich_(PANA0993).jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Volvo_EX90_IAA_2025_DSC_1520.jpg/1280px-Volvo_EX90_IAA_2025_DSC_1520.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Volvo_EX90_IAA_2025_DSC_1520.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-14
+    retrieved: 2026-12-10
     license: CC-BY-SA-4.0
-    attribution: "Matti Blume, CC BY-SA 4.0, vía Wikimedia Commons"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "Web oficial volvocars.com/es devuelve 403 (reintentado el 2026-11-02): precios sin leer (price null) y versiones sin confirmar en T1."
-  - "Imagen (2026-11-24): rechazada, causa `angulo`: es una vista trasera del coche (portón y piloto), no un tres cuartos delantero; sin retocar."
   - "Versiones tomadas del IDAE (MY27, el año modelo más reciente). coches.com no detalla versiones del EX90; no se sabe cuáles se venden hoy."
   - "launch: ninguna fuente da la fecha desde la que se pide en España."
   - "segment: el comparador lo llama 'SUV' y coches.com 'el SUV eléctrico más grande de la marca'; ninguno es un término de la lista de RF-11 (suv_grande)."
