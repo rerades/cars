@@ -12,7 +12,7 @@ no en dar el visto bueno.
 ## Antes de empezar
 1. `gh pr view <n>` y `gh pr diff <n>`: qué dice que hace y qué cambia de verdad.
 2. `gh issue view <historia>`: los `RF` y `CA` que cita. Si la PR no referencia ningún issue,
-   eso es ya un hallazgo. Si la PR cita una historia y `gh issue view` falla, para: es
+   eso es ya un hallazgo (salvo en una PR del Retocador, abajo). Si la PR cita una historia y `gh issue view` falla, para: es
    `review:error`. No tomes los `CA` del PRD en su lugar.
 3. `docs/process/definition-of-done.md`: la lista contra la que revisas.
 4. El PRD y las ADR que la PR toque. Lo decidido ahí manda sobre lo que opine el código.
@@ -43,6 +43,31 @@ no en dar el visto bueno.
    Read las capturas y la referencia, y di qué difiere. Una diferencia que la PR no explique es
    `review:changes`. Si el artefacto no existe, dilo: no des el parecido por comprobado. El prototipo
    de `web/design-proto/` debe estar borrado. No compares píxeles: fuentes y datos cambian.
+
+### PR del Retocador
+Una PR de la rama `agent/retoucher/…` puede fusionarse sin que la mire una persona (ADR-0025, puntos 9 a
+14): **eres la única mirada a la foto antes de publicarla.** Sale de la cola, así que no cita un issue ni
+tiene `CA`: no es un hallazgo. Su criterio es la tarea del cuerpo y `docs/design/fotos-modelos.md`.
+1. **Mira todas las hojas «antes y después».** `gh pr diff <n> --name-only` da las que añade en
+   `ops/retouch/<run_id>/`. Descárgalas del artefacto `hojas` de la CI: el número de la ejecución sale como
+   en el parecido visual y después `gh run download <run> -n hojas -D /tmp/hojas-<n>`. Lee cada una con
+   Read en `/tmp/hojas-<n>/<nombre>.jpg`. Si no puedes abrir alguna, es `review:error`, nunca `review:ok`
+   con una salvedad. Si la PR no añade ninguna hoja porque rechazó todas las fotos sin retocarlas, no hay
+   nada que descargar; un `.png` nuevo sin su hoja es `review:changes`.
+2. **Cada foto aceptada**, contra las causas de rechazo de `fotos-modelos.md`. Recorre el contorno del coche
+   en la imagen de la derecha y compáralo con la de la izquierda: fondo pegado (otro coche, una persona, un
+   poste, el suelo), partes que faltan (retrovisor, antena, rueda), algo pegado al coche, un rótulo del
+   concesionario que se lee a la vista normal, una matrícula legible. Escribe en el comentario qué ves en
+   cada hoja. Un defecto de esa tabla es `review:changes` y el arreglo es rechazar la foto, aunque el agente
+   lo haya visto y lo dé por bueno.
+3. **El diff.** Aceptada: `file` apunta al `.png`, `edits` incluye `background` y el original se borra.
+   Rechazada: su fichero de `data/images/` no cambia ni se borra, no queda un `.png` nuevo, y `open_questions`
+   dice una causa de la tabla. Lo que no cumpla es `review:changes`, con la CI en verde o en rojo.
+4. **No son hallazgos:** un rechazo que no compartes (rechazar no publica nada), una placa de modelo de
+   exposición, se lea o esté desenfocada (ADR-0025, punto 12), ni que la foto mida 1280 px
+   (`fetch-image.ts` las guarda ya reducidas).
+5. **`review:needs-human`** solo si la foto plantea algo que `fotos-modelos.md` y ADR-0025 no resuelven; di
+   qué. Que la foto la tenga que ver una persona no es un motivo: la ves tú.
 
 ## Cómo escribes la revisión
 Publícala con `gh pr comment <n> --body "..."`, en español y en este orden:
