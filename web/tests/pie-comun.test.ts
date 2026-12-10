@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { stringify } from "yaml";
 import { buildDate } from "../src/lib/build-date.ts";
 import { t } from "../src/lib/i18n.ts";
 import { sourced } from "./fixtures.ts";
 
-// Common footer over the built site (PRD-008 CA-2, CA-3, CA-5), without running any JavaScript.
+// Common footer over the built site (PRD-008 CA-1, CA-2, CA-3, CA-5), without running any JavaScript.
 
 const WEB = join(import.meta.dirname, "..");
 const PAGES = [
@@ -43,6 +43,7 @@ describe("common footer on the built site", () => {
         brand_name: "ACME",
         model: "uno",
         status: sourced("on_sale"),
+        segment: sourced("urbano"), // so the build has a /segmentos/ page too (CA-1)
         needs_review: false,
         versions: [{ name: "uno 1", price: sourced(39990, { unit: "EUR", price_kind: "pvp" }), wltp_km: sourced(470) }],
       }),
@@ -124,8 +125,56 @@ describe("common footer on the built site", () => {
     });
   }
 
-  test("the footer is the same on the three pages except for aria-current", () => {
-    const [first, ...rest] = PAGES.map((p) => footerOf(p.path).replace(/ aria-current="page"/g, ""));
-    for (const other of rest) assert.equal(other, first);
+  /** Every public HTML page of the build (design prototypes never reach it, but are left out anyway). */
+  const allPages = () =>
+    (readdirSync(out, { recursive: true }) as string[])
+      .filter((p) => p.endsWith(".html") && !p.startsWith(`proto${sep}`))
+      .map((p) => p.split(sep).join("/"))
+      .sort();
+
+  test("CA-1: the build has every kind of public page the footer goes on", () => {
+    const pages = allPages();
+    for (const expected of [
+      "index.html",
+      "coches/index.html",
+      "comparar/index.html",
+      "marcas/acme/index.html",
+      "marcas/acme/uno/index.html",
+    ]) {
+      assert.ok(pages.includes(expected), `${expected} not in ${pages.join(", ")}`);
+    }
+    for (const prefix of ["rankings/", "precio/", "autonomia/", "segmentos/"]) {
+      assert.ok(pages.some((p) => p.startsWith(prefix)), `no ${prefix} page in ${pages.join(", ")}`);
+    }
+  });
+
+  test("CA-1: every public page has exactly one footer, outside <main>, the same everywhere but aria-current", () => {
+    const pages = allPages();
+    const first = footerOf("index.html").replace(/ aria-current="page"/g, "");
+    for (const path of pages) {
+      const page = html(path);
+      assert.equal([...page.matchAll(/<footer\b/g)].length, 1, `${path}: <footer> elements`);
+      assert.equal([...page.matchAll(/<main\b/g)].length, 1, `${path}: <main> elements`);
+      const footer = footerOf(path);
+      assert.ok(page.indexOf(footer) > page.lastIndexOf("</main>"), `${path}: footer outside <main>`);
+      assert.ok(/<\/main>\s*(<!--[\s\S]*?-->\s*)*<footer\b/.test(page), `${path}: footer right after </main>`);
+      assert.equal(footer.replace(/ aria-current="page"/g, ""), first, `${path}: footer differs`);
+    }
+  });
+
+  test("CA-1: only the home page, /coches and /comparar mark a footer link as the current page", () => {
+    const marked = Object.fromEntries(PAGES.map((p) => [p.path, p.current]));
+    for (const path of allPages()) {
+      const current = links(footerOf(path)).filter((l) => l.current).map((l) => [l.href, l.current]);
+      assert.deepEqual(current, marked[path] ? [[marked[path], "page"]] : [], path);
+    }
+  });
+
+  test("CA-2: on every page, every internal link of the footer exists in the build", () => {
+    for (const path of allPages()) {
+      for (const { href } of links(footerOf(path)).filter((l) => !/^https?:/.test(l.href))) {
+        assert.ok(existsSync(join(out, href, "index.html")), `${path}: missing page ${href}`);
+      }
+    }
   });
 });
