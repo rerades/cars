@@ -17,7 +17,8 @@ versions:
     drivetrain: {value: awd, note: "la web: 4x4 con dos motores", source_id: kgm-es, url: "https://kgm.com.es/musso-evx", retrieved: 2026-11-04, tier: T1}
     price: null
 images:
-  - file: data/images/kg-mobility/musso-evx/frontal.jpg
+  - file: data/images/kg-mobility/musso-evx/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/KGM_Musso_EV_Auto_Zuerich_2025_DSC_3556.jpg/1280px-KGM_Musso_EV_Auto_Zuerich_2025_DSC_3556.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:KGM_Musso_EV_Auto_Zuerich_2025_DSC_3556.jpg"
     source_id: wikimedia-commons

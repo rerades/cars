@@ -16,6 +16,7 @@ notes: >
   configurador (Eletre, Emira, Evija, Emeya), así que no se leen. Las páginas de modelo solo muestran navegación y el
   eslogan ("Electric Hyper SUV" para Eletre, "Fully Electric Hyper-GT" para Emeya): no traen versiones, precios ni
   fichas técnicas legibles (comprobado el 2026-10-16). No hay lista de precios pública. El Eletre X es híbrido y no
-  se registra.
-last_verified: 2026-11-03
+  se registra. 2026-12-06: la portada /es-ES/ (fetch-page.ts) lista Eletre X, Eletre, Emira, Emeya y Evija, sin
+  precios; /es-ES/evija dio timeout dos veces.
+last_verified: 2026-12-06
 status: active

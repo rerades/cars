@@ -32,3 +32,4 @@ open_questions:
   - "Spring Cargo (versión comercial) no se incluye: la web no da sus datos y es furgoneta."
   - "Se mantiene needs_review: no hay PVP limpio ni fecha de inicio de venta, y las cifras de autonomía discrepan."
   - "images: solo una foto frontal de Commons (CC BY-SA 3.0 de) del Spring facelift 2026; no releída en este refresco (no hay script de lectura de Commons), su retrieved se queda."
+  - "Imagen (2026-12-08): rechazada, causa `pegado`: la web del concesionario «www.bob-automobile.de» se lee en el marco de la matrícula y el script no la tapa (0 matrículas detectadas; la placa está en blanco). Además, la máscara pierde la antena del techo (`recorte`). Hoja en ops/retouch/20261208-010009-c369c1/dacia-spring-frontal.jpg."

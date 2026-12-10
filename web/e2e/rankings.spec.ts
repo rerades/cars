@@ -283,7 +283,9 @@ test.describe("built HTML (CA-2, CA-11, CA-13)", () => {
   test("CA-13: links go only to model pages, the catalog, the sources of the data and anchors", async () => {
     const allowed = dataUrls();
     for (const slug of RANKING_SLUGS) {
-      const hrefs = [...html(slug).matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]!);
+      // Without the common footer (PRD-008: home page, IDAE credit), checked in pie-comun.test.ts.
+      const content = html(slug).replace(/<footer\b[^>]*data-site-footer[\s\S]*?<\/footer>/, "");
+      const hrefs = [...content.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => m[1]!);
       expect(hrefs.length, slug).toBeGreaterThan(0);
       for (const href of hrefs) {
         if (href.startsWith("http")) expect(allowed.has(href), `${slug}: external link ${href} is not a source of the data`).toBe(true);

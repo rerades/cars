@@ -53,7 +53,8 @@ describe("/marcas/{marca} built pages", () => {
       .sort();
   const h1 = (html: string) => text(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)![1]);
   const intro = (html: string) => text(/<p[^>]*data-intro[^>]*>([\s\S]*?)<\/p>/.exec(html)![1]);
-  const cards = (html: string) => [...html.slice(html.indexOf('id="resultados"')).matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  // Up to </main>: the common footer after it has its own list items (PRD-008).
+  const cards = (html: string) => [...html.slice(html.indexOf('id="resultados"'), html.indexOf("</main>")).matchAll(/<li\b[\s\S]*?<\/li>/g)].map((m) => m[0]);
 
   before(() => {
     root = mkdtempSync(join(tmpdir(), "cars-brands-"));
