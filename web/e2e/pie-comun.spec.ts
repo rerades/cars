@@ -1,14 +1,24 @@
 import { expect, test } from "@playwright/test";
+import { loadModels } from "../src/lib/data.ts";
+import { RANKINGS } from "../src/lib/rankings.ts";
 
 /**
  * Common footer in the browser (docs/design/pie-comun.md, "Disposición" and "Accesibilidad"): landmark,
- * 320 px without horizontal scroll, touch targets, focus order and current page. Built site, no JavaScript.
+ * 320 px without horizontal scroll, touch targets, focus order and current page (PRD-008 CA-4). Built site,
+ * no JavaScript. Besides the three pages with a marked link, one of each other kind: brand page (the shared
+ * catalog layout of the pregenerated pages), model page (with the bottom section menu) and a ranking.
  */
 
-const PAGES = [
+const { models } = loadModels();
+const model = models[0];
+const PAGES: { url: string; current?: string }[] = [
   { url: "/", current: "siete3" },
   { url: "/coches/", current: "Coches" },
   { url: "/comparar/", current: "Comparar" },
+  { url: `${RANKINGS[0].url}/` },
+  ...(model
+    ? [{ url: `/marcas/${model.file.split("/")[0]}/` }, { url: `/marcas/${model.file.replace(/\.yaml$/, "")}/` }]
+    : []),
 ];
 const NAMES = ["siete3", "Coches", "Comparar", "Fuente: IDAE"];
 
@@ -22,6 +32,30 @@ test("/coches/: the footer follows the last car with no blank strip in between",
       document.querySelector("[data-results]")!.getBoundingClientRect().bottom,
   );
   expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+});
+
+test("model page: the room for the bottom menu is inside the dark footer, not a white strip under it", async ({ page }) => {
+  test.skip(!model, "no published model");
+  await page.goto(`/marcas/${model.file.replace(/\.yaml$/, "")}/`);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const m = await page.evaluate(() => {
+    const footer = document.querySelector<HTMLElement>("[data-site-footer]")!;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const clearance = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--menu-clearance")) * rem;
+    return {
+      bodyPadding: parseFloat(getComputedStyle(document.body).paddingBottom),
+      footerPadding: parseFloat(getComputedStyle(footer).paddingBottom),
+      expected: 2 * rem + clearance,
+      footerBottom: footer.getBoundingClientRect().bottom + window.scrollY,
+      pageBottom: document.documentElement.scrollHeight,
+      lastText: Math.max(...[...footer.querySelectorAll("p")].map((p) => p.getBoundingClientRect().bottom)),
+      menuTop: document.querySelector("[data-section-menu] ul")!.getBoundingClientRect().top,
+    };
+  });
+  expect(m.bodyPadding).toBe(0);
+  expect(m.footerPadding).toBeCloseTo(m.expected, 0);
+  expect(Math.abs(m.pageBottom - m.footerBottom), "the footer reaches the end of the page").toBeLessThanOrEqual(1);
+  expect(m.lastText, "the menu covers nothing of the footer at the end of the page").toBeLessThanOrEqual(m.menuTop);
 });
 
 for (const { url, current } of PAGES) {

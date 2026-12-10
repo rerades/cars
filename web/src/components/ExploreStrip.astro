@@ -24,7 +24,7 @@ const summary = list.charAt(0).toLocaleUpperCase("es") + list.slice(1);
 
 const linkClass = "inline-flex min-h-touch items-center text-body text-brand-600 underline hover:text-brand-800 [overflow-wrap:anywhere]";
 const pill =
-  "inline-flex min-h-touch cursor-pointer items-center gap-2 rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] pr-[var(--spacing-pill-end)] text-small font-semibold text-ink-900 hover:border-ink-900 group-open:border-ink-900 group-open:bg-ink-900 group-open:text-on-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-600";
+  "inline-flex min-h-touch cursor-pointer items-center gap-2 rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] pr-[var(--spacing-pill-end)] text-small font-semibold text-ink-900 hover:border-ink-900 group-open:border-ink-900 group-open:bg-ink-900 group-open:text-on-dark focus-visible:outline-(length:--size-focus-ring) focus-visible:outline-offset-(--size-focus-offset) focus-visible:outline-brand-600";
 ---
 
 <nav class="band-white" aria-labelledby="explorar" data-explore>

@@ -1,6 +1,8 @@
 # ADR-0027 — Fuentes alternativas del precio cuando la web de la marca no da el PVP
 
 - **Estado:** aceptada (2026-11-17). La pregunta 1 pasa a Producto: estudiará en PRD-001 RF-9 los precios de medios como T3 (opción 5).
+  **Enmienda aceptada (2026-12-10; decidida el 2026-12-05 y escrita el 2026-12-06):** Producto adopta una versión de la opción 5
+  (PRD-001 RF-16, un solo medio); ver «Enmienda (2026-12-05)», al final.
 - **Fecha:** 2026-11-16
 
 ## Contexto
@@ -151,3 +153,53 @@ Detalles:
   [motor16, lista blanca](https://www.motor16.com/noticias/plan-auto-plus-lista-blanca/),
   [motor1, Grande Panda](https://es.motor1.com/news/751839/fiat-grande-panda-precios-equipamientos/),
   [autofacil, Grande Panda](https://www.autofacil.es/fiat-grande-panda-precios/)
+
+## Enmienda (2026-12-05)
+
+- **Estado:** aceptada (2026-12-10, PR #1463). Escrita el 2026-12-06 por la decisión del responsable del
+  producto del 2026-12-05.
+- **Fecha:** 2026-12-06
+
+### Contexto
+[PRD-001](../../product/prd/PRD-001-catalogo-modelos.md) **RF-16** (CA-24 a CA-27; sección 8,
+«Resueltas (2026-12-05)») acepta el precio de un medio T3 cuando la marca no publica ninguno, con
+**un solo medio** y una nota de fuente única. Es la opción 5 de arriba, que esta ADR descartó, en
+una forma acotada: nunca como PVP, con etiqueta propia, sin puesto en rankings, sustituida por
+cualquier precio T1, y sin publicar nada si dos medios leídos discrepan. La pregunta abierta 1 ya
+estaba cerrada (2026-11-17) pasándola a Producto; esta es su respuesta.
+
+Texto que cambia (se deja arriba sin tocar): en la opción 5, «**Se descarta** porque exige cambiar la
+regla 1 […] y la fila T3 […], y porque las discrepancias entre medios caerían en la regla 3
+(`needs_review`)»; en la Decisión, «No se añade ninguna fuente de precio fuera de T1» y «No cambia
+ADR-0001 ni `data-model.md`. Esta ADR no propone enmiendas».
+
+### Opciones consideradas
+Las de PRD-001, sección 8, que decide Producto y aquí no se discuten: solo T1 (la decisión original
+de esta ADR; descartada porque dejaba tres de cada cuatro tarjetas sin precio), dos medios que
+coinciden (descartada porque en la muestra del 2026-11-20 solo recuperaba 1 de 10 modelos) y medir
+una muestra mayor antes de decidir.
+
+### Decisión
+**La opción 5 deja de estar descartada en la forma de PRD-001 RF-16: la tarifa en PDF de la marca
+sigue siendo la vía T1 preferente, y si no hay ningún precio T1 de una versión se puede guardar un
+precio de prensa de un medio admitido.**
+
+- Las reglas de fuente (regla 1 bis, medio admitido, excepción de la regla 3) están en la
+  enmienda del mismo día de [ADR-0001](0001-fuentes-de-datos.md); la forma del dato
+  (`price_kind: press`) y su validación, en [data-model.md](../data-model.md), «Precio».
+- Las discrepancias entre medios ya no caen en `needs_review`: dejan vacío solo el precio de esa
+  versión (ADR-0001, enmienda, punto 4).
+- El resto de la Decisión (el PDF de tarifas en el dominio español de la marca cuenta como T1) no
+  cambia, y un precio T1 encontrado después sustituye al de prensa.
+
+### Consecuencias
+- **Lo bueno:** es la única vía que, según esta misma ADR, movía de verdad el número de modelos con
+  precio.
+- **Lo malo:** el «Lo bueno» original («nunca una cifra de un medio que otro medio contradice») deja de
+  ser cierto: con un solo medio leído no se sabe si otro lo contradice. La nota de fuente única es lo
+  que lo compensa ante el visitante.
+- **Lo malo:** la ganancia real con un medio no está medida. La medición del 2026-11-20 solo dice que
+  Diariomotor tenía ficha con precio en 8 de 10 modelos de la muestra (sin comprobar que cada una diga
+  «sin descuentos», como pide RF-16: es un comparador con botón «Pedir oferta»); no es un recuento
+  del catálogo.
+- Las preguntas abiertas 2 a 4 siguen igual.

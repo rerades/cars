@@ -20,7 +20,8 @@ versions:
     power_kw: {value: 150, note: "IDAE id 611915; la marca publica 204 cv", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     price: null
 images:
-  - file: data/images/gwm/ora-5/lateral.jpg
+  - file: data/images/gwm/ora-5/lateral.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Ora_5_004.jpg/1280px-Ora_5_004.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Ora_5_004.jpg"
     source_id: wikimedia-commons
