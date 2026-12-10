@@ -20,14 +20,13 @@ versions:
     price: null
 images:
   - file: "data/images/leapmotor/b10/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Leapmotor_B10_IAA_2025_DSC_2069.jpg/1280px-Leapmotor_B10_IAA_2025_DSC_2069.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_IAA_2025_DSC_2069.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/1280px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_–_f_25012026.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-15
-    license: "CC-BY-SA-4.0"
-    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
+    retrieved: 2026-12-06
+    license: "CC-BY-SA-3.0-DE"
+    attribution: "© M 93, CC BY-SA 3.0 de, via Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-30): rechazada, causa `angulo`: tres cuartos trasero; se busca tres cuartos delantero o, si no hay, lateral."
   - "Precio: la ficha da 'desde 23.900 €' (B10 56,2 kWh Life Pro) con 3.375 € del Plan Auto+ y 900 € del CAE descontados; sin PVP sin ayudas, price: null. Releída el 2026-11-01 (leapmotor.net/es-es/modelos/b10): sin cambios."
   - "La pestaña de especificaciones de la ficha muestra hoy 60,8 kWh / 400 km y 68,7 kWh / 450 km (con asterisco), mientras que su FAQ y el IDAE dan 56,2 kWh / 361 km y 67,1 kWh / 434 km. Se mantienen las cifras del IDAE (coinciden con la FAQ); la discrepancia interna de la ficha queda sin aclarar."
   - "La ficha también muestra una variante EV híbrido (REEV, 18,8 kWh), que no es BEV y no se registra."

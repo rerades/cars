@@ -25,15 +25,14 @@ versions:
     price: null
 images:
   - file: "data/images/mercedes-benz/eqe/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Mercedes-Benz_EQE_350%2B_AMG_Line_%28V_295%29_%E2%80%93_f_12022023.jpg/1280px-Mercedes-Benz_EQE_350%2B_AMG_Line_%28V_295%29_%E2%80%93_f_12022023.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQE_350+_AMG_Line_(V_295)_%E2%80%93_f_12022023.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Mercedes-Benz_EQE_300_AMG_Line_%28V_295%29_%E2%80%93_f_25012026.jpg/1280px-Mercedes-Benz_EQE_300_AMG_Line_%28V_295%29_%E2%80%93_f_25012026.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQE_300_AMG_Line_(V_295)_–_f_25012026.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-11-07
+    retrieved: 2026-12-06
     license: "CC-BY-SA-3.0-DE"
-    attribution: "M 93, CC BY-SA 3.0 de, via Wikimedia Commons"
+    attribution: "© M 93, CC BY-SA 3.0 de, via Wikimedia Commons"
 open_questions:
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-07) y no hay otra fuente T1; sin precio."
   - "Versiones: el IDAE (T2) no dice cuáles se venden hoy y la web oficial no se puede leer; confirmar la gama vigente."
   - "launch: ninguna fuente da el inicio de venta en España."
   - "Estado: solo una fuente T3 (diariomotor-es) da precios vigentes; confirmar en la web oficial."
-  - "Imagen (2026-11-18): rechazada, causa `recorte`: tras el script queda pegada la clavija de carga con su pegote blanco tras el pilar trasero y restos del SUV negro de al lado en el morro (dientes en el lateral derecho). Falta una foto con el coche aislado."
