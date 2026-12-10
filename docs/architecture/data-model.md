@@ -56,7 +56,7 @@ sustituye por el de una fuente T1–T3 que clasifique el modelo (ADR-0021, punto
 
 Son los cuatro nombres que ya comprueba el eval de ADR-0004, sin cambios. Solo tres campos añaden
 claves propias: `basis` en `battery_kwh`; `unit`, `price_kind`, `price_terms`,
-`price_terms_url`, `page_name` y `price_date` (solo con `price_kind: press`, propuesto) en `price`; y `test`, `metric` y `version` en cada `test_results` (sección 3.1).
+`price_terms_url`, `page_name` y `price_date` (solo con `price_kind: press`) en `price`; y `test`, `metric` y `version` en cada `test_results` (sección 3.1).
 
 ## 3. Nivel de modelo
 
@@ -291,9 +291,9 @@ se escribe siempre para distinguir "no hay precio" de "no se miró".
 
 #### Precio de prensa (`price_kind: press`)
 
-**Propuesto el 2026-12-06; vigente cuando se acepte la «Enmienda (2026-12-05)» de
+**Vigente desde el 2026-12-10, con la «Enmienda (2026-12-05)» de
 [ADR-0001](adr/0001-fuentes-de-datos.md).** Lo pide [PRD-001](../product/prd/PRD-001-catalogo-modelos.md)
-RF-16 (CA-24 a CA-27). Hasta entonces el Researcher no lo escribe y el validador lo sigue rechazando.
+RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`: hoy los dos lo rechazan.
 
 - **Cuándo:** solo si ninguna fuente T1 da PVP ni precio `financed` de esa versión. Un precio T1
   encontrado después **sustituye** al de prensa (la versión tiene un solo `price`, así que no queda
@@ -351,7 +351,7 @@ marcas.
 ## 5. Cómo se derivan los datos del catálogo
 
 - **Precio desde** = mínimo de `versions[].price.value` (incluye `financed`, RF-9). Sin ninguno:
-  "Precio por confirmar". **Con precio de prensa** (sección 4, propuesto): el mínimo se toma solo de
+  "Precio por confirmar". **Con precio de prensa** (sección 4): el mínimo se toma solo de
   las versiones con `pvp` o `financed`; si el modelo no tiene ninguna, es el mínimo de sus `press` y
   el «precio desde» es de prensa (lleva su etiqueta, PRD-001 RF-16). Ese valor entra en el filtro,
   el orden por precio y los tramos de RF-10 del catálogo. Los rankings (PRD-005) y el comparador
@@ -382,8 +382,8 @@ Lo que una comprobación automática tendrá que rechazar (la comprobación es t
    «hasta (el) DD/MM/AAAA» con una fecha anterior a su `retrieved` falla: la oferta ya había
    terminado al leerla (ADR-0010, punto 8). Si la fecha es anterior a hoy, solo avisa, como un
    precio viejo, para que el refresco lo relea.
-   **Con el precio de prensa** (sección 4, propuesto; hasta que se acepte la enmienda de ADR-0001,
-   `press` sigue fallando): `price_kind` es `pvp`, `financed` o `press`; `pvp` y `financed` exigen
+   **Con el precio de prensa** (sección 4; aceptado el 2026-12-10, sin implementar todavía en
+   `factory/evals.ts`, donde `press` sigue fallando): `price_kind` es `pvp`, `financed` o `press`; `pvp` y `financed` exigen
    `tier: T1`, y `press` exige `tier: T3` (sustituye a «`tier: T1`» de arriba). Un `press` tiene
    `price_terms` no vacío, `price_date` con forma `YYYY-MM` o `YYYY-MM-DD` y no posterior a su
    `retrieved`, y no tiene `price_terms_url`; `price_date` solo aparece en `press`. Su `source_id`
@@ -595,7 +595,7 @@ misma para todas las fuentes, pero no genera aviso de antigüedad (8.3, regla 6)
    vencida. El aviso de `retrieved` de ADR-0010 es solo de precios, que nunca son `E`, así que un
    `segment` `E` no avisa por su fecha. Si un día ese aviso se amplía a otros campos, los `E` quedan
    fuera.
-7. **Medios admitidos para precio de prensa** (propuesto, sección 4, «Precio de prensa»): una fuente
+7. **Medios admitidos para precio de prensa** (sección 4, «Precio de prensa»; sin implementar todavía): una fuente
    con `tier: T3` y `prices` en `kind` tiene `name`, `terms_url` (`https://`) y `terms_checked`, como
    en la regla 5. El validador no juzga los términos (ADR-0001, regla 6): eso queda en `notes`.
 

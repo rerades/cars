@@ -1,7 +1,7 @@
 # ADR-0027 — Fuentes alternativas del precio cuando la web de la marca no da el PVP
 
 - **Estado:** aceptada (2026-11-17). La pregunta 1 pasa a Producto: estudiará en PRD-001 RF-9 los precios de medios como T3 (opción 5).
-  **Enmienda propuesta (2026-12-05, escrita el 2026-12-06):** Producto adopta una versión de la opción 5
+  **Enmienda aceptada (2026-12-10; decidida el 2026-12-05 y escrita el 2026-12-06):** Producto adopta una versión de la opción 5
   (PRD-001 RF-16, un solo medio); ver «Enmienda (2026-12-05)», al final.
 - **Fecha:** 2026-11-16
 
@@ -156,8 +156,8 @@ Detalles:
 
 ## Enmienda (2026-12-05)
 
-- **Estado:** propuesta. Escrita el 2026-12-06 por la decisión del responsable del producto del
-  2026-12-05.
+- **Estado:** aceptada (2026-12-10, PR #1463). Escrita el 2026-12-06 por la decisión del responsable del
+  producto del 2026-12-05.
 - **Fecha:** 2026-12-06
 
 ### Contexto
