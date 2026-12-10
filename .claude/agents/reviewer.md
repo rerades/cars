@@ -60,6 +60,10 @@ tiene `CA`: no es un hallazgo. Su criterio es la tarea del cuerpo y `docs/design
    concesionario que se lee a la vista normal, una matrícula legible. Escribe en el comentario qué ves en
    cada hoja. Un defecto de esa tabla es `review:changes` y el arreglo es rechazar la foto, aunque el agente
    lo haya visto y lo dé por bueno.
+   **Un resto mínimo no es un defecto** (`fotos-modelos.md`, «Los restos mínimos»): una hoja seca junto a una
+   rueda o un ribete fino en el borde. Anótalo en la línea de esa hoja, sin pedir cambios. Sí lo es un trozo
+   de otro coche, de una persona, de un poste o de un cartel, por pequeño que sea, y una parte del coche que
+   falte.
 3. **El diff.** Aceptada: `file` apunta al `.png`, `edits` incluye `background` y el original se borra.
    Rechazada: su fichero de `data/images/` no cambia ni se borra, no queda un `.png` nuevo, y `open_questions`
    dice una causa de la tabla. Lo que no cumpla es `review:changes`, con la CI en verde o en rojo.
