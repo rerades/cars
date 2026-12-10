@@ -3,9 +3,9 @@
 - **Estado:** aceptada. Enmendada el 2026-10-06 (#164) y el 2026-10-20 (ADR-0017). Enmienda
   aceptada de [ADR-0021](0021-segmento-editorial.md) (2026-10-27): regla 8 nueva, el segmento
   puede ser una clasificación editorial (`tier: E`) escrita solo por una persona. **Enmienda
-  propuesta (2026-12-05, escrita el 2026-12-06), por [PRD-001](../../product/prd/PRD-001-catalogo-modelos.md)
+  aceptada (2026-12-10; decidida el 2026-12-05 y escrita el 2026-12-06), por [PRD-001](../../product/prd/PRD-001-catalogo-modelos.md)
   RF-16:** precio de prensa de un solo medio T3 admitido cuando no hay precio T1 (ver «Enmienda
-  (2026-12-05)», al final). Hasta que se acepte, rige el texto de arriba
+  (2026-12-05)», al final)
 - **Fecha:** 2026-09-19
 
 ## Contexto
@@ -50,8 +50,8 @@ Un agente **Researcher** mantiene un **registro de fuentes** (un fichero por fue
 
 ## Enmienda (2026-12-05)
 
-- **Estado:** propuesta. Escrita el 2026-12-06 por la decisión del responsable del producto del
-  2026-12-05.
+- **Estado:** aceptada (2026-12-10, PR #1463). Escrita el 2026-12-06 por la decisión del responsable del
+  producto del 2026-12-05.
 - **Fecha:** 2026-12-06
 
 ### Contexto
@@ -134,8 +134,8 @@ Cambios sobre el texto de arriba (el anterior sigue vigente en todo lo demás):
   versión con precio de prensa cuenta como fuera) y ADR-0020 (el verificador tiene que aceptar
   `tier: T3` en un precio `press` y buscar también el texto que lo respalda). Y el validador
   (`factory/evals.ts`, hoy «`price.tier: must be T1`») lo cambia el Desarrollador según data-model.md.
-- Hasta que esta enmienda se acepte, el Researcher no escribe precios de prensa en `data/` (PRD-001,
-  sección 8).
+- ~~Hasta que esta enmienda se acepte, el Researcher no escribe precios de prensa en `data/` (PRD-001,
+  sección 8).~~ → 2026-12-10: aceptada. El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`: hoy los dos lo rechazan.
 
 **Preguntas abiertas:**
 1. Antigüedad máxima de la tarifa citada por el medio: la decide una persona (PRD-001, sección 8).
