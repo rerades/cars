@@ -39,3 +39,4 @@ open_questions:
   - "Versiones salidas del IDAE (filas MY26). El IDAE no dice cuáles se venden hoy."
   - "Precio: toyota.es/coches/precios no da PVP por versión; price null."
   - "launch y segment: sin fuente leída que los dé con un término de RF-11."
+  - "Imagen (2026-12-07): rechazada, causa `recorte`: la máscara deja pegado el frontal del camión aparcado detrás (paragolpes y rueda a la izquierda de la furgoneta). Hace falta una foto con la furgoneta separada de otros vehículos."
