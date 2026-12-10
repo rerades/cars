@@ -1,0 +1,35 @@
+# Researcher — Leapmotor B03. Fuentes: leapmotor-es (T1), motor-es (T3). Consultado 2026-12-06.
+brand: leapmotor
+brand_name: Leapmotor
+model: B03
+status: {value: on_sale, note: "motor.es: «Se llama Leapmotor B03 y acaba de abrir sus pedidos en los principales mercados europeos incluida España»", source_id: motor-es, url: "https://www.motor.es/noticias/leapmotor-b03-precio-2026118013.html", retrieved: 2026-12-06, tier: T3}
+launch: null
+segment: {value: compacto, note: "la ficha dice «Este compacto eléctrico urbano»", source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
+needs_review: false
+versions:
+  - name: B03 Pro 39,8 kWh
+    battery_kwh: {value: 39.8, basis: unknown, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
+    wltp_km: {value: 300, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
+    dc_max_kw: {value: 100, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
+    price: null
+  - name: B03 ProMax 53 kWh
+    battery_kwh: {value: 53, basis: unknown, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
+    wltp_km: {value: 390, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
+    dc_max_kw: {value: 133, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
+    price: null
+images:
+  - file: data/images/leapmotor/b03/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Leapmotor_B03_-_Avant.jpg/1280px-Leapmotor_B03_-_Avant.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Leapmotor_B03_-_Avant.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-10
+    license: CC-BY-SA-4.0
+    attribution: "Y.Leclercq, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Precio: la ficha (leapmotor.net/es-es/modelos/b03, 2026-12-06) solo da «Desde 16.900€*» para el 39,8 kWh Look Pro, «descontando la ayuda de 3.375€ del Plan Auto+ y 900€ del programa CAE», «Oferta válida hasta el 31/12/2026»: incluye ayudas, así que price: null. motor.es (T3) cita 23.400 € sin descuentos ni ayudas, pero una T3 no puede ser fuente de precio. El ProMax no tiene precio."
+  - "power_kw: la ficha da «177 hp» (Pro) y «198 hp» (ProMax), sin decir si son hp o CV; motor.es (T3) da 176 CV y 145 kW (197 CV). El IDAE (fetch-idae.ts LEAPMOTOR, 2026-12-06) no tiene filas del B03. Se omite."
+  - "wltp_km: cifras de la ficha (300 y 390 km). Un resumen de carwow.es leído con WebFetch (no registrada) dice que los 390 km están pendientes de homologación; confirmar cuando el IDAE publique el B03."
+  - "segment: motor.es (T3) lo llama también «compacto eléctrico», pero además «utilitario» y habla de «utilitarios eléctricos del segmento B»; la ficha, «compacto eléctrico urbano». Revisar si debe ser compacto o urbano."
+  - "launch: motor.es dice que acaba de abrir pedidos, sin fecha; la fecha del artículo no sirve."
+  - "drivetrain y ac_max_kw: la ficha no los da."
+  - "Versiones: la ficha nombra Pro (39,8 kWh) y ProMax (53 kWh), y el equipamiento Look y Design; en sus preguntas frecuentes cita además un acabado «Life»."
