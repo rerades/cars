@@ -132,7 +132,9 @@ describe("«Reviews» block in the built site (PRD-006, story #602)", () => {
   });
 
   test("CA-5: links of the page lead only to internal pages, the review source or the brand's official site", () => {
-    const hrefs = [...page("Volta").matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
+    // Without the common footer, whose IDAE credit is PRD-008 RF-3 (pie-comun.test.ts).
+    const content = page("Volta").replace(/<footer\b[^>]*data-site-footer[\s\S]*?<\/footer>/, "");
+    const hrefs = [...content.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((m) => m[1]);
     assert.ok(hrefs.length > 0);
     const officialOrSource = /(^|\.)(motor|acme)\.example$/;
     for (const h of hrefs) {

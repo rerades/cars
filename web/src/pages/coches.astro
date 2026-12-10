@@ -34,7 +34,7 @@ const rankingsGroup: ExploreGroup = {
   emptyText={t("vacio.catalogo.texto")}
   explore={[...exploreGroups(models, "/coches/"), rankingsGroup]}
   currentHref="/coches/"
-  footer={{ current: "/coches" }}
+  footerCurrent="/coches"
   filters={{
     view: filterPanelView(models),
     facts: models.map((m) => ({ ...factAttrs(summarize(m)), ...sortAttrs(summarize(m)) })),

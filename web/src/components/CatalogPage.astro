@@ -31,15 +31,15 @@ interface Props {
   currentHref: string;
   /** Show the way out to /coches in the empty state (tramo pages, paginas-catalogo.md "Estado vacío"). */
   emptyLink?: boolean;
-  /** Common footer (PRD-008). Only /coches passes it until the other pages get it (#1385). */
-  footer?: { current: "/coches" };
+  /** Footer link marked as the current page (PRD-008, pie-comun.md "Página actual"): only /coches has one. */
+  footerCurrent?: "/coches";
   filters?: {
     view: FilterPanelView;
     /** Data attributes of each card, same order as `cards` (filter.ts, factAttrs). */
     facts: Record<string, string>[];
   };
 }
-const { title, intro, count, cards, emptyText, explore, currentHref, emptyLink = false, footer, filters } = Astro.props;
+const { title, intro, count, cards, emptyText, explore, currentHref, emptyLink = false, footerCurrent, filters } = Astro.props;
 
 // Absolute canonical URL of the page itself, as served (trailing slash), never with a query string (CA-13).
 const canonical = new URL(currentHref, Astro.site).href;
@@ -95,9 +95,8 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
         )
       }
 
-      {/* With the footer the list ends flush against it (pie-comun.md captures): these pages have no floating menu. */}
-      <div class:list={[!footer && "pb-[var(--menu-clearance)]"]}>
-        <section aria-labelledby="resultados">
+      {/* The list ends flush against the footer (pie-comun.md captures): these pages have no floating menu. */}
+      <section aria-labelledby="resultados">
           <h2 id="resultados" tabindex="-1" class="sr-only">{t("resultados.titulo")}</h2>
           {
             cards.length > 0 ? (
@@ -137,10 +136,9 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
               </div>
             )
           }
-        </section>
-      </div>
+      </section>
     </main>
     {/* No /aviso-legal in the build yet (PRD-008 RF-7, #1386). */}
-    {footer && <SiteFooter legal={false} current={footer.current} />}
+    <SiteFooter legal={false} current={footerCurrent} />
   </body>
 </html>
