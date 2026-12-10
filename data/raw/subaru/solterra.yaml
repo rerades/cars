@@ -1,0 +1,22 @@
+# Researcher — Subaru Solterra (renovado). Fuente: motor16-es (T3). Consultado 2026-12-06.
+brand: subaru
+brand_name: Subaru
+model: Solterra
+status: {value: announced, note: "motor16-es (T3): preventa del Solterra renovado, comercialización oficial a principios de 2027. El Solterra anterior se vendió en España; no se confirma qué se vende hoy.", source_id: motor16-es, url: "https://www.motor16.com/electrico/subaru-electrico-espana-preventa/", retrieved: 2026-12-06, tier: T3}
+launch: null
+segment: null
+needs_review: true
+versions: []
+images:
+  - file: data/images/subaru/solterra/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2026_Subaru_Solterra_Auto_Zuerich_2025_DSC_3434.jpg/1280px-2026_Subaru_Solterra_Auto_Zuerich_2025_DSC_3434.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:2026_Subaru_Solterra_Auto_Zuerich_2025_DSC_3434.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-10
+    license: CC-BY-SA-4.0
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
+open_questions:
+  - "subaru.es no tiene ficha ni precio del Solterra (solo aparece en los formularios): sin versiones ni precio T1."
+  - "El IDAE solo tiene el Solterra anterior (TOURING y TREK); no se usa porque no corresponde al renovado de la preventa."
+  - "Segmento: ninguna fuente leída lo clasifica con un término de RF-11."
+  - "launch: sin fecha concreta (solo «principios de 2027»)."
