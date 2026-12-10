@@ -154,17 +154,20 @@ export function fakeGh(argv: string[], caseDir: string, logPath: string): GhResu
     }
   }
 
-  // One CI run, id 1, whose artifacts are the folders of artifacts/; none if the case froze none.
+  // One CI run, whose artifacts are the folders of artifacts/; none if the case froze none. Its id is the
+  // one the PR checks link to: with any other id, the Reviewer takes the run for a wrong one and gives up.
   const artifacts = join(caseDir, "artifacts");
+  const checkUrls = (pr.statusCheckRollup ?? []).map((c: { detailsUrl?: string }) => c.detailsUrl ?? "").join("\n");
+  const runId = Number(checkUrls.match(/\/actions\/runs\/(\d+)/)?.[1] ?? 1);
   if (group === "run" && sub === "list") {
-    const runs = existsSync(artifacts) ? [{ databaseId: 1, headBranch: pr.headRefName, workflowName: "CI", status: "completed", conclusion: "success" }] : [];
+    const runs = existsSync(artifacts) ? [{ databaseId: runId, headBranch: pr.headRefName, workflowName: "CI", status: "completed", conclusion: "success" }] : [];
     if (json !== undefined) return asJson(runs.map((r) => pick(r, json)), jq);
     return { stdout: runs.map((r) => `completed\tsuccess\tCI\t${r.headBranch}\tpull_request\t${r.databaseId}\n`).join(""), stderr: "", code: 0 };
   }
   if (group === "run" && sub === "download") {
     const name = one("--name", "-n");
     const src = name ? join(artifacts, name) : "";
-    if (positional[0] !== "1" || !name || !existsSync(src)) return fail("no valid artifacts found to download");
+    if (positional[0] !== String(runId) || !name || !existsSync(src)) return fail("no valid artifacts found to download");
     cpSync(src, one("--dir", "-D") ?? ".", { recursive: true });
     return { stdout: "", stderr: "", code: 0 };
   }

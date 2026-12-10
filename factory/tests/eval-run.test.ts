@@ -20,7 +20,7 @@ writeFileSync(join(dir, "pr.json"), JSON.stringify({
   number: 464, title: "Compare action", body: "Closes #324", url: "https://github.com/o/r/pull/464",
   headRefOid: SHA, labels: [], comments: [], files: [{ path: "web/a.ts", additions: 3, deletions: 0 }],
   statusCheckRollup: [
-    { name: "test", status: "COMPLETED", conclusion: "SUCCESS" },
+    { detailsUrl: "https://github.com/o/r/actions/runs/4711/job/1", name: "test", status: "COMPLETED", conclusion: "SUCCESS" },
     { name: "a11y", status: "COMPLETED", conclusion: "FAILURE" },
   ],
 }));
@@ -65,7 +65,8 @@ describe("fake gh", () => {
     mkdirSync(join(dir, "artifacts", "hojas"), { recursive: true });
     writeFileSync(join(dir, "artifacts", "hojas", "acme-volta-frontal.jpg"), "jpg");
     const id = gh("run", "list", "--branch", "agent/retoucher/x", "--workflow", "CI", "-L", "1", "--json", "databaseId", "--jq", ".[0].databaseId").stdout.trim();
-    assert.equal(id, "1");
+    assert.equal(id, "4711"); // the run the PR checks link to
+    assert.equal(gh("run", "download", "1", "-n", "hojas", "-D", join(dir, "dl")).code, 1);
     const out = join(dir, "dl");
     assert.equal(gh("run", "download", id, "-n", "hojas", "-D", out).code, 0);
     assert.ok(existsSync(join(out, "acme-volta-frontal.jpg")));
