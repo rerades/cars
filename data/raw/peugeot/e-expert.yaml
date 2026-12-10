@@ -36,7 +36,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0"
 open_questions:
-  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero), con otros vehículos pegados. Buscar tres cuartos delantero o lateral."
+  - "Imagen (2026-11-18): rechazada, causa `angulo`: es una foto trasera (tres cuartos trasero), con otros vehículos pegados. Buscar tres cuartos delantero o lateral. Buscado el 2026-12-06 en Wikimedia Commons («Peugeot e-Expert», «Peugeot Expert 2024»), sin foto válida: DSC 8780 es trasera (`angulo`); DSC 8783 tiene el rótulo legible «Autohaus Sayler» en la placa delantera (`pegado`); IAA 2024 P1200030 tiene la puerta lateral abierta (`pegado`); la de Alby-sur-Chéran (2025) lleva rotulación de flota (`pegado`); Leonberg 2022 1X7A0469, por su fecha anterior al restyling, no se descargó (`modelo`)."
   - "needs_review: www.peugeot.es devuelve 403 y ofertas.peugeot.es no lista el e-Expert; el estado sale solo de un listado de motor.es (T3) y las versiones, del IDAE (filas de furgón sin fecha de homologación), que no dice cuáles se venden hoy. Sin incluir: filas Combi (ids 610024-610027, más recientes), Doble Cabina, Plataforma Cabina y acabados Pro/Premium."
   - "Precio: sin fuente T1 legible; motor.es publica precios con descuento, que no valen. price null."
   - "launch y segment: ninguna fuente leída los da con un término válido."

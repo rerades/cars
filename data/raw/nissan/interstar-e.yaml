@@ -30,7 +30,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-25): rechazada, causa `pegado`: rótulo «Autohaus Heß vielseitig mobil» en la placa delantera (el script no lo tapó) y rotulación «VOLLELEKTRISCH 5 JAHRE» en la ventanilla lateral. Hoja en ops/retouch/20261125-014507-f7d9c4/nissan-interstar-e-frontal.jpg."
+  - "Imagen (2026-11-25): rechazada, causa `pegado`: rótulo «Autohaus Heß vielseitig mobil» en la placa delantera (el script no lo tapó) y rotulación «VOLLELEKTRISCH 5 JAHRE» en la ventanilla lateral. Hoja en ops/retouch/20261125-014507-f7d9c4/nissan-interstar-e-frontal.jpg. Buscado el 2026-12-06 en Wikimedia Commons («Interstar-e», «Interstar 2025/2026»), sin foto válida: AMA Marbach DSC 8588 tiene rótulo de concesionario y rotulación (`pegado`); DSC 8626 es trasera y rotulada (`angulo`, `pegado`); IAA 2026 P1086845 (volquete rotulado) y P1086847 (puerta abierta y atril delante) (`pegado`, `cortado`); P1086850 es trasera (`angulo`); «Interstar-e (2025) (54724968618)» está tapada por arbustos (`cortado`). No se descargaron las «Interstar III» (DSC 8871, autoMOBIL Tübingen 2783) ni las de Berlín y Nufam 2025: ni su título o descripción leídos dicen que sean la eléctrica."
   - "Precio: la página de Interstar solo muestra la oferta de leasing de un furgón diésel (29.435 € sin IVA); ningún precio eléctrico. price: null."
   - "segment: la página dice «furgón eléctrico», no «furgoneta»; null."
   - "launch y estado: ninguna fuente leída da la fecha de pedidos en España ni confirma versiones vigentes; needs_review: true."
