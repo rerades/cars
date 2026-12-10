@@ -24,6 +24,7 @@ import { versionFields } from "../../../lib/version-fields.ts";
 import { groupNotes, noteLine } from "../../../lib/notes.ts";
 import type { ImageMetadata } from "astro";
 import SectionMenu from "../../../components/SectionMenu.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
 import CutoutPhoto from "../../../components/CutoutPhoto.astro";
 import ScreenPhoto from "../../../components/ScreenPhoto.astro";
 import { assignBands, bandClass } from "../../../lib/bands.ts";
@@ -374,6 +375,8 @@ const inner = "mx-auto w-full max-w-page px-4 md:px-6 lg:px-8";
 
       {hasReviews && <ReviewsStrip reviews={reviews} testResults={testResults} brand={card.brand} model={card.model} versionNames={versions.map((v) => v.name)} band={band("reviews")} />}
     </main>
+    {/* Right after </main>; the fixed menu floats over its dark band (pie-comun.md, "Disposición"). */}
+    <SiteFooter legal={false} />
     <SectionMenu label={t("ficha.menu.nombre")} items={menuItems} />
   </body>
 </html>

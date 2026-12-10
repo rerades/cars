@@ -62,10 +62,10 @@ describe("section menu of the model page (built HTML)", () => {
     assert.deepEqual(labels("Bare"), ["Cifras", "Versiones"]);
   });
 
-  test("CA-21: the menu leaves --menu-clearance free and scroll-padding keeps titles out from under it", () => {
+  // The free space under the menu (now inside the common footer) is checked in the browser: e2e/pie-comun.spec.ts.
+  test("CA-21: scroll-padding keeps titles out from under the fixed menu", () => {
     const css = readFileSync(join(WEB, "src/components/SectionMenu.astro"), "utf8");
     assert.match(css, /scroll-padding-bottom:\s*var\(--menu-clearance\)/);
-    assert.match(css, /body\s*\{[^}]*padding-bottom:\s*var\(--menu-clearance\)/);
     assert.match(css, /position:\s*fixed/);
   });
 });
