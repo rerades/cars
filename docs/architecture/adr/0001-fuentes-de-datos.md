@@ -138,9 +138,11 @@ Cambios sobre el texto de arriba (el anterior sigue vigente en todo lo demás):
   sección 8).~~ → 2026-12-10: aceptada. El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`: hoy los dos lo rechazan.
 
 **Preguntas abiertas:**
-1. Antigüedad máxima de la tarifa citada por el medio: la decide una persona (PRD-001, sección 8).
-   Hasta entonces no hay límite y la fecha va a la vista.
+1. ~~Antigüedad máxima de la tarifa citada por el medio: la decide una persona (PRD-001, sección 8).
+   Hasta entonces no hay límite y la fecha va a la vista.~~ → 2026-12-10: 6 meses, decidido por el
+   responsable (PRD-001, RF-16 y CA-32).
 2. ¿Cuántos medios tiene que leer el Researcher por versión? PRD-001 no lo fija («Si se leen
    varios…»). Es criterio de su tarea, no de esta ADR.
-3. ¿Una discrepancia con un artículo cuya tarifa es claramente anterior también deja la versión
-   vacía? RF-16 dice que sí, sin excepciones; si se quiere otra cosa, es un cambio de PRD.
+3. ~~¿Una discrepancia con un artículo cuya tarifa es claramente anterior también deja la versión
+   vacía? RF-16 dice que sí, sin excepciones; si se quiere otra cosa, es un cambio de PRD.~~ →
+   2026-12-10: una tarifa de más de 6 meses no cuenta como discrepancia; dentro de los 6 meses, sí.
