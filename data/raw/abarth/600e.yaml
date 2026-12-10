@@ -26,7 +26,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-12-07): rechazada, causa `angulo`: tres cuartos trasero, no delantero; además la matrícula suiza (ZH·333887) se sigue leyendo tras el retoque (el script no la detectó, plates: 0) y la foto solo tiene 1280 px de ancho. Buscar un tres cuartos delantero."
+  - "Imagen (2026-12-07): rechazada, causa `angulo`: tres cuartos trasero, no delantero; además la matrícula trasera se sigue leyendo tras el retoque (el script no la detectó, plates: 0) y la foto solo tiene 1280 px de ancho. Buscar un tres cuartos delantero."
   - "abarth.es devuelve 403 (home y robots.txt): sin precios T1; price: null en todas las versiones."
   - "Versiones y estado salen de artículos de 2024 (motor.es, motorpasion.com); no se ha podido confirmar que se sigan vendiendo hoy: needs_review."
   - "launch: los artículos dicen que los pedidos están abiertos pero no dan la fecha de apertura."
