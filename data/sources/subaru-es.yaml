@@ -13,8 +13,8 @@ urls:
 image_license: "" # sin términos de uso de imágenes leídos: no se publican imágenes de esta fuente
 notes: >
   Web oficial de Subaru España (dominio subaru.es, responde; robots.txt solo bloquea URL con «attachment»;
-  comprobado el 2026-12-06). La home muestra el Uncharted eléctrico con «desde 27.875€» y su configurador;
+  leído con fetch-page.ts el 2026-12-10). La home muestra el Uncharted eléctrico con «desde 27.875€» y su configurador;
   Solterra y E-Outback aparecen solo en los formularios de oferta y prueba, sin ficha ni precio. Sin sala de
   prensa localizada.
-last_verified: 2026-12-06
+last_verified: 2026-12-10
 status: active

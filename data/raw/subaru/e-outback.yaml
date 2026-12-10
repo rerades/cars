@@ -12,9 +12,9 @@ images:
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Subaru_E-Outback_IMG_8893.jpg/1280px-Subaru_E-Outback_IMG_8893.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Subaru_E-Outback_IMG_8893.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-12-06
+    retrieved: 2026-12-10
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "subaru.es no tiene ficha ni precio del E-Outback (solo aparece en los formularios): sin versiones ni precio T1. El IDAE no tiene el modelo."
   - "Segmento: motor16-es lo llama «familiar eléctrico» sin ser el término de una versión confirmada por la marca; no se asigna."

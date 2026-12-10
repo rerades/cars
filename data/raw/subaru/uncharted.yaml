@@ -19,12 +19,12 @@ versions:
     price: null
 images:
   - file: data/images/subaru/uncharted/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Subaru_Uncharted_IMG_6922.jpg/1280px-Subaru_Uncharted_IMG_6922.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Subaru_Uncharted_IMG_6922.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Subaru_Uncharted_Auto_Zuerich_2025_DSC_3435.jpg/1280px-Subaru_Uncharted_Auto_Zuerich_2025_DSC_3435.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Subaru_Uncharted_Auto_Zuerich_2025_DSC_3435.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-12-06
+    retrieved: 2026-12-10
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "Estado: motor16-es (17-10-2026) habla de preventa y venta oficial a principios de 2027; testcoches y carnovo dicen «a la venta». Sin fuente T1 que diga que se pide o entrega, queda announced y needs_review."
   - "launch: sin fecha concreta (solo «principios de 2027»)."
