@@ -42,7 +42,8 @@ versions:
     drivetrain: {value: awd, note: "Motor.es: tracción total eléctrica, un motor por eje", source_id: motor-es, url: "https://www.motor.es/noticias/jeep-compass-electrico-4xe-long-range-venta-espana-2026115234.html", retrieved: 2026-11-02, tier: T3}
     price: null
 images:
-  - file: data/images/jeep/compass/frontal.jpg
+  - file: data/images/jeep/compass/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Jeep_Compass_e_%28J4U%29_Leonberg_2026_IMG_8766.jpg/1280px-Jeep_Compass_e_%28J4U%29_Leonberg_2026_IMG_8766.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Jeep_Compass_e_(J4U)_Leonberg_2026_IMG_8766.jpg"
     source_id: wikimedia-commons
