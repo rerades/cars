@@ -37,7 +37,8 @@ versions:
       retrieved: 2026-11-02
       tier: T1
 images:
-  - file: data/images/alpine/a390/frontal.jpg
+  - file: data/images/alpine/a390/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Alpine_A390_GT_%E2%80%93_f_11042026.jpg/1280px-Alpine_A390_GT_%E2%80%93_f_11042026.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Alpine_A390_GT_–_f_11042026.jpg"
     source_id: wikimedia-commons
