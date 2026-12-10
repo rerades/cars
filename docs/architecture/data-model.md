@@ -323,8 +323,11 @@ RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el v
   cifras, los medios y sus URL. **No se marca `needs_review`** y el modelo se publica (RF-16, CA-25;
   ADR-0001, regla 3 con su enmienda). No se elige ninguna cifra ni se promedian (regla 7). Un precio
   de prensa distinto de un precio T1 no es una discrepancia: manda el T1.
-- **Antigüedad:** no hay límite todavía (PRD-001, sección 8, pendiente). `price_date` existe para
-  poder aplicarlo cuando se decida.
+- **Antigüedad: 6 meses como máximo** (PRD-001, RF-16 y CA-32, 2026-12-10), contados desde
+  `price_date`; si solo trae el mes, desde el último día de ese mes. Una tarifa más antigua no se guarda
+  ni cuenta como discrepancia. El validador rechaza un `press` cuyo `price_date` ya pasaba de 6 meses en
+  su `retrieved` y solo avisa si los ha cumplido después, para que el refresco lo relea; mientras tanto,
+  la web lo trata en el build como `price: null`. Sin implementar todavía.
 
 Ejemplo (ficticio; `prensa-ejemplo` no es una fuente real):
 
