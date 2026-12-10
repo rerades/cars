@@ -1,0 +1,28 @@
+# Researcher — Lotus Evija. Venta según motor16-es (T3); cifras de autonomiacocheselectricos-es (T3); IDAE sin Lotus. Consultado 2026-12-06.
+brand: lotus
+brand_name: Lotus
+model: Evija
+status: {value: on_sale, note: "T3, artículo de febrero de 2026: «Si te quieres comprar cualquiera de los cuatro modelos de la casa británica, ahora lo podrás hacer desde sus nuevas instalaciones en Madrid.» (Eletre, Emeya, Emira y Evija). Serie limitada a 130 unidades; no se sabe si quedan disponibles", source_id: motor16-es, url: "https://www.motor16.com/las-ultimas-noticias/lotus-venta-espana-eletre/", retrieved: 2026-12-06, tier: T3}
+launch: null
+segment: {value: deportivo, note: "frase literal: «El deportivo estuvo en el festival de Goodwood (UK) y en el de Monterrey (California)»", source_id: movilidadelectrica-es, url: "https://movilidadelectrica.com/lotus-evija-tradicional-belleza-deportivos-en-electrico/", retrieved: 2026-12-06, tier: T3}
+needs_review: true
+versions:
+  - name: Evija
+    battery_kwh: {value: 91, basis: unknown, source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/lotus/evija/", retrieved: 2026-12-06, tier: T3}
+    wltp_km: {value: 314, note: "publicado: «hasta 314 km según el ciclo WLTP»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/lotus/evija/", retrieved: 2026-12-06, tier: T3}
+    power_kw: {value: 1500, note: "publicado: 1.500 kW (2040 CV); motor16-es dice 2.000 CV", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/lotus/evija/", retrieved: 2026-12-06, tier: T3}
+    drivetrain: {value: awd, note: "publicado: «tracción total»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/lotus/evija/", retrieved: 2026-12-06, tier: T3}
+    price: null
+images:
+  - file: data/images/lotus/evija/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/2023_Lotus_Evija.jpg/1280px-2023_Lotus_Evija.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:2023_Lotus_Evija.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-06
+    license: CC-BY-SA-4.0
+    attribution: "Calreyn88, CC BY-SA 4.0, vía Wikimedia Commons"
+open_questions:
+  - "needs_review: la venta en España solo la dice un medio (motor16-es, febrero de 2026). La serie está limitada a 130 unidades y ninguna fuente leída dice si quedan unidades para pedir hoy."
+  - "Precio: sin PVP de una fuente T1. La portada https://www.lotuscars.com/es-ES/ (leída el 2026-12-06) lista el Evija sin precio; https://www.lotuscars.com/es-ES/evija dio timeout dos veces con fetch-page.ts. El precio de autonomiacocheselectricos-es es T3 y no se guarda. El IDAE no tiene la marca Lotus (fetch-idae.ts LOTUS)."
+  - "launch: ninguna fuente leída da la fecha desde la que se puede pedir en España."
+  - "dc_max_kw y ac_max_kw: sin dato leído en las fuentes usadas."

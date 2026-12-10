@@ -1,6 +1,6 @@
 ---
 status: accepted
-updated: 2026-10-29
+updated: 2026-12-06
 ---
 
 # Modelo de datos
@@ -56,7 +56,7 @@ sustituye por el de una fuente T1–T3 que clasifique el modelo (ADR-0021, punto
 
 Son los cuatro nombres que ya comprueba el eval de ADR-0004, sin cambios. Solo tres campos añaden
 claves propias: `basis` en `battery_kwh`; `unit`, `price_kind`, `price_terms`,
-`price_terms_url` y `page_name` en `price`; y `test`, `metric` y `version` en cada `test_results` (sección 3.1).
+`price_terms_url`, `page_name` y `price_date` (solo con `price_kind: press`) en `price`; y `test`, `metric` y `version` en cada `test_results` (sección 3.1).
 
 ## 3. Nivel de modelo
 
@@ -269,7 +269,8 @@ publica en otro dominio necesita ese dominio en sus `urls`.
 | `ac_max_kw` | `Sourced`, número > 0 | no | — |
 | `price` | `Price` o `null` | **sí (clave obligatoria)** | RF-1, RF-2, RF-3, RF-9 |
 
-`price: null` significa "hay versión pero ninguna T1 publica precio" (ADR-0001, regla 1). La clave
+`price: null` significa "hay versión pero ninguna T1 publica precio" (ADR-0001, regla 1) y, con la
+enmienda de precio de prensa, "ni hay precio de prensa válido" (abajo). La clave
 se escribe siempre para distinguir "no hay precio" de "no se miró".
 
 ### Precio (`Price`)
@@ -278,14 +279,67 @@ se escribe siempre para distinguir "no hay precio" de "no se miró".
 
 | Clave | Valores | Obligatoria |
 |---|---|---|
-| `value` | número > 0; PVP en España con IVA, **sin ayudas** | sí |
+| `value` | número > 0; PVP en España con IVA, **sin ayudas**. Con `press`, la cifra que da el medio como precio sin descuentos ni promociones | sí |
 | `unit` | `EUR` | sí |
-| `price_kind` | `pvp` \| `financed` | sí, siempre |
-| `price_terms` | texto literal de las condiciones | sí si `financed`; prohibida si `pvp` |
-| `price_terms_url` | URL donde aparecen las condiciones | sí si `financed`; prohibida si `pvp` |
+| `price_kind` | `pvp` \| `financed` \| `press` | sí, siempre |
+| `price_terms` | `financed`: texto literal de las condiciones. `press`: texto literal de la página del medio que dice que la cifra es sin descuentos ni promociones y da la fecha de la tarifa | sí si `financed` o `press`; prohibida si `pvp` |
+| `price_terms_url` | URL donde aparecen las condiciones | sí si `financed`; prohibida si `pvp` o `press` (con `press` el texto está en la misma `url`) |
+| `price_date` | fecha de la tarifa que da el medio, `"YYYY-MM"` o `"YYYY-MM-DD"`, con la precisión del texto (`noviembre 2026` → `"2026-11"`) | sí si `press`; prohibida si `pvp` o `financed` |
 | `page_name` | nombre de la versión tal como lo escribe la página de `url`, copiado literal | no; solo si la página nombra la versión junto al precio y no es ya su `name` (ADR-0020, enmienda «Nombre de la versión en la página») |
 
-`tier` de un precio debe ser `T1` (ADR-0001, regla 1).
+`tier` de un precio `pvp` o `financed` debe ser `T1` (ADR-0001, regla 1).
+
+#### Precio de prensa (`price_kind: press`)
+
+**Vigente desde el 2026-12-10, con la «Enmienda (2026-12-05)» de
+[ADR-0001](adr/0001-fuentes-de-datos.md).** Lo pide [PRD-001](../product/prd/PRD-001-catalogo-modelos.md)
+RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`: hoy los dos lo rechazan.
+
+- **Cuándo:** solo si ninguna fuente T1 da PVP ni precio `financed` de esa versión. Un precio T1
+  encontrado después **sustituye** al de prensa (la versión tiene un solo `price`, así que no queda
+  rastro, CA-27). No se guardan los dos.
+- **Qué lleva:** `value`, `unit: EUR`, `price_kind: press`, `tier: T3`, el medio en `source_id`, la
+  URL exacta de la página que da la cifra en `url`, la fecha de lectura en `retrieved`, el texto
+  literal que la respalda en `price_terms` y la fecha de la tarifa en `price_date`. Basta un medio.
+- **Por qué `price_kind` y no `tier` ni `note`:** la web elige la etiqueta «precio según prensa» y
+  la nota de fuente única mirando solo `price_kind`, igual que hace con `financed`, sin leer texto.
+  `tier: T3` solo dice que la fuente no es la marca (alternativas descartadas en la enmienda de
+  ADR-0001).
+- **La web** muestra con `press`: la cifra, la etiqueta «precio según prensa», el `name` del medio
+  (de su registro), el enlace a `url` y la fecha; en la ficha, además, que la cifra sale de una única
+  fuente y que no es el PVP de la marca (RF-16, CA-24). Nunca la llama PVP. Qué fecha va en la tarjeta
+  (`price_date` o `retrieved`) lo decide el diseño; las dos están en el dato.
+- **Medio admitido (ADR-0001, regla 6):** su fichero `data/sources/<source_id>.yaml` tiene `tier: T3`,
+  `prices` en `kind` y `name`, `terms_url` y `terms_checked` (sección 8.3, regla 7). Si los términos
+  no excluyen usar su información lo juzga quien los lee y lo deja escrito en `notes`; el validador
+  solo comprueba que el registro los cita. Estado de la medición del 2026-11-20 (bitácora,
+  `docs/bitacora/2026-11/2026-11-20T0132-0c321434.md`): `motor-es` y `motor1-es` **no** pueden
+  llevar `prices` (sus términos lo excluyen); `diariomotor-es` y `motorpasion-es` sí pueden (sus
+  términos, registrados el 2026-10-21, no lo prohíben); coches.com y quecochemecompro.com no, hasta
+  que se lean y registren sus términos. Añadir `prices` a un medio es un cambio de `data/sources/`
+  que hace el Researcher, no este documento.
+- **Discrepancia entre medios:** si se han leído dos o más medios admitidos y dan cifras distintas
+  para la misma versión, la versión queda con `price: null` y una línea en `open_questions` con las
+  cifras, los medios y sus URL. **No se marca `needs_review`** y el modelo se publica (RF-16, CA-25;
+  ADR-0001, regla 3 con su enmienda). No se elige ninguna cifra ni se promedian (regla 7). Un precio
+  de prensa distinto de un precio T1 no es una discrepancia: manda el T1.
+- **Antigüedad:** no hay límite todavía (PRD-001, sección 8, pendiente). `price_date` existe para
+  poder aplicarlo cuando se decida.
+
+Ejemplo (ficticio; `prensa-ejemplo` no es una fuente real):
+
+```yaml
+    price:
+      value: 36990
+      unit: EUR
+      price_kind: press
+      price_terms: "PVP de la tarifa de noviembre 2026, sin descuentos ni promociones"
+      price_date: "2026-11"
+      source_id: prensa-ejemplo
+      url: "https://www.prensa.example/coche/acme-volta/precios"
+      retrieved: 2026-12-01
+      tier: T3
+```
 
 **Qué importe se guarda en un `financed`** (decisión del 2026-10-25): si las condiciones dan un
 precio al contado («precio al contado», «PVP al contado», «precio contado») además del precio
@@ -297,7 +351,11 @@ marcas.
 ## 5. Cómo se derivan los datos del catálogo
 
 - **Precio desde** = mínimo de `versions[].price.value` (incluye `financed`, RF-9). Sin ninguno:
-  "Precio por confirmar".
+  "Precio por confirmar". **Con precio de prensa** (sección 4): el mínimo se toma solo de
+  las versiones con `pvp` o `financed`; si el modelo no tiene ninguna, es el mínimo de sus `press` y
+  el «precio desde» es de prensa (lleva su etiqueta, PRD-001 RF-16). Ese valor entra en el filtro,
+  el orden por precio y los tramos de RF-10 del catálogo. Los rankings (PRD-005) y el comparador
+  (PRD-003) no se definen aquí: dependen de enmendar ADR-0015 y ADR-0014.
 - **Autonomía máxima** = máximo de `versions[].wltp_km`; si ninguna versión lo trae, `specs.wltp_max_km`.
   Si están los dos y no coinciden, el fichero no es válido.
 - **Tracción del modelo** = conjunto de `versions[].drivetrain`; si ninguna, `specs.drivetrains`.
@@ -324,6 +382,14 @@ Lo que una comprobación automática tendrá que rechazar (la comprobación es t
    «hasta (el) DD/MM/AAAA» con una fecha anterior a su `retrieved` falla: la oferta ya había
    terminado al leerla (ADR-0010, punto 8). Si la fecha es anterior a hoy, solo avisa, como un
    precio viejo, para que el refresco lo relea.
+   **Con el precio de prensa** (sección 4; aceptado el 2026-12-10, sin implementar todavía en
+   `factory/evals.ts`, donde `press` sigue fallando): `price_kind` es `pvp`, `financed` o `press`; `pvp` y `financed` exigen
+   `tier: T1`, y `press` exige `tier: T3` (sustituye a «`tier: T1`» de arriba). Un `press` tiene
+   `price_terms` no vacío, `price_date` con forma `YYYY-MM` o `YYYY-MM-DD` y no posterior a su
+   `retrieved`, y no tiene `price_terms_url`; `price_date` solo aparece en `press`. Su `source_id`
+   apunta a una fuente con `tier: T3` y `prices` en `kind` (que por la regla 7 de 8.3 ya cita sus
+   términos). No hay regla que mire `needs_review` por un precio: una versión con `price: null` por
+   discrepancia entre medios es válida y el validador no la distingue de otra sin precio.
 6. Los `name` de versión no se repiten. `status: on_sale` exige al menos una versión.
 7. `brand_name` es igual en todos los ficheros de la misma carpeta.
 8. `specs.wltp_max_km` coincide con el máximo de las versiones cuando las dos existen.
@@ -529,6 +595,9 @@ misma para todas las fuentes, pero no genera aviso de antigüedad (8.3, regla 6)
    vencida. El aviso de `retrieved` de ADR-0010 es solo de precios, que nunca son `E`, así que un
    `segment` `E` no avisa por su fecha. Si un día ese aviso se amplía a otros campos, los `E` quedan
    fuera.
+7. **Medios admitidos para precio de prensa** (sección 4, «Precio de prensa»; sin implementar todavía): una fuente
+   con `tier: T3` y `prices` en `kind` tiene `name`, `terms_url` (`https://`) y `terms_checked`, como
+   en la regla 5. El validador no juzga los términos (ADR-0001, regla 6): eso queda en `notes`.
 
 ### 8.4 Qué cambia y quién lo hace
 
