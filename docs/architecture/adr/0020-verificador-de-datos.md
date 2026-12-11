@@ -4,7 +4,7 @@
   Enmienda «Versión y unidad» (precio junto al nombre de su versión; unidad para números de una o
   dos cifras): aceptada (2026-10-27). Enmienda «Nombre de la versión en la página» (campo opcional
   `price.page_name` con el nombre literal que da la página del precio; `name` no cambia): aceptada
-  (2026-10-28). **Enmienda «Precio de prensa» (`price_kind: press`): propuesta (2026-12-11)**; ver
+  (2026-10-28). **Enmienda «Precio de prensa» (`price_kind: press`): aceptada (2026-12-11)**, sin implementar; ver
   «Enmienda (2026-12-10)», al final.
 - **Fecha:** 2026-10-26
 
@@ -517,7 +517,7 @@ Contexto propio de la enmienda.
 
 ## Enmienda (2026-12-10)
 
-- **Estado:** propuesta. Nada de esta sección está en el código.
+- **Estado:** aceptada (2026-12-11) por el responsable. Nada de esta sección está en el código todavía.
 - **Fecha:** 2026-12-11. El título lleva la fecha en que se aceptó el precio de prensa.
 
 ### Contexto
@@ -586,7 +586,7 @@ Lo que hace hoy el código con un precio así (leído el 2026-12-11):
 - **C. Buscarla solo dentro de `price_terms`.** Elegida.
 
 ### Decisión
-**Un precio de prensa se fusiona solo únicamente si el verificador encuentra en su `url` la cifra bajo
+**Un precio de prensa se fusiona sin una persona solo si el verificador encuentra en su `url` la cifra bajo
 su versión y el texto literal de `price_terms`, ese texto respalda `price_date` y la tarifa no pasa de
 6 meses; cualquier otra cosa, también no poder leer la página, espera a una persona.**
 
@@ -760,18 +760,18 @@ llama a `verify` con `{ items: [], unverifiable: [] }` necesita también `press:
   las pruebas de los dos.
 
 **Pendiente al aceptarla (no se hace aquí):**
-- `data-model.md`: añadir a la regla 5 de la sección 6 la comprobación del host y el cálculo del último
-  día, y quitar los «sin implementar todavía» cuando el código esté en `main`.
+- `data-model.md`: ~~añadir a la regla 5 de la sección 6 la comprobación del host y el cálculo del último
+  día~~ (hecho al aceptarla, en «Precio de prensa»), y quitar los «sin implementar todavía» cuando el código esté en `main`.
 - El orden: después de esta PR de `factory/`, la web (`web/src/lib/data.ts` aún rechaza `press`), la
   admisión del medio por una persona y, al final, los datos (bitácora, 2026-12-10).
 - `factory/eval-researcher.ts` (ADR-0026) solo mira `price_terms` si hay `price_terms_url`: no puntuará
   el texto de un `press`. Sus casos actuales no tienen ninguno.
 
 **Preguntas abiertas:**
-1. ¿Se reintenta otra noche un 429, un 5xx o un tiempo agotado antes de avisar a una persona? Se decide
-   si RF-1 muestra muchos.
-2. ¿Debe un `press` guardado volver a comprobarse cuando solo cambia `retrieved`? Hoy no se hace con
-   ningún precio.
+1. ~~¿Se reintenta otra noche un 429, un 5xx o un tiempo agotado antes de avisar a una persona? Se decide
+   si RF-1 muestra muchos.~~ → 2026-12-11: no por ahora. Se revisa si RF-1 muestra muchos.
+2. ~~¿Debe un `press` guardado volver a comprobarse cuando solo cambia `retrieved`? Hoy no se hace con
+   ningún precio.~~ → 2026-12-11: no, como con los demás precios (punto 20).
 
 **Fuentes (repositorio, leídas el 2026-12-11):** `factory/verify-data.ts`, `factory/evals.ts`,
 `factory/merge.ts`, `factory/fetch-page.ts`, `factory/check-urls.ts`, `factory/eval-researcher.ts`,
