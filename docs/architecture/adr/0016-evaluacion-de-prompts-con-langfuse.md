@@ -4,7 +4,8 @@
   [ADR-0026](0026-evaluacion-de-prompts-del-researcher.md) (aceptada el 2026-11-09): un segundo dataset,
   `researcher`, con salidas de `fetch-page.ts` congeladas y evaluador de código; «los demás agentes
   quedan fuera» deja de valer para el Researcher. Enmendada el 2026-11-21 (aprobación con la media de
-  3 ejecuciones por lado; ver «Qué se puntúa y cómo se aprueba un prompt»).
+  3 ejecuciones por lado; ver «Qué se puntúa y cómo se aprueba un prompt»). Excepción del 2026-12-11 a la regla 2
+  para el prompt 39f861b8, en el mismo apartado.
 - **Fecha:** 2026-10-18
 
 ## Contexto
@@ -259,6 +260,12 @@ estructurada en JSON; sin SDK):
   4. `cost_usd` medio no sube más de un 25 %.
 - Con 20 casos, una diferencia de un caso es ruido: una candidata que solo gana por uno no se
   presenta como mejora, solo como «no empeora».
+- **Excepción del 2026-12-11, aceptada por el responsable: prompt 39f861b8.** No cumple la regla 2:
+  `label_match` medio baja de 17,33 (aa201412) a 16,33 de 23 casos. Cumple las demás: `false_ok` 0 en las 3
+  ejecuciones, `finding_recall` 0,858 frente a 0,853, `invented` 4 frente a 3,33 y coste sin subir. Motivos: ningún
+  error deja entrar una PR mala, solo frena alguna buena o pide cambios donde tocaba una persona (pr-0478, pr-0445),
+  y la diferencia es de un caso, con ejecuciones de 14 a 18 (aa201412: de 16 a 19). Vale solo para esa versión: las
+  reglas no cambian, y la siguiente candidata se compara con las ejecuciones de 39f861b8.
 - El script **no cambia el prompt**: la PR del cambio de `reviewer.md` lleva los dos resúmenes de
   `ops/evals/` y la decide una persona (`review:needs-human`, como toca a `.claude/`).
 
