@@ -110,6 +110,10 @@ Cambios sobre el texto de arriba (el anterior sigue vigente en todo lo demás):
    términos prohíben la comunicación pública o la republicación sin permiso) y **Diariomotor y
    Motorpasión no lo prohíben**. Los que no tienen términos leídos y registrados (coches.com,
    quecochemecompro.com en esa medición) no valen hasta que se lean.
+   **2026-12-11: una persona admite `km77-es`, el primer medio**, solo para versiones con «Descuento
+   oficial 0 €». Ese día, Diariomotor y Motorpasión no cumplen RF-16: sus páginas no dicen que la cifra
+   sea sin descuentos. Quecochemecompro, coches.com y otros ocho medios quedan fuera por sus términos
+   (lista en [data-model.md](../data-model.md), «Precio de prensa»).
 4. **Regla 3, excepción:** si dos o más medios admitidos leídos dan cifras distintas para la misma
    versión, esa versión queda con `price: null` y la discrepancia se anota en `open_questions`;
    **no se marca `needs_review`** y el modelo se publica. No se elige una cifra (regla 7). Entre un
@@ -135,7 +139,7 @@ Cambios sobre el texto de arriba (el anterior sigue vigente en todo lo demás):
   `tier: T3` en un precio `press` y buscar también el texto que lo respalda). Y el validador
   (`factory/evals.ts`, hoy «`price.tier: must be T1`») lo cambia el Desarrollador según data-model.md.
 - ~~Hasta que esta enmienda se acepte, el Researcher no escribe precios de prensa en `data/` (PRD-001,
-  sección 8).~~ → 2026-12-10: aceptada. El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`. Los dos lo admiten desde el 2026-12-11; falta que una persona admita el primer medio.
+  sección 8).~~ → 2026-12-10: aceptada. El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`. Los dos lo admiten desde el 2026-12-11, y el 2026-12-11 una persona admite `km77-es`.
 
 **Preguntas abiertas:**
 1. ~~Antigüedad máxima de la tarifa citada por el medio: la decide una persona (PRD-001, sección 8).

@@ -198,6 +198,18 @@ test("press: under another version it blocks, and so does a figure without versi
   assert.equal((await pressRun(one(press({ page_name: "Acme 204 CV" })), nameless)).blocking, false, "page_name");
 });
 
+test("press: a title that names only its version anchors a figure no paragraph names (amendment «Título de la página»)", async () => {
+  const page = (title: string) => `<html><head><title>${title}</title></head><body><h1>Ficha</h1><p>Equipamiento</p><p>Cerrar</p><p>Cerrar</p><p>Precio</p><p>36.990 €</p><p>${TERMS}</p></body></html>`;
+  assert.equal((await pressRun(one(press()), page("Acme Volta 60 (2026) | Precio y ficha técnica"))).blocking, false, "its name in the title");
+  const two = doc([{ name: "Volta 60", price: press() }, { name: "Volta 80", price: null }]);
+  for (const title of ["Acme Volta 80 | Precio", "Acme Volta | Precio", "Acme Volta 60 y Volta 80 | Precios"]) {
+    assert.equal((await pressRun(two, page(title))).blocking, true, title);
+  }
+  assert.equal((await pressRun(one(press({ page_name: "Volta 60 Pro" })), page("Acme Volta 60 Pro (2026) | Precio"))).blocking, false, "page_name");
+  // A paragraph under another version still wins over the title.
+  assert.equal((await pressRun(two, page("Acme Volta 60 | Precio").replace("<p>Precio</p>", "<p>Volta 80</p>"))).blocking, true, "under Volta 80");
+});
+
 test("press: a page that cannot be read blocks, unlike a pvp; a 404 blocks both", async () => {
   for (const status of [403, 500]) {
     const v = await pressRun(one(press()), status);

@@ -293,7 +293,7 @@ se escribe siempre para distinguir "no hay precio" de "no se miró".
 
 **Vigente desde el 2026-12-10, con la «Enmienda (2026-12-05)» de
 [ADR-0001](adr/0001-fuentes-de-datos.md).** Lo pide [PRD-001](../product/prd/PRD-001-catalogo-modelos.md)
-RF-16 (CA-24 a CA-27). El validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) lo admiten desde el 2026-12-11. El Researcher no escribe precios de prensa hasta que una persona admita el primer medio (sección 8).
+RF-16 (CA-24 a CA-27). El validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) lo admiten desde el 2026-12-11. El primer medio admitido es `km77-es`, desde el 2026-12-11 («km77», abajo).
 
 - **Cuándo:** solo si ninguna fuente T1 da PVP ni precio `financed` de esa versión. Un precio T1
   encontrado después **sustituye** al de prensa (la versión tiene un solo `price`, así que no queda
@@ -312,12 +312,16 @@ RF-16 (CA-24 a CA-27). El validador (`factory/evals.ts`) y la web (`web/src/lib/
 - **Medio admitido (ADR-0001, regla 6):** su fichero `data/sources/<source_id>.yaml` tiene `tier: T3`,
   `prices` en `kind` y `name`, `terms_url` y `terms_checked` (sección 8.3, regla 7). Si los términos
   no excluyen usar su información lo juzga quien los lee y lo deja escrito en `notes`; el validador
-  solo comprueba que el registro los cita. Estado de la medición del 2026-11-20 (bitácora,
-  `docs/bitacora/2026-11/2026-11-20T0132-0c321434.md`): `motor-es` y `motor1-es` **no** pueden
-  llevar `prices` (sus términos lo excluyen); `diariomotor-es` y `motorpasion-es` sí pueden (sus
-  términos, registrados el 2026-10-21, no lo prohíben); coches.com y quecochemecompro.com no, hasta
-  que se lean y registren sus términos. Añadir `prices` a un medio es un cambio de `data/sources/`
-  que hace el Researcher, no este documento.
+  solo comprueba que el registro los cita. **Admitido: solo `km77-es`** (una persona, 2026-12-11). No
+  pueden llevar `prices`: `motor-es`, `motor1-es`, quecochemecompro.com, coches.com, carwow.es,
+  `hibridosyelectricos-es`, `movilidadelectrica-es`, `highmotor-es`, `motor16-es`, `forococheselectricos-es`,
+  autofacil.es y autobild.es, porque sus términos excluyen reutilizar su contenido sin permiso o lo limitan
+  al uso privado; `diariomotor-es` y `motorpasion-es`, porque sus páginas no dicen que la cifra sea sin
+  descuentos (medición del 2026-11-20 y del 2026-12-11 en la bitácora). Admitir un medio lo decide una
+  persona; el cambio en `data/sources/` lo puede escribir quien implementa, nunca el Researcher solo.
+- **Texto obligado del medio (`press_terms` de su fuente, sección 8):** si el registro lo trae, el
+  `price_terms` de cada precio de prensa de ese medio lo contiene. El validador lo comprueba; como el
+  verificador exige que `price_terms` esté literal en la página, el texto también tiene que estar allí.
 - **La `url` es del medio citado:** su host es el de una de las `urls` de la fuente, o un subdominio suyo, como en
   las reviews (ADR-0020, «Enmienda (2026-12-10)», punto 19). Si no, es un error del validador.
 - **Discrepancia entre medios:** si se han leído dos o más medios admitidos y dan cifras distintas
@@ -331,7 +335,20 @@ RF-16 (CA-24 a CA-27). El validador (`factory/evals.ts`) y la web (`web/src/lib/
   2026-12-30 y `"2026-08"` hasta el 2027-02-28 (ADR-0020, «Enmienda (2026-12-10)», punto 23). Una tarifa más antigua no se guarda
   ni cuenta como discrepancia. El validador rechaza un `press` cuyo `price_date` ya pasaba de 6 meses en
   su `retrieved` y solo avisa si los ha cumplido después, para que el refresco lo relea; mientras tanto,
-  la web lo trata en el build como `price: null` (la parte de la web, sin implementar todavía).
+  la web lo trata en el build como `price: null`.
+- **km77** (`km77-es`, admitido el 2026-12-11). Cada versión tiene su página
+  `https://www.km77.com/coches/<marca>/<modelo>/<año>/…/<versión>/datos`, y esa es la `url`, nunca la del
+  modelo. La página da «Precio (con descuento y equipamiento seleccionado)», «Descuento oficial»,
+  «Precio sin impuestos», «IVA», «Impuesto de matriculación» y «Tarifa de MM/AAAA».
+  - **La cifra de «Precio» ya lleva restado el descuento oficial.** Solo se guarda si «Descuento oficial» es
+    `0 €`. Con descuento, nada: ni la cifra, ni la suma de precio y descuento (decisión del 2026-12-11; la
+    suma no está escrita en la página).
+  - `value`: la cifra de «Precio». `price_terms`: el texto literal desde «Descuento oficial» hasta la fecha
+    de la tarifa, con un espacio entre párrafos: `"Descuento oficial 0 € Precio sin impuestos 71.382 € IVA 21 %
+    Impuesto de matriculación 0 % Tarifa de 09/2026"`. `price_date`: el mes de la tarifa, `"2026-09"`.
+  - **Versión:** solo la que es la misma (batería, potencia, tracción y acabado); si no se puede saber, nada.
+    Si km77 la llama de otra forma, su nombre literal va en `page_name`, porque el verificador lo busca en el
+    título de la página (ADR-0020, «Título de la página»).
 
 Ejemplo (ficticio; `prensa-ejemplo` no es una fuente real):
 
@@ -535,6 +552,7 @@ cabecera desaparece con él.
 | `name` | texto de presentación del medio u organismo (`Motor Ejemplo`) | sí si `kind` tiene `reviews` o `tests` | Lo que ve el visitante junto al enlace (PRD-006, RF-7) |
 | `terms_url` | URL `https://` | sí si `kind` tiene `reviews` o `tests` | Página de términos o de reutilización que se leyó (PRD-006, RF-8 y CA-7) |
 | `terms_checked` | `YYYY-MM-DD` | sí si `kind` tiene `reviews` o `tests` | Fecha en que se leyeron; no futura. Si permiten enlazar lo decide la regla 6 de ADR-0001 |
+| `press_terms` | texto | — | Solo en un medio con `prices`: texto que contiene el `price_terms` de cada precio de prensa suyo (sección 4, «Precio de prensa»). En `km77-es`, «Descuento oficial 0 €» |
 | `urls` | mapa nombre → URL, al menos una | sí | Nombres de la cabecera antigua: `models`, `prices` (lista o configurador), `press` (sala de prensa). Las entradas reales usan además `home`, `news`, `legal`; la lista de nombres no está cerrada |
 | `image_license` | texto; `""` si no hay licencia registrada | — | Términos de uso de imágenes y atribución exigida. Vacío = no se publican imágenes de esa fuente (ADR-0001, regla 5) |
 | `notes` | texto | — | |
