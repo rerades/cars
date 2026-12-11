@@ -1,0 +1,47 @@
+---
+/**
+ * What goes under a press price. `card`: outlet and tariff month only. Otherwise (model page, comparator): outlet,
+ * tariff date, reading date and the single-source note. Never "fuente no oficial" (PRD-002 RF-9).
+ */
+import { COPY, type Prensa } from "./datos.ts";
+interface Props {
+  prensa: Prensa;
+  card?: boolean;
+  badge?: "ficha" | "comparador";
+}
+const { prensa, card = false, badge } = Astro.props;
+---
+
+{
+  badge && (
+    <p>
+      <span class:list={["prensa-badge", badge === "ficha" ? "rounded-full px-3 py-1" : "prensa-badge--cmp"]}>{COPY.etiqueta}</span>
+    </p>
+  )
+}
+<p class="text-small text-ink-600 [overflow-wrap:anywhere]">
+  {COPY.fuente}<a href={prensa.url} rel="noopener" class="prensa-medio text-brand-600 underline hover:text-brand-800">{prensa.medio}</a>, {prensa.dia && !card ? COPY.tarifaDia : COPY.tarifaMes} <time datetime={prensa.iso} class:list={[badge !== "comparador" && "whitespace-nowrap"]}>{card ? prensa.tarifa.replace(/^\d+ /, "") : prensa.tarifa}</time>{!card && <>. {COPY.consultado} <span class:list={[badge !== "comparador" && "whitespace-nowrap"]}>{prensa.consultado}</span>.</>}
+</p>
+{!card && <p class="text-small text-ink-900">{COPY.nota}</p>}
+
+<style is:global>
+  .prensa-badge {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-900);
+    display: inline-block;
+    font-size: var(--text-badge);
+    font-weight: 600;
+    line-height: var(--text-badge--line-height);
+  }
+  .prensa-badge--cmp {
+    border-radius: var(--radius-card);
+    padding: 0.125rem 0.5rem;
+  }
+  /* Bigger touch zone without moving the text; above the link that covers the card. */
+  .prensa-medio {
+    padding-block: 0.75rem;
+    position: relative;
+    z-index: 10;
+  }
+</style>

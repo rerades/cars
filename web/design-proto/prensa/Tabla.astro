@@ -1,0 +1,45 @@
+---
+/** Head and price row of the comparison table, with the classes of ComparisonTable.astro. All fictional. */
+import { t } from "../../src/lib/i18n.ts";
+import { CORTO, LARGO } from "./datos.ts";
+import Detalle from "./Detalle.astro";
+interface Props {
+  largo?: boolean;
+}
+const prensa = Astro.props.largo ? LARGO : CORTO;
+const heads = ["Coche Ejemplo", "Otro Ejemplo", "Tercer Ejemplo"];
+---
+
+<table class="cmp-table">
+  <thead class="band-dark">
+    <tr>
+      {
+        heads.map((h) => (
+          <th scope="col">
+            <a href="#" class="cmp-head-link">
+              <span class="cmp-head-brand">Marca Ejemplo</span>
+              <span class="cmp-head-model">{h}</span>
+            </a>
+            <span class="cmp-head-version">Versión Ejemplo</span>
+          </th>
+        ))
+      }
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th class="cmp-row-label" colspan="3" scope="rowgroup">{t("ficha.campo.precio")}</th></tr>
+    <tr>
+      <td>
+        <p class="cmp-fig"><span class="cifra__valor">12.345</span> <span class="cifra__unidad">€</span></p>
+        <Detalle prensa={prensa} badge="comparador" />
+      </td>
+      <td>
+        <p class="cmp-fig"><span class="cifra__valor">23.456</span> <span class="cifra__unidad">€</span></p>
+        <p><span class="cmp-badge cmp-badge--deal">{t("ficha.precio.oferta")}</span></p>
+        <p class="text-small text-ink-600">Fuente: <a href="#" class="text-brand-600 underline">marca.example</a>, 1 dic 2026</p>
+        <a href="#" class="inline-flex min-h-touch items-center text-small text-brand-600 underline">{t("ficha.precio.verCondiciones")}</a>
+      </td>
+      <td><p><span class="cmp-fig-missing">{t("ficha.precio.porConfirmar")}</span></p></td>
+    </tr>
+  </tbody>
+</table>

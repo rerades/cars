@@ -1,0 +1,29 @@
+---
+/**
+ * Press price on the card (PRD-001 RF-16, CA-24; docs/design/tarjeta-modelo.md, "Precio de prensa"): a fictional
+ * car next to a real one with an offer, and the same card at 320 px with a long outlet name.
+ */
+import ModelCard from "../src/components/ModelCard.astro";
+import { cardView } from "../src/lib/card.ts";
+import { loadModels } from "../src/lib/data.ts";
+import { CORTO, LARGO } from "./prensa/datos.ts";
+import Pagina from "./prensa/Pagina.astro";
+import Tarjeta from "./prensa/Tarjeta.astro";
+
+const offer = cardView(loadModels().models.find((m) => m.price_from?.price_kind === "financed" && !m.images[0])
+  ?? loadModels().models.find((m) => m.price_from?.price_kind === "financed")!);
+---
+
+<Pagina
+  titulo="Precio de prensa en la tarjeta"
+  aviso="«Marca Ejemplo», su cifra y los medios son inventados. La segunda tarjeta es real, con «Precio con oferta», para comparar."
+>
+  <ul>
+    <Tarjeta base={offer} prensa={CORTO} />
+    <ModelCard card={offer} href="#" />
+  </ul>
+  <div class="solo-movil">
+    <p class="rotulo">A 320 px, con un medio de nombre largo</p>
+    <ul class="w320"><Tarjeta base={offer} prensa={LARGO} /></ul>
+  </div>
+</Pagina>

@@ -1,0 +1,33 @@
+---
+/** The real ModelCard with a fictional car, plus the press line under its price figure. */
+import ModelCard from "../../src/components/ModelCard.astro";
+import type { CardView } from "../../src/lib/card.ts";
+import { COPY, type Prensa } from "./datos.ts";
+import Detalle from "./Detalle.astro";
+import Inyecta from "./Inyecta.astro";
+interface Props {
+  base: CardView;
+  prensa: Prensa;
+}
+const { base, prensa } = Astro.props;
+const card: CardView = {
+  ...base,
+  brand: "Marca Ejemplo",
+  model: "Coche Ejemplo",
+  image: null,
+  segment: "suv_compacto",
+  segmentLabel: "SUV compacto",
+  hasSegment: true,
+  statusLabel: null,
+  statusKind: null,
+  dealLabel: COPY.etiqueta,
+  priceText: "12.345 €",
+  rangeText: "345 km",
+  compare: { href: "#", label: "Comparar", srLabel: "Marca Ejemplo Coche Ejemplo" },
+};
+---
+
+<Inyecta>
+  <ModelCard card={card} href="#" />
+  <Fragment slot="detalle"><Detalle prensa={prensa} card /></Fragment>
+</Inyecta>

@@ -1,0 +1,22 @@
+---
+/**
+ * Press price in the comparator (PRD-003 RF-4; docs/design/comparador.md, "Precio de prensa"): the price row with a
+ * press price, an offer and no price, at full width and at 320 px with a long outlet name. All fictional.
+ */
+import ComparisonTable from "../src/components/ComparisonTable.astro";
+import Pagina from "./prensa/Pagina.astro";
+import Tabla from "./prensa/Tabla.astro";
+---
+
+<Pagina
+  titulo="Precio de prensa en el comparador"
+  aviso="La marca, los coches, las cifras y los medios son inventados. Solo se ve la fila del precio."
+>
+  <div class="marco py-6"><Tabla /></div>
+  <div class="solo-movil">
+    <p class="rotulo">A 320 px, con un medio de nombre largo</p>
+    <div class="w320 px-4 pb-6"><Tabla largo /></div>
+  </div>
+  {/* Only for its global styles. */}
+  <div hidden><ComparisonTable /></div>
+</Pagina>
