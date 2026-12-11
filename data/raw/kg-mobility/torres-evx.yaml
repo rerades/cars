@@ -17,12 +17,12 @@ versions:
     price: null
 images:
   - file: data/images/kg-mobility/torres-evx/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/KG_Mobility_Torres_EVX_Automesse_Ludwigsburg_2024_IMG_1423.jpg/1280px-KG_Mobility_Torres_EVX_Automesse_Ludwigsburg_2024_IMG_1423.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:KG_Mobility_Torres_EVX_Automesse_Ludwigsburg_2024_IMG_1423.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/KGM_Torres_EVX_U100_Latte_Greige_%289%29.jpg/1280px-KGM_Torres_EVX_U100_Latte_Greige_%289%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:KGM_Torres_EVX_U100_Latte_Greige_(9).jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
+    retrieved: 2026-12-11
     license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
+    attribution: "Damian B Oh, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
   - "segment: la web lo llama «SUV eléctrico», que no es un término literal de RF-11 (suv_pequeno/compacto/grande)."
@@ -31,4 +31,3 @@ open_questions:
   - "Acabados (Life, Trend, Pro) citados por concesionarios y configurador: la web no los lista en la ficha; no se sabe qué versiones se venden hoy ni si el Van entra en el catálogo de turismos."
   - "Autonomía: la web da 'hasta 664 km en circulación urbana' (sin WLTP); se usa la homologación del IDAE. Ficha técnica PDF no legible (binario)."
   - "Imagen: la foto es de un salón en Alemania (Ludwigsburg 2024)."
-  - "Imagen (2026-12-10): rechazada, causa `pegado`: el cartel «Kranich – Das Autohaus mit Pfiff» del concesionario se lee sobre el techo y el marco de la matrícula lleva «Kranich Remseck» y su teléfono, legibles a la vista normal (criterio de la #1259). Sin retocar; el original se queda."
