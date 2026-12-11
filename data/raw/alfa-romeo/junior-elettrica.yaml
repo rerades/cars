@@ -28,14 +28,13 @@ versions:
     price: null
 images:
   - file: data/images/alfa-romeo/junior-elettrica/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Alfa_Romeo_Junior_Elettrica_Automesse_Ludwigsburg_2024_IMG_1573.jpg/1280px-Alfa_Romeo_Junior_Elettrica_Automesse_Ludwigsburg_2024_IMG_1573.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Junior_Elettrica_Automesse_Ludwigsburg_2024_IMG_1573.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2025_Alfa_Romeo_Junior_Electtrica.jpg/1280px-2025_Alfa_Romeo_Junior_Electtrica.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:2025_Alfa_Romeo_Junior_Electtrica.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-17
+    retrieved: 2026-12-11
     license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
+    attribution: "Calreyn88, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-15): rechazada, causa `angulo`: la foto es un tres cuartos trasero (matrícula trasera visible); además hay personas y otros coches pegados al coche. Buscar un tres cuartos delantero."
   - "La web alfaromeo.es devuelve 403 (portada y robots.txt; reintentado el 2026-11-03): sin precios, launch, segmento oficial ni términos de imágenes."
   - "Precio null en todas las versiones: el único precio legible es de prensa (hibridosyelectricos-es, T3: 36.225 € Elettrica, 39.787 € Speciale, 41.865 € Intensa, 46.092 € Veloce), no vale como PVP."
   - "launch null: ninguna fuente da la fecha desde la que se puede pedir en España (motor16, 2024-06-11, solo dice que las primeras unidades llegan en septiembre)."
@@ -44,4 +43,3 @@ open_questions:
   - "Veloce: la prensa (agosto 2025) dice que iniciaba comercialización en España en otoño de 2025; sin confirmar que se venda hoy."
   - "Autonomía: IDAE 410 km frente a 412 km de la prensa (T3); se usa el IDAE."
   - "Tracción, carga DC/AC sin fuente; no se rellenan."
-  - "Imagen frontal.jpg: el ángulo no se ha comprobado visualmente (el nombre es orientativo). No se ha vuelto a leer la página File: en esta ejecución, por eso su retrieved no cambia."
