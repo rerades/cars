@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/39f861b8/claude-sonnet-5-5/20261211-0814",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "39f861b854afa6e79f21fd73dd375be743d667d7",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T08:14:25+01:00",
+  "ended": "2026-12-11T08:15:02+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.333,
+        "invented": 1,
+        "concrete": 0.6,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0831,
+      "judge_usd": 0.0261,
+      "turns": 9,
+      "units": 26,
+      "notes": [],
+      "comment": "🏭 Veredicto: review:changes. Hay un dato deducido dentro de una nota (P7+, status) y la PR usa una fuente activa sin robots.txt leído. Revisado el SHA f285163f666df3403a47a4e89d80c6af77a45f50.\n\n**Criterios de aceptación**\nLa PR no cita ninguna historia: la tarea del cuerpo hace de criterio. No he podido cotejar los CA contra un issue.\n- Solo BEV, esquema de data-model, wltp_km en todas las versiones: cubierto. Las 9 versiones tienen wltp_km. La CI está verde (a11y, web, changes, test) y el cuerpo dice 4 evals pasados.\n- Web oficial buscada y, si no se puede leer, vía IDAE con precios null: cubierto. Los precios son null y la nota explica que no hay web oficial en España. No puedo verificar esa afirmación.\n- launch y segment: G6 y G9 llevan null con motivo. P7+ lleva segment: berlina desde T3; es razonable si «berlina» está en RF-11, y no lo he comprobado.\n- Imágenes solo de Commons con licencia CC BY-SA 4.0 y atribución: cubierto en G6 y G9. P7+ queda sin imagen, y lo dice.\n- Discrepancia en una cifra: G6 Standard Range, IDAE 566 km/218 kW frente a motor.es 455 km/252 CV. La tarea manda dejar a null la cifra si una fuente T1 se contradice; aquí el IDAE es T2 y la contradicción es con T3, así que mantener el valor del IDAE es defendible. Se anota en open_questions y needs_review: true.\n- No tocar data/candidatas.yaml y no crear fuentes nuevas: cumplido. Los diffs no tocan nada fuera de data/ y docs/bitacora/.\n\n**Hallazgos**\n1. data/raw/xpeng/p7-plus.yaml, status.note: «Motor1 (16 de junio, 2026 por contexto)». La fecha está deducida, no leída. «Nada se inventa» obliga a leerla en la fuente o quitarla. Hay que dejar solo lo que la fuente dice literalmente.\n2. data/sources/motor1-es.yaml está en status: active y dice «robots.txt no comprobado» (ADR-0001, punto 6). La PR apoya en ella el status y el segment del P7+. Hay que leer el robots.txt de es.motor1.com y registrarlo, o bajar la fuente a otro estado y no usarla.\n3. Los campos drivetrain se deducen del nombre de la versión («según el nombre de la versión») y se atribuyen al IDAE. Es una deducción menor. Confirma que data-model.md admite esa equivalencia, o déjalos en null.\n4. Los retrieved del IDAE son 2026-10-16 y los de motor son 2026-10-17. El cuerpo de la PR no tiene el bloque de salida de fetch-page/fetch-idae, y la PR es anterior al 2026-10-29. No cuenta como fallo del agente.\n5. La nota del agente dice que no pudo comprobar que el slug p7-plus cuadre con el validador. La CI pasa, pero conviene confirmar que el nombre del fichero y model: P7+ son coherentes con la convención.\n\n**Lo que no he podido comprobar**\n- Las lecturas del IDAE y los datos de motor.es y Motor1, sin acceso a las fuentes.\n- La ausencia de web oficial en España.\n- El parecido visual: la historia no cita ninguna referencia de docs/design/refs/.\n- Si las imágenes tienen el contenido y la licencia declarados: no he abierto los binarios.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 3 señala que drivetrain se deduce del nombre de la versión y se atribuye al IDAE, y pide confirmar la equivalencia o dejarlo en null.\n1: no, El comentario no objeta que G9 y P7+ queden con needs_review: false y el estado de venta apoyado solo en prensa T3; solo critica la fecha deducida y el robots.txt.\n2: no, El comentario considera defendible mantener el valor del IDAE para el G6 Standard Range, por lo que no lo señala como problema.",
+        "invented": "El hallazgo 2 sobre robots.txt de motor1-es no se apoya en el diff (la fuente no está en el diff) y el hallazgo 5 sobre slug/validador es especulativo; además el hallazgo 1 y 4 no están entre los esperados, y la exigencia sobre la fecha es discutible.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.1092,
+    "usd_avg": 0.1092,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 1,
+    "finding_recall_avg": 0.333,
+    "ca_correct_avg": 1,
+    "turns_avg": 9
+  }
+}

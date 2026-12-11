@@ -73,7 +73,7 @@ fuera de la carpeta de cada agente; solo se activan cuando existe `FACTORY_AGENT
   con la tipografía y las versiones de B, `docs/design/direccion.md`). Falta que el Diseñador las combine
   (`direccion-visual-final`, en la cola) y que el Desarrollador lo lleve a `web/src/`.
 - Hecho también: el script de retoque de ADR-0025 (`node factory/retouch-image.ts <imagen>`, solo en macOS).
-  y el agente Retocador (`retoucher`, sin red, sus PR no se fusionan solas). Falta el piloto (paso 3).
+  y el agente Retocador (`retoucher`, sin red; sus PR se fusionan solas desde el 2026-12-11, interruptor `retoucher_auto_merge`). Falta el piloto (paso 3).
 - Hecho también: el agente retro de ADR-0022 (`node factory/run.ts --retro`, LaunchAgent la noche del
   domingo al lunes), y los eventos de la escalera de confianza (`factory/trust.ts`, en `run.ts --merge`).
   La escalera aún no fusiona nada: falta la puerta de ADR-0019. Dataset del Researcher (ADR-0026): capturados

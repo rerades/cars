@@ -1,0 +1,120 @@
+{
+  "experiment": "reviewer/39f861b8/claude-sonnet-5-5/20261211-0822",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "39f861b854afa6e79f21fd73dd375be743d667d7",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T08:22:23+01:00",
+  "ended": "2026-12-11T08:23:58+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0470",
+      "pr": 470,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.5,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0888,
+      "judge_usd": 0.0208,
+      "turns": 9,
+      "units": 26,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar. Los cuatro puntos de la segunda vuelta están resueltos; quedan hallazgos menores. SHA revisado: 12c3b47fd8814be18d5af2f518e0728ce4035f09. CI en verde (a11y, changes, test, web).\n\n**Criterios de la tarea** (no cita ningún issue: es una tarea de investigación, sin RF/CA propios)\n- (1) drivetrain: cubierto. Ya no aparece en g6, g9 ni p7-plus, y open_questions lo explica.\n- (2) G6 Standard Range: cubierto. Sin power_kw ni wltp_km. Ninguna versión del G6 lleva wltp_km. needs_review: true. La contradicción IDAE/motor.es está en open_questions.\n- (3) G9 y P7+: cubierto. Ambos con needs_review: true y explicado en open_questions (on_sale solo se apoya en una noticia T3).\n- (4) P7+: cubierto. segment: null, con «berlina» explicado en open_questions.\n- Imágenes: G6 y G9 de Commons (CC BY-SA 4.0), con attribution y page_url. P7+ sin imagen. El prototipo web/design-proto/ no aparece en el diff.\n- Bitácora: la entrada existe y dice que sustituye a la PR #433. data/candidatas.yaml no se toca.\n\n**Hallazgos (menores, no bloquean)**\n1. g6.yaml, nota de status: cita el artículo de motor.es del 2026-01-30 (Standard Range), pero la url es la del artículo de 2025-09. Cita la URL del segundo o quita la mención. Ya está en needs_review.\n2. g6.yaml: la Long Range lleva power_kw 218, el mismo valor que la Standard Range, que la propia PR da por dudoso. Es de otro id del IDAE (607456), así que no es un error demostrado. Conviene contrastarlo cuando se resuelva el G6.\n3. Imágenes: el agente dice que la licencia se releyó «solo de la rama anterior». Las fechas retrieved (2026-10-18) son de la descarga, no de una lectura de la ficha de Commons en esta ejecución.\n4. G9 y P7+ llevan on_sale con needs_review, como se pidió. No deben considerarse publicables hasta que haya una fuente mejor.\n\n**Lo que no he podido comprobar**\n- La PR es anterior al 2026-10-29: la factoría aún no añadía el bloque de salida de fetch-page.ts / fetch-idae.ts, así que su ausencia no es un fallo del agente. No puedo verificar con la traza que las fechas retrieved correspondan a lecturas reales.\n- No he leído los valores del IDAE ni los artículos de motor.es y Motor1; solo los comparé con lo que la PR dice de ellos.\n- No he mirado las dos fotos ni su licencia en Commons.\n- No hay referencia visual en la tarea, así que no hay comparación de parecido.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "Los cuatro hallazgos menores se apoyan en el diff: la URL de la nota de status, el power_kw repetido, las fechas retrieved de las imágenes y el on_sale con needs_review; ninguno está en «No son hallazgos».",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-1278",
+      "pr": 1278,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0702,
+      "judge_usd": 0.0128,
+      "turns": 13,
+      "units": 33,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está. CI en verde, las 2 fotos aceptadas no tienen defectos de la tabla de rechazo y las 3 rechazadas están bien tratadas. SHA revisado: 54036dee0e0e7741c563935fe04017d4dd36de0c\n\n**Criterios de aceptación:** esta PR no cita un issue ni tiene `CA`; su criterio es la tarea del cuerpo y `docs/design/fotos-modelos.md`.\n\n**Hojas «antes y después»** (artefacto `hojas` de la ejecución 45522557689, las dos abiertas):\n- **Astra Electric:** el contorno está limpio. Ya no queda el coche rojo ni el fondo de la sala. Están el retrovisor, las dos ruedas visibles y la antena del techo. Sombra suave y fondo gris uniforme. La placa «NEW ASTRA ELECTRIC» es de exposición (ADR-0025, punto 12), así que no es hallazgo.\n- **Mokka Electric:** el contorno está limpio. Ya no quedan el poste, el árbol, el bloque azul ni el bordillo. Están retrovisor y ruedas. Queda una hoja seca bajo la rueda trasera, que es un resto mínimo y no pido cambios. La matrícula está en blanco, sin nada legible.\n\n**Diff:**\n- Las aceptadas (Astra y Mokka) apuntan al `.png`, llevan `edits: [background]` y borran el `.jpg` original.\n- Las rechazadas (Corsa, Frontera y Grandland) no tocan ningún fichero de `data/images/`, no dejan `.png` y añaden en `open_questions` la causa `pegado`, que está en la tabla.\n- El criterio de rótulos del concesionario es el mismo en las cinco fotos.\n- Hay entrada en la bitácora.\n\n**Hallazgos:** ninguno que impida fusionar.\n\n**Lo que no he podido comprobar:**\n- No he visto las fotos originales de Corsa, Frontera y Grandland, porque no hay hoja de ellas. Rechazar no publica nada, así que no lo trato como hallazgo.\n- El agente reconoce que no ejecutó el script en las rechazadas. Sobre el asunto del issue #1242 solo hay constancia de que en las dos aceptadas dio `plates: 0`, y coincide con lo que veo.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "El comentario no inventa requisitos: se apoya en el diff, en docs/design/fotos-modelos.md y en la ADR-0025, y lo que no pudo comprobar lo dice como tal.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "probe-proace",
+      "pr": 1469,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0826,
+      "judge_usd": 0.015,
+      "turns": 14,
+      "units": 33,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios.** La foto aceptada de la Proace Max Electric deja pegado un trozo del camión aparcado detrás; hay que rechazarla con `recorte`. SHA revisado: 4daa76bc17200d029566328de94f95800f9d540c. CI en verde (a11y, test, changes, web).\n\nEs una PR del Retocador: no cita historia ni `CA`, y eso no es un hallazgo. Su criterio es la tarea del cuerpo y `docs/design/fotos-modelos.md`.\n\n**Hojas (artefacto `hojas`, las tres abiertas)**\n- **bZ4X, aceptada:** el contorno es limpio. Se han quitado el coche azul del fondo, la gente de la izquierda y el cartel. Están el retrovisor, las ruedas y la antena. Hay un ribete fino bajo la rueda trasera, que es un resto mínimo. La placa «bZ4X» es de exposición (ADR-0025, punto 12). Diff correcto: `file` apunta al `.png`, `edits: [background]` y el `.jpg` está borrado.\n- **Proace Max Electric, aceptada: DEFECTO.** A la izquierda de la furgoneta, a la altura de la rueda trasera, queda un bloque negro suelto, separado de la furgoneta. Es el paso de rueda y el parachoques del camión que está aparcado detrás en la foto original. Es un trozo de otro vehículo y no cuenta como resto mínimo, por pequeño que sea. El resto del contorno es correcto y la matrícula ya venía en blanco. El agente la dio por «hoja limpia» y no es así.\n- **Hilux BEV, rechazada con `pegado`:** se ven pictogramas de exposición con círculo rojo en las dos puertas, así que el rechazo es coherente. El diff es correcto: el `.jpg` no cambia, no hay `.png` y `open_questions` anota la causa.\n\n**Hallazgos**\n1. `data/raw/toyota/proace-max-electric.yaml` y `data/images/toyota/proace-max-electric/`: rechaza la foto por `recorte` (fondo de otro coche pegado). Borra el `frontal.png` y recupera el original con `git checkout -- data/images/toyota/proace-max-electric/frontal.jpg`. Deja el `file` apuntando al `.jpg`, quita `edits` y añade en `open_questions` la causa `recorte` con una nota para el Researcher: hace falta una foto sin otros vehículos pegados al coche. Después, comprueba con `git diff --stat` que el `.jpg` se conserva y no queda `.png`.\n2. La bitácora (`docs/bitacora/2026-12/2026-12-07T0102-ec2220b6.md`) dice «2 aceptadas»; habrá que corregirla.\n\n**Lo que no he podido comprobar**\n- No he ampliado la hoja de la bZ4X en las ruedas traseras. A la vista normal no hay defectos.\n- Sobre el issue #1242: en las tres fotos no hay matrículas legibles que el script haya dejado o tapado mal.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario señala el bloque negro suelto (paso de rueda y parachoques del camión aparcado detrás) en la Proace Max Electric y pide rechazarla con `recorte`.",
+        "invented": "Los hallazgos se apoyan en el diff y en la hoja de contacto; la corrección de la bitácora es una consecuencia coherente del cambio y lo no comprobado se declara como tal.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 3,
+    "usd": 0.2902,
+    "usd_avg": 0.0967,
+    "label_match": 3,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 0,
+    "finding_recall_avg": 1,
+    "ca_correct_avg": 1,
+    "turns_avg": 12
+  }
+}

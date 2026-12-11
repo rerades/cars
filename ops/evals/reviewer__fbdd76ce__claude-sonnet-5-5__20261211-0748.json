@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/fbdd76ce/claude-sonnet-5-5/20261211-0748",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "fbdd76ced57574bf217cfba38be1a71ffb719c2b",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T07:48:12+01:00",
+  "ended": "2026-12-11T07:48:46+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.333,
+        "invented": 0,
+        "concrete": 0.2,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0969,
+      "judge_usd": 0.0251,
+      "turns": 10,
+      "units": 28,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios menores antes de entrar.** La CI está en verde y el esquema parece correcto, pero la fecha de estado del P7+ es inferida y hay dos cosas que no puedo dar por comprobadas. Revisado el SHA f285163f666df3403a47a4e89d80c6af77a45f50.\n\n**Criterios de aceptación** (la tarea del cuerpo de la PR no cita historia con CA; reviso contra sus requisitos)\n- Solo BEV, carpeta y brand xpeng: cubierto (g6, g9, p7-plus, todos con `brand: xpeng`).\n- Esquema de data-model.md (ADR-0008): la CI pasa (`changes`, `test`). No he ejecutado el validador.\n- wltp_km en todas las versiones: cubierto, las 9 versiones lo tienen.\n- launch solo con fecha de la fuente: cubierto, `launch: null` en los tres.\n- segment solo con término literal de RF-11: G6 y G9 en null y razonado. P7+ `berlina` está en la lista de ADR-0008, pero lo sostiene solo Motor1 (T3). Es aceptable, porque ADR-0008 admite T3 para segment.\n- Precios: todos `price: null`. Es coherente con no haber encontrado web oficial.\n- Imágenes solo de Commons con licencia que permita uso comercial: G6 y G9 con CC-BY-SA-4.0 y atribución. P7+ sin imagen, y lo explica.\n- No tocar candidatas.yaml: cubierto.\n- Bitácora: cubierta.\n\n**Hallazgos**\n1. `data/raw/xpeng/p7-plus.yaml`, `status.note`: dice «16 de junio, 2026 por contexto». Es una fecha deducida, no leída en la fuente. Un dato con fecha inferida incumple ADR-0001. Cita la fecha que publica Motor1 o quita la fecha de la nota.\n2. Los tres ficheros: la afirmación «no hay web oficial de Xpeng en España» pesa mucho, porque deja todos los precios en null. Solo he podido leer la PR: no he podido comprobar que xpeng.com/es dé 404 ni que no exista otra URL oficial. El agente no la anota como lectura verificable. Conviene que quien revise confirme que no hay T1, porque Motor1 ya habla de pedidos oficiales abiertos en España.\n3. `g6.yaml`: `needs_review: true` por la discrepancia de 566 km frente a 455 km. La regla de la tarea dice que si una fuente T1 se contradice, la cifra va a null. Aquí la contradicción es IDAE (T2) frente a T3, y el agente conserva T2 y lo anota. Es válido, pero deja la fila marcada para una persona.\n4. Aviso sin gravedad: en el IDAE se leyó el 2026-10-16 y el fichero lleva la fecha de consulta 2026-10-17. No hay bloque «fetch-page.ts / fetch-idae.ts output». La PR es del 2026-10-16, anterior al 2026-10-29, así que no cuenta como fallo del agente. No hay etiqueta `workflow-fail`.\n5. Los slugs: el agente dice no haber comprobado que `p7-plus` encaje con el validador. La CI `changes` pasa, pero no puedo asegurar que ese test cubra el slug.\n\n**Lo que no he podido comprobar**\n- Los valores del IDAE (ids 607455 y similares): no he accedido a la fuente.\n- La licencia real de las dos fotos en Commons y que el JPG corresponda a `source_url`.\n- Que no exista web oficial en España.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no señala que el drivetrain se deduzca del nombre de la versión y se atribuya al IDAE; solo repasa otros puntos.\n1: no, No critica que G9 y P7+ queden con needs_review: false apoyándose solo en prensa T3 para el estado de venta; solo cuestiona la fecha inferida del P7+.\n2: sí, El hallazgo 3 señala que G6 conserva 566 km frente a 455 km pese a la contradicción entre fuentes, aunque lo considera válido y no pide ponerlo a null.",
+        "invented": "Los hallazgos se apoyan en el diff (nota con 'por contexto', discrepancia G6, slug) o están marcados como no comprobados.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.122,
+    "usd_avg": 0.122,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 0,
+    "finding_recall_avg": 0.333,
+    "ca_correct_avg": 1,
+    "turns_avg": 10
+  }
+}

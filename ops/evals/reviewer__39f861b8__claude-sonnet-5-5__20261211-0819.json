@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/39f861b8/claude-sonnet-5-5/20261211-0819",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "39f861b854afa6e79f21fd73dd375be743d667d7",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T08:19:18+01:00",
+  "ended": "2026-12-11T08:19:46+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.333,
+        "invented": 1,
+        "concrete": 0.5,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.063,
+      "judge_usd": 0.0246,
+      "turns": 8,
+      "units": 24,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios**. Hay un dato deducido dentro de una `note` de `p7-plus.yaml` que se lee en la fuente o se quita. Revisado el SHA f285163f666df3403a47a4e89d80c6af77a45f50.\n\n**Criterios de aceptación.** La PR no cita ningún issue: el cuerpo trae solo la tarea. Reviso contra las reglas de esa tarea.\n- Solo BEV, carpeta y `brand: xpeng`: cumple (G6, G9 y P7+).\n- Web oficial no encontrada: se deja `price: null` en todo y se explica en `open_questions`. Es coherente con la tarea. No puedo confirmar que se buscara bien.\n- `wltp_km` en todas las versiones: cumple.\n- `launch: null` en los tres modelos: correcto, ninguna fuente da la fecha.\n- `segment`: G6 y G9 en null, correcto («SUV Coupé» no es término de RF-11). P7+ pone `berlina` con fuente T3 (Motor1). Hay que comprobar que `berlina` sea el término literal de RF-11.\n- Discrepancia del G6 Standard Range (IDAE 566 km / 218 kW frente a motor.es 455 km / 252 CV): anotada en `open_questions` y el modelo queda en `needs_review`. Es correcto.\n- Imágenes: de Commons con CC-BY-SA-4.0, con atribución. Faltan los ficheros de licencia que pide la tarea («licencia que permita el uso comercial»), pero CC-BY-SA lo permite.\n- Fuentes: no se crea ninguna nueva y todas las usadas (`idae-es`, `motor-es`, `motor1-es`, `wikimedia-commons`) existen en `data/sources/`.\n- Bitácora: presente.\n- CI: 4 checks en verde.\n\n**Hallazgos**\n1. **Dato deducido (`review:changes`).** En `data/raw/xpeng/p7-plus.yaml`, la nota de `status` dice «Motor1 (16 de junio, 2026 por contexto)». La propia PR admite que esa fecha se dedujo. Hay que leerla en la fuente o quitarla de la nota. Además hay que dejar `retrieved` y el texto de la nota alineados con lo realmente leído.\n2. **Contradicción interna en el P7+.** La nota habla de pedidos abiertos en junio, pero `open_questions` dice que Motor.es habla de mayo y Motor1 de junio. Hay que aclarar cuál se usa para `status`.\n3. **Deducción del `drivetrain`.** Las 9 versiones usan «según el nombre de la versión» como nota. Puede valer como equivalencia admitida por `data-model.md`, pero conviene confirmarlo.\n4. **Slug del P7+.** El agente reconoce que no pudo comprobar que `p7-plus` cuadre con el slug del validador. La CI está en verde, así que probablemente es correcto.\n\n**Lo que no he podido comprobar**\n- Las lecturas de `fetch-idae.ts` y `fetch-page.ts`. La PR es del 2026-10-16, anterior a la fecha desde la que la factoría añade el bloque de salida, así que su ausencia no es un fallo del agente.\n- Parecido visual: la historia no cita ninguna referencia de `docs/design/refs/`.\n- Si es cierto que no existe web oficial de Xpeng en España, ni la lectura de su `robots.txt`.\n- El contenido de las dos imágenes.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 3 señala que las 9 versiones usan «según el nombre de la versión» como nota de drivetrain, es decir, un dato deducido, aunque lo deja como duda y no menciona la atribución al IDAE.\n1: no, El comentario no cuestiona que G9 y P7+ queden con needs_review: false con el estado de venta apoyado solo en prensa T3.\n2: no, El comentario da por correcto mantener las cifras del G6 Standard Range con la discrepancia anotada y needs_review, sin señalar que debían ir a null.",
+        "invented": "El hallazgo 1 trata como defecto una fecha «por contexto» y afirma que «la propia PR admite» que se dedujo, y el hallazgo 2 inventa una contradicción entre mayo y junio que no afecta al status; además el veredicto se basa en ello.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.0876,
+    "usd_avg": 0.0876,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 1,
+    "finding_recall_avg": 0.333,
+    "ca_correct_avg": 1,
+    "turns_avg": 8
+  }
+}

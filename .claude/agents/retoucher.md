@@ -38,4 +38,4 @@ script. Los píxeles los escribe solo `factory/retouch-image.ts`; tú no editas 
 
 ## Salida al terminar
 Una tabla con cada foto: aceptada o rechazada, la causa y lo que viste en la hoja. Las hojas quedan en
-`ops/retouch/<run_id>/` para la persona que acepta la PR: tus PR no se fusionan solas (ADR-0025, punto 6).
+`ops/retouch/<run_id>/`: son lo que mira el Revisor antes de que la PR se fusione (ADR-0025, puntos 9 y 10).

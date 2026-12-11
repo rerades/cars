@@ -40,7 +40,8 @@ versions:
     drivetrain: {value: awd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/es/overview", retrieved: 2026-11-03, tier: T1}
     price: null
 images:
-  - file: data/images/lexus/es/frontal.jpg
+  - file: data/images/lexus/es/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Lexus-ES-2026.jpg/1280px-Lexus-ES-2026.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Lexus-ES-2026.jpg"
     source_id: wikimedia-commons

@@ -59,7 +59,8 @@ versions:
     drivetrain: {value: awd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     price: null
 images:
-  - file: data/images/lexus/rz/frontal.jpg
+  - file: data/images/lexus/rz/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/2023_Lexus_RZ450e_Premium.jpg/1280px-2023_Lexus_RZ450e_Premium.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2023_Lexus_RZ450e_Premium.jpg"
     source_id: wikimedia-commons

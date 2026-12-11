@@ -1,5 +1,6 @@
 /** Tests for the prompt evals of ADR-0016 (no network, no claude). Run: pnpm test */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,7 +8,7 @@ import { after, describe, test } from "node:test";
 import { proposedLabel, reviewedSha, storyNumber } from "../dataset-case.ts";
 import { caseProblem, type Case } from "../dataset-sync.ts";
 import {
-  apiError, budgetBlocker, codeScores, compare, meanSummary, judgeScores, totals, writesOutside, type CaseResult, type EvalsConfig, type Summary,
+  apiError, budgetBlocker, codeScores, compare, meanSummary, judgeScores, reviewerPromptSha, totals, writesOutside, type CaseResult, type EvalsConfig, type Summary,
 } from "../eval-run.ts";
 import { fakeGh, isForbidden, readLog } from "../fake-gh.ts";
 import { toOtlp } from "../langfuse.ts";
@@ -20,12 +21,34 @@ writeFileSync(join(dir, "pr.json"), JSON.stringify({
   number: 464, title: "Compare action", body: "Closes #324", url: "https://github.com/o/r/pull/464",
   headRefOid: SHA, labels: [], comments: [], files: [{ path: "web/a.ts", additions: 3, deletions: 0 }],
   statusCheckRollup: [
-    { name: "test", status: "COMPLETED", conclusion: "SUCCESS" },
+    { detailsUrl: "https://github.com/o/r/actions/runs/4711/job/1", name: "test", status: "COMPLETED", conclusion: "SUCCESS" },
     { name: "a11y", status: "COMPLETED", conclusion: "FAILURE" },
   ],
 }));
 writeFileSync(join(dir, "diff.patch"), "diff --git a/web/a.ts b/web/a.ts\n");
 writeFileSync(join(dir, "issue.json"), JSON.stringify({ number: 324, title: "Story", body: "CA-8 y CA-13", comments: [] }));
+
+test("reviewerPromptSha changes with the files of .claude/reviewer/", () => {
+  const repo = mkdtempSync(join(tmpdir(), "prompt-sha-"));
+  try {
+    const git = (...args: string[]) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
+    git("init", "-q");
+    mkdirSync(join(repo, ".claude", "agents"), { recursive: true });
+    mkdirSync(join(repo, ".claude", "reviewer"));
+    writeFileSync(join(repo, ".claude", "agents", "reviewer.md"), "prompt\n");
+    git("add", ".");
+    assert.equal(reviewerPromptSha(repo), git("hash-object", ".claude/agents/reviewer.md")); // old baselines stay valid
+    const extra = join(repo, ".claude", "reviewer", "retoucher.md");
+    writeFileSync(extra, "a\n");
+    git("add", ".");
+    const before = reviewerPromptSha(repo);
+    assert.notEqual(before, git("hash-object", ".claude/agents/reviewer.md"));
+    writeFileSync(extra, "b\n");
+    assert.notEqual(reviewerPromptSha(repo), before);
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+  }
+});
 
 const c: Case = {
   case_id: "pr-0464", pr: 464, reviewed_sha: SHA, base_sha: "0".repeat(40), issue: 324, synthetic: false, confirmed: true,
@@ -65,7 +88,8 @@ describe("fake gh", () => {
     mkdirSync(join(dir, "artifacts", "hojas"), { recursive: true });
     writeFileSync(join(dir, "artifacts", "hojas", "acme-volta-frontal.jpg"), "jpg");
     const id = gh("run", "list", "--branch", "agent/retoucher/x", "--workflow", "CI", "-L", "1", "--json", "databaseId", "--jq", ".[0].databaseId").stdout.trim();
-    assert.equal(id, "1");
+    assert.equal(id, "4711"); // the run the PR checks link to
+    assert.equal(gh("run", "download", "1", "-n", "hojas", "-D", join(dir, "dl")).code, 1);
     const out = join(dir, "dl");
     assert.equal(gh("run", "download", id, "-n", "hojas", "-D", out).code, 0);
     assert.ok(existsSync(join(out, "acme-volta-frontal.jpg")));
