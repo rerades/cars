@@ -85,7 +85,7 @@ Reglas para el texto de entrada:
 | Clave | Texto |
 |---|---|
 | `pagina.coches.titulo` | Coches eléctricos |
-| `pagina.coches.entrada` | Todos los modelos eléctricos del mercado español: los que están a la venta, los anunciados y los descatalogados. Precio de la marca en España sin ayudas y autonomía WLTP. |
+| `pagina.coches.entrada` | Todos los modelos eléctricos del mercado español: los que están a la venta, los anunciados y los descatalogados. Precio en España sin ayudas y autonomía WLTP. |
 
 ### Marca (`/marcas/{marca}`, RF-4)
 `{marca}` es `brand_name` (el nombre de presentación, `tarjeta-modelo.md`).
@@ -123,7 +123,7 @@ está confirmado.» (RF-12).
 | `/precio/mas-de-45000-euros` (`pagina.precio.masDe45000.*`) | Coches eléctricos de más de 45.000 € | Modelos eléctricos cuyo precio desde en España supera los 45.000 €, sin descontar ayudas. |
 
 Coletilla común `pagina.precio.coletilla`: «Si el precio es de una oferta de la marca, lo verás marcado como
-«Precio con oferta». Los modelos sin precio confirmado no aparecen aquí.» (RF-9, RF-12, CA-9).
+«Precio con oferta». Si la marca no publica precio y lo da un medio, lo verás como «Precio según prensa». Los modelos sin precio confirmado no aparecen aquí.» (RF-9, RF-12, CA-9).
 
 ### Tramos de autonomía (RF-10)
 | URL | `titulo` | `entrada` |

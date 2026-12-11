@@ -42,6 +42,55 @@ export function sourceView(source: { url: string; retrieved: string; tier: strin
   };
 }
 
+/** `YYYY-MM` or `YYYY-MM-DD` to "nov 2026". Null if it does not parse. */
+function formatMonth(iso: string): string | null {
+  return formatDate(`${iso.slice(0, 7)}-01`)?.replace(/^1 /, "") ?? null;
+}
+
+/** The source line of a press price, cut where its link and its dates go (tarjeta-modelo.md, «Precio de prensa»). */
+export interface PressLine {
+  url: string;
+  /** Name of the outlet: the text of the link. */
+  name: string;
+  /** "Fuente: ", before the link. */
+  before: string;
+  /** ", tarifa de ", between the link and the date of the tariff. */
+  middle: string;
+  /** `price_date` as in the datum, for `<time>`. */
+  iso: string;
+  /** "nov 2026" or "15 nov 2026". */
+  date: string;
+  /** "Consultado el ", before the reading date. */
+  readBefore: string;
+  readIso: string;
+  readDate: string;
+  readAfter: string;
+}
+
+/** `month`: the tariff always as month and year, as on the card; otherwise with the precision of `price_date`. */
+export function pressLine(p: { url: string; retrieved: string; price_date?: string; source_name?: string }, month = false): PressLine {
+  const iso = p.price_date ?? "";
+  const byDay = !month && iso.length > 7;
+  const MARK = "\u0001";
+  const [before, middle] = t("precio.prensa.fuente", {
+    medio: MARK,
+    tarifa: t(byDay ? "precio.prensa.tarifaDia" : "precio.prensa.tarifaMes", { fecha: MARK }),
+  }).split(MARK);
+  const [readBefore, readAfter] = t("precio.prensa.consultado", { fecha: MARK }).split(MARK);
+  return {
+    url: p.url,
+    name: p.source_name ?? "",
+    before: before!,
+    middle: middle!,
+    iso,
+    date: (byDay ? formatDate(iso) : formatMonth(iso)) ?? iso,
+    readBefore: readBefore!,
+    readIso: p.retrieved,
+    readDate: formatDate(p.retrieved) ?? p.retrieved,
+    readAfter: readAfter!,
+  };
+}
+
 /**
  * Short source name shown to the visitor: the domain of the datum's url without "www."
  * (decision of Producto, 2026-10-06). Null if the url does not parse.

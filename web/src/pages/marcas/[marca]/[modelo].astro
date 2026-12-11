@@ -8,9 +8,10 @@ import SourcesBlock from "../../../components/SourcesBlock.astro";
 import SegmentSource from "../../../components/SegmentSource.astro";
 import Cifra from "../../../components/Cifra.astro";
 import CifrasCountUp from "../../../components/CifrasCountUp.astro";
+import PressSource from "../../../components/PressSource.astro";
 import SourceDate from "../../../components/SourceDate.astro";
 import { batteryFigure, powerFigure } from "../../../lib/key-figures.ts";
-import { formatDecimal, formatEur, formatNumber } from "../../../lib/format.ts";
+import { formatDecimal, formatEur, formatNumber, pressLine } from "../../../lib/format.ts";
 import { loadModels, type ModelImage, type Price,type Review, type Sourced, type TestResult, type Specs, type Version } from "../../../lib/data.ts";
 import { t, type MessageKey } from "../../../lib/i18n.ts";
 import { sortVersions } from "../../../lib/versions.ts";
@@ -69,6 +70,9 @@ const termsIndex = (v: Version) => {
   const i = financed.indexOf(v);
   return i < 0 ? undefined : i + 1;
 };
+const isPress = (p: Price | null) => p?.price_kind === "press";
+// With prices of both kinds, the first version may be cheaper than «Desde», which only counts the brand's (RF-3).
+const mixedPrices = versions.some((v) => isPress(v.price)) && versions.some((v) => v.price && !isPress(v.price));
 const paragraphs = (text: string) => text.split(/\n\s*\n/).filter((p) => p.trim() !== "");
 // readImages (data.ts) already drops any image without license or source_id.
 const total = Math.min(images.length, 6);
@@ -264,10 +268,13 @@ const inner = "mx-auto w-full max-w-page px-4 md:px-6 lg:px-8";
             size="xl"
             class="border-t border-line-soft pt-3"
             figure="price"
-            label={priceFrom?.price_kind === "financed" ? t("ficha.cifras.precioOferta") : t("ficha.cifras.precio")}
+            label={priceFrom?.price_kind === "financed" ? t("ficha.cifras.precioOferta") : isPress(priceFrom) ? t("ficha.cifras.precioPrensa") : t("ficha.cifras.precio")}
             text={priceFrom ? formatEur(priceFrom.value) : null}
           >
-            {priceFrom && <SourceDate slot="detalle" source={priceFrom} />}
+            {priceFrom && isPress(priceFrom) && (
+              <div slot="detalle" class="flex flex-col gap-1"><PressSource line={pressLine(priceFrom)} full /></div>
+            )}
+            {priceFrom && !isPress(priceFrom) && <SourceDate slot="detalle" source={priceFrom} />}
           </Cifra>
           {keyFigures.map((f) => (
             <Cifra size="xl" class="border-t border-line-soft pt-3" figure={f.id} label={f.label} text={f.text}>
@@ -324,7 +331,7 @@ const inner = "mx-auto w-full max-w-page px-4 md:px-6 lg:px-8";
             </p>
           ) : (
             <>
-              <p class="mt-1 text-small text-ink-600">{t("ficha.versiones.entrada")}</p>
+              <p class="mt-1 text-small text-ink-600">{t("ficha.versiones.entrada")}{mixedPrices && ` ${t("ficha.versiones.entradaPrensa")}`}</p>
 
               {/* One block per version at every width (RF-3), same order as the sorted list. No ids. */}
               <ol class="mt-4 border-t-4 border-ink-900" data-versiones-bloques>

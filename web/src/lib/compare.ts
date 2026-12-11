@@ -1,6 +1,6 @@
 import { formatLaunch } from "./card.ts";
 import type { ModelRecord, Sourced, Tier, Version } from "./data.ts";
-import { formatDecimal, formatEur, formatNumber, sourceView } from "./format.ts";
+import { formatDecimal, formatEur, formatNumber, pressLine, sourceView, type PressLine } from "./format.ts";
 import { t, type MessageKey } from "./i18n.ts";
 import { groupNotes, type NoteSource, type SourceNote } from "./notes.ts";
 
@@ -22,14 +22,24 @@ export function isComparable(m: {
   );
 }
 
+/** What the order of the versions needs of a price. */
+type OrderPrice = { value: number; price_kind?: string };
+
 /**
- * RF-8: the version with the lowest price (`financed` included); on a tie, the first in the file.
- * With no prices at all, the first version. Null only for an empty list.
+ * RF-8, RF-9: the order in which the versions of a model enter: the brand's prices (`financed`
+ * included) ascending, then the press ones ascending, then the unpriced. Ties keep the file order.
  */
-export function defaultVersion<V extends { price?: { value: number } | null }>(versions: readonly V[]): V | null {
-  let best: V | null = null;
-  for (const v of versions) if (v.price && (!best || v.price.value < best.price!.value)) best = v;
-  return best ?? versions[0] ?? null;
+function entryOrder<V extends { price?: OrderPrice | null }>(versions: readonly V[]): V[] {
+  const rank = (v: V) => (!v.price ? 2 : v.price.price_kind === "press" ? 1 : 0);
+  return [...versions].sort((a, b) => rank(a) - rank(b) || (a.price?.value ?? 0) - (b.price?.value ?? 0));
+}
+
+/**
+ * RF-8: the version with the lowest price of the brand; without any, the lowest press price; without
+ * prices at all, the first in the file. Null only for an empty list.
+ */
+export function defaultVersion<V extends { price?: OrderPrice | null }>(versions: readonly V[]): V | null {
+  return entryOrder(versions)[0] ?? null;
 }
 
 /** RF-9: a comparison never has more than this many columns. */
@@ -55,7 +65,7 @@ export interface SelectableModel {
   slug: string;
   needs_review?: boolean;
   status: { value: string };
-  versions: readonly { name: string; price?: { value: number } | null }[];
+  versions: readonly { name: string; price?: OrderPrice | null }[];
 }
 
 /**
@@ -165,16 +175,13 @@ export function sheetOrder<V extends { price?: { value: number } | null }>(versi
 
 /**
  * RF-8, RF-9: the version that enters when a model is added: the default one; if it is already in
- * the comparison, the next one in sheet order that is not. Null when every version is taken.
+ * the comparison, the next one by the same rule that is not. Null when every version is taken.
  */
 export function versionToAdd(
   model: Pick<SelectableModel, "versions">,
   taken: readonly string[],
 ): string | null {
-  const first = defaultVersion(model.versions);
-  if (!first) return null;
-  if (!taken.includes(first.name)) return first.name;
-  return sheetOrder(model.versions).find((v) => !taken.includes(v.name))?.name ?? null;
+  return entryOrder(model.versions).find((v) => !taken.includes(v.name))?.name ?? null;
 }
 
 /** One entry of `/comparar/datos/indice.json` (names only, no figures). */
@@ -212,7 +219,7 @@ export function withoutColumn(columns: readonly ColumnKey[], index: number): Col
  */
 export function withAdded(
   columns: readonly ColumnKey[],
-  model: Pick<IndexEntry, "brand" | "slug"> & { versions: readonly { name: string; price?: { value: number } | null }[] },
+  model: Pick<IndexEntry, "brand" | "slug"> & Pick<SelectableModel, "versions">,
 ): ColumnKey[] {
   if (!canAdd(columns.length)) return [...columns];
   const taken = columns.filter((c) => c.brand === model.brand && c.slug === model.slug).map((c) => c.name);
@@ -309,6 +316,9 @@ export interface PublishedPrice extends PublishedDatum<number> {
   price_kind: string;
   price_terms: string | null;
   price_terms_url: string | null;
+  /** Only in a `press` price: date of its tariff and name of the outlet. */
+  price_date?: string;
+  source_name?: string;
 }
 export interface PublishedVersion {
   name: string;
@@ -336,12 +346,16 @@ const datum = <T>(s: Sourced<T> | null | undefined): PublishedDatum<T> | null =>
     : { value: s.value, source_id: s.source_id, url: s.url, retrieved: s.retrieved, tier: s.tier, note: s.note ?? null };
 
 function projectVersion(v: Version): PublishedVersion {
-  const price = v.price
+  const p = v.price;
+  const press = p?.price_kind === "press";
+  const price = p
     ? {
-        ...datum(v.price)!,
-        price_kind: v.price.price_kind,
-        price_terms: v.price.price_terms ?? null,
-        price_terms_url: v.price.price_terms_url ?? null,
+        ...datum(p)!,
+        price_kind: p.price_kind,
+        // The text of a press price backs the datum in data/raw/; it is not shown, so it is not published.
+        price_terms: press ? null : (p.price_terms ?? null),
+        price_terms_url: p.price_terms_url ?? null,
+        ...(press ? { price_date: p.price_date, source_name: p.source_name } : {}),
       }
     : null;
   const battery = v.battery_kwh ? { ...datum(v.battery_kwh)!, basis: v.battery_kwh.basis } : null;
@@ -400,8 +414,10 @@ export interface CellView {
   note: string | null;
   /** True when the datum's `tier` is not T1: «fuente no oficial» goes with it (RF-4, CA-17). */
   unofficial: boolean;
-  /** Price only: parts of the source line. */
+  /** Price only, not `press`: parts of the source line. */
   source: { name: string; date: string; url: string } | null;
+  /** Price only, `press`: its source line; badge and single-source note go with it (RF-4). */
+  press: PressLine | null;
   /** Price only, `financed`: literal conditions and their link (RF-5). */
   terms: { text: string | null; url: string | null } | null;
 }
@@ -427,15 +443,19 @@ export function cellView(field: FieldId, v: PublishedVersion): CellView {
   const datum = fieldDatum(field, v);
   if (datum == null || datum.value == null) {
     const text = field === "precio" ? t("ficha.precio.porConfirmar") : t("ficha.porConfirmar");
-    return { text, missing: true, unofficial: false, deal: null, note: null, source: null, terms: null };
+    return { text, missing: true, unofficial: false, deal: null, note: null, source: null, press: null, terms: null };
   }
-  const base = { missing: false, unofficial: datum.tier !== "T1", deal: null, note: datum.note ?? null, source: null, terms: null };
+  const base = { missing: false, unofficial: datum.tier !== "T1", deal: null, note: datum.note ?? null, source: null, press: null, terms: null };
   const n = datum.value as number;
   switch (field) {
     case "precio": {
       const p = v.price!;
       const s = sourceView(p);
       const financed = p.price_kind === "financed";
+      // The label goes by price_kind, not by tier: a press price never says «fuente no oficial».
+      if (p.price_kind === "press") {
+        return { ...base, text: formatEur(n).replace(/\u00a0/g, " "), unofficial: false, press: pressLine(p) };
+      }
       return {
         ...base,
         // Plain space, not the card's non-breaking one: a 80 px column may break before «€» (design).

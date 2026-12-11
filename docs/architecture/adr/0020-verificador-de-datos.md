@@ -517,7 +517,7 @@ Contexto propio de la enmienda.
 
 ## Enmienda (2026-12-10)
 
-- **Estado:** aceptada (2026-12-11) por el responsable. Implementada en `factory/` el 2026-12-11; falta la web.
+- **Estado:** aceptada (2026-12-11) por el responsable. Implementada en `factory/` y en la web el 2026-12-11.
 - **Fecha:** 2026-12-11. El título lleva la fecha en que se aceptó el precio de prensa.
 
 ### Contexto
@@ -761,8 +761,8 @@ llama a `verify` con `{ items: [], unverifiable: [] }` necesita también `press:
 
 **Pendiente al aceptarla:**
 - `data-model.md`: ~~añadir a la regla 5 de la sección 6 la comprobación del host y el cálculo del último
-  día~~ (hecho al aceptarla, en «Precio de prensa»), ~~y quitar los «sin implementar todavía» cuando el código esté en `main`~~ (hecho en la PR de `factory/`; queda el de la web).
-- El orden: ~~la PR de `factory/`~~ (hecha), la web (`web/src/lib/data.ts` aún rechaza `press`), la
+  día~~ (hecho al aceptarla, en «Precio de prensa»), ~~y quitar los «sin implementar todavía» cuando el código esté en `main`~~ (hecho en las PR de `factory/` y de la web).
+- El orden: ~~la PR de `factory/`~~ (hecha), ~~la web~~ (hecha), la
   admisión del medio por una persona y, al final, los datos (bitácora, 2026-12-10).
 - `factory/eval-researcher.ts` (ADR-0026) solo mira `price_terms` si hay `price_terms_url`: no puntuará
   el texto de un `press`. Sus casos actuales no tienen ninguno.

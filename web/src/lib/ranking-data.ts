@@ -1,5 +1,5 @@
 import type { Battery, ModelRecord, Price, Sourced } from "./data.ts";
-import { bandOf, candidates, leftOut, rankingById, type RankingDef, type RankingId } from "./rankings.ts";
+import { bandOf, brandPrice, candidates, leftOut, rankingById, type RankingDef, type RankingId } from "./rankings.ts";
 
 /**
  * Data a ranking JSON publishes so the browser can filter (ADR-0015, detail 1; PRD-005 RF-4, RF-6,
@@ -31,7 +31,7 @@ export interface RankingJsonEntry {
   model: string;
   name: string;
   segment: string | null;
-  /** Slug of the version's price band (`PRICE_BANDS`), or null without price. Never the price itself. */
+  /** Slug of the version's price band (`PRICE_BANDS`), or null without a price of the brand. Never the price itself. */
   price_band: string | null;
   figure: RankingFigure;
 }
@@ -82,12 +82,12 @@ export function rankingJson(models: readonly ModelRecord[], ranking: RankingId |
       model: model.model,
       name: version.name,
       segment: model.segment?.value ?? null,
-      price_band: priceBandSlug(version.price?.value),
+      price_band: priceBandSlug(brandPrice(version)?.value),
       figure: figureOf(def, figure),
     })),
     out: leftOut(models, def).map(({ model, version }) => ({
       segment: model.segment?.value ?? null,
-      price_band: priceBandSlug(version.price?.value),
+      price_band: priceBandSlug(brandPrice(version)?.value),
     })),
   };
 }

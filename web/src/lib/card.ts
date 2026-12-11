@@ -1,6 +1,6 @@
 import type { ModelImage, ModelRecord } from "./data.ts";
 import { isComparable } from "./compare.ts";
-import { formatEur, formatNumber } from "./format.ts";
+import { formatEur, formatNumber, pressLine, type PressLine } from "./format.ts";
 import { t, type MessageKey } from "./i18n.ts";
 
 /**
@@ -17,8 +17,10 @@ export interface CardView {
   statusKind: "soon" | "discontinued" | null;
   priceLabel: string;
   hasPrice: boolean;
-  /** "Precio con oferta" when the price is `financed` (not a PVP), else null. */
+  /** "Precio con oferta" when the price is `financed`, "Precio según prensa" when it is `press` (neither is a PVP), else null. */
   dealLabel: string | null;
+  /** Source line of a `press` price, with the month of its tariff (RF-16, CA-24), else null. */
+  press: PressLine | null;
   rangeLabel: string;
   hasRange: boolean;
   /** The figures of the card as a screen (Cifra): "31.223 €", "557 km"; null is «por confirmar». */
@@ -96,7 +98,8 @@ export function cardView(m: ModelRecord): CardView {
     priceLabel: price
       ? t("tarjeta.precio", { precio: formatEur(price.value) })
       : t("tarjeta.precioPendiente"),
-    dealLabel: price?.price_kind === "financed" ? t("tarjeta.oferta") : null,
+    dealLabel: price?.price_kind === "financed" ? t("tarjeta.oferta") : price?.price_kind === "press" ? t("tarjeta.prensa") : null,
+    press: price?.price_kind === "press" ? pressLine(price, true) : null,
     priceText: price ? formatEur(price.value) : null,
     rangeText: m.max_range_km ? t("ficha.unidad.km", { n: formatNumber(m.max_range_km.value) }) : null,
     hasRange: m.max_range_km !== null,

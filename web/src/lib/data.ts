@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parse } from "yaml";
+import { buildDate } from "./build-date.ts";
+import { defaultVersion } from "./compare.ts";
 
 /**
  * Loader for `data/raw/<brand>/<model>.yaml`, following docs/architecture/data-model.md (ADR-0008).
@@ -37,10 +39,16 @@ export interface Sourced<T = unknown> {
 
 export interface Price extends Sourced<number> {
   unit: "EUR";
-  price_kind: "pvp" | "financed";
-  /** Present only when `price_kind` is `financed`. */
+  /** `press`: the figure of one outlet (T3), only when the brand gives none (PRD-001 RF-16). */
+  price_kind: "pvp" | "financed" | "press";
+  /** `financed`: the conditions. `press`: the text that backs the figure, never shown. */
   price_terms?: string;
+  /** Present only when `price_kind` is `financed`. */
   price_terms_url?: string;
+  /** Present only when `price_kind` is `press`: date of the tariff, `YYYY-MM` or `YYYY-MM-DD`. */
+  price_date?: string;
+  /** Present only when `price_kind` is `press`: the outlet's `name` in `data/sources/`, set by the loader. */
+  source_name?: string;
 }
 
 export interface Battery extends Sourced<number> {
@@ -177,7 +185,7 @@ export interface ModelRecord {
   /** Valid test results only; empty if none (and always, while `TEST_METRICS` is empty). */
   test_results: TestResult[];
   open_questions: string[];
-  /** Derived (section 5): cheapest version price, `financed` included. Null: "Precio por confirmar". */
+  /** Derived (section 5): cheapest price of the brand, `financed` included; without any, cheapest `press`. Null: "Precio por confirmar". */
   price_from: Price | null;
   /** Derived (section 5): highest `wltp_km` of the versions, else `specs.wltp_max_km`. */
   max_range_km: Sourced<number> | null;
@@ -280,12 +288,39 @@ const isEnumList =
     Array.isArray(v) && v.every(isOneOf(list));
 const isPosList = (v: unknown): v is number[] => Array.isArray(v) && v.every(isPos);
 
+/**
+ * The last day a press price may be shown: 6 calendar months after `price_date`, or after the last day
+ * of its month if it has no day. Null if it is not a real date. Same rule, and same examples in the
+ * tests, as `pressLimit` of factory/verify-data.ts (ADR-0020, amendment of 2026-12-10, point 23).
+ */
+export function pressLimit(priceDate: unknown): string | null {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(typeof priceDate === "string" ? priceDate : "");
+  if (!m) return null;
+  const [year, month] = [Number(m[1]), Number(m[2])];
+  const lastDay = (monthIndex: number) => new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+  const day = m[3] ? Number(m[3]) : lastDay(month - 1);
+  if (month < 1 || month > 12 || day < 1 || day > lastDay(month - 1)) return null;
+  return new Date(Date.UTC(year, month + 5, Math.min(day, lastDay(month + 5)))).toISOString().slice(0, 10);
+}
+
+/** Why a press price is not valid, beyond the common rules: its outlet must be an admitted one (data-model.md, 8.3, rule 7). */
+function pressProblem(p: Record<string, unknown>, sources: SourceRegistry | null): string | null {
+  if (p.tier !== "T3") return "press needs tier T3";
+  if (!isStr(p.price_terms)) return "press needs price_terms";
+  if (p.price_terms_url != null) return "press must not carry price_terms_url";
+  if (!pressLimit(p.price_date)) return "press needs price_date (YYYY-MM or YYYY-MM-DD)";
+  if (!sources) return "press needs the source registry";
+  return sourceProblem(p as unknown as { source_id: string; url: string; tier: Tier }, sources, "prices");
+}
+
 /** Returns the price if it meets the `Price` rules of the schema, else the reason it does not. */
-function priceProblem(p: Record<string, unknown>): string | null {
+function priceProblem(p: Record<string, unknown>, sources: SourceRegistry | null): string | null {
   if (!hasSource(p) || !isPos(p.value)) return "needs positive numeric value, source_id, url, retrieved and tier";
-  if (p.tier !== "T1") return "tier must be T1";
   if (p.unit !== "EUR") return "unit must be EUR";
-  if (p.price_kind !== "pvp" && p.price_kind !== "financed") return "price_kind must be pvp or financed";
+  if (p.price_kind === "press") return pressProblem(p, sources);
+  if (p.tier !== "T1") return "tier must be T1";
+  if (p.price_kind !== "pvp" && p.price_kind !== "financed") return "price_kind must be pvp, financed or press";
+  if (p.price_date != null) return "only press carries price_date";
   const hasTerms = p.price_terms != null || p.price_terms_url != null;
   if (p.price_kind === "financed" && !(isStr(p.price_terms) && isStr(p.price_terms_url))) {
     return "financed needs price_terms and price_terms_url";
@@ -294,18 +329,26 @@ function priceProblem(p: Record<string, unknown>): string | null {
   return null;
 }
 
-function readVersion(v: Record<string, unknown>, warnings: string[]): Version | null {
+/** The price of a version, or null with a reason. An expired press price counts as no price (PRD-001 CA-32). */
+function readPrice(raw: unknown, sources: SourceRegistry | null, today: string): { price: Price | null; issue: string | null; why?: string } {
+  if (raw == null) return { price: null, issue: null };
+  const why = isObj(raw) ? priceProblem(raw, sources) : "not a mapping";
+  if (why) return { price: null, issue: "invalid price", why };
+  const price = raw as unknown as Price;
+  if (price.price_kind !== "press") return { price, issue: null };
+  if (today > pressLimit(price.price_date)!) return { price: null, issue: "expired press price", why: `tariff of ${price.price_date} is over 6 months old` };
+  return { price: { ...price, source_name: sources!.get(price.source_id)!.name! }, issue: null };
+}
+
+function readVersion(v: Record<string, unknown>, warnings: string[], sources: SourceRegistry | null, today: string): Version | null {
   if (!isStr(v.name)) {
     warnings.push("version without name: dropped");
     return null;
   }
   const name = v.name;
   const w = (field: string) => `${name}.${field}`;
-  const priceInvalid = v.price != null && (!isObj(v.price) || priceProblem(v.price) !== null);
-  if (priceInvalid) {
-    const why = isObj(v.price) ? priceProblem(v.price) : "not a mapping";
-    warnings.push(`${name}: price dropped (${why})`);
-  }
+  const { price, issue, why } = readPrice(v.price, sources, today);
+  if (why) warnings.push(`${name}: price dropped (${why})`);
   return {
     name,
     battery_kwh: readSourced<number, Battery>(v.battery_kwh, w("battery_kwh"), warnings, isPos, (b) =>
@@ -316,8 +359,8 @@ function readVersion(v: Record<string, unknown>, warnings: string[]): Version | 
     drivetrain: readSourced(v.drivetrain, w("drivetrain"), warnings, isOneOf(DRIVETRAINS)),
     dc_max_kw: readSourced(v.dc_max_kw, w("dc_max_kw"), warnings, isPos),
     ac_max_kw: readSourced(v.ac_max_kw, w("ac_max_kw"), warnings, isPos),
-    price: v.price != null && !priceInvalid ? (v.price as unknown as Price) : null,
-    price_issue: priceInvalid ? "invalid price" : null,
+    price,
+    price_issue: issue,
   };
 }
 
@@ -423,11 +466,11 @@ function reviewProblem(r: unknown, versionNames: string[]): string | null {
   return null;
 }
 
-/** Why the source record does not allow showing this review (PRD-006 RF-1, RF-8), or null. */
+/** Why the source record does not allow showing this review, test result or press price (PRD-006 RF-1, RF-8; PRD-001 RF-16), or null. */
 function sourceProblem(
   r: { source_id: string; url: string; tier: Tier },
   sources: SourceRegistry,
-  kind: "reviews" | "tests" = "reviews",
+  kind: "reviews" | "tests" | "prices" = "reviews",
 ): string | null {
   const s = sources.get(r.source_id);
   if (!s) return `source ${r.source_id} is not in data/sources/`;
@@ -565,13 +608,6 @@ export function loadSources(dir: string = DEFAULT_SOURCES_DIR): SourceRegistry {
   return map;
 }
 
-/** Section 5: minimum over `versions[].price.value`, `financed` included (RF-9). */
-function derivePriceFrom(versions: Version[]): Price | null {
-  let best: Price | null = null;
-  for (const { price } of versions) if (price && (!best || price.value < best.value)) best = price;
-  return best;
-}
-
 /** Section 5: maximum of the versions; if none has it, the model-level value. Two disagreeing sources make the file invalid. */
 function deriveMaxRange(versions: Version[], specs: Specs): Sourced<number> | null {
   let best: Sourced<number> | null = null;
@@ -590,12 +626,16 @@ function deriveDrivetrains(versions: Version[], specs: Specs): Drivetrain[] {
   return DRIVETRAINS.filter((d) => set.has(d));
 }
 
+/** The day of the build in Madrid, one for every page (astro.config.mjs). Press prices expire against it. */
+export const BUILD_DAY = buildDate(new Date(process.env.CARS_BUILD_TIME || Date.now())).iso;
+
 export function normalize(
   raw: unknown,
   file: string,
   imagesDir: string = DEFAULT_IMAGES_DIR,
   sources: SourceRegistry | null = null,
   metrics: TestMetrics = TEST_METRICS,
+  today: string = BUILD_DAY,
 ): ModelRecord {
   if (!isObj(raw)) throw new Error("not a YAML mapping");
   if (!isStr(raw.brand) || !isStr(raw.model)) throw new Error("missing brand or model");
@@ -606,7 +646,7 @@ export function normalize(
   if (raw.versions != null && !Array.isArray(raw.versions)) warnings.push("versions: not a list");
   const versions = (Array.isArray(raw.versions) ? raw.versions : [])
     .filter(isObj)
-    .flatMap((v) => readVersion(v, warnings) ?? []);
+    .flatMap((v) => readVersion(v, warnings, sources, today) ?? []);
   const specs = readSpecs(raw.specs, warnings);
   return {
     brand: raw.brand,
@@ -622,7 +662,8 @@ export function normalize(
     reviews: readReviews(raw.reviews, warnings, versions.map((v) => v.name), sources),
     test_results: readTestResults(raw.test_results, warnings, versions.map((v) => v.name), sources, metrics),
     open_questions: Array.isArray(raw.open_questions) ? raw.open_questions.map(String) : [],
-    price_from: derivePriceFrom(versions),
+    // Section 5: the price of the version the comparator picks (PRD-003 RF-8), so both follow one rule.
+    price_from: defaultVersion(versions)?.price ?? null,
     max_range_km: deriveMaxRange(versions, specs),
     drivetrains: deriveDrivetrains(versions, specs),
     warnings,

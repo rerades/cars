@@ -1,7 +1,7 @@
 ---
 import { t, type MessageKey } from "../lib/i18n.ts";
 import { SEGMENTS } from "../lib/filter.ts";
-import type { FilterOption } from "../lib/ranking-view.ts";
+import { leftOutText, type FilterOption } from "../lib/ranking-view.ts";
 import type { RankingDef } from "../lib/rankings.ts";
 
 /**
@@ -27,9 +27,9 @@ const messages: Record<string, string> = {
   "resumen.n": t("ranking.resumen.n", { n: "{n}" }),
   "resumen.uno": t("ranking.resumen.uno"),
   "resumen.ninguna": t("ranking.resumen.ninguna"),
-  "fuera.n": t("ranking.fuera.n", { n: "{n}", dato: t(`${ranking.textKey}.dato` as MessageKey) }),
-  "fuera.uno": t("ranking.fuera.uno", { dato: t(`${ranking.textKey}.dato` as MessageKey) }),
-  "fuera.ninguna": t("ranking.fuera.ninguna", { dato: t(`${ranking.textKey}.dato` as MessageKey) }),
+  "fuera.n": leftOutText(ranking, "n", "{n}"),
+  "fuera.uno": leftOutText(ranking, "uno", 1),
+  "fuera.ninguna": leftOutText(ranking, "ninguna", 0),
   dealTitle: t("comparador.condiciones.entrada", { marca: "{marca}", modelo: "{modelo}", nombre: "{nombre}" }),
 };
 for (const s of SEGMENTS) messages[`segmento.${s}`] = t(`segmento.${s}` as MessageKey);

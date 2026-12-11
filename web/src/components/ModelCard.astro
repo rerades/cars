@@ -4,6 +4,7 @@ import type { CardView } from "../lib/card.ts";
 import { imageRelPath } from "../lib/data.ts";
 import Cifra from "./Cifra.astro";
 import CutoutPhoto from "./CutoutPhoto.astro";
+import PressSource from "./PressSource.astro";
 import ScreenPhoto from "./ScreenPhoto.astro";
 import SegmentSilhouette from "./SegmentSilhouette.astro";
 
@@ -15,8 +16,8 @@ import SegmentSilhouette from "./SegmentSilhouette.astro";
  *   silhouette, thin and muted, in the photo's slot and never under the text (CA-17).
  * - The wide layout (photo on 70 %, sides alternating) follows the card's own width: the `li` is a size
  *   container, so the card works in a grid and as a full-width screen in a one-column list.
- * - The model name is the screen's link, stretched over it with a pseudo-element; "Comparar" and the photo
- *   credit sit above it as their own links.
+ * - The model name is the screen's link, stretched over it with a pseudo-element; "Comparar", the photo
+ *   credit and the outlet of a press price sit above it as their own links.
  */
 interface Props {
   card: CardView;
@@ -93,7 +94,9 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
         )
       }
       <dl class="screen-figures">
-        <Cifra size="l" label={priceLabel} text={card.priceText} figure="price" />
+        <Cifra size="l" label={priceLabel} text={card.priceText} figure="price">
+          {card.press && <PressSource slot="detalle" line={card.press} />}
+        </Cifra>
         <Cifra size="l" label={card.labels.range} text={card.rangeText} figure="range" />
       </dl>
       {

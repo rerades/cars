@@ -358,7 +358,7 @@ fuente y fechas, nota de fuente única y, si la hay, la `note` del dato.
   `data/sources/` (aquí no vale el dominio de «Nombre de la fuente»: PRD-001 RF-16 pide el nombre del medio) y enlaza a
   `price.url`. **Van las dos fechas**: `price_date` dice de cuándo es el precio y `retrieved` la exige RF-9.
   `price_date` conserva su precisión: «tarifa de nov 2026» o «tarifa del 15 nov 2026». Cada fecha en `<time>`, sin
-  partirse. El enlace lleva 0,75 rem de relleno vertical (zona de 44 px sin mover el texto).
+  partirse. El enlace lleva 1 rem de relleno vertical (zona de 44 px sin mover el texto; con 0,75 mide 39 px).
 - **Nota de fuente única** (`ficha.precio.prensaNota`): `text-small`, `ink-900`, no `ink-600`: es lo que evita leer la cifra
   como PVP. Texto siempre a la vista, no `title` ni `<details>`.
 - **No lleva** «fuente no oficial», «Ver condiciones de la oferta» ni entrada en «Condiciones de las ofertas».

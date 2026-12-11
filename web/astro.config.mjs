@@ -7,6 +7,10 @@ import { resolve } from "node:path";
 process.env.CARS_DATA_DIR ||= resolve(import.meta.dirname, "../data/raw");
 process.env.CARS_SOURCES_DIR ||= resolve(import.meta.dirname, "../data/sources");
 process.env.CARS_IMAGES_DIR ||= resolve(import.meta.dirname, "../data/images");
+// One instant for the whole build: the footer date (PRD-008 RF-6) and the day the press prices expire
+// (ADR-0014, amendment of 2026-12-10, point 4). The config is evaluated once, so every page gets the
+// same value even if the build crosses midnight.
+process.env.CARS_BUILD_TIME ||= new Date().toISOString();
 
 export default defineConfig({
   // Production domain (ADR-0009): canonical URLs are built from it.
@@ -14,9 +18,7 @@ export default defineConfig({
   // The toolbar would show up in the design screenshots (ADR-0024).
   devToolbar: { enabled: process.env.DESIGN_PROTO !== "1" },
   vite: {
-    // Build instant of the footer date (PRD-008 RF-6): the config is evaluated once, so every page gets
-    // the same value even if the build crosses midnight.
-    define: { "import.meta.env.BUILD_TIME": JSON.stringify(new Date().toISOString()) },
+    define: { "import.meta.env.BUILD_TIME": JSON.stringify(process.env.CARS_BUILD_TIME) },
     plugins: [tailwindcss()],
     // `data/images/` lives outside web/ (ADR-0012); components glob it through this alias.
     resolve: { alias: { "@images": process.env.CARS_IMAGES_DIR } },

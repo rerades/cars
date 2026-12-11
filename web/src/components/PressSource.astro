@@ -1,0 +1,26 @@
+---
+import type { PressLine } from "../lib/format.ts";
+import { t } from "../lib/i18n.ts";
+
+/**
+ * Source line of a press price (PRD-001 RF-16, CA-24): the outlet, linked to its page, and the date of the
+ * tariff. With `full` (model page) also the reading date and the single-source note. It replaces
+ * SourceDate: a press price never says «fuente no oficial» (PRD-002 RF-9).
+ * The link has a 44 px touch zone that does not move the text, above the link that covers the card.
+ */
+interface Props {
+  line: PressLine;
+  full?: boolean;
+}
+const { line, full = false } = Astro.props;
+---
+
+<p class="text-small text-ink-600 [overflow-wrap:anywhere]" data-press-source>
+  {line.before}<a
+    href={line.url}
+    rel="noopener"
+    class="relative z-10 py-4 text-brand-600 underline hover:text-brand-800"
+    data-source-link>{line.name}</a
+  >{line.middle}<time class="whitespace-nowrap" datetime={line.iso}>{line.date}</time>{full && <>. {line.readBefore}<time class="whitespace-nowrap" datetime={line.readIso}>{line.readDate}</time>{line.readAfter}</>}
+</p>
+{full && <p class="text-small text-ink-900" data-press-note>{t("ficha.precio.prensaNota")}</p>}

@@ -381,7 +381,7 @@ CA-12b de PRD-001.
 
 | Clave | Texto |
 |---|---|
-| `pagina.portada.entrada` | Una referencia de los coches eléctricos que se venden en Europa, con foco en España. Para cada modelo, el precio de la marca en España sin ayudas y la autonomía WLTP, cada dato con su fuente y su fecha. |
+| `pagina.portada.entrada` | Una referencia de los coches eléctricos que se venden en Europa, con foco en España. Para cada modelo, el precio en España sin ayudas y la autonomía WLTP, cada dato con su fuente y su fecha. |
 
 Por qué así: la primera frase es lo que pide RF-1 casi literal; la segunda dice qué va a encontrar quien entra, con
 las dos condiciones que más confunden (precio sin ayudas, PRD-001 §6; autonomía homologada) y el principio 0 de la

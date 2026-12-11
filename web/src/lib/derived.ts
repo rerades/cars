@@ -1,4 +1,4 @@
-import type { Drivetrain, ModelRecord, Segment, Status } from "./data.ts";
+import type { Drivetrain, ModelRecord, Price, Segment, Status } from "./data.ts";
 
 /**
  * Derived view of one model (PRD-001 section 6, data-model.md section 5). Pure and UI-free:
@@ -8,11 +8,11 @@ import type { Drivetrain, ModelRecord, Segment, Status } from "./data.ts";
 export interface ModelSummary {
   brand: string;
   model: string;
-  /** Cheapest price of the versions, `financed` included; null means "price to be confirmed". */
+  /** Cheapest price of the brand, `financed` included, or cheapest `press` without any; null means "price to be confirmed". */
   priceFrom: {
     value: number;
-    /** `pvp` is a list price; `financed` is an offer price (RF-9). */
-    kind: "pvp" | "financed";
+    /** `pvp` is a list price; `financed` is an offer price (RF-9); `press` is an outlet's figure (RF-16). */
+    kind: Price["price_kind"];
     financed: boolean;
     terms: string | null;
     termsUrl: string | null;

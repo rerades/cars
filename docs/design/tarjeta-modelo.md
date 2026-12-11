@@ -285,7 +285,7 @@ aunque el de prensa sea más bajo (RF-16, CA-27).
   línea de fuente. La cifra no cambia de color ni de tamaño.
 - **Sin «fuente no oficial»**: la etiqueta la sustituye (PRD-002, RF-9). Sin nota de fuente única: va en la ficha (CA-24).
 - **Enlace al medio**: por encima del `::after` de la pantalla (`z-index`), como «Comparar» y el crédito; subrayado,
-  `brand-600`; zona táctil de 44 px con relleno vertical de 0,75 rem que no mueve el texto. No marca la pantalla
+  `brand-600`; zona táctil de 44 px con relleno vertical de 1 rem (con 0,75 mide 39 px) que no mueve el texto. No marca la pantalla
   (RF-19). Orden de foco: ficha → medio → «Comparar» → crédito de la foto.
 - **Lector de pantalla**: «Precio desde · Precio según prensa, 12.345 €, Fuente: Medio Ejemplo, enlace, tarifa de nov 2026».
 
