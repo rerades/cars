@@ -31,4 +31,3 @@ open_questions:
   - "battery_kwh: la web no la publica; 24,3 kWh viene del IDAE (basis unknown). Un medio T3 coincide con la batería LFP de 24,3 kWh."
   - "Spring Cargo (versión comercial) no se incluye: la web no da sus datos y es furgoneta."
   - "Se mantiene needs_review: no hay PVP limpio ni fecha de inicio de venta, y las cifras de autonomía discrepan."
-  - "images: solo una foto frontal de Commons (CC BY-SA 3.0 de) del Spring facelift 2026; no releída en este refresco (no hay script de lectura de Commons), su retrieved se queda."
