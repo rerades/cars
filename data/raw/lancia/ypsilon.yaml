@@ -38,3 +38,4 @@ open_questions:
   - "segment: motor.es lo clasifica como «Pequeño o compacto» y «segmento B», términos que no están en la lista de RF-11; se deja null."
   - "Confirmar con la web oficial qué versiones se venden hoy: motor.es habla de stock limitado hasta fin de existencias."
   - "Edición Cassina (IDAE, 2024) no aparece en motor.es hoy; no se incluye."
+  - "Imagen (2026-12-11): rechazada, causa `angulo`: frontal.jpg es una vista trasera tres cuartos (logo LANCIA y luces traseras), con peatones al fondo; hace falta un tres cuartos delantero o un lateral."
