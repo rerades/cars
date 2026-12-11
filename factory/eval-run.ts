@@ -356,6 +356,18 @@ interface CaseRun {
   stderr: string;
 }
 
+/**
+ * The Reviewer's prompt is its definition plus the files it reads for some PRs (.claude/reviewer/,
+ * ADR-0025, point 10): changing any of them is a new version. Alone, the definition keeps its blob sha.
+ */
+export function reviewerPromptSha(repo = REPO): string {
+  const run = (args: string[], input?: string) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8", input }).trim();
+  const main = run(["hash-object", ".claude/agents/reviewer.md"]);
+  const extra = run(["ls-files", ".claude/reviewer"]).split("\n").filter(Boolean);
+  if (!extra.length) return main;
+  return run(["hash-object", "--stdin"], [main, ...extra.map((f) => `${run(["hash-object", f])} ${f}`)].join("\n"));
+}
+
 /** One case in a throwaway worktree. The expected results never reach it: factory/datasets/ and ops/evals/ are removed. */
 function runCase(cfg: Config, c: Case & { dir: string }, model: string, apiKey: string, runId: string): CaseRun {
   const a = agentConfig(cfg, "reviewer");
@@ -523,7 +535,7 @@ async function main(): Promise<number> {
   if (existsSync(LOCK)) return fail(`hay una ejecución en marcha (${LOCK})`);
   if (g.allowed_hours && inWindow(now, g.allowed_hours)) return fail(`estamos en el horario de la factoría (${g.allowed_hours})`);
 
-  const promptSha = git("hash-object", ".claude/agents/reviewer.md");
+  const promptSha = reviewerPromptSha();
   const stamp = now.iso.slice(0, 16).replace(/[-:]/g, "").replace("T", "-");
   const exp: Summary = {
     experiment: `reviewer/${promptSha.slice(0, 8)}/${model}/${stamp}`,

@@ -204,7 +204,7 @@ usuario); lo que fija esta ADR es el comportamiento.
      `langfuse.experiment.dataset.id` = el dataset `reviewer`, `langfuse.experiment.item.id` = el
      id del ítem, `langfuse.experiment.item.expected_output` = el esperado, y en
      `langfuse.experiment.metadata.*` el modelo, el SHA del prompt (blob de git de
-     `reviewer.md`), el SHA del dataset, el modelo del juez y el SHA de la rúbrica. Una traza por
+     `reviewer.md`; desde el 2026-12-11, si hay ficheros en `.claude/reviewer/`, un SHA que los incluye), el SHA del dataset, el modelo del juez y el SHA de la rúbrica. Una traza por
      caso, como pide Langfuse.
   5. Puntúa (ver (4)) y sube los scores a la traza con `POST /api/public/scores` y ids derivados
      de experimento y caso, como en ADR-0004, para que reenviar no duplique.

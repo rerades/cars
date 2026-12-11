@@ -1,5 +1,6 @@
 /** Tests for the prompt evals of ADR-0016 (no network, no claude). Run: pnpm test */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -7,7 +8,7 @@ import { after, describe, test } from "node:test";
 import { proposedLabel, reviewedSha, storyNumber } from "../dataset-case.ts";
 import { caseProblem, type Case } from "../dataset-sync.ts";
 import {
-  apiError, budgetBlocker, codeScores, compare, meanSummary, judgeScores, totals, writesOutside, type CaseResult, type EvalsConfig, type Summary,
+  apiError, budgetBlocker, codeScores, compare, meanSummary, judgeScores, reviewerPromptSha, totals, writesOutside, type CaseResult, type EvalsConfig, type Summary,
 } from "../eval-run.ts";
 import { fakeGh, isForbidden, readLog } from "../fake-gh.ts";
 import { toOtlp } from "../langfuse.ts";
@@ -26,6 +27,28 @@ writeFileSync(join(dir, "pr.json"), JSON.stringify({
 }));
 writeFileSync(join(dir, "diff.patch"), "diff --git a/web/a.ts b/web/a.ts\n");
 writeFileSync(join(dir, "issue.json"), JSON.stringify({ number: 324, title: "Story", body: "CA-8 y CA-13", comments: [] }));
+
+test("reviewerPromptSha changes with the files of .claude/reviewer/", () => {
+  const repo = mkdtempSync(join(tmpdir(), "prompt-sha-"));
+  try {
+    const git = (...args: string[]) => execFileSync("git", ["-C", repo, ...args], { encoding: "utf8" }).trim();
+    git("init", "-q");
+    mkdirSync(join(repo, ".claude", "agents"), { recursive: true });
+    mkdirSync(join(repo, ".claude", "reviewer"));
+    writeFileSync(join(repo, ".claude", "agents", "reviewer.md"), "prompt\n");
+    git("add", ".");
+    assert.equal(reviewerPromptSha(repo), git("hash-object", ".claude/agents/reviewer.md")); // old baselines stay valid
+    const extra = join(repo, ".claude", "reviewer", "retoucher.md");
+    writeFileSync(extra, "a\n");
+    git("add", ".");
+    const before = reviewerPromptSha(repo);
+    assert.notEqual(before, git("hash-object", ".claude/agents/reviewer.md"));
+    writeFileSync(extra, "b\n");
+    assert.notEqual(reviewerPromptSha(repo), before);
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+  }
+});
 
 const c: Case = {
   case_id: "pr-0464", pr: 464, reviewed_sha: SHA, base_sha: "0".repeat(40), issue: 324, synthetic: false, confirmed: true,
