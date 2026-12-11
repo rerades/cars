@@ -48,7 +48,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
     >
     <main>
       <header class="band-dark" data-ranking-header>
-        <div class="mx-auto max-w-page px-5 md:px-10 pb-8 pt-3 lg:pb-12">
+        <div class="mx-auto max-w-page px-4 md:px-6 lg:px-8 pb-8 pt-3 lg:pb-12">
           <nav aria-label={t("ficha.ruta.nombre")} data-ranking-ruta>
             <ol class="flex flex-wrap items-center text-small">
               <li class="flex items-center after:mx-2 after:text-ink-600 after:[content:'›'/'']">
@@ -68,14 +68,14 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
       {
         places.length > 0 && (
           <div class="band-light" data-ranking-bar>
-            <div class="mx-auto max-w-page px-5 md:px-10">
+            <div class="mx-auto max-w-page px-4 md:px-6 lg:px-8">
               <RankingFilters ranking={ranking} segments={options.segments} prices={options.prices} />
             </div>
           </div>
         )
       }
       <section aria-labelledby="resultados" class="band-dark">
-        <div class="mx-auto max-w-page px-5 md:px-10 flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-8">
+        <div class="mx-auto max-w-page px-4 md:px-6 lg:px-8 flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-8">
           <h2 id="resultados" tabindex="-1" class="text-block font-extrabold leading-none tracking-[-0.035em] [font-stretch:var(--font-stretch-wide)] [overflow-wrap:anywhere]">{t("ranking.lista.titulo")}</h2>
           {
             places.length > 0 && (
@@ -85,7 +85,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
             )
           }
         </div>
-        <div class="mx-auto max-w-page px-5 md:px-10 pb-6">
+        <div class="mx-auto max-w-page px-4 md:px-6 lg:px-8 pb-6">
           {
             places.length === 0 && (
               <div class="mt-4 max-w-prose" data-ranking-empty>
@@ -121,7 +121,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
         )
       }
       <div class="band-white">
-        <div class="mx-auto max-w-page px-5 md:px-10 pb-12 pt-8">
+        <div class="mx-auto max-w-page px-4 md:px-6 lg:px-8 pb-12 pt-8">
           <p class="max-w-prose text-small text-ink-600" data-left-out>{leftOut.text}</p>
           {
             deals.length > 0 && (
