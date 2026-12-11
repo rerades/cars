@@ -178,7 +178,8 @@ Combinaciones: «Próximamente» + «Precio con oferta» + con precio son compat
 sin precio muestra «Precio por confirmar». Ninguna etiqueta ni aviso depende del color: todos llevan texto.
 
 Cuando el precio mínimo lo da una versión con oferta pero otras versiones tienen PVP, manda la versión que
-da el mínimo: si es oferta, lleva la etiqueta (RF-9: «siempre con su etiqueta»).
+da el mínimo: si es oferta, lleva la etiqueta (RF-9: «siempre con su etiqueta»). Los precios de prensa no entran en
+ese mínimo si hay alguno de la marca (ver «Precio de prensa»).
 
 ### Imagen y silueta, sin imagen (RF-8, CA-10, CA-17)
 - Solo se pinta una imagen de `images[0]` que tenga `license` (`data-model.md`): por el orden de fuentes
@@ -253,6 +254,71 @@ Móvil (390)                     Escritorio (≥ 1024), pantalla impar          
   `attribution` → coche recortado sin pie de foto.
 
 Copy nuevo (RNF-4): `tarjeta.fotoModificada` «Foto: {atribucion} (modificada)».
+
+### Precio de prensa (RF-16, CA-24 a CA-27, CA-32) — 2026-12-11
+
+Precio con `price_kind: press` (`data-model.md`, «Precio de prensa»). Prototipo `web/design-proto/prensa-tarjeta.astro`,
+con marca, cifra y medios **ficticios** (aún no hay ninguno en `data/raw/`); capturas
+[`refs/prensa-tarjeta-390.png`](refs/prensa-tarjeta-390.png) y
+[`refs/prensa-tarjeta-1280.png`](refs/prensa-tarjeta-1280.png), al lado de una tarjeta real con oferta.
+
+```
+12.345 €
+Precio desde · Precio según prensa       ← dt, text-small, ink-600
+Fuente: Medio Ejemplo, tarifa de nov 2026   ← solo con press; el medio es un enlace a price.url
+```
+
+**Cuándo.** Solo si **ninguna** versión del modelo tiene precio T1 (PVP o con oferta): entonces el «precio desde» es
+el menor de los de prensa. Si alguna versión tiene precio T1, la tarjeta muestra ese, sin rastro del de prensa,
+aunque el de prensa sea más bajo (RF-16, CA-27).
+
+- **Etiqueta**: «Precio según prensa» en la etiqueta de la cifra, en el mismo sitio que «Precio con oferta»; nunca las
+  dos juntas. Nunca dice «PVP» (CA-24).
+- **Línea de fuente**: debajo de la etiqueta, en el hueco `detalle` de `Cifra`, dentro del `dl`; `text-small`, `ink-600`.
+  `{medio}` es el `name` del registro `data/sources/<source_id>.yaml` (no el dominio: RF-16 pide el nombre del medio).
+- **La fecha es la de la tarifa (`price_date`)**, no la de lectura (`retrieved`): dice de cuándo es el precio, que es lo
+  que le importa a quien compra, y es la que cuenta para los 6 meses de CA-32. Una lectura de ayer de una tarifa de
+  hace cinco meses parecería un precio de ayer. Se escribe «tarifa de» para que no se tome por la de consulta. En la
+  tarjeta va siempre en mes y año («nov 2026»), aunque el dato traiga el día; las dos fechas completas están en la ficha.
+  Va en `<time datetime="{price_date}">` y no se parte (`white-space: nowrap`).
+- **Cómo se distingue de «Precio con oferta» sin color**: por el texto de la etiqueta y porque solo el de prensa lleva
+  línea de fuente. La cifra no cambia de color ni de tamaño.
+- **Sin «fuente no oficial»**: la etiqueta la sustituye (PRD-002, RF-9). Sin nota de fuente única: va en la ficha (CA-24).
+- **Enlace al medio**: por encima del `::after` de la pantalla (`z-index`), como «Comparar» y el crédito; subrayado,
+  `brand-600`; zona táctil de 44 px con relleno vertical de 0,75 rem que no mueve el texto. No marca la pantalla
+  (RF-19). Orden de foco: ficha → medio → «Comparar» → crédito de la foto.
+- **Lector de pantalla**: «Precio desde · Precio según prensa, 12.345 €, Fuente: Medio Ejemplo, enlace, tarifa de nov 2026».
+
+| Estado | Qué se ve | Requisito |
+|---|---|---|
+| Solo precios de prensa | El menor, con etiqueta y línea de fuente | RF-16, CA-24 |
+| Alguna versión con precio T1 | Solo el «desde» T1, como siempre | CA-27 |
+| Medios que discrepan (`price: null`) | «Precio por confirmar», sin cifras, medio ni aviso | CA-25 |
+| Tarifa de más de 6 meses | Igual que sin precio: «Precio por confirmar», sin cifra, medio ni fecha; al final en el orden por precio y fuera del filtro y de los tramos | CA-32 |
+| «Próximamente» o «Descatalogado» | La etiqueta de estado no cambia; compatible con la de prensa | RF-7 |
+| Medio de nombre largo | Parte línea por palabras y, si hace falta, dentro de una (`overflow-wrap: anywhere`); nunca «…». La fila de cifras crece | — |
+| 320 px | Dos cifras por fila; etiqueta en 2 líneas y fuente en 2 a 5, sin desbordar (comprobado) | RNF-3 |
+
+| Par | Dónde | Ratio |
+|---|---|---|
+| `ink-600` / `surface-muted` | Etiqueta y fuente, franja clara | 6,61 |
+| `brand-600` / `surface-muted` | Enlace al medio, franja clara | 6,67 |
+| `on-dark-muted` / `ink-950` | Etiqueta y fuente, franja oscura (sobre el velo, 5,1) | 10,61 |
+| `on-dark` / `ink-950` | Enlace al medio, franja oscura (sobre el velo, 9,1) | 18,86 |
+
+Tokens: ninguno nuevo. Copy nuevo (RNF-4):
+
+| Clave | Texto |
+|---|---|
+| `tarjeta.prensa` | Precio según prensa |
+| `precio.prensa.fuente` | Fuente: {medio}, {tarifa} |
+| `precio.prensa.tarifaMes` | tarifa de {fecha} |
+| `precio.prensa.tarifaDia` | tarifa del {fecha} (solo ficha y comparador, con `price_date` de día) |
+
+**Texto vecino que deja de bastar**: las páginas de tramo de precio dicen (`i18n.ts`) «Si el precio es de una oferta de
+la marca, lo verás marcado como «Precio con oferta». Los modelos sin precio confirmado no aparecen aquí.». Como RF-16 mete
+ahí los precios de prensa, se añade entre las dos frases: «Si la marca no publica precio y lo da un medio, lo verás
+como «Precio según prensa».»
 
 ## Lector de pantalla
 El encabezado y el enlace se leen «Cupra Tavascan» (la marca va dentro, ver «Estructura»), y el resto de la

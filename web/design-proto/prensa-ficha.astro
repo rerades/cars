@@ -1,0 +1,71 @@
+---
+/**
+ * Press price on the model page (PRD-002 RF-3, RF-4, RF-9; PRD-001 CA-24, CA-32; docs/design/ficha-modelo.md,
+ * "Precio de prensa"). All fictional. Two situations: the key figure of a model with press prices only, and the
+ * versions of a model that mixes a press price, a brand price and an expired tariff. Other fields are left out.
+ */
+import Cifra from "../src/components/Cifra.astro";
+import { t } from "../src/lib/i18n.ts";
+import { COPY, CORTO, LARGO } from "./prensa/datos.ts";
+import Detalle from "./prensa/Detalle.astro";
+import Pagina from "./prensa/Pagina.astro";
+
+const figures = [
+  { label: t("ficha.cifras.autonomia"), text: "345 km" },
+  { label: t("ficha.cifras.potencia"), text: "123 kW" },
+  { label: t("ficha.cifras.bateria"), text: "45 kWh" },
+];
+const versions = [
+  { name: "Versión Ejemplo A", range: "234 km", price: "12.345 €", kind: "press" },
+  { name: "Versión Ejemplo B", range: "345 km", price: "23.456 €", kind: "pvp" },
+  { name: "Versión Ejemplo C (tarifa de hace 7 meses)", range: "345 km", price: null, kind: "none" },
+];
+---
+
+<Pagina
+  titulo="Precio de prensa en la ficha"
+  aviso="La marca, las versiones, las cifras y los medios son inventados. Faltan a propósito los demás campos de cada versión."
+>
+  <p class="rotulo">Cifras clave: un modelo con solo precios de prensa</p>
+  <section class="band-dark">
+    <div class="marco py-8">
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4">
+        <Cifra size="xl" class="border-t border-line-soft pt-3" label={`${COPY.desde} · ${COPY.etiqueta}`} text="12.345 €">
+          <div slot="detalle" class="flex flex-col gap-1"><Detalle prensa={CORTO} /></div>
+        </Cifra>
+        {figures.map((f) => <Cifra size="xl" class="border-t border-line-soft pt-3" label={f.label} text={f.text} />)}
+      </dl>
+    </div>
+  </section>
+
+  <p class="rotulo">Versiones: otro modelo, con precio de prensa, de la marca y caducado</p>
+  <section class="marco pb-8">
+    <h2 class="text-section-title">{t("ficha.versiones.titulo")}</h2>
+    <p class="mt-2 max-w-prose text-small text-ink-600">{t("ficha.versiones.entrada")} {COPY.entradaMezcla}</p>
+    <ol class="mt-4 border-t-2 border-ink-900">
+      {
+        versions.map((v) => (
+          <li class="border-t border-line-soft py-6 first:border-t-0 lg:grid lg:grid-cols-[3fr_5fr_4fr] lg:gap-8">
+            <h3 class="text-card-title text-ink-900 [overflow-wrap:anywhere]">{v.name}</h3>
+            <dl class="mt-4 grid grid-cols-2 items-start gap-4 lg:mt-0 [overflow-wrap:anywhere]">
+              <Cifra label={t("ficha.campo.autonomia")} text={v.range} size="l" />
+              <Cifra label={t("ficha.campo.precio")} text={v.price} size="l">
+                {v.kind !== "none" && (
+                  <div slot="detalle" class="flex flex-col gap-1">
+                    {v.kind === "press" ? (
+                      <Detalle prensa={LARGO} badge="ficha" />
+                    ) : (
+                      <p class="text-small text-ink-600">
+                        Fuente: <a href="#" class="text-brand-600 underline">marca.example</a>, 1 dic 2026
+                      </p>
+                    )}
+                  </div>
+                )}
+              </Cifra>
+            </dl>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</Pagina>

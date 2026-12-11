@@ -1,0 +1,59 @@
+---
+/** Page shell of the press price prototypes: the notice that the data are fictional is part of every capture. */
+import "../../src/styles/global.css";
+interface Props {
+  titulo: string;
+  aviso: string;
+}
+const { titulo, aviso } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+  </head>
+  <body>
+    <main class="lienzo">
+      <p class="aviso"><strong>Prototipo con datos ficticios.</strong> {aviso}</p>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .aviso {
+    border: 3px dashed var(--color-ink-900);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    padding: 0.75rem 1rem;
+  }
+  .rotulo {
+    font-size: var(--text-small);
+    font-weight: 700;
+    padding: 1rem 1.25rem 0.5rem;
+  }
+  .marco {
+    margin-inline: auto;
+    max-width: 80rem;
+    padding-inline: 1.25rem;
+  }
+  .lienzo {
+    background: var(--color-surface);
+    color: var(--color-ink-900);
+    min-height: 100vh;
+  }
+  /* Only in the 390 px capture: at 1280 the media queries would not be those of a narrow screen. */
+  @media (min-width: 768px) {
+    .solo-movil {
+      display: none;
+    }
+  }
+  /* A 320 px screen inside the capture: RNF-3, WCAG 1.4.10. */
+  .w320 {
+    margin-left: 1.25rem;
+    outline: 1px dashed var(--color-line);
+    width: 320px;
+  }
+</style>

@@ -173,7 +173,8 @@ Las versiones no tienen identificador propio (PRD-003, sección 6): se identific
   `+` → `%2B`). Al leer, el valor ya decodificado se parte por los **dos primeros** `/`: lo que queda es el
   `name`, aunque contenga `/`.
 - **Forma corta, solo modelo:** `v={marca}/{modelo}` (sin `name`) incluye ese modelo con su versión por defecto
-  (RF-8: la de precio más bajo; si ninguna tiene precio, la primera del fichero). Es la que usan las acciones
+  (RF-8, enmendada el 2026-12-10: la más barata con precio de la marca; si ninguna lo tiene, la más barata de prensa; si
+  tampoco, la primera del fichero). Es la que usan las acciones
   «Comparar» de la tarjeta y de la ficha, para no fijar en el HTML estático una versión que puede dejar de ser
   la más barata.
 - Ejemplo de comparación de dos versiones:
@@ -332,8 +333,9 @@ intercepta) con:
 - Pulsar «Añadir» sin elegir coche: no hace nada salvo el mensaje `comparador.anadir.sinEleccion`
   «Elige un coche de la lista.» junto al campo, en `ink-900`, con `aria-invalid="true"` y
   `aria-describedby` en el `<select>` (como el error de rango de `filtros-catalogo.md`; sin color de error).
-- **Qué versión entra** (RF-8): la de precio más bajo del modelo (incluye `financed`); si ninguna tiene precio,
-  la primera del fichero. Si **esa** versión ya está en la comparación, entra la siguiente en el orden de la
+- **Qué versión entra** (RF-8, enmendada el 2026-12-10): la de precio T1 más bajo del modelo (`pvp` o `financed`), aunque
+  haya otra más barata de prensa; si ninguna tiene precio T1, la más barata de prensa; si tampoco, la primera del
+  fichero. Una tarifa de prensa de más de 6 meses cuenta como sin precio (PRD-001, CA-32). Si **esa** versión ya está en la comparación, entra la siguiente en el orden de la
   ficha que no esté (RF-9 impide repetirla; ver Pregunta 3). La nueva columna va **al final**.
 - Tras añadir: el `<select>` vuelve a «Elige un coche», el anuncio `comparador.anuncio.anadido` dice «Se ha
   añadido {marca} {modelo}, {name}, en la columna {n}.» y el foco va al `<select>` de versión del nuevo `<li>`
@@ -428,6 +430,37 @@ mismas claves `ficha.campo.*`:
   llevarían, por ejemplo, los datos de Tesla que vienen de `hibridosyelectricos.com` (T3).
 - Etiquetas (Badge) dentro de columnas estrechas: pueden partir en varias líneas; para que no se deformen, en
   esta tabla usan `--radius-control` en lugar del radio de píldora.
+
+### Precio de prensa en la celda (RF-4, RF-8, CA-5, CA-9; PRD-001 RF-16, CA-32) — 2026-12-11
+
+Prototipo `web/design-proto/prensa-comparador.astro`, con coches, cifras y medios **ficticios**; capturas
+[`refs/prensa-comparador-390.png`](refs/prensa-comparador-390.png) (incluye la tabla a 320 px) y
+[`refs/prensa-comparador-1280.png`](refs/prensa-comparador-1280.png).
+
+La celda lleva lo mismo que «Precio de prensa» de [`ficha-modelo.md`](ficha-modelo.md), con los mismos textos y en el mismo
+orden: cifra → Badge «Precio según prensa» → «Fuente: {medio}, {tarifa}. Consultado el {fecha}.» → «Sale de una única
+fuente y no es el PVP de la marca.». Lo que cambia aquí:
+
+- **Badge**: contorneado como en la ficha (`surface`, `ink-900`, 1 px `line`), con el radio y el relleno de `.cmp-badge`,
+  porque en columna estrecha parte en 2 o 3 líneas. Junto a «Precio con oferta», relleno, se distinguen por texto y contorno.
+- **La nota va entera en cada celda**, no en una llamada al pie: en esta fila se compara un PVP con una cifra de prensa y
+  el aviso tiene que estar donde se lee la cifra (RF-4). A 320 px ocupa 5 líneas; se acepta.
+- **Las fechas pueden partir línea** (en la ficha no): «15 nov 2026» no cabe en 80 px con texto ampliado.
+- Sin «fuente no oficial», sin «Ver condiciones de la oferta» y sin entrada en «Condiciones de las ofertas».
+- **«Fuentes»**: el precio de prensa no crea entrada ni número, como cualquier precio. Otro dato de la misma página sí.
+- La cifra no se atenúa, no se ordena ni se destaca frente a las otras columnas (RF-13).
+
+| Estado | Qué se ve |
+|---|---|
+| Con precio T1 | Solo el T1 (PRD-001, CA-27) |
+| Medios que discrepan, o tarifa de más de 6 meses | «Precio por confirmar», sin fuente ni nota (CA-5; PRD-001, CA-25 y CA-32) |
+| El visitante cambia a una versión con precio de prensa | La celda se repinta con etiqueta y nota; el anuncio de `comparador.anuncio.cambio` no cambia |
+| Medio largo, 3 columnas, 320 px | Parte dentro de la palabra; sin scroll horizontal (comprobado) |
+
+Contraste sobre `surface`: Badge y nota `ink-900` 18,86; contorno `line` 4,83; fuente `ink-600` 7,53; enlace `brand-600`
+7,59. Foco: el enlace al medio ocupa el sitio del enlace de fuente del precio. Lector de pantalla: todo es texto de la
+celda, en el orden de arriba. Sin tokens ni claves nuevas. El JSON del comparador tiene que llevar `price_kind`,
+`price_date` y el `name` del medio, y la caducidad ya resuelta en el build.
 
 ### Condiciones de las ofertas (RF-5, CA-6)
 Igual que en la ficha (fuera de la tabla, siempre visible, texto literal completo), dentro de la sección

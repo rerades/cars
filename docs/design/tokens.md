@@ -223,6 +223,11 @@ salvo los marcados.
 | `on-dark` sobre `ink-900` (píldora de filtro abierta) | 18,86 | 4,5 | Cumple |
 | `on-brand` (`#ffffff`) sobre `brand-600` (botón principal) | 7,59 | 4,5 | Cumple |
 
+**Etiqueta «Precio según prensa»** (PRD-001 RF-16, 2026-12-11; `ficha-modelo.md`, «Precio de prensa»): sin tokens nuevos.
+Fondo `surface`, texto `ink-900` (18,86) y contorno de 1 px `line` (4,83 sobre `surface`; no se exige, la señal es el
+texto). Contorneada, frente a la de oferta, que es rellena. Descartado un par `press-*` con color propio: serían dos
+etiquetas de precio que solo se distinguirían de un vistazo por el tono.
+
 `--width-filters` deja de usarse con la barra superior (`filtros-catalogo.md`): no hay columna de filtros.
 
 ### Desplegables y «Explorar» compacto (PRD-001 RF-17, elegida la propuesta A el 2026-11-30)

@@ -411,6 +411,22 @@ la cifra o la tienen solo de fuente T3. El número lo calcula el build o el filt
 «Publicado con fuente verificable» cubre a la vez el dato ausente y el dato solo T3 (CA-18 pide contarlos
 juntos), sin explicar el sistema de niveles. No se dice cuáles son esas versiones (RF-15 pide el número).
 
+**Precio de prensa (RF-4, RF-6, RF-9, RF-15; PRD-001 RF-16, CA-26) — 2026-12-11.** Un precio `press` **no da puesto** y no
+cuenta para ningún tramo: en el ranking de precio, su versión se trata como una sin precio y suma en las que se quedan
+fuera, una sola vez. Ningún puesto muestra nunca la etiqueta «Precio según prensa». En los otros rankings la versión
+compite con normalidad por su cifra, pero con el filtro de tramo de precio desaparece, igual que una sin precio.
+
+Solo en el ranking de precio, `ranking.fuera.*` ya no sirve: «por no tener publicado el precio con fuente verificable»
+contradiría la ficha, que enseña un precio con su medio. Lo sustituyen estas claves (los demás rankings no cambian):
+
+| Clave | Texto |
+|---|---|
+| `ranking.precio.fuera.n` | {n} versiones a la venta se han quedado fuera por no tener un precio publicado por la marca. Los precios según prensa no cuentan. |
+| `ranking.precio.fuera.uno` | 1 versión a la venta se ha quedado fuera por no tener un precio publicado por la marca. Los precios según prensa no cuentan. |
+| `ranking.precio.fuera.ninguna` | Ninguna versión a la venta se ha quedado fuera: todas tienen un precio publicado por la marca. |
+
+El texto cubre a la vez las versiones sin precio y las de solo prensa, y no da un recuento aparte: RF-15 pide un número.
+
 ## Filtros de segmento y de precio (RF-8, RF-9, RF-10, RNF-1, CA-8, CA-9, CA-11)
 
 Dos `<select>` nativos con `<label>` visible, en una fila (`md`+) o uno debajo de otro (móvil), entre la

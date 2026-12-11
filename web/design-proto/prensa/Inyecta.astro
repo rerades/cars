@@ -1,0 +1,9 @@
+---
+/** Puts the `detalle` slot under the price figure of the ModelCard in the default slot: the only change to the card. */
+const html = await Astro.slots.render("default");
+const detalle = await Astro.slots.render("detalle");
+const at = html.indexOf("</div>", html.indexOf('data-figure="price"'));
+const out = `${html.slice(0, at)}<dd class="cifra__detalle">${detalle}</dd>${html.slice(at)}`;
+---
+
+<Fragment set:html={out} />

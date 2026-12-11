@@ -241,7 +241,7 @@ para que el lector oiga primero la etiqueta. Separadas por una línea fina `line
 
 | # | Cifra | Origen | Etiqueta | Fuente |
 |---|---|---|---|---|
-| 1 | Precio | «precio desde» del modelo (como la tarjeta, RF-9 de PRD-001) | `ficha.cifras.precio` «Desde», con « · Precio con oferta» si es `financed` | Visible debajo: «Fuente: {fuente}, {fecha}» (la regla del precio) |
+| 1 | Precio | «precio desde» del modelo (como la tarjeta, RF-9 de PRD-001) | `ficha.cifras.precio` «Desde», con « · Precio con oferta» si es `financed` o « · Precio según prensa» si es `press` | Visible debajo: «Fuente: {fuente}, {fecha}» (la regla del precio); con `press`, además la nota de fuente única («Precio de prensa») |
 | 2 | Autonomía | la mayor `wltp_km` de las versiones, o `specs.wltp_max_km` | `ficha.cifras.autonomia` «Autonomía WLTP máxima» | Marca de nota |
 | 3 | Potencia | `specs.power_max_kw`, o la mayor `power_kw` de las versiones | `ficha.cifras.potencia` «Potencia máxima» | Marca de nota |
 | 4 | Batería | la mayor `battery_kwh` de las versiones | `ficha.cifras.bateria` «Batería mayor» | Marca de nota |
@@ -281,7 +281,7 @@ para que el lector oiga primero la etiqueta. Separadas por una línea fina `line
 sin ayudas.» (RF-3, RF-4).
 
 ### Orden y unicidad (RF-3, CA-3)
-- Por `price.value` ascendente (incluye `financed`). Las de `price: null` van al final, en el orden del fichero.
+- Por `price.value` ascendente (incluye `financed` y, desde el 2026-12-10, `press`: ver «Precio de prensa»). Las de `price: null` van al final, en el orden del fichero.
 - A igual precio, el orden del fichero.
 - Un `name` aparece una sola vez (el esquema ya lo garantiza; la ficha no deduplica ni fusiona).
 - El orden se resuelve al construir; no hay control para cambiarlo.
@@ -331,8 +331,87 @@ Ver condiciones de la oferta     ← solo si financed; enlace interno a sus cond
   mes corto («24 sep 2026»). Texto oculto visualmente en el enlace: «(consultado el {fecha})» no hace falta,
   porque la fecha va en el mismo párrafo. El precio no remite a «Fuentes»: ya lleva fuente y fecha visibles.
   Si el precio trae `note`, va debajo de la fuente, como cualquier otra nota.
-- `tier` de un precio siempre es T1 (`data-model.md`, regla 5), así que el precio nunca lleva «fuente no
-  oficial»; si un día llegase otro, se aplicaría la misma regla que al resto.
+- El precio nunca lleva «fuente no oficial»: un PVP o un precio con oferta es siempre T1 (`data-model.md`, regla 5) y el
+  de prensa, que es T3, lleva en su lugar su etiqueta y su nota (RF-9; sección siguiente).
+
+### Precio de prensa (RF-3, RF-4, RF-9; PRD-001 RF-16, CA-24 a CA-27, CA-32) — 2026-12-11
+
+Precio con `price_kind: press`. Prototipo `web/design-proto/prensa-ficha.astro`, con marca, versiones, cifras y medios
+**ficticios**; capturas [`refs/prensa-ficha-390.png`](refs/prensa-ficha-390.png) y
+[`refs/prensa-ficha-1280.png`](refs/prensa-ficha-1280.png) (sin los demás campos de la versión).
+
+```
+12.345 €
+Precio
+( Precio según prensa )                  ← Badge contorneado
+Fuente: Revista Ejemplo, tarifa del 15 nov 2026. Consultado el 1 dic 2026.
+Sale de una única fuente y no es el PVP de la marca.
+```
+
+**En el bloque de versión**, debajo de la cifra y en este orden: «Último precio publicado» (si `discontinued`), Badge,
+fuente y fechas, nota de fuente única y, si la hay, la `note` del dato.
+
+- **Badge** «Precio según prensa» (`ficha.precio.prensa`): `--radius-pill`, fondo `surface`, texto `ink-900`, **contorno de
+  1 px `line`**. El de oferta es relleno y sin contorno. Se distinguen por el texto y por la forma; sin color, siguen
+  siendo distintos (RNF-3).
+- **Fuente**: «Fuente: {medio}, {tarifa}. Consultado el {fecha}.». `{medio}` es el `name` de su registro en
+  `data/sources/` (aquí no vale el dominio de «Nombre de la fuente»: PRD-001 RF-16 pide el nombre del medio) y enlaza a
+  `price.url`. **Van las dos fechas**: `price_date` dice de cuándo es el precio y `retrieved` la exige RF-9.
+  `price_date` conserva su precisión: «tarifa de nov 2026» o «tarifa del 15 nov 2026». Cada fecha en `<time>`, sin
+  partirse. El enlace lleva 0,75 rem de relleno vertical (zona de 44 px sin mover el texto).
+- **Nota de fuente única** (`ficha.precio.prensaNota`): `text-small`, `ink-900`, no `ink-600`: es lo que evita leer la cifra
+  como PVP. Texto siempre a la vista, no `title` ni `<details>`.
+- **No lleva** «fuente no oficial», «Ver condiciones de la oferta» ni entrada en «Condiciones de las ofertas».
+  `price_terms` de un `press` es la prueba del dato, no unas condiciones: no se muestra.
+
+**En las cifras clave**: solo si ninguna versión tiene precio T1 (la misma regla que la tarjeta). Etiqueta «Desde · Precio
+según prensa» (`ficha.cifras.precioPrensa`), y debajo la misma línea de fuente y la misma nota, sin Badge (la etiqueta ya
+lo dice). La nota se repite aquí porque es la cifra más leída de la página y RF-16 la pide «siempre».
+
+**Orden de las versiones (RF-3, CA-3; decisión del 2026-12-10).** El precio de prensa ordena por su cifra, mezclado con los
+de la marca. Así, la primera versión puede costar menos que el «Desde» de arriba, que solo cuenta precios T1. Para que no
+parezca un error, si el modelo tiene **a la vez** versiones con precio T1 y de prensa, a `ficha.versiones.entrada` se le
+añade `ficha.versiones.entradaPrensa`: «El precio «Desde» de arriba cuenta solo los precios de la marca, no los de
+prensa.» En los demás casos esa frase no sale.
+
+**En «Fuentes»**: nada. El precio de prensa no tiene marca «[n]» ni crea una entrada: su fuente ya está junto a la cifra,
+como la de cualquier precio. Si **otro** dato (una autonomía, por ejemplo) sale de la misma página del medio, ese dato sí
+lleva su nota y su «Fuente no oficial.», con el dominio, como siempre.
+
+| Estado | Qué se ve | Requisito |
+|---|---|---|
+| Solo precio de prensa | Cifra, Badge, fuente con las dos fechas y nota | RF-4, CA-24 |
+| Con precio T1 | Solo el T1, sin rastro del de prensa | CA-27 |
+| Medios que discrepan | «Precio por confirmar», sin cifras ni explicación; la versión, al final | CA-25 |
+| **Tarifa de más de 6 meses** | Como `price: null` en todo: «Precio por confirmar», sin cifra, Badge, medio, fecha ni nota; no cuenta para el orden, el «Desde» ni la frase de mezcla | CA-32 |
+| `discontinued` con precio de prensa | «Último precio publicado» encima del Badge; la nota sigue | RF-4 |
+| Medio de nombre largo, 320 px | Parte línea, sin «…» ni scroll horizontal | RNF-3 |
+
+| Par | Dónde | Ratio | Umbral |
+|---|---|---|---|
+| `ink-900` / `surface` | Badge y nota | 18,86 | 4,5 |
+| `line` / `surface` | Contorno del Badge (refuerzo; el texto es la señal) | 4,83 | — |
+| `ink-600` / `surface` | Fuente y fechas | 7,53 | 4,5 |
+| `brand-600` / `surface` | Enlace al medio | 7,59 | 4,5 |
+| `on-dark` · `on-dark-muted` / `ink-950` | Nota y enlace · etiqueta y fuente, en las cifras clave | 18,86 · 10,61 | 4,5 |
+
+**Foco y lector de pantalla**: el enlace al medio ocupa el sitio del enlace de fuente del precio; nada más cambia en el
+orden de foco. Se lee: «Precio, 12.345 €, Precio según prensa, Fuente: Revista Ejemplo, enlace, tarifa del 15 nov 2026.
+Consultado el 1 dic 2026. Sale de una única fuente y no es el PVP de la marca.»
+
+Copy nuevo (RNF-4), además de `precio.prensa.*` de `tarjeta-modelo.md`:
+
+| Clave | Texto |
+|---|---|
+| `ficha.precio.prensa` | Precio según prensa |
+| `ficha.cifras.precioPrensa` | Desde · Precio según prensa |
+| `precio.prensa.consultado` | Consultado el {fecha}. |
+| `ficha.precio.prensaNota` | Sale de una única fuente y no es el PVP de la marca. |
+| `ficha.versiones.entradaPrensa` | El precio «Desde» de arriba cuenta solo los precios de la marca, no los de prensa. |
+
+**Para el Desarrollador**: la caducidad se resuelve una sola vez, al cargar los datos (`data-model.md`: en el build), y no
+en cada componente; tarjeta, ficha, comparador y rankings reciben ya `price: null`. El sitio es estático: la cifra
+desaparece con el primer build posterior a los 6 meses, no el mismo día.
 
 ### Condiciones de las ofertas (RF-4, CA-4)
 
@@ -495,7 +574,7 @@ lleva su fuente visible (ver «El precio»). Las imágenes llevan su atribución
 - Detrás del valor (o del badge), un enlace «[1]» (`ficha.nota.marca`) a `#fuente-1`, `text-small`, `brand-600`,
   subrayado. Nombre accesible `ficha.nota.sr`: «Fuente 1» (el texto «Fuente» va oculto visualmente; los
   corchetes, `aria-hidden`).
-- Si el dato no es T1, detrás de la marca: «fuente no oficial» (`ficha.nota.noOficial`), `text-small`,
+- Si el dato no es T1 (el precio de prensa aparte: no lleva marca), detrás de la marca: «fuente no oficial» (`ficha.nota.noOficial`), `text-small`,
   `ink-600`, en texto (no color, RNF-3). T1 no lleva nada (CA-9).
 - Las marcas van en línea con el texto: son enlaces dentro de una frase y quedan fuera del mínimo de 44 px
   (excepción «en línea»). Aun así, su zona de pulsación se amplía a 24 × 24 px con relleno, sin mover el texto.
