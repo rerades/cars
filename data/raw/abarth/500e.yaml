@@ -29,17 +29,15 @@ versions:
     price: null
 images:
   - file: data/images/abarth/500e/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Abarth_500e_IMG_7996.jpg/1280px-Abarth_500e_IMG_7996.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Abarth_500e_IMG_7996.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Abarth_500e_IMG_7996_without_dealer-stickers_2023.jpg/1280px-Abarth_500e_IMG_7996_without_dealer-stickers_2023.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Abarth_500e_IMG_7996_without_dealer-stickers_2023.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
+    retrieved: 2026-12-11
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-15): rechazada, causa `pegado`: rotulación de concesionario («Emil Frey Auto Palazzo») en el lateral y en la matrícula; el retoque no puede quitarla sin tocar la carrocería. Buscar un coche sin rotular."
   - "abarth.es devuelve 403 (home y robots.txt): sin precios T1; price: null en todas las versiones."
   - "Versiones y estado salen de un artículo de motor.es de 2023-05-19; no se ha podido confirmar que se sigan vendiendo hoy en España: needs_review."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir (el artículo no la indica)."
   - "segment: ninguna fuente consultada usa un término literal de la lista de RF-11."
   - "Las versiones Scorpionissima (hatchback y Cabrio, IDAE 578438 y 578439) no se incluyen: motor.es dice que dejó de venderse en 2023."
-  - "Imágenes: no se ha buscado ninguna imagen en Wikimedia Commons en esta ejecución."

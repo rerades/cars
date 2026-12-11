@@ -29,12 +29,12 @@ versions:
     price: null   # la web de la marca no lista la versión Luxury; el precio solo sale en medios (T3)
 images:
   - file: data/images/aion/v/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/GAC_Aion_V_Glacier_White_01.jpg/1280px-GAC_Aion_V_Glacier_White_01.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:GAC_Aion_V_Glacier_White_01.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/GAC_Aion_V_%28second_generation%29_IAA_2025_DSC_1406.jpg/1280px-GAC_Aion_V_%28second_generation%29_IAA_2025_DSC_1406.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:GAC_Aion_V_(second_generation)_IAA_2025_DSC_1406.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-19
+    retrieved: 2026-12-11
     license: CC-BY-SA-4.0
-    attribution: "Ethan Llamas, CC BY-SA 4.0, vía Wikimedia Commons"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (motor.es solo dice «junio de 2026»)."
   - "segment: la web lo llama «SUV» / «SUV familiar» sin tamaño y a la vez «hatchback urbano»; no hay término literal de RF-11 sin ambigüedad."
@@ -42,4 +42,3 @@ open_questions:
   - "Batería: la web da 75,26 kWh, el IDAE 75,3; se guarda el del IDAE con basis unknown."
   - "Precio de financiación de la web (31.945,80 € con adelanto Programa Auto+) no se guarda: incluye ayuda; se guarda el PVP."
   - "dc_max_kw y ac_max_kw: la web no los publica."
-  - "Imagen (2026-12-05): rechazada sin retocar, causa `pegado`: pegatina amarilla con un número («221») en el parabrisas, legible a la vista normal. La placa delantera es una provisional («TEMPORARY PLATE», con marcas GAC y AION) y no es el motivo. Buscar un tres cuartos delantero sin pegatinas."
