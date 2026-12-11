@@ -3,7 +3,7 @@
 - **Estado:** aceptada (2026-10-13); enmendada el 2026-10-22: las estimaciones de peso se sustituyen
   por las cifras medidas con datos reales en `web/tests/comparar-build.test.ts` (#571,
   2026-10-21). La decisión no cambia. Los umbrales de la prueba de peso (Consecuencias) los aceptó
-  una persona el 2026-10-22. **Enmienda (2026-12-10), precio de prensa: propuesta**, al final.
+  una persona el 2026-10-22. **Enmienda (2026-12-10), precio de prensa: aceptada (2026-12-11)**, al final.
 - **Fecha:** 2026-10-13
 
 ## Contexto
@@ -293,7 +293,8 @@ Detalles:
 
 ## Enmienda (2026-12-10)
 
-- **Estado:** propuesta. El texto de arriba sigue vigente hasta que se acepte, y se deja como estaba.
+- **Estado:** aceptada (2026-12-11) por el responsable. El texto de arriba se deja como estaba; lo que cambia es lo
+  que cita el Contexto.
 - **Fecha:** 2026-12-11 (recoge las decisiones del responsable del 2026-12-10).
 
 ### Contexto
@@ -413,13 +414,17 @@ en ~1 KB. El umbral de 32 KB por modelo (unas 30 versiones) y el de 64 KB del í
 - **Una misma fila puede mezclar un PVP con una cifra de prensa.** Solo lo avisan la etiqueta y la nota.
 
 **Preguntas abiertas**
-1. **Fin de mes.** `data-model.md` no dice cuándo cumple 6 meses una tarifa del 31 de agosto. Propuesta:
+1. ~~**Fin de mes.** `data-model.md` no dice cuándo cumple 6 meses una tarifa del 31 de agosto. Propuesta:
    el último día de febrero, y la tarifa vale ese día incluido. Si se acepta, se escribe allí para que
-   el validador y la web cuenten igual.
-2. **¿Hace falta un build programado** para que las tarifas caduquen aunque no haya fusiones? Toca a
-   ADR-0009 y ADR-0011; no se decide aquí.
-3. **Segunda versión del mismo modelo (RF-9).** `docs/design/comparador.md` añade «la siguiente en el
+   el validador y la web cuenten igual.~~ → 2026-12-11: aceptada la propuesta. El cálculo, con ejemplos, está en
+   ADR-0020, «Enmienda (2026-12-10)», punto 23, y en `data-model.md`, «Precio de prensa».
+2. ~~**¿Hace falta un build programado** para que las tarifas caduquen aunque no haya fusiones? Toca a
+   ADR-0009 y ADR-0011; no se decide aquí.~~ → 2026-12-11: no. Hay fusiones casi a diario; se acepta que una
+   tarifa caducada siga publicada hasta el siguiente build.
+3. ~~**Segunda versión del mismo modelo (RF-9).** `docs/design/comparador.md` añade «la siguiente en el
    orden de la ficha», que puede ser una de prensa aunque quede otra con precio T1. RF-8 no dice nada
-   de ese caso: lo aclaran Producto o Diseño.
-4. **La tabla de la sección 6 de PRD-003** no cita `price_date` ni el nombre del medio, aunque su RF-4
-   los pide. Conviene que Producto los añada.
+   de ese caso: lo aclaran Producto o Diseño.~~ → 2026-12-11: primero las de precio T1, como en RF-8. Es la
+   siguiente, sin repetir, del orden del punto 3 (T1 de menor a mayor, prensa de menor a mayor, sin precio en
+   el orden del fichero). Aclarado en PRD-003, RF-9 y CA-10.
+4. ~~**La tabla de la sección 6 de PRD-003** no cita `price_date` ni el nombre del medio, aunque su RF-4
+   los pide. Conviene que Producto los añada.~~ → 2026-12-11: añadidos.

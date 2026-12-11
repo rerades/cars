@@ -1,7 +1,7 @@
 # ADR-0015 — Datos y filtro de los rankings (`/rankings/*`)
 
 - **Estado:** aceptada (2026-10-15). Enmienda «Peso medido» (umbral de 50 KB con Brotli por JSON):
-  aceptada (2026-10-25). **Enmienda (2026-12-10), precio de prensa: propuesta**, al final.
+  aceptada (2026-10-25). **Enmienda (2026-12-10), precio de prensa: aceptada (2026-12-11)**, al final.
 - **Fecha:** 2026-10-15
 
 ## Contexto
@@ -285,7 +285,8 @@ de los cinco** sin comprimir. Medido el 2026-10-25 sobre `main`, con 145 fichero
 
 ## Enmienda (2026-12-10)
 
-- **Estado:** propuesta. El texto de arriba sigue vigente hasta que se acepte, y se deja como estaba.
+- **Estado:** aceptada (2026-12-11) por el responsable. El texto de arriba se deja como estaba; lo que cambia es lo
+  que cita el Contexto.
 - **Fecha:** 2026-12-11 (recoge las decisiones del responsable del 2026-12-10).
 
 ### Contexto
@@ -366,4 +367,5 @@ su tramo es `null` en los cinco rankings y cuenta en `out[]`.**
   `price` directamente, el precio de prensa se cuela.
 
 **Preguntas abiertas**
-1. ¿Qué texto lleva la nota de «Más baratos» con un filtro de tramo? Lo deciden Producto y Diseño.
+1. ¿Qué texto lleva la nota de «Más baratos» con un filtro de tramo? Lo deciden Producto y Diseño. (2026-12-11:
+   sigue abierta. Es un fallo anterior al precio de prensa y va como tarea aparte.)
