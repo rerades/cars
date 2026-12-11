@@ -592,7 +592,8 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
     line-height: 0.82; overflow-wrap: normal;
   }
   .cmp-fig .cifra__unidad { line-height: 1.2; }
-  .cmp-fig .cifra__valor { letter-spacing: -0.015em; }
+  /* `anywhere` only acts when the number is wider than its column (text enlarged to 200 % at 320 px). */
+  .cmp-fig .cifra__valor { letter-spacing: -0.015em; overflow-wrap: anywhere; }
   .cmp-fig-missing {
     color: var(--color-ink-600); display: block; font-size: max(calc(var(--text-figure-s) * 0.46), var(--text-small));
     font-stretch: var(--font-stretch-narrow); font-weight: 700; line-height: 1.1;

@@ -231,3 +231,155 @@ test.describe("comparator table (story #318)", () => {
     expect(storage).toEqual({ l: 0, s: 0, c: "" });
   });
 });
+
+/**
+ * docs/design/comparador.md, Pendientes 1 (WCAG 1.4.4, RNF-1, CA-17): 320 px wide, text enlarged to 200 %
+ * (root font size doubled), 3 versions with long names. Own data build: the names differ from the shared one.
+ */
+test.describe("comparator at 320 px with text at 200 %", () => {
+  const NAMES = [
+    "Volta Performance Long Range AWD Edición Aniversario",
+    "Volta Intermediate Autonomía Extendida Tracción Trasera",
+    "Volta Supercalifragilístico Electrificación Internacional",
+  ];
+  const longThree = NAMES.map((n) => v(n)).join("&");
+  let tmp = "";
+  let server: Server;
+  let site = "";
+
+  test.beforeAll(async () => {
+    test.setTimeout(240_000);
+    tmp = mkdtempSync(join(tmpdir(), "cars-comparar-zoom-"));
+    const data = join(tmp, "data");
+    const out = join(tmp, "out");
+    mkdirSync(join(data, "acme"), { recursive: true });
+    const volta = acme();
+    // Rename the three versions to long names, keeping their data (GT has missing values, 80 AWD is financed).
+    const byName: Record<string, string> = { "Volta GT": NAMES[0], "Volta 60": NAMES[1], "Volta 80 AWD": NAMES[2] };
+    for (const ver of volta.versions) ver.name = byName[ver.name] ?? ver.name;
+    writeFileSync(join(data, "acme", "Volta.yaml"), stringify(volta));
+    buildSite(out, { CARS_DATA_DIR: data });
+    server = createServer((req, res) => {
+      const path = normalize(decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname));
+      let file = join(out, path);
+      if (!file.startsWith(out)) return void res.writeHead(403).end();
+      try {
+        if (statSync(file).isDirectory()) file = join(file, "index.html");
+        res.writeHead(200, { "content-type": MIME[extname(file)] ?? "application/octet-stream" }).end(readFileSync(file));
+      } catch {
+        res.writeHead(404).end("not found");
+      }
+    });
+    await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
+    const addr = server.address();
+    site = `http://127.0.0.1:${typeof addr === "object" && addr ? addr.port : 0}`;
+  });
+
+  test.afterAll(() => {
+    server?.close();
+    if (tmp) rmSync(tmp, { recursive: true, force: true });
+  });
+
+  test("no horizontal scroll, no clipped or covered cell text, controls reachable with the keyboard", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`${site}/comparar/?${longThree}`);
+    await expect(page.locator("[data-compare] thead th[scope=col]")).toHaveCount(3);
+    await expect(page.locator("[data-compare] thead th[scope=col] [data-slot=name]")).toHaveText(NAMES);
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("32px");
+
+    // 1. The page does not scroll sideways, and the table has no scroll region of its own to hide behind.
+    const overflow = await page.evaluate(() => ({
+      page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      body: document.body.scrollWidth - document.documentElement.clientWidth,
+    }));
+    // Name the widest offenders in the failure message.
+    const wide = await page.evaluate(() => {
+      const w = document.documentElement.clientWidth;
+      return [...document.querySelectorAll("body *")]
+        .filter((e) => e.getBoundingClientRect().right > w + 0.5)
+        .slice(0, 6)
+        .map((e) => `${e.tagName.toLowerCase()}.${e.className} right=${Math.round(e.getBoundingClientRect().right)} «${(e.textContent ?? "").trim().slice(0, 30)}»`);
+    });
+    expect(wide, `elements wider than the viewport (overflow ${overflow.page}px)`).toEqual([]);
+    expect(overflow.page).toBeLessThanOrEqual(0);
+    expect(overflow.body).toBeLessThanOrEqual(0);
+
+    // 2. No text of the table is cut off (own box or any ancestor that clips) or covered by another element.
+    const problems = await page.evaluate(() => {
+      const out: string[] = [];
+      const table = document.querySelector("[data-compare]")!;
+      const walker = document.createTreeWalker(table, NodeFilter.SHOW_TEXT);
+      let seen = 0;
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = (node.textContent ?? "").trim();
+        const el = node.parentElement!;
+        if (!text || getComputedStyle(el).display === "none" || el.closest(".sr-only")) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const rects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+        if (!rects.length) continue;
+        seen++;
+        const cell = el.closest("td, th") ?? el;
+        const cr = cell.getBoundingClientRect();
+        for (const r of rects) {
+          if (r.left < -0.5 || r.right > document.documentElement.clientWidth + 0.5) out.push(`outside viewport: ${text}`);
+          if (cell !== el && (r.left < cr.left - 0.5 || r.right > cr.right + 0.5)) out.push(`outside its cell: ${text}`);
+          // Clipping ancestors.
+          for (let a: Element | null = el; a && a !== document.documentElement; a = a.parentElement) {
+            const cs = getComputedStyle(a);
+            if (cs.overflowX !== "visible" || cs.overflowY !== "visible") {
+              const ar = a.getBoundingClientRect();
+              if (r.left < ar.left - 0.5 || r.right > ar.right + 0.5 || r.top < ar.top - 0.5 || r.bottom > ar.bottom + 0.5) {
+                out.push(`clipped by <${a.tagName.toLowerCase()}>: ${text}`);
+              }
+            }
+            if (cs.textOverflow === "ellipsis" && a.scrollWidth > a.clientWidth) out.push(`ellipsis: ${text}`);
+          }
+        }
+        // Covered: the middle of the first line box must hit the text's own element (scroll it into view first).
+        // (A tall element may not fit in the viewport, so bring the first line itself into view.)
+        el.scrollIntoView({ block: "center" });
+        const first = [...range.getClientRects()].find((r) => r.width > 0 && r.height > 0)!;
+        window.scrollBy(0, first.top - 200);
+        const r0 = [...range.getClientRects()].find((r) => r.width > 0 && r.height > 0)!;
+        const hit = document.elementFromPoint(r0.left + r0.width / 2, r0.top + r0.height / 2);
+        if (!hit || !(el.contains(hit) || hit.contains(el))) out.push(`covered by <${hit?.tagName.toLowerCase()}>: ${text}`);
+      }
+      if (seen < 30) out.push(`only ${seen} text nodes inspected`);
+      return out;
+    });
+    expect(problems).toEqual([]);
+
+    // 3. Every control of the comparator takes keyboard focus, and the focused one is visible and not covered.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const expected = await page
+      .locator("[data-compare] a[href], [data-compare] button, [data-conditions] a[href], [data-sources] a[href]")
+      .evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length);
+    expect(expected).toBeGreaterThanOrEqual(6); // 3 remove buttons + 3 model links at least
+    const reached = new Set<string>();
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press("Tab");
+      const info = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        if (!el || el === document.body) return null;
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return {
+          inTable: !!el.closest("[data-compare], [data-conditions], [data-sources]"),
+          key: `${el.tagName}|${el.textContent?.trim()}|${el.getAttribute("href") ?? ""}|${el.getAttribute("aria-label") ?? ""}`,
+          visible: r.width > 0 && r.height > 0 && r.right > 0 && r.left < document.documentElement.clientWidth,
+          covered: !hit || !(el.contains(hit) || hit.contains(el)),
+        };
+      });
+      if (!info || !info.inTable) continue;
+      expect(info.visible, `focused control visible: ${info.key}`).toBe(true);
+      expect(info.covered, `focused control not covered: ${info.key}`).toBe(false);
+      reached.add(info.key);
+      await page.evaluate(() => document.activeElement?.setAttribute("data-kbd-seen", ""));
+    }
+    expect(reached.size).toBeGreaterThan(0);
+    // Counted by element (several controls share the same text and href).
+    expect(await page.locator("[data-kbd-seen]").count()).toBe(expected);
+  });
+});
