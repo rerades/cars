@@ -157,6 +157,15 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
     outline: none;
   }
 
+  /* Forced colors drop the dark band and the photo's background, and the cards are stacked with no gap: draw the
+     card's edge with a system colour. Inset outline, so nothing moves. Nothing changes outside this mode. */
+  @media (forced-colors: active) {
+    .screen-box {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+  }
+
   /* The box of the photo; the common treatment (filter, tone, vignette, scrim) is in ScreenPhoto. */
   .photo {
     background: var(--color-ink-950);
