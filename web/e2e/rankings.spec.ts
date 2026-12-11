@@ -295,6 +295,25 @@ test.describe("built HTML (CA-2, CA-11, CA-13)", () => {
   });
 });
 
+test.describe("page column is the same in header, list and footer (paginas-catalogo.md, pie-comun.md)", () => {
+  for (const width of [390, 1280]) {
+    test(`left edge of the content matches at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, AUTONOMY);
+      const edge = (sel: string) =>
+        page.locator(sel).first().evaluate((el) => {
+          const box = el.closest("div.max-w-page") ?? el;
+          return box.getBoundingClientRect().left + parseFloat(getComputedStyle(box).paddingLeft);
+        });
+      const header = await edge("[data-ranking-header] nav");
+      const list = await edge("[data-ranking-list]");
+      const footer = await edge("[data-site-footer] .foot-top");
+      expect(list, "list vs header").toBe(header);
+      expect(footer, "footer vs header").toBe(header);
+    });
+  }
+});
+
 test.describe("320 px wide (CA-17, RNF-3)", () => {
   test.use({ viewport: { width: 320, height: 700 }, isMobile: true });
 
