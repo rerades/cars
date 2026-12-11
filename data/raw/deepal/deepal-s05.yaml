@@ -27,10 +27,10 @@ versions:
     price: {value: 42990, unit: EUR, price_kind: pvp, page_name: "Acabado 4WD Max", note: "configurador, «Acabado 4WD Max»: PVPR con IVA, impuesto de matriculación y transporte, Península y Baleares; sin gastos de matriculación ni preentrega", source_id: changan-es, url: "https://www.changaneurope.com/es/configurador/deepal-s05", retrieved: 2026-11-06, tier: T1}
 images:
   - file: data/images/deepal/deepal-s05/trasera.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Changan_Deepal_S05%2C_Munich_%2820250909-P1050606%29.jpg/1280px-Changan_Deepal_S05%2C_Munich_%2820250909-P1050606%29.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Changan_Deepal_S05,_Munich_(20250909-P1050606).jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Changan_Deepal_S05%2C_IAA_Summit_2025%2C_Munich_%2820250908-P1049926%29.jpg/1280px-Changan_Deepal_S05%2C_IAA_Summit_2025%2C_Munich_%2820250908-P1049926%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Changan_Deepal_S05,_IAA_Summit_2025,_Munich_(20250908-P1049926).jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-19
+    retrieved: 2026-12-11
     license: CC-BY-SA-4.0
     attribution: "Matti Blume, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
@@ -40,4 +40,3 @@ open_questions:
   - "Autonomía: la web muestra cifras «urbanas» (605/550 km) y Highmotor/comunicado dan 485/445 km; se usa la homologación del IDAE (WLTP). El IDAE no dice qué versiones se venden hoy; el configurador lista RWD Pro, RWD Max y 4WD Max. Existen además versiones PHEV (no incluidas)."
   - "Batería: el IDAE no indica si es útil o bruta (basis: unknown); el comunicado da 68,8 kWh."
   - "Imagen: el fichero de Commons es un S05 en el IAA 2025 sin indicar si es BEV o PHEV (misma carrocería). No releído en este refresco (retrieved 2026-10-19)."
-  - "Imagen (2026-12-06): rechazada, causa `pegado`: rotulación publicitaria con QR en el lateral («Der neue Changan Deepal S05», «Fun should be easy», «Probefahrt buchen»). El fichero se llama trasera.jpg, pero la vista es de tres cuartos delantero; buscar una foto así sin rotulación."

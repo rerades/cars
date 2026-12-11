@@ -58,12 +58,12 @@ versions:
     price: null
 images:
   - file: data/images/citroen/e-c3/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Citro%C3%ABn_%C3%AB-C3_DSC_8023.jpg/1280px-Citro%C3%ABn_%C3%AB-C3_DSC_8023.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Citroën_ë-C3_DSC_8023.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Citro%C3%ABn_%C3%AB-C3_Auto_Zuerich_2024_DSC_6102.jpg/1280px-Citro%C3%ABn_%C3%AB-C3_Auto_Zuerich_2024_DSC_6102.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Citroën_ë-C3_Auto_Zuerich_2024_DSC_6102.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-13
+    retrieved: 2026-12-11
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl, CC BY-SA 4.0"
+    attribution: "Alexander-93, CC BY-SA 4.0"
 reviews:
   - title: "Prueba del Citroën C3 2024, análisis de la versión de gasolina y eléctrica (+vídeo)"
     url: "https://www.diariomotor.com/noticia/citroen-c3-2024-prueba/"
@@ -76,7 +76,6 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 open_questions:
-  - "Imagen (2026-11-19): rechazada, causa `angulo`: es una vista trasera, delante de carteles de concesionario; buscar un tres cuartos delantero."
   - "Precio: citroen.es responde 403 a la lectura automática (2026-10-13) y no hay otra fuente T1 registrada en data/sources/ (citroen.es no está registrada, así que fetch-page.ts no la abre); todas las versiones con price null. Refresco 2026-11-01: sin cambios."
   - "Segmento: ninguna fuente leída lo clasifica; se deja sin segment."
   - "launch: el medio T3 no da la fecha de inicio de venta (el artículo de precios oficiales es del 18/10/2023); sin dato."
