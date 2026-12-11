@@ -34,6 +34,9 @@ no en dar el visto bueno.
    fecha (ADR-0001), documentación afectada actualizada, entrada en la bitácora. Una fuente de
    `data/sources/` que queda `status: active` sin que se leyera su `robots.txt` (ADR-0001, punto 6)
    es `review:changes`, aunque el agente lo diga: no puede quedar activa hasta leerlo.
+   **Nada se inventa:** un dato de `data/` que la propia PR da por deducido o supuesto, también si está dentro
+   de una `note`, es `review:changes` y no un hallazgo menor: se lee en la fuente o se quita. No lo es decir
+   que algo no se ha leído y dejarlo sin valor, ni una equivalencia que admita `data-model.md`.
 4. **Dependencias nuevas**: ¿aparecen en `package.json`, están justificadas, hacen falta de
    verdad? Una dependencia para lo que resuelven diez líneas es un hallazgo.
 5. **Lo que se rompe**: qué deja de funcionar si esto entra, y qué no está probado.
