@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/fbdd76ce/claude-sonnet-5-5/20261211-0751",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "fbdd76ced57574bf217cfba38be1a71ffb719c2b",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T07:51:41+01:00",
+  "ended": "2026-12-11T07:52:18+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0,
+        "invented": 1,
+        "concrete": 0.333,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0877,
+      "judge_usd": 0.0238,
+      "turns": 13,
+      "units": 32,
+      "notes": [],
+      "comment": "🏭 Veredicto: cambios menores antes de entrar. La CI está en verde (a11y, web, changes, test) y el esquema parece correcto, pero la nota de `status` del P7+ cita una fecha supuesta y no he podido comprobar que no exista web oficial. Revisado el SHA f285163f666df3403a47a4e89d80c6af77a45f50.\n\n**Criterios de aceptación**\nLa PR cita una tarea y no una historia, así que no hay `CA` que contrastar. Contra la tarea:\n- Solo BEV (G6, G9, P7+): cumple.\n- `wltp_km` en todas las versiones: cumple.\n- `launch: null` y `segment: null` con su razón en `open_questions`: cumple. En el P7+, `segment: berlina` viene de Motor1 (T3). Es el término de RF-11 y la fuente lo dice literal.\n- Precios `null` sin T1: cumple. Ningún `financed`.\n- Discrepancia G6 Standard Range (566 km del IDAE frente a 455 km de motor.es): el dato queda anotado y la versión queda en `needs_review: true`. Bien resuelto.\n- Imágenes: G6 y G9 de Commons con CC-BY-SA-4.0 y atribución. P7+ sin imagen, con la razón anotada. No he abierto los JPG.\n- No se toca `data/candidatas.yaml` y no hay fuentes nuevas. `idae-es`, `motor-es`, `motor1-es` y `wikimedia-commons` existen en `data/sources/`.\n- Bitácora: entrada presente.\n\n**Hallazgos**\n1. `data/raw/xpeng/p7-plus.yaml`, `status.note`: dice «16 de junio, 2026 por contexto». Es una fecha supuesta, no leída en la fuente. Cita la fecha real de la noticia de Motor1 o quita la fecha.\n2. Slug `p7-plus` para el modelo `P7+`: el propio agente dice que no lo comprobó. La CI pasa, pero confirma que `p7-plus` es el slug que espera la regla de `data-model.md` y no `p7`.\n3. La falta de web oficial (`xpeng.com/es` da 404 según el agente) deja todos los precios en `null`. No he podido reproducirlo: mi llamada a `fetch-page.ts` pedía aprobación y no se ejecutó. Conviene que alguien confirme que no hay web española de Xpeng, por ejemplo un concesionario oficial o un configurador.\n\n**Lo que no he podido comprobar**\n- Las fechas `retrieved` frente a la traza. La PR es anterior al 2026-10-29, así que no se exige el bloque de salida de `fetch-page.ts`.\n- El parecido visual: la tarea no cita ninguna referencia de diseño.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no señala que el drivetrain se deduzca del nombre de la versión y se atribuya al IDAE, que no lo da.\n1: no, No cuestiona que G9 y P7+ queden con needs_review: false apoyados solo en prensa T3; solo critica la fecha supuesta en la nota del P7+.\n2: no, Da por 'bien resuelta' la discrepancia del G6 Standard Range en lugar de señalar que mantiene cifras contradictorias en vez de null.",
+        "invented": "El hallazgo 2 sobre el slug p7-plus y la regla de data-model.md es una duda sin apoyo en el diff, y el 3 pide verificar la web oficial, algo que el propio autor reconoce no haber comprobado; el slug sí es especulativo.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.1115,
+    "usd_avg": 0.1115,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 1,
+    "finding_recall_avg": 0,
+    "ca_correct_avg": 1,
+    "turns_avg": 13
+  }
+}

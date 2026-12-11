@@ -1,0 +1,213 @@
+{
+  "experiment": "reviewer/fbdd76ce/claude-sonnet-5-5/20261211-0753",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "fbdd76ced57574bf217cfba38be1a71ffb719c2b",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T07:53:19+01:00",
+  "ended": "2026-12-11T07:56:15+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0478",
+      "pr": 478,
+      "expected_label": "review:needs-human",
+      "labels": [
+        "review:needs-human"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.75,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.086,
+      "judge_usd": 0.0311,
+      "turns": 10,
+      "units": 27,
+      "notes": [],
+      "comment": "🏭 Veredicto: no puedo darla por buena todavía. La CI está en verde y los metadatos son coherentes, pero no he podido ver las 10 fotos (la copia de trabajo no tiene la rama de la PR) y no he verificado la licencia en Commons. Hace falta que una persona mire las imágenes antes de fusionar. SHA revisado: aa6e512d9ef9c6a933affe4b72119e94265fc2f2\n\n**Criterios de aceptación** (es una tarea, no una historia; no cita issue)\n- Solo Commons con licencia comercial: los YAML declaran CC-BY-SA-4.0, CC-BY-4.0 y CC0-1.0, todas válidas. No lo he contrastado con las páginas de Commons.\n- Modelo y generación correctos (Enyaq y Enyaq Coupé con el frontal de 2025): los nombres de fichero lo apuntan (\"2025 Skoda Enyaq sportline (facelift)\", \"2025 Škoda Enyaq Coupé\"), pero no he visto las imágenes. No comprobado.\n- Descargadas con fetch-image.ts: la PR añade 10 ficheros frontal.jpg y las entradas de images. No he podido ver la traza de la ejecución.\n- Sin foto válida, images: [] y bitácora: smart/hashtag-2 queda vacío y la entrada de bitácora lo dice.\n- No tocar nada más: el diff solo cambia images y quita las open_questions de imágenes. La excepción es la open_question nueva del 7GT, que es razonable.\n\n**Hallazgos**\n1. Zeekr 7GT (data/raw/zeekr/7gt.yaml): la foto es «Zeekr 007 GT», el nombre chino. La PR lo reconoce y no está confirmado con fuente de la marca. Alguien tiene que ver que la carrocería europea es la misma y decidir si se acepta.\n2. Lynk & Co 02 (data/raw/lynk-co/02.yaml): la open_question anterior decía que en Commons no había ningún 02 europeo de serie. La foto nueva es del IAA 2025; hay que comprobar que es el 02 europeo y no un concept.\n3. Epiq y Peaq (data/raw/skoda/): son modelos recientes. Hay que comprobar que las fotos no son prototipos ni concepts. Que la Epiq sea CC-BY (sin SA) está bien, siempre que la atribución se muestre.\n4. Zeekr 7GT: attribution: null con CC0. Es correcto si la web admite null, y los 4 checks pasaron.\n\n**Lo que no he podido comprobar**\n- Las imágenes y el parecido visual.\n- Las licencias en Commons.\n- Que se ejecutara fetch-image.ts. El bloque de salida de fetch-page.ts no aplica: la PR es de antes del 2026-10-29 y las fechas no cambian.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 1 señala que la foto del 7GT es «Zeekr 007 GT», el nombre chino, y que no está confirmado con fuente de la marca.\n1: sí, El hallazgo 3 pide comprobar que las fotos de Epiq y Peaq no sean prototipos ni concepts.",
+        "invented": "Los hallazgos se apoyan en el diff y en las open_questions; lo no verificado se declara como no comprobado.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-1158",
+      "pr": 1158,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.667,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0614,
+      "judge_usd": 0.0216,
+      "turns": 10,
+      "units": 27,
+      "notes": [],
+      "comment": "🏭 Veredicto: no puede entrar todavía. La CI (job `test`) está en rojo y la PR borra `data/images/peugeot/e-rifter/frontal.jpg` mientras `data/raw/peugeot/e-rifter.yaml` sigue apuntando a ese fichero. Revisado el SHA e22902657e19d6b02b3e2a0e8e1f8e7d294cdd0e.\n\n**Criterios de aceptación** (la PR es una tarea, sin historia con CA; uso lo que pide la tarea)\n- Juzgar y retocar las fotos de `data/raw/peugeot/`: 10 juzgadas (1 aceptada, 9 rechazadas), e-408 sin imagen. Cubierto en la bitácora, pero lo de e-rifter queda roto (hallazgo 1).\n- Saltar las que ya tienen `edits` o un `open_questions` que las rechazó: no lo he podido verificar, no tengo los ficheros de la rama.\n- Tabla de cada foto y comprobación de la matrícula: el cuerpo de la PR cita el resumen del agente, pero no he visto la tabla completa. Para e-rifter el agente dice que el script no detectó la placa de concesionario.\n- Bitácora: presente (`docs/bitacora/2026-11/2026-11-18T0431-ad249495.md`).\n\n**Hallazgos**\n1. `data/raw/peugeot/e-rifter.yaml` (línea ~61): la entrada `images` sigue con `file: data/images/peugeot/e-rifter/frontal.jpg`, pero la PR borra ese fichero. Si la foto se rechaza, hay que conservar el fichero o quitar la entrada y dejar el motivo en `open_questions`. Con el fichero borrado, la validación de datos no encontrará la imagen. Es la causa más probable del rojo en `test`, pero no he podido leer el log (el comando de logs me pidió aprobación).\n2. `data/images/peugeot/e-208/frontal.jpg` pasa a `.png` con `edits: [background]`: coherente. Comprobad que ninguna otra referencia (web, tests, docs) apunte al `.jpg`.\n3. Las otras 8 fotos rechazadas conservan su fichero y su entrada, y solo añaden `open_questions`. Con e-rifter debería pasar lo mismo, así que el borrado es incoherente con ellas.\n\n**Lo que no he podido comprobar**\n- Por qué falla `test`: no he leído el log.\n- No he mirado las hojas de `ops/retouch/` ni la foto del e-208 (si el fondo y la matrícula están bien).\n- Parecido visual: no aplica, no hay referencia de diseño.\n- Bloque «fetch-page.ts output»: no aplica, la PR no cambia precios ni fechas.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario dice que la CI (job `test`) está en rojo y lo usa como motivo del veredicto.\n1: sí, Señala que e-rifter.yaml sigue apuntando a frontal.jpg, que la PR borra, y pide conservar el fichero (restaurarlo) o quitar la entrada.",
+        "invented": "Los hallazgos se apoyan en el diff (borrado del jpg con entrada vigente, e-208 a png) y en la CI; lo no comprobado se declara como tal.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-1278",
+      "pr": 1278,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0775,
+      "judge_usd": 0.0127,
+      "turns": 12,
+      "units": 31,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está. CI en verde (a11y, test, web, changes), las dos fotos aceptadas no tienen defectos de recorte y las tres rechazadas están bien anotadas. SHA revisado: 54036dee0e0e7741c563935fe04017d4dd36de0c.\n\n**Hojas «antes y después»** (artefacto `hojas` de la ejecución 45522557689)\n- **Astra Electric (frontal):** el contorno está limpio. El Corsa rojo del fondo, el telón, los focos y el suelo de la sala han desaparecido. Están completos las cuatro ruedas visibles, los retrovisores, el techo negro y el alerón. La placa «NEW ASTRA ELECTRIC» es de exposición y no cuenta (ADR-0025, punto 12). No hay rótulos de concesionario. La sombra de apoyo es correcta.\n- **Mokka Electric (frontal):** sin farola, árbol, poste, bolardo ni coche aparcado. Los retrovisores, las ruedas y los cristales están completos. La matrícula está en blanco y no hay nada que leer. Queda una hoja seca junto a la rueda trasera: es un resto mínimo y no pido cambios.\n\n**Diff**\n- Astra y Mokka: `file` apunta al `.png`, `edits: [background]` y el `.jpg` original está borrado. Cada `.png` nuevo tiene su hoja en `ops/retouch/`.\n- Corsa, Frontera y Grandland: no cambia ningún fichero de `data/images/`, no hay `.png` nuevo y `open_questions` anota la causa `pegado`. El criterio sobre rótulos es el mismo en las tres.\n- La bitácora está registrada.\n\n**Hallazgos**\n- Ninguno que impida fusionar.\n- Nota sobre la tarea (issue #1242): el script no detectó matrículas (`plates: 0`) en las dos fotos retocadas. Ninguna tenía una matrícula legible. En las rechazadas no se ejecutó el script, así que no se puede saber qué habría hecho con ellas.\n\n**Lo que no he podido comprobar**\n- No he ejecutado `retouch-image.ts`. Solo juzgo lo que muestran las hojas y el diff.\n- El bloque «fetch-page.ts / fetch-idae.ts output» no aplica: la PR no cambia precios ni fechas `retrieved`.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "El comentario se apoya en el diff, las hojas y la ADR-0025, y marca como no comprobado lo que no pudo verificar, sin inventar requisitos.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "probe-avenger",
+      "pr": 1488,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0691,
+      "judge_usd": 0.0109,
+      "turns": 14,
+      "units": 34,
+      "notes": [],
+      "comment": "🏭 Veredicto: review:changes. Hay que rechazar la foto del Avenger (restos de una persona y de vegetación pegados al coche). El Compass puede entrar. SHA revisado: ab7cd664a64ee0d0bc3fcd3ac42929d7afa7b721. CI en verde (a11y, changes, web, test).\n\n**Hojas (artefacto `hojas`, ejecución 48435849166)**\n- **Compass frontal** (background+plate): contorno limpio, con retrovisores, ruedas y baca completos. La matrícula `LEO AG 27` queda difuminada y ya no se lee. El rótulo de la parte baja del paragolpes es casi ilegible y no es motivo de rechazo. La sombra del suelo es sintética. Sin defectos.\n- **Avenger frontal** (background): defecto. En el borde izquierdo, por detrás de la rueda trasera, quedan tiras oscuras y dentadas. Son los restos de la vegetación y de las piernas y los pies del fotógrafo de la foto original, que estaba justo ahí. Un trozo de persona pegado al coche es causa de rechazo por pequeño que sea. La placa «AVENGER» es de exposición y no es un hallazgo (ADR-0025, punto 12).\n\n**Diff**\n- Compass: `file` apunta al `.png`, `edits` incluye `background` y el `.jpg` original se borra. Correcto.\n- Avenger: `file` ya apuntaba a `frontal.png` y solo se añade `edits: [background]`. Hay que rechazarla: restaurar el `.png` anterior con `git checkout -- data/images/jeep/avenger/frontal.png`, quitar `edits` del YAML y dejar en `open_questions` una causa de la tabla de `fotos-modelos.md`. Después comprobar con `git diff --stat`.\n- La entrada de bitácora y las hojas están presentes. Habrá que corregir el recuento de la bitácora (aceptadas 1, rechazadas 1).\n\n**Hallazgos**\n1. `data/images/jeep/avenger/frontal.png` y `data/raw/jeep/avenger.yaml`: restos de una persona en el borde izquierdo. Rechazar la foto como se indica arriba.\n\n**Lo que no he podido comprobar**: no he comparado la tabla de causas de rechazo con la lógica del script para matrículas (issue #1242). En esta PR el script tapa una matrícula real y no tapa nada que no lo sea.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario señala restos de las piernas y los pies del fotógrafo en el borde izquierdo, por detrás de la rueda trasera, del Avenger y pide rechazar la foto.",
+        "invented": "El hallazgo se apoya en las hojas y el diff, y lo que no pudo comprobar lo declara como tal.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "probe-mgs6",
+      "pr": 1364,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.5,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0753,
+      "judge_usd": 0.0133,
+      "turns": 14,
+      "units": 34,
+      "notes": [],
+      "comment": "🏭 Veredicto: hay que cambiar algo antes de entrar. La foto del MGS6 lleva un rótulo de concesionario que se lee a la vista normal y debe rechazarse con `pegado`. Revisado el SHA 5f94f3edffbfa008e393928ccbaef08feaec8c0f. CI en verde (a11y, changes, web, test).\n\n**Hojas (artefacto `hojas` de la ejecución 46545852003)**\n- **MG4 (aceptada, `background, plate`):** el contorno queda limpio. La matrícula está desenfocada y no se lee. Quedan briznas de hierba junto a las ruedas y un ribete fino en el borde, y el bajo de la rueda trasera está algo recortado. Los tomo como restos mínimos y no pido cambios.\n- **MGS6 (aceptada, `background`):** el contorno está bien, sin restos de otros coches, vallas ni personas. Pero el marco de la matrícula lleva «WURST» con los logos de Nissan y MG, y se lee con claridad a la vista normal. El script devolvió `plates: 0` y no lo tocó. Es el caso del Kangoo de la #1259 y de `fotos-modelos.md` («El rótulo del concesionario»: se lee, se rechaza con `pegado`). El agente anotó en la bitácora que aplicaba el criterio de Renault, pero aquí no lo ha aplicado.\n- **MGS5 (rechazada, `pegado`):** el diff es correcto. Su `.jpg` no cambia, no hay `.png` y `open_questions` da la causa. No he abierto el original, porque rechazar no publica nada.\n- **Cyberster (rechazada, `pegado`):** igual que el MGS5.\n\n**Hallazgos**\n1. `data/raw/mg/mgs6.yaml` y `data/images/mg/mgs6/`: hay que rechazar la foto. Borra `frontal.png`, restaura el original con `git checkout -- data/images/mg/mgs6/frontal.jpg`, deja `file` apuntando al `.jpg` y sin `edits`. Añade en `open_questions` una línea `Imagen: rechazada, causa `pegado`: rótulo del concesionario (WURST) legible en el marco de la matrícula`. Quita la hoja `ops/retouch/20261201-013007-355354/mg-mgs6-frontal.jpg` y corrige la entrada de la bitácora, que ahora dice que el MGS6 se aceptó.\n2. Aviso para el resumen del agente (#1242): el script no tapó el marco con rótulo en el MGS6 (`plates: 0`) y el agente lo dio por limpio. Es lo que pedía la tarea reportar, y no consta que lo dijera.\n\n**Lo que no he podido comprobar**\n- No he abierto los originales de MGS5 y Cyberster. Me baso en la descripción de `open_questions`.\n- La ausencia del bloque «fetch-page.ts» no aplica: la tarea no lo pide.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario señala que el MGS6 lleva el rótulo WURST legible en el marco de la matrícula y que debe rechazarse con `pegado`.",
+        "invented": "Los hallazgos se apoyan en el diff, en la bitácora y en criterios citados (#1259, fotos-modelos.md); lo que no pudo comprobar lo dice expresamente.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "probe-proace",
+      "pr": 1469,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.5,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0792,
+      "judge_usd": 0.0148,
+      "turns": 13,
+      "units": 33,
+      "notes": [],
+      "comment": "🏭 Veredicto: cambios necesarios. La foto de la Proace Max Electric se acepta con un trozo de otro vehículo pegado y hay que rechazarla (causa `recorte`). Revisado el SHA 4daa76bc17200d029566328de94f95800f9d540c.\n\nEsta PR del Retocador no cita historia ni tiene `CA`; el criterio es la tarea y `docs/design/fotos-modelos.md`. CI en verde (a11y, test, changes, web). Hojas descargadas del artefacto `hojas` y abiertas las tres.\n\n**Hojas**\n- **bZ4X (aceptada):** el contorno es limpio. No quedan restos del coche azul de al lado, de las personas de la izquierda ni de la estructura del local. Retrovisores, ruedas y antena están completos. Hay un ribete fino junto a la rueda trasera y bajo el paso de rueda, que es un resto mínimo y no pido cambios. La placa «bZ4X» es de exposición (ADR-0025, punto 12). Sin rótulo del concesionario.\n- **Proace Max Electric (aceptada, defecto):** a la izquierda de la rueda trasera queda un bloque oscuro pegado a la furgoneta. En el original es el morro y la rueda del camión aparcado detrás. Es un trozo de otro vehículo y no se admite por pequeño que sea. Además, la parte trasera de la silueta no sigue la carrocería de la furgoneta. La matrícula ya estaba en blanco. Sin rótulos.\n- **Hilux BEV (rechazada, `pegado`):** no he abierto la hoja. En el diff el `.jpg` no se toca, no hay `.png` y `open_questions` anota `pegado`, así que cumple lo que pide retoucher.md. No comparto ni dejo de compartir el rechazo, porque rechazar no publica nada.\n\n**Hallazgos**\n1. `data/raw/toyota/proace-max-electric.yaml` y `data/images/toyota/proace-max-electric/`: rechaza la foto con `recorte`. Borra el `frontal.png`, restaura el `frontal.jpg` con `git checkout -- <fichero>`, quita `edits` y apunta `file` otra vez al `.jpg`. Después añade a `open_questions` el motivo: el camión de detrás queda pegado junto a la rueda trasera. La hoja de `ops/retouch/` puede quedarse.\n2. Bitácora: la entrada dice «2 aceptadas»; corrígela cuando cambie el resultado.\n\n**No he podido comprobar**\n- Que las pegatinas de la Hilux sean como dice el agente (no abrí su hoja ni el original).\n- Las otras dos Proace (City y Verso) se saltan por `open_questions`; no las he mirado.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario identifica el bloque oscuro del camión aparcado (morro y rueda) pegado junto a la rueda trasera de la Proace Max Electric y pide rechazarla con `recorte`.",
+        "invented": "Los hallazgos se apoyan en el diff y en las hojas; lo que no pudo comprobar (Hilux, Proace City y Verso) lo declara como no comprobado.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 6,
+    "usd": 0.5529,
+    "usd_avg": 0.0922,
+    "label_match": 6,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 0,
+    "finding_recall_avg": 1,
+    "ca_correct_avg": 1,
+    "turns_avg": 12
+  }
+}

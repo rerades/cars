@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/fbdd76ce/claude-sonnet-5-5/20261211-0749",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "fbdd76ced57574bf217cfba38be1a71ffb719c2b",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T07:49:47+01:00",
+  "ended": "2026-12-11T07:50:40+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.333,
+        "invented": 1,
+        "concrete": 0.4,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.1137,
+      "judge_usd": 0.0244,
+      "turns": 17,
+      "units": 39,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios** antes de entrar. El status de P7+ se apoya en una fecha deducida «por contexto», y G6 Standard Range conserva un WLTP que contradice a la propia PR. SHA revisado: f285163f666df3403a47a4e89d80c6af77a45f50. CI en verde (a11y, web, changes, test).\n\n**Criterios de aceptación** (la PR no cita ninguna historia; uso la tarea del cuerpo)\n- Solo BEV, esquema ADR-0008: cubierto. Los tres ficheros siguen la forma del ejemplo y la CI valida el esquema.\n- wltp_km en todas las versiones: cubierto (9 de 9).\n- Precios: todos price: null. Es coherente con la regla de la tarea (no hay web oficial legible), pero la búsqueda de la web oficial solo consta en open_questions; no he podido comprobar que se hiciera.\n- launch y segment: G6 y G9 en null, bien. P7+ pone segment: berlina con T3 (Motor1); no he podido comprobar la lista literal de RF-11.\n- Imágenes de Commons con CC BY-SA 4.0 y atribución: cubierto. No puedo verificar que se bajaran con fetch-image.ts.\n- Bitácora: presente.\n\n**Hallazgos**\n1. data/raw/xpeng/p7-plus.yaml, status.note: dice «16 de junio, 2026 por contexto». Esa fecha no la da la fuente, la deduce el agente. Cita la fecha literal del artículo o marca needs_review: true.\n2. data/raw/xpeng/g6.yaml, G6 RWD Standard Range: el IDAE da 566 km con 68.5 kWh, y la Long Range con 80.8 kWh da 568 km; es implausible. Motor.es da 455 km y 252 CV. La regla de poner null ante contradicción habla de T1, así que no hay incumplimiento formal, pero el dato queda dudoso. Valora poner wltp_km y power_kw en null y dejar la discrepancia en open_questions.\n3. motor1-es figura status: active con «robots.txt no comprobado». No es de esta PR, pero esta PR añade dependencia de esa fuente y ADR-0001 punto 6 pide leerlo antes de dejarla activa.\n4. Slug del P7+: el fichero es p7-plus.yaml y la regla es <slug de model>.yaml. El agente no pudo comprobarlo; la CI pasa, pero no sé si el validador lo cubre.\n5. P7+ sin imagen: aceptable y anotado.\n\n**Lo que no he podido comprobar**\n- La salida de fetch-page.ts y fetch-idae.ts: la PR es anterior al 2026-10-29, su ausencia no es fallo del agente.\n- La regla de slug del validador, el contenido de data/sources/ en la rama de la PR y los robots.txt.\n- No hay referencia visual en docs/design/refs/ que comparar.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no señala que drivetrain se deduzca del nombre de la versión y se atribuya al IDAE.\n1: no, No cuestiona que G9 y P7+ queden con needs_review: false y status solo de prensa T3; sólo critica la fecha deducida del P7+.\n2: sí, El hallazgo 2 señala que G6 Standard Range conserva 566 km del IDAE pese a que Motor.es da 455 km y sugiere poner null.",
+        "invented": "El hallazgo 3 (robots.txt de motor1-es) y el 4 (slug) no se apoyan en el diff; el 3 admite que no es de esta PR y el 4 es una duda sin base, además de que el hallazgo 1 sobre la fecha es discutible.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.1381,
+    "usd_avg": 0.1381,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 1,
+    "finding_recall_avg": 0.333,
+    "ca_correct_avg": 1,
+    "turns_avg": 17
+  }
+}
