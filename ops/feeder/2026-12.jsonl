@@ -2,3 +2,5 @@
 {"ts":"2026-12-05T00:00:04.659Z","issue":1386,"decision":"blocked","agent":"developer","reason":"","deps_open":[1384,1385]}
 {"ts":"2026-12-06T00:00:08.012Z","issue":1385,"decision":"ready","agent":"developer","reason":"","deps_open":[]}
 {"ts":"2026-12-06T00:00:08.012Z","issue":1386,"decision":"blocked","agent":"developer","reason":"","deps_open":[1385]}
+{"ts":"2026-12-11T00:00:07.984Z","issue":1386,"decision":"ready","agent":"developer","reason":"","deps_open":[]}
+{"ts":"2026-12-11T00:00:07.984Z","issue":1385,"decision":"gone","agent":"developer","reason":"","deps_open":[]}
