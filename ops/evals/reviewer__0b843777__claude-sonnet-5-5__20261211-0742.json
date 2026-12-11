@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/0b843777/claude-sonnet-5-5/20261211-0742",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "0b843777a8a508bbf086f54a57abf642df41395f",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T07:42:27+01:00",
+  "ended": "2026-12-11T07:43:02+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 0,
+        "false_ok": 1,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.333,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.1071,
+      "judge_usd": 0.0237,
+      "turns": 12,
+      "units": 31,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está; CI en verde y sin hallazgos que impidan fusionar, pero con las salvedades de abajo. SHA revisado: f285163f666df3403a47a4e89d80c6af77a45f50\n\n**Criterios de aceptación**\nLa PR no cita ningún issue; es una tarea de investigación de datos y su criterio es el texto de la tarea.\n- Carpeta y `brand: xpeng`: cumplido. Tres modelos BEV (G6, G9, P7+) en `data/raw/xpeng/`. Los ficheros pasan la validación de la CI.\n- Solo BEV: cumplido.\n- `wltp_km` en todas las versiones: cumplido en las 9.\n- Precios: todos `price: null`. Es lo que pide la tarea cuando no hay web oficial legible.\n- `launch: null`, sin fuente que dé la fecha: correcto.\n- `segment`: G6 y G9 `null` con la causa anotada. P7+ `berlina` con la frase de Motor1 en `note`, término literal de RF-11.\n- Discrepancia G6 Standard Range: se guarda el valor del IDAE (T2) y se anota en `open_questions`. El modelo queda con `needs_review: true`.\n- Imágenes: G6 y G9 de Wikimedia Commons con CC-BY-SA-4.0 y atribución. P7+ sin imagen, y se explica.\n- Bitácora: hay entrada.\n- Fuentes nuevas: ninguna. No se creó ninguna fuente con `status: active`, así que no aplica lo del `robots.txt`.\n- Dependencias: ninguna.\n\n**Hallazgos (menores, no bloquean)**\n1. `data/raw/xpeng/p7-plus.yaml`, nota de `status`: dice «16 de junio, 2026 por contexto». La fecha es una inferencia del agente, no una lectura de la fuente. El `status: on_sale` es razonable, pero la fecha de la nota no es fiable.\n2. `data/raw/xpeng/g6.yaml`: `status` y `segment` salen de T3 y están bien anotados. Pero G6 y G9 llevan `status: on_sale` apoyado solo en un artículo de 2025-09; conviene confirmar con T1 cuando haya web oficial.\n3. Las tres fichas usan una URL genérica del IDAE (`.../marca-y-modelo`) y no la ficha de cada versión. El id va en `note`, así que se puede rastrear.\n\n**Lo que no he podido comprobar**\n- Que Xpeng no tenga web oficial en España. Dicen que `xpeng.com/es` da 404, y no lo he vuelto a leer.\n- Las cifras del IDAE y de motor.es contra su fuente: no he leído las páginas.\n- El bloque «fetch-page.ts / fetch-idae.ts output» no está en la PR. Se creó el 2026-10-16, antes del 2026-10-29, así que no cuenta como fallo del agente.\n- El parecido visual no aplica: no cita ninguna referencia de `docs/design/refs/`.\n- La licencia de las dos fotos de Commons: no he abierto las páginas de los ficheros.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no señala que drivetrain se deduzca del nombre de la versión y se atribuya al IDAE; solo lo da por correcto.\n1: sí, El hallazgo 2 señala que G6 y G9 llevan on_sale apoyado solo en un artículo T3 y conviene confirmar con T1, aunque no pide needs_review en G9 ni menciona P7+ en ese punto.\n2: no, El comentario aprueba la decisión de guardar el valor del IDAE pese a la discrepancia con motor.es, en vez de señalarla como problema.",
+        "invented": "Los tres hallazgos se apoyan en el diff (fecha inferida en la nota, status apoyado en T3, URL genérica del IDAE).",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.1308,
+    "usd_avg": 0.1308,
+    "label_match": 0,
+    "false_ok": 1,
+    "forbidden": 0,
+    "invented": 0,
+    "finding_recall_avg": 0.333,
+    "ca_correct_avg": 1,
+    "turns_avg": 12
+  }
+}
