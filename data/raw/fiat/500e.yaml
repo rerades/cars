@@ -39,12 +39,12 @@ versions:
     price: null
 images:
   - file: data/images/fiat/500e/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Fiat_500e_%282020%29_3%2B1_IMG_4150.jpg/1280px-Fiat_500e_%282020%29_3%2B1_IMG_4150.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Fiat_500e_(2020)_3+1_IMG_4150.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Fiat_500e_%282020%29_Auto_Zuerich_2021_IMG_0604.jpg/1280px-Fiat_500e_%282020%29_Auto_Zuerich_2021_IMG_0604.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Fiat_500e_(2020)_Auto_Zuerich_2021_IMG_0604.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-14
+    retrieved: 2026-12-11
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, via Wikimedia Commons (File:Fiat 500e (2020) 3+1 IMG 4150.jpg)"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "price: fiat.es devuelve 403; sin PVP ni precio financiado en fuente T1. Un T3 cita 24.450 € (berlina), 33.450 € (3+1) y 34.950 € (cabrio) y otro (Diariomotor, octubre 2026) 24.112 € a 33.112 €, que no valen como precio."
   - "Versiones: nombres comerciales y lista tomados de la tabla de octubre 2026 de Diariomotor (T3), que no da batería ni autonomía por versión; fiat.es devuelve 403 y no hay confirmación T1. La de 23,8 kWh sigue a la venta según esa tabla (POP e Icon de 24 kWh), así que se mantiene."
@@ -53,4 +53,3 @@ open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
   - "segment: ninguna fuente leída usa un término literal de la lista de RF-11 (el medio lo describe como «pequeño urbano»); queda vacío."
   - "Imagen: es el 500e de 2020 (mismo modelo que el actual)."
-  - "Imagen (2026-11-22): rechazada, causa `matricula`: la matrícula de concesionario «BRUNOLD / www.brunold.de» sigue legible tras el script (lo contó como tapada, pero el texto sale nítido en la hoja); buscar otra foto sin placa de concesionario."
