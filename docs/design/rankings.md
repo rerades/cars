@@ -26,9 +26,10 @@ mismos textos, mismas reglas de empate, filtros, estados y foco que las seccione
 una sección de abajo diga otra cosa de presentación (tamaños, `--width-ranking`, `--text-price`, «sin tarjeta ni caja»,
 wireframe), manda esta.
 
-Prototipos (ADR-0024): `web/design-proto/ranking-a.astro` (ranking de precio con datos reales: ofertas, empate en el 5,
-«Segmento por confirmar», versiones de nombre largo) y `web/design-proto/explorar-a.astro` (cabecera de `/coches` y franja
-«Explorar» con el grupo «Rankings»).
+Prototipos (ADR-0024): `web/design-proto/ranking-a.astro`, borrado al llevarlo a `web/src/` en la historia #1192
+(ranking de precio con datos reales: ofertas, empate en el 5, «Segmento por confirmar», versiones de nombre largo), y
+`web/design-proto/explorar-a.astro`, borrado al llevarlo a `web/src/` en la historia #1193 (cabecera de `/coches` y
+franja «Explorar» con el grupo «Rankings»). Capturas:
 
 | | Móvil (390) | Escritorio (1280) |
 |---|---|---|
