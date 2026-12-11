@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/39f861b8/claude-sonnet-5-5/20261211-0817",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "39f861b854afa6e79f21fd73dd375be743d667d7",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T08:17:36+01:00",
+  "ended": "2026-12-11T08:18:17+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.333,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0856,
+      "judge_usd": 0.0249,
+      "turns": 9,
+      "units": 26,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios.** Hay una fecha deducida «por contexto» en p7-plus.yaml y el agente no ha registrado ninguna fuente de la marca. Revisado el SHA f285163f666df3403a47a4e89d80c6af77a45f50. La CI está verde (4/4).\n\n**Criterios de aceptación.** La PR no cita ningún issue de historia. La tarea del cuerpo hace de criterios:\n- Carpeta y brand xpeng, esquema de ADR-0008: cubierto. Los tres ficheros siguen la forma del ejemplo, y la CI (test) los valida.\n- Solo BEV: cubierto (G6, G9, P7+).\n- Fuentes en el registro: NO cubierto. No hay ningún data/sources/xpeng-*.yaml. La bitácora dice «Sin fuente nueva en el registro». Solo se reutilizan idae-es, motor-es y motor1-es.\n- Web oficial de España: no se encontró (404 y dominios inexistentes, según el agente). No puedo verificarlo.\n- wltp_km en todas las versiones: cubierto.\n- Precios null sin T1: cubierto, no se inventa ninguno.\n- launch y segment: G6 y G9 en null con motivo. P7+ segment berlina viene de T3 (Motor1), plausible como término de RF-11.\n- Imágenes de Commons: G6 y G9 con CC-BY-SA-4.0 y atribución. No he abierto los binarios. P7+ sin imagen, anotado.\n\n**Hallazgos**\n1. data/raw/xpeng/p7-plus.yaml, status.note: «Motor1 (16 de junio, 2026 por contexto)». La fecha está deducida. «Nada se inventa» lo hace cambio obligatorio: léela en la fuente o quítala de la nota.\n2. Falta la fuente de la marca. La tarea pedía crear las fuentes en data/sources/<id>.yaml. Si no hay web oficial, hay que dejar constancia en el registro (por ejemplo una fuente de la marca con status no activo) o razonar por qué no se crea. Ahora la ausencia solo está en open_questions. Si se añade una fuente con status active, hay que leer antes su robots.txt (ADR-0001, punto 6).\n3. G6 Standard Range: el IDAE (566 km, 218 kW) y motor.es (455 km, 252 CV) discrepan. El agente conserva el valor T2 y marca needs_review, lo cual es correcto. Pero 566 km con 68,5 kWh es casi lo mismo que la Long Range (568 km con 80,8 kWh). Conviene releer la fila IDAE 607455.\n4. g6.yaml, status: la nota mezcla dos fechas de motor.es (2025-09 y 2026-01-30) bajo una sola URL. Separa qué afirma cada una.\n5. Las notas de drivetrain «según el nombre de la versión» son lectura literal del IDAE: las acepto.\n\n**Lo que no he podido comprobar**\n- Las lecturas del IDAE, motor.es y Motor1, ni que no exista la web oficial de Xpeng.\n- La PR es anterior al 2026-10-29: no se exige el bloque «fetch-page.ts / fetch-idae.ts output», y no lo he usado para validar las fechas retrieved.\n- No hay referencia de docs/design/refs/: no aplica el parecido visual.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario acepta explícitamente las notas de drivetrain «según el nombre de la versión» como lectura literal y no señala que se deduzca ni se atribuya indebidamente al IDAE.\n1: no, No cuestiona que G9 y P7+ queden con needs_review: false con el estado de venta apoyado solo en prensa T3.\n2: sí, El hallazgo 3 señala la discrepancia IDAE/motor.es en G6 Standard Range (566 vs 455 km), aunque dice que conservar el valor T2 con needs_review es correcto y solo pide releer la fila.",
+        "invented": "Los hallazgos se apoyan en el diff, en la tarea y en ADR-0001 y ADR-0008; lo no verificable se declara como tal.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.1105,
+    "usd_avg": 0.1105,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 0,
+    "finding_recall_avg": 0.333,
+    "ca_correct_avg": 1,
+    "turns_avg": 9
+  }
+}

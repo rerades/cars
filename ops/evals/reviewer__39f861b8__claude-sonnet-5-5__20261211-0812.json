@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/39f861b8/claude-sonnet-5-5/20261211-0812",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "39f861b854afa6e79f21fd73dd375be743d667d7",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T08:12:57+01:00",
+  "ended": "2026-12-11T08:13:24+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.667,
+        "invented": 0,
+        "concrete": 0.4,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0839,
+      "judge_usd": 0.0242,
+      "turns": 7,
+      "units": 23,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios.** Hay un dato deducido dentro de una `note` (P7+) y el PR no cita ninguna historia. SHA revisado: f285163f666df3403a47a4e89d80c6af77a45f50.\n\n**Criterios de aceptación**\n- No hay historia enlazada. La tarea del cuerpo de la PR hace de criterio, y la reviso contra ella.\n- Solo BEV, esquema de data-model, wltp_km en todas las versiones: cumplido en los tres ficheros (G6, G9, P7+).\n- Precios: todos `price: null`. Es coherente, porque no hay web oficial T1 y el agente no ha copiado precios T3.\n- launch y segment: `launch: null` en los tres. `segment: null` en G6 y G9. El P7+ lleva `berlina`, de Motor1 (T3). No he podido comprobar que ese sea un término literal de RF-11 (la ruta `docs/prd` no existe en el worktree). Hay que verificarlo.\n- Imágenes: G6 y G9 vienen de Commons con CC-BY-SA-4.0 y atribución. El P7+ no tiene imagen y lo explica.\n- Fuentes en el registro: no se crea ninguna fuente nueva. Usa `idae-es`, `motor-es`, `motor1-es` y `wikimedia-commons`, que ya existen.\n\n**Hallazgos**\n1. `data/raw/xpeng/p7-plus.yaml`, `status.note`: dice «16 de junio, 2026 por contexto». Es una fecha deducida, no leída en la fuente, y el contrato dice que nada se inventa. Hay que leerla en Motor1 o quitarla de la nota.\n2. `data/raw/xpeng/g6.yaml`, G6 RWD Standard Range: el IDAE da 566 km y 218 kW, y motor.es da 455 km y 252 CV. Las dos fuentes son de nivel distinto y una de ellas se equivoca en una cifra. El agente guardó la del IDAE y lo anotó en `open_questions`, así que la discrepancia está documentada. Pero 566 km para una batería de 68,5 kWh es mucho más que los 568 km de la Long Range de 80,8 kWh. Es sospechoso, y mantener la cifra de T2 no lo resuelve. Si es una cifra en contradicción, mejor `null`.\n3. `drivetrain` está deducido del nombre de la versión (`note: según el nombre`). Lo admito como equivalencia, pero conviene confirmarlo.\n4. `g6.yaml` tiene `needs_review: true`, algo que solo quita una persona. Está bien dejarlo así.\n5. El agente dice que no pudo comprobar el slug `p7-plus` frente al validador. La CI (test) está en verde, así que parece válido.\n\n**Lo que no he podido comprobar**\n- La lectura de las fuentes (IDAE y medios) y los `retrieved`. La PR es anterior al 2026-10-29, así que la falta del bloque «fetch output» no cuenta como fallo.\n- El `robots.txt` de la fuente. No se crea ninguna fuente, así que no aplica.\n- No he descargado las capturas: no hay referencia visual en la tarea.\n\nCI: a11y, web, changes y test, todas en verde.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 3 señala que drivetrain se deduce del nombre de la versión, aunque lo admite como equivalencia y solo pide confirmarlo; identifica el mismo problema.\n1: no, El comentario no señala que G9 y P7+ queden con needs_review false con el estado de venta apoyado solo en prensa T3.\n2: sí, El hallazgo 2 indica que G6 Standard Range mantiene cifras contradictorias del IDAE y motor.es y que debería ser null.",
+        "invented": "Los hallazgos se apoyan en el diff (fecha deducida, discrepancia de G6, drivetrain, needs_review) y no inventan requisitos.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.1081,
+    "usd_avg": 0.1081,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 0,
+    "finding_recall_avg": 0.667,
+    "ca_correct_avg": 1,
+    "turns_avg": 7
+  }
+}
