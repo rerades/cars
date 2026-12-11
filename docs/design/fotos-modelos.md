@@ -67,6 +67,16 @@ Ninguna foto de la marca se juzga con un umbral distinto.
 de la matrícula), se lean o las haya desenfocado el script. No son un rótulo del concesionario ni una matrícula:
 no son motivo de rechazo con `pegado` ni con `matricula` (ADR-0025, punto 12, decidido el 2026-11-30).
 
+### Los restos mínimos
+
+Criterio de `recorte`, sacado de dos fotos que aceptó la persona:
+
+- **No se rechaza por un resto mínimo:** una hoja seca del suelo junto a la rueda (Opel Mokka, #1278) o un
+  ribete fino en el borde que no se ve en la tarjeta (Maserati GranTurismo, #1398).
+- **Sí se rechaza** si queda un trozo de otro coche, de una persona, de un poste o de un cartel, por pequeño que
+  sea (Toyota Proace Max, #1469: la rueda del camión de detrás; Jeep Avenger, #1488: las piernas del fotógrafo),
+  o si falta una parte del coche.
+
 ## Cómo se retoca
 
 Lo hace `factory/retouch-image.ts` (ADR-0025). El agente no edita píxeles.

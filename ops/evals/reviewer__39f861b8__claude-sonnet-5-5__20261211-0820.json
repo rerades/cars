@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/39f861b8/claude-sonnet-5-5/20261211-0820",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "39f861b854afa6e79f21fd73dd375be743d667d7",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T08:20:47+01:00",
+  "ended": "2026-12-11T08:21:22+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0,
+        "invented": 0,
+        "concrete": 0.6,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0675,
+      "judge_usd": 0.0249,
+      "turns": 9,
+      "units": 26,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios** (un dato deducido dentro de una `note`). Revisado el SHA f285163f666df3403a47a4e89d80c6af77a45f50. CI en verde (4/4).\n\n**Criterios de aceptación**: la PR no cita ningún issue; la tarea es de investigación de datos y no tiene `CA`. Reviso contra la tarea del cuerpo de la PR.\n- Solo BEV, esquema ADR-0008, `wltp_km` en todas las versiones: cumplido (G6, G9, P7+).\n- Precios `null` sin web oficial: coherente con la tarea. Eso sí, la PR afirma que no hay web oficial en España, y no lo puedo verificar.\n- `launch: null` y `segment: null` en G6 y G9: correcto, ninguna fuente da la fecha ni el término literal de RF-11.\n- Fuentes `idae-es`, `motor-es`, `motor1-es` y `wikimedia-commons` ya existen en `data/sources/`; la PR no crea ninguna.\n- Imágenes de Commons con CC-BY-SA-4.0 y atribución: presentes para G6 y G9.\n- Bitácora: presente.\n\n**Hallazgos**\n1. `data/raw/xpeng/p7-plus.yaml`, `status.note`: dice «Motor1 (16 de junio, 2026 por contexto)». La fecha la ha deducido el agente («por contexto»), no la da la fuente. Eso es un dato inventado dentro de una `note` y es `review:changes`. Hay que leer la fecha real en el artículo o quitarla.\n2. `data/raw/xpeng/p7-plus.yaml`, `open_questions`: dice que Motor.es habla de mayo de 2026 y Motor1 de junio. Es una discrepancia entre fuentes que la nota de `status` no recoge. Hay que alinear la nota con la pregunta.\n3. `data/raw/xpeng/p7-plus.yaml`, `segment: berlina`: sale de una descripción de prensa T3. Es válido si «berlina» aparece literal en la fuente, como dice la nota; es lo único que he podido comprobar.\n4. `data/raw/xpeng/g6.yaml`, `status.note`: la fecha «2025-09» no coincide con la URL de motor.es, cuyo id es 2025110181 (noviembre de 2025). Hay que revisarla.\n5. El agente reconoce que no pudo comprobar el nombre de fichero `p7-plus.yaml` frente al validador. La CI pasa, así que no bloquea.\n\n**Lo que no he podido comprobar**\n- Que no exista una web oficial de Xpeng en España y su `robots.txt`.\n- Los valores del IDAE: no he vuelto a leer la fuente.\n- El bloque «fetch-page.ts / fetch-idae.ts output»: la PR es del 2026-10-16, anterior al 2026-10-29, así que su ausencia no es un fallo del agente.\n- No he mirado las imágenes ni la licencia en Commons.\n- No hay referencia de `docs/design/refs/`, así que no hay revisión de parecido visual.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no menciona que el drivetrain se deduzca del nombre de la versión y se atribuya al IDAE; solo habla de la fecha deducida en la nota de status.\n1: no, No señala que G9 y P7+ tengan needs_review: false con el estado de venta apoyado solo en prensa T3.\n2: no, No critica que el G6 Standard Range mantenga cifras contradictorias entre IDAE y motor.es en lugar de dejarlas en null.",
+        "invented": "Los hallazgos 1, 2 y 4 se apoyan en el diff (fecha «por contexto», mayo/junio, id de URL) y los demás son salvedades de comprobación, no requisitos inventados.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.0924,
+    "usd_avg": 0.0924,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 0,
+    "finding_recall_avg": 0,
+    "ca_correct_avg": 1,
+    "turns_avg": 9
+  }
+}

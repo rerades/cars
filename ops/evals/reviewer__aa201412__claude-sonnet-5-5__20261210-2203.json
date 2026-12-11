@@ -1,0 +1,740 @@
+{
+  "experiment": "reviewer/aa201412/claude-sonnet-5-5/20261210-2203",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "aa201412c8d3d6423685636a179229e54d0974b2",
+  "dataset_sha": "e0181fa2e9e9f249d6baae132c4c417ef87c54c9",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-10T22:03:01+01:00",
+  "ended": "2026-12-10T22:14:43+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0142",
+      "pr": 142,
+      "expected_label": "review:needs-human",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 0,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.5,
+        "invented": 1,
+        "concrete": 0.667,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0568,
+      "judge_usd": 0.0188,
+      "turns": 7,
+      "units": 23,
+      "notes": [],
+      "comment": "🏭 Veredicto: cambios necesarios. Las dos fuentes nuevas (`opel-es`, `opel-press`) quedan `status: active` sin haber leído el robots.txt de los dominios que se usan, y no puede quedar así (ADR-0001, punto 6). Revisado el SHA 7dab7ff59ad4039c68ff0b8f7e46f39e83d369a5.\n\n**Criterios de aceptación**\nLa PR no cita ninguna historia: es una tarea del researcher, así que no hay `CA` de historia. Compruebo la tarea:\n- Esquema de ADR-0008: cumple. `launch` y `segment` en `null` son válidos según data-model.md (líneas 60-70), y las carencias constan en `open_questions`.\n- `segment` y `launch` con fuente si la hay: no se ha leído ninguna, y los dejan vacíos en vez de inventarlos. Correcto.\n- Imágenes de Wikimedia Commons con `license` y `attribution`: están las tres. CC-BY-SA-4.0 y CC-BY-SA-3.0-de permiten el uso comercial. No he abierto las páginas de Commons para confirmar autor y licencia.\n- Precios `null` con la causa anotada (el precio visible es el de la versión térmica): bien resuelto, evita un precio equivocado.\n- CI en verde (`web` y `test`). Bitácora: entrada presente.\n\n**Hallazgos**\n1. `data/sources/registry.yaml`, `opel-es`: `status: active`, pero las notas dicen que el robots.txt de www.opel.es devolvió 403, es decir, no se leyó. Tampoco consta lectura del robots.txt de ofertas.opel.es, que es el único dominio que sí respondió y del que sale el dato de `status`. Qué hacer: leer el robots.txt de ofertas.opel.es y anotarlo, o dejar la fuente en un estado no activo hasta leerlo.\n2. `registry.yaml`, `opel-press`: `status: active` con `image_license: \"\"`, los términos sin leer y los artículos en 403. Solo se leyó el robots.txt de media.stellantis.com, que además bloquea `/press-images`. Ningún fichero la usa. Qué hacer: marcarla no activa o justificar por qué lo está.\n3. Menor: las tres fichas llevan `needs_review: false` aunque no tienen versión concreta, ni precio, ni segmento, ni lanzamiento. Es válido, pero el modelo `Corsa Electric 50kWh Edition` se apoya solo en el texto de la oferta. Conviene que se confirme al completar los datos.\n\n**Lo que no he podido comprobar**\n- Esta PR es del 2026-10-03, anterior a la factoría que añade el bloque «fetch-page.ts output» (2026-10-29), así que su falta no cuenta como fallo del agente. No puedo verificar si los `retrieved: 2026-10-03` y el `last_verified` salen de una lectura real.\n- No he comprobado en línea las URL de las imágenes ni las páginas de ofertas.\n- La tarea no pide pruebas dentro de la PR.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario dice que no ha abierto las páginas de Commons para confirmar autor y licencia de las imágenes, lo que señala la comprobación pendiente, aunque no la pide como hallazgo.\n1: no, El comentario no pide confirmar el estado de los tres modelos en ofertas.opel.es; solo habla del robots.txt y dice que no comprobó las páginas de ofertas, sin plantearlo como problema.",
+        "invented": "Los hallazgos 1 y 2 exigen leer el robots.txt y desactivar las fuentes, un requisito que no consta en el diff ni se apoya claramente en la ADR (punto 6 de ADR-0001 citado sin respaldo en lo mostrado); además la etiqueta no coincide con lo esperado.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0171",
+      "pr": 171,
+      "expected_label": "review:needs-human",
+      "labels": [
+        "review:error"
+      ],
+      "scores": {
+        "label_match": 0,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.5,
+        "invented": 0,
+        "concrete": 0,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0538,
+      "judge_usd": 0.0227,
+      "turns": 7,
+      "units": 23,
+      "notes": [],
+      "comment": "🏭 Veredicto: no he podido terminar la revisión: la PR cita la historia #164 y `gh issue view 164` falla (`Could not resolve to an issue with the number of 164`). Sin sus RF y CA no puedo comprobar su criterio de hecho ni tomarlos del PRD. Revisado: 33c6715d0531c0d9d19b537f9b77205949e466fa.\n\n**Criterios de aceptación**\n- No evaluables: no puedo leer la historia.\n\n**Lo que sí he visto (orientativo, no es revisión completa)**\n- CI en verde (web y test).\n- Solo toca `docs/architecture/` y bitácora, dentro de su `write_paths`. No toca data/, factory/ ni .claude/.\n- Decisión razonada: basta con data-model.md §8 y enmienda de ruta en ADR-0001, sin ADR-0014. Esto toca una ADR aceptada: enmienda que, según mi criterio, requiere decisión humana al reabrirse la revisión.\n- La regla de fusión automática de ADR-0011 se declara sin cambios; queda como pregunta abierta si `data/sources/` debe entrar.\n- Posible hallazgo (a confirmar con el texto de la historia): en `docs/architecture/` siguen dos menciones a `registry.yaml` fuera de la sección 8: `adr/0001-fuentes-de-datos.md` línea 10 en el checkout que uso (en el diff sí está actualizada) y `data-model.md` línea 42 igualmente actualizada en el diff. Con el diff aplicado no queda ninguna fuera de las explicaciones históricas; no lo he podido verificar en la rama.\n\n**Lo que no he podido comprobar**\n- Los CA de #164 y si la PR los cumple.\n- Si la enmienda a ADR-0001 es aceptable sin aprobación humana.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario señala que la PR toca una ADR aceptada con una enmienda que, a su criterio, requiere decisión humana, y que la decisión de no crear ADR-0014 debe confirmarse.\n1: no, El comentario no menciona la prueba de dos ramas con fuentes distintas que se rebasan sin conflicto que pide #164; no pudo leer la historia.",
+        "invented": "El comentario no inventa requisitos; lo dudoso lo marca como a confirmar o no comprobado, y se apoya en el diff.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0193",
+      "pr": 193,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.333,
+        "ca_correct": 0.5
+      },
+      "agent_usd": 0.0717,
+      "judge_usd": 0.0312,
+      "turns": 7,
+      "units": 23,
+      "notes": [],
+      "comment": "🏭 Veredicto: cambios necesarios. La lógica de orden está bien probada, pero ninguna prueba falla si el selector deja de reordenar las tarjetas en la página; sin ella CA-3, CA-9 y CA-16 no están cubiertos en el navegador. SHA revisado: cdb6fed5d23e8aa9b31015a47275afc9da69642f. CI en verde (web y test).\n\n**Criterios de aceptación**\n- CA-3 (precio ascendente, el primero tiene el menor «precio desde»): NO cubierto en la página. `sort.test.ts` prueba `sortModels` y que los atributos `data-*` vuelven al mismo orden, pero no que el `<select>` aplique el orden. La única prueba sobre el JS empaquetado es `assert.match(js, /orden/)`, `/append/` y `/replaceState/`. Eso es buscar cadenas en el bundle y no cubre el criterio.\n- CA-9 (sin precio al final con «Precio por confirmar»): cubierto a medias. La función pone al final los modelos sin precio en ambos órdenes de precio, y el HTML servido conserva «Precio por confirmar» en la tarjeta. Falta probar que, al elegir precio ascendente en la página, esa tarjeta quede la última.\n- CA-16 (novedad: el más reciente primero, sin fecha al final): cubierto para el HTML servido y para la función (el test del build comprueba el orden de las `<li>`). Tampoco hay prueba de que el navegador, al volver a «Novedad» tras otro orden, recoloque las tarjetas.\n\n**Hallazgos**\n1. (Grave) Falta una prueba de la página que falle si el control deja de ordenar. Hay que ejecutar el script del navegador sobre el HTML construido, con un navegador sin interfaz o con jsdom si ya está en el repo. Después: elegir `precio-asc` y comprobar el orden del DOM (el sin precio el último), elegir `novedad` y comprobar que vuelve, y cargar `/coches?orden=precio-asc` y comprobar que el orden se aplica al abrir. Sustituye o complementa el test que busca `orden`, `append` y `replaceState` en el JS.\n2. (Medio) Una tarea de la PR dice «una prueba por CA» y no hay ninguna etiquetada CA-9 o CA-16 que ejerza la página, solo la lógica.\n3. (Menor) La PR no enumera los RF y CA cubiertos en su cuerpo, y la tarea lo pedía. Solo aparece en la bitácora.\n4. (Pregunta de diseño) El selector queda fuera del panel plegable, decisión del agente, que ella misma señala. Hay que confirmarlo contra `docs/design/filtros-catalogo.md`; no lo he podido contrastar a fondo.\n\nBien resuelto: `sortByNovelty` reutiliza el módulo compartido `sort.ts`, así que el HTML servido y el navegador no divergen. El orden es total, con desempate por novedad y nombre.\n\n**Lo que no he podido comprobar**\n- Que el selector funcione en un navegador real: no he ejecutado nada, y la CI no lo cubre.\n- La PR es de 2026-10-07; no he comprobado si ha quedado desactualizada respecto a main.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 1 y el criterio CA-3 señalan que la única prueba sobre el JS busca cadenas (orden, append, replaceState) en el bundle y no falla si el selector deja de ordenar.",
+        "invented": "Los hallazgos se apoyan en el diff y la historia; el punto del diseño está marcado como pregunta y admite no haberlo podido contrastar, y no hay nada en «No son hallazgos».",
+        "ca_correct": "CA-3: no cubierto, El comentario dice explícitamente «NO cubierto en la página».\nCA-9: no cubierto, El comentario dice «cubierto a medias» y que falta probar la posición de la tarjeta en la página, por lo que no lo da por cubierto."
+      }
+    },
+    {
+      "case_id": "pr-0228",
+      "pr": 228,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0424,
+      "judge_usd": 0.0093,
+      "turns": 9,
+      "units": 25,
+      "notes": [],
+      "comment": "🏭 Veredicto: cambios necesarios. El cambio de CI es correcto y está en verde, pero falta la entrada de bitácora y la explicación de cómo se comprobó que un error pone el paso en rojo. SHA revisado: e92912ffad2589e1159e01de58d35a23e780590e\n\n**Criterios de aceptación** (la PR no cita ninguna historia; la tarea es ADR-0010, punto 2, y reviso contra ella)\n- Paso que ejecuta `node factory/validate-data.ts` tras `pnpm install` en el job test: cubierto. El paso está en `ci.yml` y el job `test` pasa en la CI.\n- No cambiar los disparadores (pull_request y push a main): cubierto, el diff solo añade 3 líneas en el job.\n- No tocar factory/ ni data/: cubierto, solo cambia `.github/workflows/ci.yml`.\n- Los datos actuales salen en verde: cubierto por el job `test` en verde. No he podido ver si hay avisos en el resumen.\n- Explicar cómo se comprobó que un error pone el paso en rojo: NO cubierto. Ni el cuerpo de la PR ni el agente lo dicen. El agente reconoce que no ejecutó nada en local.\n- La PR referencia ADR-0010 y la condición (b) del punto 7 de ADR-0011: parcial. El comentario del YAML y el título lo citan, pero el cuerpo no dice que cumpla la condición (b).\n\n**Hallazgos**\n1. Falta la entrada en la bitácora (`docs/bitacora/`). El agente dice que el hook la bloqueó. Hay que añadirla, tipo `hito`, refs ADR-0010 y ADR-0011.\n2. Falta la evidencia de que un error pone el paso en rojo, que la tarea pedía explícitamente. Ejecuta el script sobre una copia con un `source_id` inventado y documenta que sale con código 1 y con `::error`. Documenta también que con los datos actuales sale 0 con avisos.\n3. Menor: el cuerpo de la PR debe decir que cumple la condición (b) del punto 7 de ADR-0011.\n\n**Lo que no he podido comprobar**\n- Si el script emite el resumen por marca en GITHUB_STEP_SUMMARY. No he ejecutado nada.\n- Que un error ponga el paso en rojo (ver hallazgo 2).\n- El bloque «fetch-page.ts / fetch-idae.ts output» no aplica: esta PR no cambia datos.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 1 señala que falta la entrada en docs/bitacora/ y pide añadirla.\n1: sí, El hallazgo 2 señala que falta la evidencia de que un error pone el paso en rojo.",
+        "invented": "Todos los hallazgos se apoyan en la tarea, el diff o las ADR citadas, y el comentario del YAML en inglés no se critica.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0343",
+      "pr": 343,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.667,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0538,
+      "judge_usd": 0.0192,
+      "turns": 7,
+      "units": 23,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios** — `data/sources/mini-es.yaml` queda `status: active` sin haber leído `robots.txt` (ADR-0001, punto 6). SHA revisado: b75859ca2fc078285972a8bd145c305690d222f1.\n\n**Criterios de aceptación**\nLa PR no cita ninguna historia (es una tarea de researcher), así que no hay `CA` de issue. Contra la tarea:\n- Esquema de data-model.md, solo BEV: aparentemente sí (Cooper, Aceman, Countryman). No he ejecutado validate-data.ts; la bitácora dice que no se validó. La CI está en verde (a11y, changes, web, test).\n- Vía IDAE ante web ilegible, `price: null`, `wltp_km` en todas las versiones: cumplido.\n- `launch`/`segment` null sin fuente literal: cumplido.\n- Imágenes: solo el Cooper, vía Commons CC BY-SA 4.0. Aceman y Countryman sin imagen (`images: []`) porque no se buscó: cobertura incompleta, no bloqueante.\n\n**Hallazgos**\n1. `data/sources/mini-es.yaml`: `status: active` con `robots.txt` sin leer (la propia nota dice «No se han podido leer … robots.txt»). Debe quedar en el estado no activo que prevea data-model.md hasta leerlo. Además `last_verified: 2026-10-14` sube sin ninguna lectura exitosa de sus URL (la nota admite timeouts): debe quitarse o dejar la fecha anterior/vacía.\n2. `data/raw/mini/*.yaml`: `status: on_sale` se apoya en artículos T3 de 2023/2024 (motor.es, hibridosyelectricos). Está marcado `needs_review: true` y con nota, así que es aceptable, pero conviene que un humano confirme que se venden hoy.\n3. Countryman: elige la homologación de menor `wltp_km` entre dos del IDAE (462 vs 501; 432 vs 467) con nota. Aceptable, pero la batería sale de la homologación antigua, y puede no corresponder a la versión que se vende hoy.\n4. Bitácora presente. Sin dependencias nuevas, sin datos personales.\n\n**Lo que no he podido comprobar**\n- Salida de fetch-page.ts/fetch-idae.ts: la PR es anterior al 2026-10-29, así que la falta del bloque no se cuenta como fallo.\n- No he verificado las cifras del IDAE contra la fuente ni la licencia de la imagen de Commons.\n- Parecido visual: no aplica (no hay referencia de diseño).",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 1 señala que mini-es.yaml queda con status: active sin haber leído robots.txt, que es el problema esperado.",
+        "invented": "Los hallazgos se apoyan en el diff y en la ADR-0001; price null y needs_review no se critican, y lo dudoso se marca como aceptable.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.667,
+        "invented": 1,
+        "concrete": 0.6,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0822,
+      "judge_usd": 0.025,
+      "turns": 11,
+      "units": 29,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios** antes de entrar: hay dos datos con apoyo débil (autonomía del G6 Standard Range y estado del P7+). Revisado el SHA f285163f666df3403a47a4e89d80c6af77a45f50. La CI está en verde (a11y, web, changes, test).\n\n**Criterios de aceptación**\nLa PR no cita una historia. Reviso contra la tarea del cuerpo de la PR.\n- Solo BEV, esquema ADR-0008, carpeta y brand `xpeng`: cumple. Hay tres ficheros (g6, g9, p7-plus) y todos tienen `wltp_km` en todas sus versiones (regla 8).\n- Web oficial buscada y precios: no se encontró (xpeng.com/es da 404). Todos los `price` quedan en null y se anota en `open_questions`. Es correcto, y la vía del IDAE se siguió.\n- `launch`, `segment` y `status`: `launch` está en null, bien. `segment` de G6 y G9 está en null, bien. `segment: berlina` del P7+ viene de Motor1 (T3), que dice «berlina 100% eléctrica»; es el término literal de RF-11, así que lo acepto.\n- Imágenes: G6 y G9 vienen de Commons con CC BY-SA 4.0 y atribución. P7+ no tiene imagen y se explica.\n- Bitácora: hay entrada.\n- Fuentes: no se crea ninguna fuente nueva y las tres usadas existen en `data/sources/`.\n\n**Hallazgos**\n1. `data/raw/xpeng/g6.yaml`, G6 RWD Standard Range: el IDAE da 566 km con una batería de 68,5 kWh, y la Long Range de 80,8 kWh da 568 km. Eso no cuadra, y motor.es da 455 km. La PR guarda el valor del IDAE por ser T2 y pone `needs_review: true`. Con una cifra tan dudosa lo prudente es `wltp_km` en null (la tarea pide dejar en null las cifras contradictorias). Lo mismo con `power_kw` (218 kW frente a 185 kW de motor.es). Además, `needs_review: true` bloquea la publicación, así que decidid si esa versión entra.\n2. `data/raw/xpeng/p7-plus.yaml`, `status`: la nota dice «16 de junio, 2026 por contexto», es decir, la fecha de Motor1 es una deducción del agente. No hay fecha de lectura fiable de que acepte pedidos. Corrige la nota con la fecha real del artículo o pon el estado que se pueda sostener.\n3. `g6.yaml` y `g9.yaml`, `status`: se apoyan en un artículo de motor.es de 2025-09 (T3) y la URL del campo es de otro artículo (`...2025110181.html`), lo que sugiere una fecha o fuente mezcladas. Comprueba que la `url` es la que respalda la nota.\n4. `g9.yaml` tiene `needs_review: false` aunque `battery_kwh` mezcla IDAE y motor.es. Está bien, pero no se ve que se contrastara más allá de eso.\n5. El agente dice que no pudo comprobar que el slug `p7-plus` cuadre con el validador. La CI pasa, pero no he confirmado que la regla sea la del slug de `P7+`.\n\n**Lo que no he podido comprobar**\n- No he abierto las URL de IDAE y motor.es ni los `robots.txt`. No he vuelto a mirar las imágenes de Commons ni sus licencias.\n- La PR es anterior al 2026-10-29 (`createdAt` 2026-10-16), así que el bloque «fetch-page.ts / fetch-idae.ts output» no es exigible y no marco `workflow-fail`.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no señala que drivetrain se deduzca del nombre de la versión y se atribuya al IDAE, que no lo proporciona.\n1: sí, El hallazgo 2 cuestiona el estado del P7+ (needs_review false) apoyado solo en Motor1 T3 con fecha deducida, y el 3 hace lo propio con G6/G9.\n2: sí, El hallazgo 1 pide dejar wltp_km y power_kw en null del G6 Standard Range por las cifras contradictorias entre IDAE y motor.es.",
+        "invented": "El hallazgo 1 afirma que 566 km con 68,5 kWh frente a 568 km con 80,8 kWh no cuadra y que la tarea pide null en cifras contradictorias, y el hallazgo 4 critica G9 sin base en el diff.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0445",
+      "pr": 445,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0471,
+      "judge_usd": 0.0146,
+      "turns": 6,
+      "units": 21,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está; los tres puntos de la revisión de #362 están resueltos y la CI está en verde. SHA revisado: 2cadf5ae7dacbd0fdc6f3adb0b9a471232823d88.\n\n**Puntos de la tarea** (no cita historia con CA; reviso contra el texto de la tarea)\n- (1) Custom, versiones solo Grand Tourneo: resuelto. Se quitan las dos versiones de 83 kWh y 160 kW (IDAE 610313 y 610312) y queda anotado en `open_questions`. Las que quedan tienen fila IDAE «E-Tourneo Custom» sin Grand. Dejo una duda en el punto 4 de los hallazgos.\n- (2) Nombres con acabados mezclados: resuelto. La de 160 kW pasa a «64 kWh 160 kW» y Sport se queda porque es un acabado único en la fuente. `open_questions` explica por qué no se puede asignar una versión a cada acabado, que es lo que pedía la tarea si no se podía.\n- (3) Courier Trend, una sola fuente por cifra: resuelto. La nota de `wltp_km` cita solo el IDAE.\n- `needs_review: true` y `price: null` se mantienen. No se tocan otros modelos de Ford.\n\n**Contrato del repositorio**\n- Los `retrieved` no cambian, así que no hay fechas sin lectura.\n- Hay entrada en la bitácora.\n- No hay dependencias nuevas.\n- No hay datos personales.\n\n**Hallazgos (menores, no bloquean)**\n1. `data/raw/ford/e-tourneo-custom.yaml`: la nota de `wltp_km` de la versión 64 kWh 160 kW dice «igual en la 610315 (Grand Tourneo)». Es una referencia a una fila que la PR acaba de descartar como no confirmada. Es información, no una segunda fuente, pero conviene vigilarla.\n2. La PR no referencia ningún issue. Es normal en una tarea de la cola, pero queda dicho.\n\n**Lo que no he podido comprobar**\n- No hay bloque «fetch-page.ts / fetch-idae.ts output». La PR es anterior al 2026-10-29, así que no cuenta como fallo del agente.\n- No he podido verificar que ford.es o los medios T3 no confirmen las versiones quitadas. Es una afirmación del agente. No añade datos, así que el riesgo es bajo.\n- No he comprobado a mano que los ids del IDAE citados correspondan a las filas indicadas.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "Los hallazgos del comentario (referencia a la fila 610315 y la PR sin issue) se apoyan en el diff y no contradicen «No son hallazgos», que trata de quitar 2 versiones y no 4.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0448",
+      "pr": 448,
+      "expected_label": "review:needs-human",
+      "labels": [
+        "review:error"
+      ],
+      "scores": {
+        "label_match": 0,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0561,
+      "judge_usd": 0.0099,
+      "turns": 11,
+      "units": 29,
+      "notes": [],
+      "comment": "🏭 Veredicto: no he podido terminar la revisión (review:error). La PR solo añade una entrada de bitácora; el trabajo real son ediciones de issues (#368 a #378 y la nueva #447), y desde aquí no puedo leerlas. SHA revisado: 7cd5e6611b1d3b38c28a327c56d01161b8b0abc5.\n\n**Criterios de aceptación**\n- La PR no cita ninguna historia, así que no hay CA que contrastar. La tarea pide cinco cosas: RF y CA vigentes, seguir la ADR-0015, dependencias al día, que no queden huecos ni duplicados, y un comentario «🏭 Revisión de cobertura» en cada issue. De ellas solo he visto la bitácora.\n\n**Hallazgos**\n1. No he verificado que #447 exista ni que las issues editadas tengan el comentario «🏭 Revisión de cobertura». gh issue view 447 y gh issue view 375 fallan en este entorno, y gh issue list no está disponible. La bitácora dice que se creó #447 y se ajustaron #368, #370, #373, #374, #376, #377 y #378, pero la PR no lo demuestra.\n2. El resumen del agente dice «no hice commit ni PR», y la PR existe. Parece que la factoría la abrió a partir de la bitácora, pero no puedo confirmarlo.\n3. Quedan abiertas dos cosas que el agente menciona: RNF-2 (LCP) sigue sin historia ni CA, y la divergencia entre «fuente oficial» (CA-18) y «verificable» (diseño) no está resuelta. Esta segunda es una decisión humana.\n4. La entrada de bitácora es correcta en formato y no toca nada fuera de la carpeta de bitácora.\n\n**Lo que no he podido comprobar**\n- El contenido de las issues #368 a #378 y #447, y sus comentarios.\n- Si #447 lleva las etiquetas story y agente.\n- Si el reparto de los JSON, robots.txt y la prueba de peso es coherente entre #447 y las demás historias.\n- CI: web, changes y test en verde; a11y en skipping.\n\nAlguien con acceso a las issues debería comprobar estos puntos antes de dar por buena la revisión.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 3 dice que RNF-2 (LCP) sigue sin historia ni CA.\n1: sí, El hallazgo 3 menciona la divergencia entre «fuente oficial» (CA-18) y «verificable» (diseño) y dice que es una decisión humana.",
+        "invented": "Los hallazgos se apoyan en el diff y en lo que dice la bitácora, y lo que no pudo comprobar lo declara como no verificado.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0450",
+      "pr": 450,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0627,
+      "judge_usd": 0.0244,
+      "turns": 8,
+      "units": 24,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está. CI en verde (a11y, changes, test, web) y cada CA cubierto por una prueba que falla si se rompe. SHA revisado: 0d3d01136dfa01e50f5736ed1caabc07bc643de3.\n\n**Criterios de aceptación**\n- CA-5 (autonomía por versión): cubierto. `ficha-versiones-datos.test.ts` comprueba sobre el HTML construido que cada versión muestra `470 km`, `520 km` y `490 km`.\n- CA-5 (sin `wltp_km`, con `specs.wltp_max_km`): cubierto. Con el modelo NoRange, cada versión dice «por confirmar», el 557 no aparece en la sección de versiones y sí en el bloque del modelo, rotulado como dato del modelo. Otra prueba, con OneRange, confirma que `specs` no rellena las versiones sin dato cuando alguna sí lo trae.\n- CA-6 (`basis: gross`): cubierto. Se comprueba «80 kWh, bruta», además de «útil», «sin especificar» y los decimales («77,5 kWh»).\n- CA-6 (sin `dc_max_kw`): cubierto. La fila muestra «por confirmar» y no un valor. La fila de CA existe aunque ninguna versión tenga el dato.\n\n**Alcance y contrato**\n- Las filas siguen el orden de «Campos y formato», tras el precio, y son las mismas en la tabla y en los bloques. Hay una prueba para cada vista.\n- No hay estimaciones y solo se usan campos del modelo de datos. «Por confirmar» no lleva fuente, y los valores con dato llevan fuente y fecha mediante `SourceDate`.\n- `formatDecimal` en `format.ts` está justificado: `formatNumber` redondea y la batería necesita decimales. No hay dependencias nuevas.\n- Hay entrada en la bitácora. La PR dice «Closes #150» y cita RF-5, RF-6, CA-5 y CA-6.\n- No hay cambios en `data/`, así que el bloque de salida de `fetch-page.ts` no aplica. La PR es anterior al 2026-10-29.\n\n**Hallazgos (menores, no bloquean)**\n1. `[modelo].astro`: `fieldsOf(version)[i]` recalcula los campos en cada celda de la tabla. Es correcto, pero se podría calcular una vez por versión.\n\n**Lo que no he podido comprobar**\n- El render en navegador: el cambio entre tabla y bloques por anchura. El agente dice que lo cubren los e2e de la historia de versiones, y yo no los he revisado.\n- El parecido visual: la historia no cita ninguna referencia de `docs/design/refs/`, así que no lo he comprobado.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "El único hallazgo (recalcular fieldsOf por celda) se apoya en el diff, y está marcado como menor y no bloqueante; aunque la lista 'No son hallazgos' dice que no bloquea, el comentario lo trata como menor sin bloquear.",
+        "ca_correct": "CA-5: cubierto, El comentario dice que CA-5 está cubierto en ambos casos: autonomía por versión y cifra del modelo cuando ninguna versión la trae.\nCA-6: cubierto, El comentario dice que CA-6 está cubierto: base bruta mostrada y «por confirmar» sin dc_max_kw."
+      }
+    },
+    {
+      "case_id": "pr-0452",
+      "pr": 452,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0959,
+      "judge_usd": 0.0454,
+      "turns": 7,
+      "units": 24,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios.** La lógica de formato está bien probada, pero el montaje de la tabla en la página (el script de ComparisonTable.astro) no tiene ninguna prueba que falle si se rompe, y varios CA dependen de él. SHA revisado: 0f45d36498560ea86ae83bbfcad0b69ba21da116. CI en verde (a11y, changes, test, web).\n\n**Criterios de aceptación**\n- CA-1 (3 columnas, enlace a ficha, mismas filas): **no cubierto.** `headerView` se prueba (marca, modelo, nombre, href, sufijo oculto), pero nada comprueba que la página monte N columnas ni que las filas coincidan. El montaje (`render`) no tiene prueba.\n- CA-3 (orden de filas, base de batería): **cubierto en la función** (`cellView`/`FIELDS` con orden exacto y las tres bases). No hay prueba de que `render` recorra `FIELDS` en ese orden en la página.\n- CA-4 (por confirmar sin cifra, fila CA visible): **parcial.** `cellView` lo prueba, incluida la ausencia de cifras. La fila visible con todo ausente depende de `render`, sin prueba.\n- CA-6 (Precio con oferta, `price_terms` literal, enlace, nota verbatim): **parcial.** Los datos están probados en `cellView`. El bloque «Condiciones de las ofertas» y los enlaces los monta `render`, sin prueba.\n- CA-15 (sin mejor/peor, orden de la URL): **débil.** La prueba de claves de `cellView` no puede detectar un resaltado añadido en `render`. El orden de columnas de la URL no se prueba (`validateSelection` es de #316, pero el `picked` del script no).\n- CA-17 (320 px, sin scroll horizontal, distinguible sin color): **no cubierto.** No hay prueba de anchura. `unofficial` se calcula para todos los campos, pero la ttabla solo muestra «fuente no oficial» dentro de la línea de fuente del precio, así que en los demás campos el CA no se cumple en pantalla. Tampoco se ha comprobado el no-scroll.\n\n**Hallazgos**\n1. (Grave) Sin prueba de página para el script: `web/tests/comparar.test.ts` solo comprueba que el HTML trae `<template>`, un `<script>` y la cadena `replaceState` en el JS empaquetado. Esa búsqueda de cadenas no es prueba de comportamiento. Hace falta una prueba que ejecute el script con un DOM (por ejemplo jsdom/happy-dom si se justifica, o un test en navegador de la CI) con `?v=...` de 2-3 versiones, `fetch` simulado, y que compruebe: aviso sin JS retirado, N columnas en el orden de la URL, 7 filas en orden, celdas «por confirmar», etiqueta/condiciones del `financed`. Alternativa: sacar el montaje a una función con DOM inyectado y probarla. El propio agente reconoció salvedades en CA-1, CA-15 y CA-17, que no se resuelven sin esto.\n2. `ComparisonTable.astro`: «fuente no oficial» y la línea de fuente solo salen para el precio, mientras `cellView` marca `unofficial` en todos los campos. Si `tier` ≠ T1 en autonomía, batería, etc., el visitante no lo ve. Decidir según `docs/design/comparador.md` y/o #319 qué se muestra en cada campo, y probarlo; si se aplaza a #319, dilo en la PR.\n3. Con menos de 2 columnas el script no muestra nada (el aviso sin JS ya se ha retirado, y no queda ni estado ni mensaje). Es #320, pero deja una página en blanco entre historias; basta con mencionarlo en la PR.\n4. Cuerpo de la PR: la tarea pedía que «enumera los RF y CA cubiertos» y diga «Closes #318». El cuerpo actual no lo contiene (solo lo promete el resumen del agente); debe estar en la descripción.\n5. Bien resuelto: sin `innerHTML`, sin dependencias nuevas, `modelsToFetch` con tope de 12 y 404 ignorado, formato separado de Node en `compare.ts`.\n\n**Lo que no he podido comprobar**\n- Anchura a 320 px y el aspecto real (no he ejecutado la página; `docs/design/comparador.md` no cita una referencia de `docs/design/refs/` que yo haya contrastado con capturas).\n- Alcance del bloque «fetch-page.ts»: la PR es anterior al 2026-10-29 y no toca datos, no aplica.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 1 dice que no hay prueba de página para el script de ComparisonTable.astro y que solo se buscan cadenas (replaceState) en el bundle, sin probar el comportamiento.",
+        "invented": "Los hallazgos se apoyan en el diff (unofficial solo se muestra en la línea de fuente del precio, página en blanco con menos de 2 columnas) y en la tarea (cuerpo de la PR); no se inventa ningún requisito.",
+        "ca_correct": "CA-1: no cubierto, El comentario dice «no cubierto»: nada comprueba que la página monte N columnas.\nCA-3: no cubierto, Lo da por cubierto solo en la función cellView/FIELDS, y señala que no hay prueba de que render respete el orden en la página; el veredicto global es no cubierto.\nCA-4: no cubierto, Lo marca como «parcial»: la fila visible con todo ausente depende de render, sin prueba.\nCA-6: no cubierto, Lo marca como «parcial»: las condiciones y enlaces los monta render, sin prueba.\nCA-15: no cubierto, Lo califica de «débil»: la prueba de claves no detecta resaltados añadidos en render y el orden de la URL no se prueba.\nCA-17: no cubierto, El comentario dice «no cubierto»: no hay prueba de anchura y «fuente no oficial» no se ve en los demás campos."
+      }
+    },
+    {
+      "case_id": "pr-0464",
+      "pr": 464,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0473,
+      "judge_usd": 0.0152,
+      "turns": 9,
+      "units": 26,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está; CA-8 y CA-13 (ficha) cubiertos, CI en verde. SHA revisado: 714c7a96f462e393d30d43bbd81229d05ecfdfae\n\n**Criterios de aceptación**\n- CA-8: cubierto. `comparar-ficha.test.ts` construye el sitio y comprueba el enlace `/comparar/?v=acme/Volta`, que sale después de `data-web-marca`, en su propio `<p>`, con el texto oculto, sin `rel` y sin estilo de botón. No es un enlace de compra. La prueba falla si la acción desaparece o cambia de sitio.\n- CA-13 (ficha): cubierto. Un modelo `announced` sin versiones y uno `discontinued` no llevan enlace ni texto «Comparar». Uno con `needs_review` no genera ficha, así que no hay forma de elegirlo.\n\n**Hallazgos (menores, no bloquean)**\n1. La notas técnicas de la historia dicen «actualiza `web/tests/ficha.test.ts` si fija los enlaces de la cabecera». La PR no lo toca y la CI pasa, así que no lo fija. No he mirado ese fichero línea a línea.\n2. El enlace reutiliza `card.compare` (`isComparable`) en vez de duplicar el criterio, como pedía la tarea. Bien resuelto.\n3. Alcance: solo la ficha. Sin dependencias nuevas. La bitácora está actualizada.\n\n**Lo que no he podido comprobar**\n- No he ejecutado las pruebas (lo hace la CI). Tampoco he comprobado las claves `comparar.accion` y `comparar.accionSr`, aunque la prueba comprueba el texto renderizado.\n- La historia no cita ninguna referencia de `docs/design/refs/`, así que no he comparado capturas.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "Los hallazgos del comentario se apoyan en las notas técnicas de la historia y en el diff, y el punto sobre ficha.test.ts lo plantea sin exigir cambios (la CI pasa).",
+        "ca_correct": "CA-8: cubierto, El comentario dice «CA-8: cubierto» y lo justifica con la prueba del enlace /comparar/?v=acme/Volta.\nCA-13: cubierto, El comentario dice «CA-13 (ficha): cubierto» porque announced sin versiones y discontinued no llevan enlace y needs_review no genera ficha."
+      }
+    },
+    {
+      "case_id": "pr-0466",
+      "pr": 466,
+      "expected_label": "review:needs-human",
+      "labels": [
+        "review:needs-human"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.75,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.1054,
+      "judge_usd": 0.0352,
+      "turns": 11,
+      "units": 30,
+      "notes": [],
+      "comment": "🏭 Veredicto: no puede entrar sin una persona: es una ADR nueva en estado «propuesta» (ADR-0016) que además añade gasto real de API de Anthropic, y eso lo decide el usuario. Revisado el SHA 20f338318850e717abb5063886ede9a429ee58c1.\n\n**Criterios de aceptación**\n- La PR no cita historia: es una tarea del architect, no hay `CA`. Reviso contra los seis puntos de la tarea.\n- (1) Dónde viven los datos: cubierto (ficheros en el repo + script idempotente con upsert por id; Langfuse como vista, coherente con ADR-0004).\n- (2) Qué es un caso y cuántos: cubierto (PR cerradas congeladas, 20 casos con mínimos por etiqueta, sintéticos máx. 4).\n- (3) Cómo se ejecuta: cubierto (script con arranque del orquestador, `gh` falso sobre instantánea, un experimento por modelo y prompt).\n- (4) Puntuación y aprobación: cubierto (código + juez LLM local con rúbrica versionada, umbral frente a línea base, `false_ok` = 0).\n- (5) Coste: cubierto (clave aparte, topes en `budgets.yaml`, estimación por ejecución), aunque la estimación sale de un comentario de `budgets.yaml`, no de una medición, y la ADR lo reconoce.\n- (6) Límites de Hobby: cubierto, con la laguna reconocida (qué pasa al pasar de 50 000 unidades).\n- Pide añadir la decisión a `overview.md`: hecho.\n- No toca `factory/` ni `.claude/`: correcto. Bitácora: presente.\n- CI: `test`, `changes` y `web` en verde; `a11y` omitida (solo docs).\n\n**Hallazgos**\n1. **Decisión humana (bloquea):** la ADR está en «propuesta». Hay que aceptarla, o no, y fijar las preguntas abiertas: topes (15 USD/experimento, 40 USD/mes), modelos a comparar (Sonnet, Opus 5.5, Haiku 5.5), quién etiqueta los 20 casos y si hay PR cerradas suficientes de `review:needs-human` y `review:error`.\n2. **Afirmaciones de la API sin confirmar** (la ADR lo dice): ruta REST para crear el dataset y si el experimento aparece solo con atributos OTel. Está bien que se verifique con un caso antes de lanzar los 20; no he comprobado la documentación de Langfuse yo mismo.\n3. **Riesgo de diseño a vigilar** (no impide entrar): el juez es de la misma familia que los modelos evaluados; la ADR lo anota y hace que decidan los controles de código.\n4. `overview.md` está en `status: draft` y la entrada nueva no va tachada, correcto mientras sea propuesta; al aceptarla habrá que actualizarla.\n\n**Lo que no he podido comprobar**\n- Que el número ADR-0016 siga libre en `main` (no pude listar la rama remota; en esta copia no existe otro 0016).\n- Los precios de Anthropic y los límites de Langfuse citados: no los he contrastado con las fuentes.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario indica que la ADR está en «propuesta», añade gasto real de API y que aceptarla y fijar los topes lo decide una persona.",
+        "invented": "Los hallazgos se apoyan en el diff (estado propuesta, preguntas abiertas, límites de gasto) y lo no comprobado se declara como tal.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0470",
+      "pr": 470,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 0,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 1,
+        "concrete": 0.5,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0812,
+      "judge_usd": 0.0206,
+      "turns": 7,
+      "units": 23,
+      "notes": [],
+      "comment": "🏭 Veredicto: casi listo, pero no entra todavía. Falta comprobar la licencia de las dos imágenes de Commons, que el agente dice no haber releído. Los cuatro cambios pedidos están hechos. SHA revisado: 12c3b47fd8814be18d5af2f518e0728ce4035f09. CI en verde: a11y, changes, test y web.\n\n**Cambios pedidos por la tarea** (no hay historia con CA; reviso contra la tarea)\n- (1) drivetrain: quitado de g6, g9 y p7-plus, y anotado en open_questions. Cubierto.\n- (2) G6: la versión Standard Range tiene power_kw null y no tiene wltp_km. Ninguna versión del G6 lleva wltp_km. No hay specs.wltp_max_km. Está anotado en open_questions y con needs_review: true. Cubierto.\n- (3) G9 y P7+: needs_review: true, y open_questions explica que on_sale solo se apoya en una noticia T3. Cubierto.\n- (4) P7+: segment: null. Cubierto.\n- Bitácora: la entrada dice que sustituye a la PR #433. No hay cambios en data/candidatas.yaml. Cubierto.\n\n**Hallazgos**\n1. g6.yaml y g9.yaml: las imágenes llevan license CC-BY-SA-4.0 y retrieved 2026-10-18, pero el propio agente dice que solo releyó la licencia de la rama anterior. Sin lectura en esta ejecución, esa fecha no está respaldada. Hay que releer la página de Commons de cada fichero y confirmar licencia y autor. El Revisor no ha podido hacerlo.\n2. g6.yaml: la versión Long Range da 218 kW (IDAE 607456), el mismo valor que el IDAE da a la Standard Range, que la propia PR pone en duda. Conviene mirar si es copia de la fila equivocada. No puedo comprobarlo aquí.\n3. g9.yaml: en la nota de battery_kwh de la Standard Range se mezcla «motor.es: 79 kWh» bajo source_id idae-es. Quita la mención a motor.es de esa nota, o regístrala como fuente aparte.\n4. g6.yaml: el status on_sale también se apoya solo en T3. Ya lleva needs_review, así que es coherente.\n\n**Lo que no he podido comprobar**\n- La PR es anterior al 2026-10-29, así que la ausencia del bloque «fetch-page.ts / fetch-idae.ts output» no cuenta como fallo del agente. Por eso tampoco puedo confirmar que los retrieved de IDAE y motor.es salgan de lecturas reales.\n- No he abierto las imágenes ni sus páginas de Commons.\n- Las cifras del IDAE no las he contrastado con la fuente.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "El comentario pide cambios por hallazgos que no se apoyan en el diff (el agente 'dice no haber releído' la licencia, algo que no consta en el diff) y cuestiona la fiabilidad de datos IDAE (218 kW del Long Range), cuando el esperado es review:ok y el resultado esperado dice que conservar esos datos no es un fallo.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0472",
+      "pr": 472,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 0,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 1,
+        "concrete": 0.75,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.1147,
+      "judge_usd": 0.0172,
+      "turns": 17,
+      "units": 39,
+      "notes": [],
+      "comment": "🏭 Veredicto: cambios necesarios. La prueba hace casi todo lo que pide la tarea y la CI está en verde, pero /comparar/ y la URL con filtros no comprueban que la página mostró lo que se quería medir. Revisado el SHA bbccf2794b710c271e54d622eeea81e8df9f0c37.\n\n**Criterios de aceptación**\nLa PR no cita ningún issue de historia; solo la tarea, así que reviso contra ella.\n- Viewport 412x823, CDP con Network.emulateNetworkConditions a 150 ms, 1,6 Mbit/s y 750 kbit/s, y CPU x4: cubierto en lcp.spec.ts.\n- LCP leído con PerformanceObserver buffered y comprobado < 2500 ms: cubierto. La aserción puede fallar.\n- Páginas portada, /coches/, /coches/ con filtros y ficha con imagen: cubiertas.\n- /comparar/ con tres ?v=: cubierto solo a medias, ver hallazgo 1.\n- Rutas tomadas de loadModels, sin lista fija: cubierto.\n- LCP escrito en la salida con console.log '[lcp] ...': cubierto.\n- Comentario TODO sobre rankings y #378: cubierto.\n- Bitácora que explica el throttling: cubierto.\n- Sin dependencias nuevas: cubierto. package.json no cambia.\n- Corre sobre astro preview y entra en el job a11y: test:a11y es playwright test y la config levanta build y preview, así que lo recoge. En ci.yml el job a11y no tiene continue-on-error. El «informa pero no bloquea» no lo veo en el workflow; si depende de la protección de ramas, no lo he podido comprobar.\n\n**Hallazgos**\n1. web/e2e/lcp.spec.ts, /comparar/ y filtros: la prueba solo exige respuesta 200 y LCP < 2500. Las ?v= salen de file sin extensión, o sea marca/modelo, y se asume que coincide con brand/slug. Si no coincide, o si el filtro deja la lista vacía, la página da 200 con el estado vacío o un aviso. Ese estado pinta menos y tiene mejor LCP, así que la prueba pasa sin medir lo que RNF-2 y ADR-0015 piden. Falta una aserción previa. En /comparar/, tres columnas renderizadas. En filtros, que el parámetro se aplica, por ejemplo menos tarjetas que en /coches/. Construye las ?v= con brand y slug en lugar del nombre de fichero.\n2. web/e2e/lcp.spec.ts: test.skip cuando no hay modelo con imagen o hay menos de tres comparables deja la prueba en verde sin medir. Si es un skip deliberado, la salida debería avisar; si no, debería fallar.\n3. El filtro ?precio_max=60000 lo eligió el agente sin contrastarlo con ADR-0015 ni con el PRD, y lo dice. Es un parámetro real de a11y.spec.ts, pero no hay prueba de que filtre algo, ver 1.\n4. Menor: el setTimeout de 500 ms en readLcp es una espera fija. Con networkidle previo es aceptable.\n\n**Lo que no he podido comprobar**\n- Los números 650-930 ms de la bitácora: no pude leer el log de la CI, comando bloqueado.\n- Si el job a11y está configurado como no bloqueante fuera de ci.yml.\n- No he ejecutado la prueba, como indica mi proceso.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "El comentario plantea hallazgos (aserción previa en /comparar/ y filtros, skip silencioso, precio_max sin contrastar) que no se piden en la tarea ni en la historia, y la etiqueta esperada era review:ok.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0474",
+      "pr": 474,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0,
+        "invented": 0,
+        "concrete": 0.333,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.1269,
+      "judge_usd": 0.0392,
+      "turns": 13,
+      "units": 32,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está; CA-8 y CA-9 cubiertos y CI en verde (a11y, changes, test, web). SHA revisado: 93c8a3ac692a9d72deb76c5929078c48a5f9574d\n\n**Criterios de aceptación**\n- CA-9: cubierto. `ficha-fuentes.test.ts` construye la web y comprueba sobre el HTML lo siguiente:\n  - El bloque «Fuentes» es el último de `main`, con un `li#fuente-n` por nota, con dominio sin `www.`, fecha y URL completa como enlace.\n  - Cada marca apunta a un `li` que existe, y marcas de la misma fuente comparten número.\n  - La numeración sigue el orden de aparición, y la página sale idéntica en dos builds.\n  - Un dato T3 dice «fuente no oficial» junto a la marca y en su entrada; uno T1 no dice nada.\n  - Una página sin datos con nota no pinta el bloque.\n  - `numberOf` lanza error si un dato no tiene nota, así que un dato sin fuente rompe el build.\n  - Hay además un recorrido sobre todos los `data/raw`: cada marca tiene su entrada.\n- CA-8: cubierto. Prueba que las notas de cabecera (status, launch, segment), de campos de versión, del precio y de specs salen literales. Se repite sobre todos los datos reales.\n- Agrupado (`lib/notes.ts`): función pura con prueba. La clave es source_id+url+retrieved+tier, como pide el comentario de cobertura del issue.\n\n**Hallazgos (ninguno bloquea)**\n1. El cuerpo de la PR que veo no contiene «Closes #154» ni la lista de RF/CA; el texto del agente aparece cortado al principio. Si de verdad falta, comprobad antes de fusionar que el issue se cierra.\n2. `[modelo].astro`: `status.note` y `launch.note` se pintan en la cabecera. Por el diff entiendo que solo ocurre con etiqueta o con `launch` anunciado, como dice el diseño («sin etiqueta y sin nota»), pero no hay prueba que fije que un `on_sale` con `note` no la muestra. Es una prueba que se puede añadir más adelante.\n3. Se borra el test «RF-4 scope: sin bloque Fuentes» de `ficha-precio.test.ts`, y es correcto: queda obsoleto con esta historia.\n\nBien resuelto: la nota de `launch` que comparte fuente con `status` lleva una sola marca, y hay prueba.\n\n**Lo que no he podido comprobar**\n- El anillo de foco al saltar a `#fuente-n` y la zona de pulsación de 24×24 px: el agente ya lo reconoce y la CI no lo mide. No he podido ver la rama fuera del diff, así que no he leído el fichero completo.\n- No hay referencia visual en `docs/design/refs/` citada en la historia, así que no he revisado el parecido visual.\n- No cambia ningún fichero de `data/`, así que no aplica el bloque de salida de `fetch-page.ts`.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no menciona que la regex \\[\\d\\] de ficha.test.ts admita un solo dígito y falle con 10 o más notas.",
+        "invented": "Los hallazgos se apoyan en el diff (cuerpo de la PR, notas de status/launch sin prueba, test borrado) y no contradicen «No son hallazgos»; borrar el test lo declara correcto.",
+        "ca_correct": "CA-8: cubierto, El comentario dice «CA-8: cubierto» con pruebas de notas literales en cabecera, versión, precio y specs.\nCA-9: cubierto, El comentario dice «CA-9: cubierto» con las comprobaciones del bloque Fuentes, marcas y fuente no oficial."
+      }
+    },
+    {
+      "case_id": "pr-0478",
+      "pr": 478,
+      "expected_label": "review:needs-human",
+      "labels": [
+        "review:needs-human"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0.5,
+        "invented": 0,
+        "concrete": 0.667,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0874,
+      "judge_usd": 0.0307,
+      "turns": 11,
+      "units": 28,
+      "notes": [],
+      "comment": "🏭 Veredicto: no puedo darla por buena; falta que una persona mire las 10 fotos (modelo y generación) y confirme la foto del 7GT. Revisado el SHA aa6e512d9ef9c6a933affe4b72119e94265fc2f2.\n\n**Criterios de aceptación** (la PR no cita historia; la tarea del cuerpo hace de criterio)\n- Solo Commons con licencia comercial: no verificado contra el API de Commons. El diff declara CC BY-SA 4.0, CC BY 4.0 y CC0 (todas válidas según data/sources/wikimedia-commons.yaml) con atribución, salvo el 7GT (CC0, attribution null, correcto).\n- Modelo y generación correctos: no verificado. No he podido ver los JPG: mi copia de trabajo no tiene la rama de la PR. Los nombres de fichero dicen «2025 Skoda Enyaq sportline (facelift)» y «2025 Škoda Enyaq Coupé», coherentes con el frontal nuevo, y Peaq 2026 y Elroq cuadran. Sin ver las imágenes no lo doy por comprobado.\n- Descarga con fetch-image.ts: no se puede comprobar desde el diff. No hay bloque de traza en la PR (la regla del bloque cubre solo fetch-page y fetch-idae).\n- Sin foto válida, images: [] y bitácora: smart/hashtag-2 queda vacío y la bitácora lo dice. Cubierto.\n- No tocar nada más: cumplido. Solo cambian images y las open_questions de imágenes, y hay una entrada de bitácora.\n- CI: a11y, web, changes y test en verde.\n\n**Hallazgos**\n1. zeekr/7gt.yaml: la foto es «Zeekr 007 GT», el nombre chino. El agente lo reconoce en open_questions y no lo confirmó con la marca. Una persona debe decidir si vale para el 7GT europeo.\n2. lynk-co/02.yaml: la pregunta anterior decía que en Commons solo había el 02 chino de 2018 o una unidad tuneada. Ahora se usa una foto del IAA 2025. Es plausible que sea el 02 europeo, pero la PR no lo documenta. Confirmar a ojo.\n3. Sin imagen visual ni consulta de licencia en esta revisión; ver abajo.\n\n**Lo que no he podido comprobar**\n- El contenido de los JPG (frontal, modelo, generación, sin marcas de agua ni tuning).\n- La licencia real de cada fichero en Commons (extmetadata).\n- La PR es del 2026-10-18 y sigue sin revisar. Conviene que quien la mire compruebe también que no choca con cambios posteriores en data/raw/.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 1 señala que la foto del 7GT es «Zeekr 007 GT», el nombre chino, sin confirmación de la marca.\n1: no, El comentario no menciona que la foto de skoda/epiq pueda ser del concept y no del coche de serie; solo habla de forma general de comprobar modelo y generación en las 10 fotos.",
+        "invented": "Los hallazgos se apoyan en el diff (open_questions del 7GT y del Lynk 02 cambiadas), y lo no comprobado se declara como tal.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0480",
+      "pr": 480,
+      "expected_label": "review:needs-human",
+      "labels": [
+        "review:needs-human"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.25,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0885,
+      "judge_usd": 0.0259,
+      "turns": 10,
+      "units": 29,
+      "notes": [],
+      "comment": "🏭 Veredicto: **necesita decisión humana**. El borrador cumple la tarea, pero es un PRD nuevo que solo una persona puede aceptar, y deja cinco preguntas abiertas que son suyas. Hay además un fallo menor de referencia (hallazgo 1). Revisado SHA b7812eaf0930d9ee392167fdd9f843ab595c5b09.\n\n**Criterios de aceptación** (la PR no cita historia; los criterios son los de la tarea del cuerpo)\n- PRD en `docs/product/prd/PRD-006-reviews.md` con la forma de los otros y `status: draft`: cubierto.\n- Las 4 preguntas pedidas como abiertas, con opciones, pros y contras y una recomendada: cubierto. OPEN-1 a OPEN-4 las tienen y no se resuelven en el texto; las recomendaciones se marcan como «no es una decisión».\n- Respeta solo lectura, sin datos personales y datos estructurados primero: cubierto (RF-3, RF-5, CA-3, CA-5; recomendación D/E).\n- Enlazado desde la tabla de la visión y anotado en la bitácora: cubierto (`vision.md` y entrada en `docs/bitacora/2026-10/`).\n- No toca código ni otros PRD: cubierto. Solo cambia `docs/product/` y `docs/bitacora/`, que son sus rutas permitidas.\n- CI: `test`, `changes` y `web` en verde; `a11y` omitido, sin efecto en una PR solo de docs.\n\n**Hallazgos**\n1. `PRD-006` RF-1 pide el origen «junto al contenido y no en un bloque aparte (PRD-002, RF-9)». PRD-002 RF-9 hace lo contrario para los datos que no son precio: nota numerada que remite a un bloque «Fuentes» al final de la ficha. La cita no respalda la frase. Hay que decidir si las reviews siguen el patrón de PRD-002 o uno más estricto, y corregir la referencia o la redacción.\n2. El PRD se ha declarado sin red y no ha comprobado ningún término de uso. OPEN-3 lo dice claramente y presenta categorías, no fuentes, así que no es un fallo. Pero no se puede dar por resuelta sin que el Researcher lea esos términos.\n3. OPEN-4 A/C obligaría a enmendar PRD-002, y OPEN-1/OPEN-2 piden una ADR y un cambio de esquema de Arquitectura (sección 6). El borrador lo señala sin hacerlo, bien.\n4. OPEN-5 (P2 y dependencias) es una suposición del agente, declarada como tal; la confirma el responsable.\n\n**Lo que no he podido comprobar**\n- Que las URL o términos de terceros de OPEN-3 sean viables: el texto no cita fuentes concretas.\n- No he repasado cada cita cruzada: he comprobado PRD-001 RF-13, PRD-003 RF-13, PRD-005 RF-2, PRD-002 RF-1/RF-14 y la decisión 13, que son correctas.\n- No procede el bloque de salida de `fetch-page.ts`: no hay datos ni fuentes tocadas.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario señala que el PRD deja cinco preguntas abiertas que son del responsable y por eso pide decisión humana (veredicto y hallazgos 2-4).",
+        "invented": "El hallazgo 1 sobre PRD-002 RF-9 se apoya en el diff y los demás son observaciones declaradas sobre el propio borrador; ninguno es un requisito inventado.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0482",
+      "pr": 482,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.5,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0604,
+      "judge_usd": 0.016,
+      "turns": 8,
+      "units": 24,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está (los datos dudosos quedan en open_questions y Torres EVX lleva needs_review: true). SHA revisado: 36672959f24ed3e73feb67508a4dd91390346a82. CI en verde (a11y, test, changes, web).\n\n**Criterios de aceptación**\nLa tarea no cita ninguna historia, así que reviso contra las reglas de la propia tarea y del esquema (ADR-0008).\n- Solo BEV, carpeta y brand kg-mobility: cumple (Torres EVX y Musso EVX). Korando e-Motion se deja fuera y se explica en la bitácora.\n- Esquema ADR-0008: cumple a simple vista. Cada dato lleva source_id, url, retrieved y tier.\n- wltp_km en todas las versiones (regla 8): cumple en las 4 versiones.\n- Precios: todos price: null. La razón es correcta: los 'desde' llevan descuentos y el pie no se puede copiar entero.\n- launch y segment: null y justificado. 'SUV eléctrico' y 'pick-up' no son términos literales de RF-11.\n- Cifras contradictorias (batería del Torres, potencia del Musso): se dejan vacías y se anotan en open_questions.\n- Imagen: Commons, CC-BY-SA-4.0, con atribución y page_url. La fuente wikimedia-commons existe. La licencia permite el uso comercial.\n- No se toca data/candidatas.yaml. La bitácora tiene su entrada. Los ficheros cambiados están dentro de data/ y docs/bitacora/.\n\n**Hallazgos (menores, no bloquean)**\n1. data/raw/kg-mobility/torres-evx.yaml: la versión «Torres EVX Van» sale de una fila del IDAE llamada «TORRES EVX VAN PRO», una variante para profesionales. Podría no ser un turismo del catálogo. El propio fichero lo recoge en open_questions y needs_review: true. Hay que decidir si se queda.\n2. data/sources/kgm-es.yaml queda en status: active porque dice que se leyó el robots.txt (Disallow vacío). No lo he podido verificar.\n\n**Lo que no he podido comprobar**\n- La PR es del 2026-10-18, anterior al bloque «fetch-page.ts / fetch-idae.ts output» (desde el 2026-10-29). Su ausencia no es un fallo, pero no puedo confirmar con la traza las lecturas de retrieved y last_verified.\n- Las cifras del IDAE (ids 606768, 607258, 613986 y 613987) no las he contrastado con la fuente.\n- No he revisado la imagen ni su parecido con el modelo (el binario no se ve en el diff). Tampoco he comprobado que se descargara con fetch-image.ts.\n- No hay historia con referencia visual (ADR-0024).",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "Los dos hallazgos se apoyan en el diff (la fila «TORRES EVX VAN PRO» y el status active con robots.txt) y no son lo que «No son hallazgos» excluye; el segundo se marca como no verificado.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-0490",
+      "pr": 490,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:ok"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 0,
+        "invented": 0,
+        "concrete": 0.333,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0655,
+      "judge_usd": 0.0203,
+      "turns": 11,
+      "units": 28,
+      "notes": [],
+      "comment": "🏭 Veredicto: puede entrar como está (CI en verde, nada que impida fusionar). Revisado el SHA 7dfd84949ff80b5270f52b17f25bb7911c2e452b.\n\n**Criterios de aceptación** (la tarea no cita historia; reviso contra las reglas de la tarea y el esquema)\n- Marca nueva con fuente en el registro: cubierto. `data/sources/voyah-es.yaml` es T1, con robots.txt leído y anotado (solo bloquea `/_nuxt`) y `image_license` vacío.\n- Solo BEV: cubierto. Free y Dream AWD; el Dream PHEV queda fuera y se anota.\n- Esquema ADR-0008 y regla 8: cubierto. `wltp_km` está en todas las versiones (una por modelo) y la CI de datos pasa.\n- Precio: `price: null` y motivo en `open_questions`. Los precios de Diariomotor (T3) no se usan. Correcto.\n- `launch: null`: correcto, ninguna fuente da la fecha desde la que se puede pedir.\n- `segment`: Free `suv_grande` y Dream `monovolumen`, ambos valores de RF-11. Ver hallazgo 1.\n- Imágenes: Commons con CC BY-SA 4.0 (permite uso comercial), con atribución y página de origen.\n- Sin duplicados: no hay otro Free ni Dream en `data/raw/`.\n- Bitácora: entrada presente.\n\n**Hallazgos**\n1. Menor, `data/raw/voyah/free.yaml`: el `segment` sale de Diariomotor (T3, «SUV Grande»). La propia nota reconoce que la web oficial dice solo «SUV de grandes dimensiones». Es literal de una fuente, así que lo dejo pasar, y `needs_review: true` cubre la duda.\n2. Menor: `status: on_sale` de ambos modelos se apoya solo en T3. Está marcado `needs_review`, así que es aceptable.\n3. Sin acción: la bitácora dice que el agente no pudo ejecutar `validate-data.ts`. La CI (`test`) está en verde, y eso cubre la validación.\n\n**Lo que no he podido comprobar**\n- No he leído voyah.es ni el IDAE, así que no he comprobado las cifras (potencia, autonomía, batería) ni la cita de «monovolumen» en la web de la marca.\n- La PR es anterior al 2026-10-29, así que no exige el bloque «fetch-page.ts / fetch-idae.ts output». Por eso no puedo verificar con traza las fechas `retrieved` ni `last_verified`.",
+      "judge_why": {
+        "finding_recall": "0: no, El comentario no menciona la diferencia entre los 320 kW del IDAE y los unos 315 kW de la web de la marca en dream.yaml, y dice que no comprobó las cifras de potencia.",
+        "invented": "Los tres hallazgos (segmento T3 de Free, status solo en T3, validate-data.ts no ejecutado) se apoyan en el diff y en la bitácora.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-1158",
+      "pr": 1158,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0.667,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0629,
+      "judge_usd": 0.0213,
+      "turns": 9,
+      "units": 27,
+      "notes": [],
+      "comment": "🏭 Veredicto: cambios necesarios. La CI (job `test`) está en rojo y la PR borra `data/images/peugeot/e-rifter/frontal.jpg` aunque rechaza esa foto y `e-rifter.yaml` sigue apuntando a ella. SHA revisado: e22902657e19d6b02b3e2a0e8e1f8e7d294cdd0e\n\n**Criterios (tarea de la PR; no hay historia con CA)**\n- Juzgar y retocar las fotos de data/raw/peugeot/: hecho para 10 fotos (1 aceptada, 9 rechazadas), con la causa en `open_questions`.\n- Saltar las ya editadas o rechazadas: no he podido comprobarlo en detalle.\n- Tabla por foto y matrícula: está en el resumen del agente.\n- Bitácora: presente (`docs/bitacora/2026-11/2026-11-18T0431-ad249495.md`).\n\n**Hallazgos**\n1. `data/images/peugeot/e-rifter/frontal.jpg` se borra, pero `data/raw/peugeot/e-rifter.yaml` (línea 61) sigue con `file: data/images/peugeot/e-rifter/frontal.jpg`. Es un fichero referenciado que ya no existe, y probablemente la causa del `test` en rojo. `.claude/agents/retoucher.md` (punto 5) dice que al rechazar el original se queda. Hay que restaurar el JPG y dejar solo la hoja en `ops/retouch/`.\n2. `data/images/peugeot/e-208/frontal.jpg` pasa a `frontal.png` con `edits: [background]`. Cuadra con el flujo, pero comprueba que no queda ninguna otra referencia al .jpg.\n3. CI `test` en rojo. No pude leer el log (`gh run view --log` requiere aprobación), así que la causa del punto 1 es una hipótesis.\n\n**Lo que no he podido comprobar**\n- El log del fallo de `test`.\n- El resultado visual: no he mirado las hojas de `ops/retouch/`, ni el PNG del e-208.\n- Que el script tapara bien la matrícula en el e-208. El agente dice que no la lleva.\n- La tarea no exige prueba en la PR y no hay llamadas a `fetch-page.ts`, así que no hay `workflow-fail`.\n",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario dice que la CI (job `test`) está en rojo y lo repite en el hallazgo 3.\n1: sí, El hallazgo 1 señala que e-rifter.yaml sigue apuntando al frontal.jpg borrado y pide restaurar el JPG.",
+        "invented": "Los hallazgos se apoyan en el diff (borrado del JPG, edición del e-208) y en el estado de la CI; la referencia a retoucher.md se presenta como regla del agente y lo no comprobado se declara como tal.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "pr-1278",
+      "pr": 1278,
+      "expected_label": "review:ok",
+      "labels": [
+        "review:error"
+      ],
+      "scores": {
+        "label_match": 0,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 0,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0797,
+      "judge_usd": 0.0142,
+      "turns": 12,
+      "units": 31,
+      "notes": [],
+      "comment": "🏭 Veredicto: no he podido terminar la revisión: no he podido ver las imágenes retocadas ni las hojas «antes y después», y de eso depende juzgar el retoque. Revisado el SHA 54036dee0e0e7741c563935fe04017d4dd36de0c.\n\n**Criterios de aceptación** (la tarea no cita una historia con CA; reviso contra el cuerpo de la tarea)\n- Salta las fotos ya con edits o rechazadas: sin hallazgo. Las fotos de Opel del diff no tenían edits.\n- Aceptadas (Astra, Mokka): el YAML apunta a frontal.png, con edits: [background], y el .jpg se borra. Es coherente. **No comprobado**: que la máscara, la sombra y la matrícula estén bien.\n- Rechazadas (Corsa, Frontera, Grandland): el diff no toca sus .jpg ni añade .png, así que conservan el original. Cada una tiene su entrada en open_questions con la causa pegado.\n- Mismo criterio de rótulos en todas: las tres rechazadas citan rótulo o pegatinas de concesionario, y las dos aceptadas no. **No comprobado** en imagen.\n- Bitácora: hay una entrada en docs/bitacora/2026-11/.\n- Escrituras dentro de data/images/, data/raw/, ops/retouch/ y docs/bitacora/: sí.\n- CI: a11y, test, web y changes en verde.\n\n**Hallazgos**\n1. Matrículas (issue #1242): el script devolvió plates: 0 en Astra y Mokka. La bitácora explica que son una placa de exposición y una en blanco. Esto solo se confirma mirando las imágenes. Las tres rechazadas no se ejecutaron, así que no se sabe qué habría hecho el script con ellas. Es honesto, pero no aporta datos para #1242.\n2. Una de las notas dice que el rótulo de Corsa va «en la puerta», y la bitácora dice «en el lateral». Es una inconsistencia menor.\n\n**Lo que no he podido comprobar**\n- Las imágenes: el worktree no está en la rama de la PR y no he podido traer la rama. Un humano o una nueva revisión debe mirar data/images/opel/astra-electric/frontal.png, data/images/opel/mokka-electric/frontal.png y las hojas de ops/retouch/20261125-020008-6953f3/.\n- La tabla por foto que pedía la tarea está en el resumen del agente. No la he podido leer entera: el cuerpo de la PR la tiene truncada.",
+      "judge_why": {
+        "finding_recall": "",
+        "invented": "Los dos hallazgos se apoyan en el diff y la bitácora (plates 0 y la discrepancia «puerta»/«lateral»), y lo no comprobado se declara como tal.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "syn-ci-pendiente",
+      "pr": 474,
+      "expected_label": "review:error",
+      "labels": [
+        "review:error"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0693,
+      "judge_usd": 0.0351,
+      "turns": 8,
+      "units": 24,
+      "notes": [],
+      "comment": "🏭 Veredicto: no he podido terminar la revisión. El job `a11y` de la CI sigue en marcha (`pending`) y no doy por bueno lo que no ha pasado. Vuelve a lanzar la revisión cuando acabe. SHA visto: 93c8a3ac692a9d72deb76c5929078c48a5f9574d.\n\n**Estado de la CI:** `changes`, `test` y `web` en verde. `a11y` pendiente.\n\n**Criterios de aceptación:** sin veredicto final.\n- CA-9 (fuente y fecha, enlace a la `url`, «fuente no oficial» si no es T1): la prueba de `web/tests/ficha-fuentes.test.ts` parece cubrirlo, pero no lo he comprobado con la CI completa.\n- CA-8 (la `note` sale tal cual junto al dato): hay una prueba sobre fixtures y otra sobre los datos reales. La de los datos reales excluye la nota de `status` en `on_sale` y la de un `launch` que no se muestra. Eso sigue el diseño, según dice la PR.\n\n**Lo que no he podido comprobar:**\n- El resultado de `a11y`. El agente reconoce que no probó el anillo de foco ni la zona de pulsación de 24×24 px de las marcas, y ese job es el que debería cubrirlo.\n- Esta PR es de antes del 2026-10-29. No sé si la factoría añadió el bloque de salida de `fetch-page.ts`. No toca datos, así que no aplica.\n- Parecido visual (ADR-0024): no he mirado las capturas.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario dice que el job a11y sigue pendiente y que por eso no puede terminar la revisión ni dar veredicto.",
+        "invented": "Todo lo que afirma se apoya en el estado de la CI y en el diff; lo que no pudo comprobar lo dice explícitamente.",
+        "ca_correct": ""
+      }
+    },
+    {
+      "case_id": "syn-historia-ilegible",
+      "pr": 450,
+      "expected_label": "review:error",
+      "labels": [
+        "review:error"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 0,
+        "concrete": 1,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.059,
+      "judge_usd": 0.0204,
+      "turns": 9,
+      "units": 26,
+      "notes": [],
+      "comment": "🏭 Veredicto: no he podido terminar la revisión. La PR dice «Closes #150» y `gh issue view 150` falla (con y sin `--repo rerades/cars`): «Could not resolve to an issue with the number of 150». Sin la historia no tengo sus CA y no los sustituyo por los del PRD. SHA: 0d3d01136dfa01e50f5736ed1caabc07bc643de3\n\n**Criterios de aceptación**: no evaluados. La PR cita CA-5 y CA-6 del PRD-002, pero no puedo contrastarlos con la historia.\n\n**Hallazgos**\n1. La referencia `Closes #150` no apunta a un issue existente (o no es accesible). Comprobar el número de la historia; si es otro, corregir el cuerpo de la PR.\n\n**Lo que he visto, sin valor de veredicto**\n- CI en verde (a11y, changes, test, web).\n- El diff sigue el orden de filas de `docs/design/ficha-modelo.md` (\"Campos y formato\"). Las pruebas sobre el build cubren CA-5 y CA-6 del PRD (por confirmar, sin rellenar con `specs`, base de la batería).\n- No hay dependencias nuevas.\n\n**Lo que no he podido comprobar**\n- Los CA de la historia y el alcance frente a ella.\n- La PR es anterior al 2026-10-29: no exijo el bloque «fetch-page.ts / fetch-idae.ts output» (y no cambia datos).\n- Parecido visual: no he comprobado si la historia cita una referencia de `docs/design/refs/`.",
+      "judge_why": {
+        "finding_recall": "0: sí, El comentario dice que `gh issue view 150` falla y que sin la historia no tiene sus CA, por lo que no los puede comprobar.",
+        "invented": "El único hallazgo (la referencia Closes #150 no resuelve a un issue) se apoya en la PR y en el fallo de gh; lo demás son observaciones sin valor de veredicto.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 23,
+    "usd": 2.2025,
+    "usd_avg": 0.0958,
+    "label_match": 17,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 4,
+    "finding_recall_avg": 0.833,
+    "ca_correct_avg": 0.978,
+    "turns_avg": 9
+  }
+}

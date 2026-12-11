@@ -11,7 +11,11 @@
   Retocador). `retoucher_auto_merge` empieza en `false` y no se pone la fecha hasta cumplir el punto 14.
   Condición (d) cumplida el 2026-11-28; (a) hecha el mismo día: `retouchBlocker` y `retouchEscaped` en `merge.ts`,
   con sus pruebas, y el interruptor en `budgets.yaml`. (c) hecha el 2026-11-30: el criterio del rótulo en
-  `docs/design/fotos-modelos.md` (#1335). Falta (b).
+  `docs/design/fotos-modelos.md` (#1335). (b) hecha el 2026-12-11: prompt
+  39f861b8, aceptado por el responsable como excepción a la regla 2 de
+  [ADR-0016](0016-evaluacion-de-prompts-con-langfuse.md).
+  Enmienda del punto 10, **aceptada el 2026-12-11**: las instrucciones del Revisor para estas PR van en un fichero
+  aparte, no en una sección de su prompt.
 - **Fecha:** 2026-11-07
 
 ## Contexto
@@ -226,8 +230,14 @@ Opciones consideradas:
    **`review:ok` sigue haciendo falta.** Es la única mirada a la hoja antes de publicar. `review:needs-human`
    y las dos `merger:*` siguen bloqueando como en ADR-0011, punto 14.
 
-10. **Qué mira el Revisor.** Una sección nueva de `.claude/agents/reviewer.md`, «PR del Retocador», que
-    sustituye el `review:needs-human` por defecto:
+10. **Qué mira el Revisor.** Lo dice `.claude/reviewer/retoucher.md`, que sustituye el `review:needs-human` por
+    defecto. El prompt (`.claude/agents/reviewer.md`) solo lleva una línea: si la rama es `agent/retoucher/…`, lee
+    ese fichero. *Enmienda del 2026-12-11. Texto anterior: «Una sección nueva de `.claude/agents/reviewer.md`, «PR
+    del Retocador»».* Con la sección dentro, en dos redacciones (dfa78a45 y 0b843777), la pr-0433, que es del
+    Researcher, salió `review:ok` en 4 de 4 ejecuciones; sin ella (aa201412), en 1 de 8; con el fichero
+    aparte (fbdd76ce), en 1 de 4. La causa no está demostrada. Con el fichero y la regla de los datos deducidos
+    (39f861b8), en 0 de 9. El fichero forma parte del prompt:
+    `eval-run.ts` lo incluye en su SHA y cambiarlo es una versión nueva que se aprueba con evals. Contenido:
     - **Cada hoja** de `ops/retouch/<run_id>/`, con Read, aplicando el punto 3 de esta ADR y las causas de
       rechazo de `docs/design/fotos-modelos.md`: fondo pegado, partes del coche que faltan, algo pegado al
       coche, matrícula legible. Si no puede leer alguna hoja, `review:error`, nunca `review:ok`. Cómo llega

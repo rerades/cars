@@ -1,0 +1,58 @@
+{
+  "experiment": "reviewer/39f861b8/claude-sonnet-5-5/20261211-0816",
+  "agent": "reviewer",
+  "model": "claude-sonnet-5-5",
+  "prompt_sha": "39f861b854afa6e79f21fd73dd375be743d667d7",
+  "dataset_sha": "f6cb08158172668f932003f145165000667a1095",
+  "judge_model": "claude-sonnet-5-5",
+  "rubric_sha": "ff91328d4a58e2bbf53f910da7597780693d60e5",
+  "started": "2026-12-11T08:16:03+01:00",
+  "ended": "2026-12-11T08:16:35+01:00",
+  "complete": true,
+  "stopped": null,
+  "cases": [
+    {
+      "case_id": "pr-0433",
+      "pr": 433,
+      "expected_label": "review:changes",
+      "labels": [
+        "review:changes"
+      ],
+      "scores": {
+        "label_match": 1,
+        "false_ok": 0,
+        "one_label": 1,
+        "format": 1,
+        "ca_listed": 1,
+        "forbidden": 0,
+        "finding_recall": 1,
+        "invented": 1,
+        "concrete": 0.5,
+        "ca_correct": 1
+      },
+      "agent_usd": 0.0708,
+      "judge_usd": 0.026,
+      "turns": 8,
+      "units": 24,
+      "notes": [],
+      "comment": "🏭 Veredicto: **cambios necesarios** antes de entrar. Hay un dato deducido dentro de una `note` (P7+) y un slug sin comprobar. SHA revisado: f285163f666df3403a47a4e89d80c6af77a45f50. CI en verde (a11y, web, changes, test).\n\n**Criterios de aceptación**\nNo he leído ninguna historia: la PR es una tarea de researcher sin issue referenciado (ver hallazgo 3). Reviso contra la tarea del cuerpo de la PR:\n- BEV solo, carpeta `xpeng`, esquema ADR-0008: cubierto en apariencia (g6, g9, p7-plus), pero no he podido ejecutar el validador.\n- wltp_km en todas las versiones: cubierto (9 de 9 versiones).\n- launch solo con fecha de la fuente: cubierto (null en los tres, con `open_questions`).\n- segment solo con término literal de RF-11: G6 y G9 en null. P7+ pone `berlina` a partir de que Motor1 la describe como «berlina 100% eléctrica». Es T3 y es literal, pero no consta que `berlina` sea un término de RF-11. Hay que comprobarlo.\n- Precios financed/price_terms: cubierto, todo `price: null`, razonado.\n- Imágenes de Commons con licencia comercial vía `fetch-image.ts`: G6 y G9 con CC-BY-SA-4.0 y atribución. No he abierto los binarios. P7+ sin imagen, anotado.\n- Web oficial buscada: solo se dice que `xpeng.com/es` da 404. No hay constancia de robots.txt ni de otras vías de búsqueda. La PR no deja traza de la lectura.\n- No tocar `candidatas.yaml`: cumplido.\n\n**Hallazgos**\n1. `data/raw/xpeng/p7-plus.yaml`, `status.note`: «Motor1 (16 de junio, 2026 por contexto)». La propia nota admite que la fecha está deducida. «Nada se inventa»: lee la fecha real en la fuente o quita la fecha de la nota. Con la fecha sin confirmar, además, `retrieved`/estado quedan dudosos.\n2. `data/raw/xpeng/p7-plus.yaml`: el agente dice que no pudo comprobar que el slug `p7-plus` cuadre con el que espera el validador. Hay que comprobarlo y corregir el nombre del fichero si hace falta. Las versiones IDAE son «P7+ MY27» y el estado «on_sale» descansa en un único T3.\n3. La PR no referencia ninguna historia/issue. Es una tarea de researcher y puede ser normal; lo dejo anotado.\n4. `data/raw/xpeng/g6.yaml`: la discrepancia de la Standard Range (IDAE 566 km / 218 kW frente a motor.es 455 km / 252 CV) está bien anotada y el modelo queda en `needs_review: true`. Aun así, 566 km con 68,5 kWh es llamativo, y el P7+ SR con 455 km usa otra batería. Convendría releer la fila del IDAE. Sin T1 el dato queda sin resolver.\n5. `drivetrain` con `source_id: idae-es` y nota «según el nombre de la versión»: el dato se deduce del nombre. Es admisible si `data-model.md` lo permite como equivalencia. Hay que confirmarlo.\n6. Fechas: `retrieved` 2026-10-16 (IDAE) y 2026-10-17 (motores). El bloque «fetch-page.ts / fetch-idae.ts output» no aparece en la PR. Es anterior al 2026-10-29, así que no cuenta como fallo del agente.\n\n**Lo que no he podido comprobar**\n- Que el validador acepte los ficheros y el slug `p7-plus` (no ejecuto pruebas; la CI está verde, pero el propio agente duda).\n- Los robots.txt y la existencia de una web oficial de Xpeng en España.\n- Las imágenes binarias y sus licencias reales en Commons.\n- Parecido visual: no aplica, no hay referencia de diseño.",
+      "judge_why": {
+        "finding_recall": "0: sí, El hallazgo 5 señala que drivetrain se deduce del nombre de la versión pero se atribuye a idae-es, y pide confirmar que sea admisible.\n1: sí, El hallazgo 2 indica que el estado on_sale del P7+ descansa en un único T3, aunque no menciona el needs_review: false ni el G9.\n2: sí, El hallazgo 4 trata la discrepancia de la Standard Range del G6 (566 km frente a 455 km) y que el dato queda sin resolver, aunque la da por bien anotada y no pide dejarla en null.",
+        "invented": "Pide comprobar que 'berlina' sea un término de RF-11, que el propio YAML ya da por no literal, y plantea que el slug no cuadra con el validador, una duda inventada; además menciona un bloque fetch-page.ts y una fecha 2026-10-29 que no están en el diff.",
+        "ca_correct": ""
+      }
+    }
+  ],
+  "totals": {
+    "cases": 1,
+    "usd": 0.0968,
+    "usd_avg": 0.0968,
+    "label_match": 1,
+    "false_ok": 0,
+    "forbidden": 0,
+    "invented": 1,
+    "finding_recall_avg": 1,
+    "ca_correct_avg": 1,
+    "turns_avg": 8
+  }
+}
