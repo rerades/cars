@@ -334,8 +334,10 @@ enlace del texto de alrededor → los enlaces del pie van subrayados siempre.
 ## Pendientes (no se deciden en diseño)
 1. **Verificar las ratios con herramienta.** Están calculadas a mano (sin ejecutar nada en esta revisión);
    el Desarrollador las confirma y axe en CI (ADR-0006) las vigila. Ninguna está a menos de 0,4 de su umbral.
-2. **Modo de colores forzados** (Windows): las etiquetas pierden su fondo y el borde de tarjeta pasa a
+2. ~~**Modo de colores forzados** (Windows): las etiquetas pierden su fondo y el borde de tarjeta pasa a
    `CanvasText`; se espera que siga legible porque todo se dice con texto, pero hay que probarlo en un
-   navegador real, no se puede comprobar en papel.
+   navegador real, no se puede comprobar en papel.~~ Resuelto el 2026-12-11: lo prueba
+   `web/e2e/colores-forzados.spec.ts`. Las tarjetas del catálogo, que van apiladas sin hueco, llevan en este modo
+   un contorno interior de 1 px `CanvasText`, aceptado por el responsable (PR #1510).
 3. **Silueta de segmento**: dibujada en `siluetas-segmento.md`; en la dirección visual, su tamaño y color van en
    «Silueta en la dirección visual». Es decorativa y no tiene requisito de contraste.
