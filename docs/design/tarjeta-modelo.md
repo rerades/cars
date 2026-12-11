@@ -320,6 +320,9 @@ la marca, lo verás marcado como «Precio con oferta». Los modelos sin precio c
 ahí los precios de prensa, se añade entre las dos frases: «Si la marca no publica precio y lo da un medio, lo verás
 como «Precio según prensa».»
 
+También la descripción general del sitio (`i18n.ts`), que promete «el precio de la marca en España sin ayudas»: pasa a
+«el precio en España sin ayudas» en la misma PR que publique los precios de prensa (decidido el 2026-12-11).
+
 ## Lector de pantalla
 El encabezado y el enlace se leen «Cupra Tavascan» (la marca va dentro, ver «Estructura»), y el resto de la
 tarjeta se lee como texto contiguo. Las etiquetas se leen tal cual («Próximamente · octubre de 2026», «Precio

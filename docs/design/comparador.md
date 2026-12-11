@@ -335,8 +335,9 @@ intercepta) con:
   `aria-describedby` en el `<select>` (como el error de rango de `filtros-catalogo.md`; sin color de error).
 - **Qué versión entra** (RF-8, enmendada el 2026-12-10): la de precio T1 más bajo del modelo (`pvp` o `financed`), aunque
   haya otra más barata de prensa; si ninguna tiene precio T1, la más barata de prensa; si tampoco, la primera del
-  fichero. Una tarifa de prensa de más de 6 meses cuenta como sin precio (PRD-001, CA-32). Si **esa** versión ya está en la comparación, entra la siguiente en el orden de la
-  ficha que no esté (RF-9 impide repetirla; ver Pregunta 3). La nueva columna va **al final**.
+  fichero. Una tarifa de prensa de más de 6 meses cuenta como sin precio (PRD-001, CA-32). Si **esa** versión ya está en la comparación, entra la siguiente que
+  no esté con ese mismo criterio (T1 de menor a mayor, prensa de menor a mayor, sin precio en el orden del fichero), no la
+  siguiente de la ficha, que mezcla los dos (RF-9, aclarado el 2026-12-11; ver Pregunta 3). La nueva columna va **al final**.
 - Tras añadir: el `<select>` vuelve a «Elige un coche», el anuncio `comparador.anuncio.anadido` dice «Se ha
   añadido {marca} {modelo}, {name}, en la columna {n}.» y el foco va al `<select>` de versión del nuevo `<li>`
   (o a su `<li>` con `tabindex="-1"` si tiene una sola versión), para poder cambiarla al momento.
@@ -696,7 +697,8 @@ Decididas por el responsable del producto al aceptar este diseño:
    descartada: un identificador estable por versión en el esquema, que cambiaría `data-model.md`.
 2. **Modelos sin versiones** (`versions: []`): no se pueden comparar. No llevan «Comparar» ni salen en
    «Añadir». Queda escrito en PRD-003, RF-11.
-3. **Versión por defecto ya presente:** se añade la siguiente del orden de la ficha, como dice «Añadir».
+3. **Versión por defecto ya presente:** ~~se añade la siguiente del orden de la ficha~~, como dice «Añadir»: desde el
+   2026-12-11, primero las de precio T1 y después las de prensa (PRD-003, RF-9).
 4. **CA-7 y «≤ 3 interacciones desde la portada»:** se cuentan desde cualquier página que muestre la tarjeta
    con «Comparar», también la portada.
 5. **Fila de cabecera fija:** no se especifica; ningún requisito la pide.
