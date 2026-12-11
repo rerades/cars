@@ -1,7 +1,7 @@
 # ADR-0015 — Datos y filtro de los rankings (`/rankings/*`)
 
 - **Estado:** aceptada (2026-10-15). Enmienda «Peso medido» (umbral de 50 KB con Brotli por JSON):
-  aceptada (2026-10-25)
+  aceptada (2026-10-25). **Enmienda (2026-12-10), precio de prensa: aceptada (2026-12-11)**, al final.
 - **Fecha:** 2026-10-15
 
 ## Contexto
@@ -282,3 +282,90 @@ de los cinco** sin comprimir. Medido el 2026-10-25 sobre `main`, con 145 fichero
   hay un umbral en ningún PRD; RNF-2 solo fija el LCP.~~ Resuelta por la enmienda «Peso medido»
   (2026-10-25): el umbral es de 50 KB con Brotli por JSON y hoy no se recorta nada. El recorte por
   combinaciones solo se aplica si una persona lo decide cuando la prueba falle.
+
+## Enmienda (2026-12-10)
+
+- **Estado:** aceptada (2026-12-11) por el responsable. El texto de arriba se deja como estaba; lo que cambia es lo
+  que cita el Contexto.
+- **Fecha:** 2026-12-11 (recoge las decisiones del responsable del 2026-12-10).
+
+### Contexto
+- [PRD-001](../../product/prd/PRD-001-catalogo-modelos.md) **RF-16** admite un **precio de prensa**
+  (`price_kind: press`, `tier: T3`; [data-model.md](../data-model.md), «Precio de prensa») cuando una
+  versión no tiene precio T1.
+- **CA-26** de PRD-001 y **RF-4**, **RF-6**, **RF-9** y **RF-15** de
+  [PRD-005](../../product/prd/PRD-005-rankings.md): ese precio no da puesto, no cuenta en ningún tramo,
+  y la versión cuenta entre las que se han quedado fuera.
+
+Texto de esta ADR que cambia (Decisión, punto 1):
+- `entries[]` lleva «el tramo de precio de la versión (o `null` si no tiene precio)».
+- `out[]` lleva «**solo** `segment` y tramo».
+
+Los dos dan por hecho que todo precio es T1. El puesto ya está resuelto, porque `entries[]` solo admite
+T1 o T2. **El tramo no:** hoy sale de `price.value` sin mirar el tipo (`priceBandSlug` en
+`web/src/lib/ranking-data.ts` y `facetsOf` en `web/src/lib/rankings.ts`). Una versión con autonomía T1 y
+precio de prensa saldría en «Más autonomía» al filtrar por tramo, que es lo que RF-9 prohíbe.
+
+### Opciones consideradas
+- **Fiarse solo del filtro por `tier` que ya existe:** descartada. Quita el puesto en «Más baratos»,
+  pero no el tramo en los otros cuatro rankings.
+- **Publicar el precio de prensa en el JSON con una marca y que el script lo aparte:** descartada. La
+  regla pasaría al navegador y se publicaría una cifra que la página no enseña (Decisión, punto 1:
+  «lo que no puede dar puesto no está en `entries`»).
+- **Cambiar `PRICE_BANDS`, la función de tramos compartida con el catálogo:** descartada. En las
+  páginas de tramo de `/coches` el precio de prensa sí cuenta (RF-16).
+- **Añadir a `out[]` el motivo por el que la versión queda fuera:** descartada. RF-15 solo pide el
+  número.
+- **Una función de los rankings que da el precio de una versión solo si es T1** (elegida).
+
+### Decisión
+**Para los rankings, una versión cuyo precio es `press` no tiene precio: no da puesto en «Más baratos»,
+su tramo es `null` en los cinco rankings y cuenta en `out[]`.**
+
+1. **Un solo sitio.** Una función pura de `web/src/lib/rankings.ts` devuelve el precio de la versión si
+   es `pvp` o `financed` y `null` en cualquier otro caso. La usan los candidatos de «Más baratos» y el
+   cálculo del tramo, tanto para el HTML como para el JSON. Los bordes siguen en `PRICE_BANDS`.
+2. **Qué pasa con una versión que solo tiene precio de prensa:**
+
+   | Dónde | Resultado |
+   |---|---|
+   | «Más baratos», sin filtros | Sin puesto; está en `out[]` y suma en «se han quedado fuera» (CA-26, RF-15) |
+   | Los otros cuatro, sin filtro de tramo | Igual que antes: tiene puesto si tiene la cifra T1 o T2 |
+   | Cualquiera, con filtro de tramo | No aparece en ningún tramo (RF-9) ni suma en la nota, como toda versión sin precio |
+   | Cualquiera, con filtro de segmento | El filtro no mira el precio: se aplica lo de las dos primeras filas |
+
+3. **Los JSON no cambian de forma.** Ningún fichero de `/rankings/datos/` lleva `press`, `price_date`,
+   el medio ni la cifra. Una versión con precio de prensa produce **los mismos bytes** que con
+   `price: null`, así que el peso y el umbral de 50 KB no cambian.
+4. **Tarifa de más de 6 meses (PRD-001, CA-32).** Se convierte en `price: null` en el cargador de datos,
+   antes de llegar aquí
+   ([ADR-0014](0014-datos-y-script-del-comparador.md), «Enmienda (2026-12-10)», punto 4). Los
+   rankings no la comprueban, y para ellos el resultado es el mismo esté vigente o caducada.
+5. **Pruebas** (se suman a las del punto 6 de la Decisión):
+   - Los cinco JSON construidos con una versión `press` son idénticos a los construidos con esa misma
+     versión en `price: null`.
+   - Una versión con autonomía T1 y precio de prensa tiene puesto en «Más autonomía» sin filtros y no
+     sale en ningún tramo.
+   - La nota de «Más baratos» sin filtros la cuenta.
+
+### Consecuencias
+**Buenas**
+- «Más baratos» sigue ordenando solo cifras de la marca.
+- El contrato del JSON, el script y el peso quedan como están. La regla se prueba comparando ficheros.
+
+**Malas o a vigilar**
+- **El catálogo y los rankings tratan distinto el mismo coche.** Una versión con 28.000 € de prensa puede
+  salir en la página «hasta 30.000 €» del catálogo y no en un ranking filtrado por ese mismo tramo. Lo
+  pide el PRD, pero la página del ranking no lo explica.
+- **El coche más barato puede no estar en «Más baratos»**, aunque su ficha enseñe una cifra menor que la
+  del primer puesto. Solo lo cubre la nota de las que se han quedado fuera, que no dice cuáles son.
+- **La nota puede decir algo falso con un filtro de tramo.** En «Más baratos», las versiones sin precio
+  no pasan ese filtro, así que el número de fuera es siempre 0 y sale «Ninguna versión a la venta se ha
+  quedado fuera: todas tienen publicado el precio» (`ranking.fuera.ninguna`, `docs/design/rankings.md`).
+  Ya pasa hoy con las versiones sin precio; el de prensa no lo arregla ni lo empeora.
+- **Quien añada otro uso del precio en los rankings** tiene que pasar por la función del punto 1. Si lee
+  `price` directamente, el precio de prensa se cuela.
+
+**Preguntas abiertas**
+1. ¿Qué texto lleva la nota de «Más baratos» con un filtro de tramo? Lo deciden Producto y Diseño. (2026-12-11:
+   sigue abierta. Es un fallo anterior al precio de prensa y va como tarea aparte.)

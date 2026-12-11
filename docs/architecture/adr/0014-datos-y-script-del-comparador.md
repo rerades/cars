@@ -3,7 +3,7 @@
 - **Estado:** aceptada (2026-10-13); enmendada el 2026-10-22: las estimaciones de peso se sustituyen
   por las cifras medidas con datos reales en `web/tests/comparar-build.test.ts` (#571,
   2026-10-21). La decisión no cambia. Los umbrales de la prueba de peso (Consecuencias) los aceptó
-  una persona el 2026-10-22.
+  una persona el 2026-10-22. **Enmienda (2026-12-10), precio de prensa: aceptada (2026-12-11)**, al final.
 - **Fecha:** 2026-10-13
 
 ## Contexto
@@ -290,3 +290,141 @@ Detalles:
 - ~~¿Se aceptan los umbrales de la prueba de peso (índice 64 KB, modelo 32 KB)?~~ Sí, aceptados el
   2026-10-22 y encolados al developer.
 - ¿Cuánto pesan comprimidos con Brotli el índice y el JSON del Taycan? No se ha medido.
+
+## Enmienda (2026-12-10)
+
+- **Estado:** aceptada (2026-12-11) por el responsable. El texto de arriba se deja como estaba; lo que cambia es lo
+  que cita el Contexto.
+- **Fecha:** 2026-12-11 (recoge las decisiones del responsable del 2026-12-10).
+
+### Contexto
+- [PRD-001](../../product/prd/PRD-001-catalogo-modelos.md) **RF-16** admite un **precio de prensa**
+  cuando una versión no tiene precio T1. Su forma está en [data-model.md](../data-model.md), «Precio
+  de prensa»: `price_kind: press`, `tier: T3`, `price_terms` y `price_date`.
+- [PRD-003](../../product/prd/PRD-003-comparador.md) **RF-4** y **CA-5** piden que la celda lleve la
+  etiqueta «precio según prensa», el medio, su enlace, la fecha y la nota de fuente única, en lugar
+  de «fuente no oficial».
+- **RF-8** y **CA-9** (enmendados el 2026-12-10): la versión por defecto es la más barata con precio
+  T1 y, solo si ninguna lo tiene, la más barata de prensa.
+- **RF-16** y **CA-32** de PRD-001: una tarifa de más de 6 meses se trata en el build como
+  `price: null`.
+
+Texto de esta ADR que cambia:
+- Decisión, punto 1: «`price` con `price_kind`, `price_terms`, `price_terms_url`». No incluye
+  `price_date`, y la lista blanca lo dejaría fuera.
+- Decisión, punto 1: «la versión por defecto de **RF-8** (la de precio más bajo; si ninguna tiene
+  precio, la primera)».
+- Decisión, punto 2: «“fuente no oficial” si `tier` ≠ T1». Un precio de prensa es T3 y llevaría la
+  indicación equivocada.
+
+### Opciones consideradas
+**Qué viaja al navegador**
+- **El objeto `price` entero del YAML:** descartada. Deja de ser una lista blanca y publica
+  `price_terms`, que en un precio de prensa ningún requisito pide mostrar en el comparador.
+- **Sin el nombre del medio, deducido del dominio de `url`** (como hoy la fuente del precio):
+  descartada. RF-16 pide el nombre del medio, y `data-model.md` dice que sale del `name` de su registro.
+- **`price_date` y el nombre del medio en todos los precios, con `null` si no son de prensa:**
+  descartada. Suma ~37 B a cada precio T1 para dos claves que en ellos no existen.
+- **Las dos claves solo en los precios de prensa** (elegida), como `basis`, que solo va en la batería.
+
+**Dónde caduca la tarifa**
+- **En el navegador, al pintar:** descartada. El JSON publicaría una cifra que CA-32 no deja mostrar
+  y el resultado dependería del reloj del visitante.
+- **En cada proyección** (JSON del comparador, índice, JSON de los rankings): descartada. Repite la
+  regla, y basta olvidarla en un sitio para que dos páginas se contradigan.
+- **Borrando el dato en `data/raw/`:** descartada como única defensa. Depende de que el refresco
+  llegue a tiempo; el validador solo avisa (`data-model.md`).
+- **En la carga de datos del build, antes de cualquier derivado** (elegida).
+
+### Decisión
+**El JSON de modelo publica el precio de prensa con su tipo, el nombre del medio, su enlace y
+`price_date`, y una tarifa caducada se convierte en `price: null` al cargar los datos, antes de que la
+vea el comparador.**
+
+1. **Lista blanca de un precio `press`:**
+
+   | Clave del JSON | Origen | Para qué |
+   |---|---|---|
+   | `value`, `source_id`, `retrieved`, `tier`, `note` | el dato, como hoy | RF-4, CA-18 |
+   | `price_kind: press` | el dato, como hoy | Elige la etiqueta y la nota de fuente única |
+   | `url` | el dato, como hoy | Enlace al medio |
+   | `price_date` | el dato; **nueva, solo con `press`** | Fecha de la tarifa, con su precisión (`2026-11`) |
+   | `source_name` | `name` de `data/sources/<source_id>.yaml`; **nueva, solo con `press`** | Nombre del medio |
+   | `price_terms`, `price_terms_url` | siempre `null` con `press` | El texto literal respalda el dato en `data/raw/`, pero no se muestra aquí |
+
+   - Los precios `pvp` y `financed` no cambian: ni claves nuevas ni un byte más.
+   - El texto de la etiqueta y de la nota de fuente única está en `i18n.ts`, no en el JSON.
+   - La `name` es obligatoria en el registro de un medio admitido (`data-model.md`, 8.3, regla 7). Si
+     falta, el precio no es válido y se carga como `null`, igual que hoy se descarta una review.
+2. **Celda.** La etiqueta se decide por `price_kind`, no por `tier`. Con `press` sale «precio según
+   prensa» y la nota de fuente única, y **no** sale «fuente no oficial». El resto de datos T2 o T3
+   sigue con la regla de siempre. Las dos fechas están en el JSON; cuál se ve la fija el diseño.
+3. **Versión por defecto (RF-8).** La función compartida busca por este orden:
+   1. el precio más bajo entre las versiones `pvp` o `financed`;
+   2. si no hay ninguna, el más bajo entre las `press`;
+   3. si tampoco hay, la primera del fichero.
+
+   Un empate lo gana la primera del fichero, como hoy. El build la usa para `default_version` del
+   índice y el script para la forma corta de la URL (`v={marca}/{modelo}`), así que no pueden divergir.
+   El índice no gana claves.
+4. **Caducidad (RF-16, CA-32).** Se aplica en el cargador de `web/src/lib/data.ts`, al leer cada
+   versión y **antes** de calcular el «precio desde». Todo lo que sale de `loadModels()` (catálogo,
+   ficha, comparador y rankings, [ADR-0015](0015-datos-y-filtro-de-los-rankings.md)) recibe ya
+   `price: null`, y ninguna página ni JSON repite la comprobación.
+   - El plazo se cuenta como dice `data-model.md`: desde `price_date` y, si solo trae el mes, desde su
+     último día.
+   - La fecha de referencia es **una sola por build**, el mismo instante que la fecha del pie
+     (`BUILD_TIME` de `web/astro.config.mjs`, en hora de Madrid). El cargador se llama desde muchas
+     páginas y no debe mirar el reloj en cada llamada. Las pruebas tienen que poder fijarla.
+5. **Pruebas** (se suman a las del punto 5 de la Decisión):
+   - CA-9 con T1 y prensa mezclados, solo prensa y ninguno.
+   - El JSON de un `press` lleva las claves de la tabla y ninguna más; el de un `pvp`, las de hoy.
+   - La celda `press` lleva su etiqueta y no «fuente no oficial».
+   - Una tarifa vigente y otra caducada, con la fecha del build fijada: la caducada no deja su cifra en
+     ningún fichero del build.
+
+**Peso.** Calculado a mano sobre la forma del JSON, en bytes sin comprimir; no medido en un build:
+
+| Caso | Peso |
+|---|---|
+| Versión sin precio, hoy (`null`) | 4 B |
+| Precio de prensa completo, con una `url` de ~70 caracteres y sin `note` | ~290 B |
+| — de ellos, `price_date` y `source_name` | ~50 B |
+
+Un precio de prensa pesa lo mismo que uno T1 (~290 B, «Peso medido»), así que una versión completa sigue
+en ~1 KB. El umbral de 32 KB por modelo (unas 30 versiones) y el de 64 KB del índice **no cambian**.
+
+### Consecuencias
+**Buenas**
+- La lista blanca crece en dos claves y solo donde hacen falta.
+- La caducidad vive en un único sitio: el comparador y los rankings no saben que existe.
+
+**Malas o a vigilar**
+- **Una tarifa caduca en el siguiente build, no el día que cumple 6 meses.** Render construye cuando
+  entra algo en `main` (ADR-0011), y no hay un build programado. Si pasan días sin fusiones, la cifra
+  caducada sigue publicada.
+- **Un mismo commit puede dar dos webs distintas** según el día en que se construya. Hasta ahora solo
+  cambiaba la fecha del pie.
+- **La versión por defecto puede cambiar sola** cuando llega un precio T1 o caduca uno de prensa. Solo
+  afecta a los enlaces en forma corta; los que citan la versión por su `name` no cambian.
+- **La versión por defecto puede no ser la primera del selector.** El selector sigue el orden de la
+  ficha, donde el precio de prensa cuenta (PRD-002, RF-3), y RF-8 pone delante el T1.
+- **La regla de 6 meses se escribe dos veces**, en el validador (`factory/evals.ts`) y en la web. Si
+  cuentan distinto, el validador aceptará tarifas que la web no muestra, o al revés.
+- **Una misma fila puede mezclar un PVP con una cifra de prensa.** Solo lo avisan la etiqueta y la nota.
+
+**Preguntas abiertas**
+1. ~~**Fin de mes.** `data-model.md` no dice cuándo cumple 6 meses una tarifa del 31 de agosto. Propuesta:
+   el último día de febrero, y la tarifa vale ese día incluido. Si se acepta, se escribe allí para que
+   el validador y la web cuenten igual.~~ → 2026-12-11: aceptada la propuesta. El cálculo, con ejemplos, está en
+   ADR-0020, «Enmienda (2026-12-10)», punto 23, y en `data-model.md`, «Precio de prensa».
+2. ~~**¿Hace falta un build programado** para que las tarifas caduquen aunque no haya fusiones? Toca a
+   ADR-0009 y ADR-0011; no se decide aquí.~~ → 2026-12-11: no. Hay fusiones casi a diario; se acepta que una
+   tarifa caducada siga publicada hasta el siguiente build.
+3. ~~**Segunda versión del mismo modelo (RF-9).** `docs/design/comparador.md` añade «la siguiente en el
+   orden de la ficha», que puede ser una de prensa aunque quede otra con precio T1. RF-8 no dice nada
+   de ese caso: lo aclaran Producto o Diseño.~~ → 2026-12-11: primero las de precio T1, como en RF-8. Es la
+   siguiente, sin repetir, del orden del punto 3 (T1 de menor a mayor, prensa de menor a mayor, sin precio en
+   el orden del fichero). Aclarado en PRD-003, RF-9 y CA-10.
+4. ~~**La tabla de la sección 6 de PRD-003** no cita `price_date` ni el nombre del medio, aunque su RF-4
+   los pide. Conviene que Producto los añada.~~ → 2026-12-11: añadidos.
