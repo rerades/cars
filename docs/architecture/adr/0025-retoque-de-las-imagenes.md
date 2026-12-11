@@ -302,6 +302,7 @@ Opciones consideradas:
     persona corrigió. Si (d) no se cumple, la enmienda se revisa antes de activarla.
     (d) cumplida el 2026-11-28: 3 `review:changes` de 16, ninguna por un juicio de foto corregido (Consecuencias,
     preguntas abiertas).
+    **Cumplidas las cuatro, la fecha puesta es el 2026-12-11.**
 
 ## Consecuencias
 - El retoque solo corre en macOS. La CI no lo ejecuta: valida lo que se ha guardado (`validate-data.ts`).
