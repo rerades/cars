@@ -34,8 +34,9 @@ Pasa el comparador a la dirección elegida ([`direccion.md`](direccion.md), «La
 tipografía y el bloque de versión de B; tokens en [`tokens.md`](tokens.md), «Dirección visual»). **Sustituye** a lo
 que dicen sobre aspecto (colores de fondo, tamaños de letra, radios) las secciones de abajo; la estructura, el orden
 del DOM, el foco, el lector de pantalla, los estados y el copy no cambian. Prototipo
-`web/design-proto/comparador-a.astro` (datos reales: Renault 5 con precio con oferta, Polestar 3 con una sola versión
-de nombre muy largo, Mercedes-Benz GLA «Próximamente» con datos de fuente no oficial; aviso de 1 versión ignorada).
+`web/design-proto/comparador-a.astro`, borrado al llevarlo a `web/src/` en la historia #1190
+(datos reales: Renault 5 con precio con oferta, Polestar 3 con una sola versión de nombre muy largo,
+Mercedes-Benz GLA «Próximamente» con datos de fuente no oficial; aviso de 1 versión ignorada).
 Capturas: [`refs/comparador-a-390.png`](refs/comparador-a-390.png) (la página dibujada a **320 px** dentro de la
 captura de 390, con márgenes grises, para comprobar RNF-1 y CA-17 a 320) y
 [`refs/comparador-a-1280.png`](refs/comparador-a-1280.png).
