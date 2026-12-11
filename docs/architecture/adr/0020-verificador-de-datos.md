@@ -4,7 +4,8 @@
   Enmienda «Versión y unidad» (precio junto al nombre de su versión; unidad para números de una o
   dos cifras): aceptada (2026-10-27). Enmienda «Nombre de la versión en la página» (campo opcional
   `price.page_name` con el nombre literal que da la página del precio; `name` no cambia): aceptada
-  (2026-10-28).
+  (2026-10-28). **Enmienda «Precio de prensa» (`price_kind: press`): propuesta (2026-12-11)**; ver
+  «Enmienda (2026-12-10)», al final.
 - **Fecha:** 2026-10-26
 
 ## Contexto
@@ -513,3 +514,266 @@ Contexto propio de la enmienda.
 - ¿Se verifican también las PR de datos que no son del Researcher, o las fusionadas a mano? Con esta
   decisión solo las que la fusión automática iba a fusionar.
 - El tope de 10 URL y el tiempo que añade a la pasada se revisan con los datos de RF-1.
+
+## Enmienda (2026-12-10)
+
+- **Estado:** propuesta. Nada de esta sección está en el código.
+- **Fecha:** 2026-12-11. El título lleva la fecha en que se aceptó el precio de prensa.
+
+### Contexto
+[PRD-001](../../product/prd/PRD-001-catalogo-modelos.md) **RF-16** (CA-24 a CA-27 y CA-32) y la
+enmienda de [ADR-0001](0001-fuentes-de-datos.md) (regla 1 bis) admiten el precio de **un solo medio**
+T3 cuando ninguna fuente T1 da precio de esa versión. La forma está en
+[data-model.md](../data-model.md), «Precio de prensa»: `price_kind: press`, `tier: T3`, `price_terms`
+(texto literal que dice que no hay descuentos y da la fecha de la tarifa), `price_date` y ningún
+`price_terms_url`, porque el texto está en la misma `url`.
+
+Lo que hace hoy el código con un precio así (leído el 2026-12-11):
+- **`factory/evals.ts` lo rechaza** (`price.tier: must be T1`, `price_kind: must be pvp or financed`,
+  `price_date: unknown key`). Es lo único que impide que entre.
+- **`factory/verify-data.ts` no distingue `press`.** `changedItems` solo busca `price_terms` si hay
+  `price_terms_url`, así que el texto de prensa no se buscaría **y nadie lo diría**. Tampoco mira
+  `price_date`, y un cambio solo de esa fecha no entra en la comprobación.
+- **`readPage` admite cualquier host registrado**, no el del medio citado. Un precio con
+  `source_id: diariomotor-es` y una `url` de motor.es, excluido por sus términos, se leería sin queja.
+- **Ningún medio está admitido todavía:** ninguna fuente T3 de `data/sources/` tiene `prices` en
+  `kind`. Diariomotor y Motorpasión ya tienen `name`, `terms_url` y `terms_checked`.
+
+**Texto de esta ADR que cambia solo para `press`** (arriba queda como estaba):
+- «Qué valores entran»: «Un valor entra si es un `Sourced` […] nuevo, o si cambió su `value` o su
+  `url`. Para un precio `financed` entra también `price_terms` […] contra su `price_terms_url`».
+- «La muestra»: «primero las que citan un precio o un `price_terms`», y lo que queda fuera solo se lista.
+- «Resultado por URL»: «**No comprobable:** 401, 403, 429, 5xx, tiempo agotado o `robots.txt` lo
+  prohíbe […]. No bloquea y se lista».
+- Punto 11: «*Encontrado sin versión* y *sin unidad* no bloquean».
+- Pregunta abierta resuelta el 2026-10-26: una PR en la que no se pudo comprobar ningún valor «se
+  fusiona como hoy».
+
+### Opciones consideradas
+
+**1. ¿Puede fusionarse sola una PR con precios de prensa?**
+- **A. Sí, con las mismas reglas que un precio T1.** Descartada. Un 403, un precio sin versión o una
+  URL fuera de la muestra dejarían publicar sin comprobar una cifra que solo sostiene un tercero.
+- **B. Nunca: espera siempre a una persona.** Descartada. La persona repetiría lo que el código hace
+  bien (buscar la cifra, el texto y la fecha), y cada PR de datos con un solo precio de prensa bajaría
+  la métrica de PRD-007 (≥ 50 % sin intervención). Lo que sí es un juicio, admitir el medio, ya pasa
+  por una persona (punto 24).
+- **C. Sí, pero solo si cada precio de prensa nuevo o cambiado queda comprobado entero; lo que no se
+  pudo comprobar bloquea.** Elegida.
+
+**2. Dónde se comprueba cada cosa**
+- **A. Todo en el verificador.** Descartada. La forma del dato (`tier`, claves, medio admitido) no
+  necesita la página y la validan ya los evals antes de abrir la PR y la CI en cada PR. Repetirla daría
+  dos definiciones.
+- **B. También la fecha del texto en `evals.ts`.** Descartada. Un mes escrito de una forma no prevista
+  («primer trimestre de 2026») pondría la CI en rojo, y ni una persona podría guardar un dato correcto.
+  En el verificador, el mismo fallo lo resuelve una persona mirando la página.
+- **C. Forma, medio y antigüedad al leer, en `evals.ts`; página, fecha del texto y antigüedad al
+  fusionar, en `verify-data.ts`.** Elegida.
+
+**3. Si la página da 403**
+- **A. No bloquea, como los demás valores.** Descartada para `press`: no queda ninguna prueba de la
+  única fuente.
+- **B. Reintentar otra noche.** Descartada por ahora: obliga a guardar estado por PR y un bloqueo de
+  bots no se arregla esperando.
+- **C. Va a una persona.** Elegida. No se prueba con otro cliente (ADR-0001, regla 6).
+
+**4. Cómo respalda el texto a `price_date`**
+- **A. Comprobar solo que `price_terms` está en la página.** Descartada: el texto podría decir «julio
+  2026» y el dato `"2026-11"`, y la regla de los 6 meses se apoya en esa fecha.
+- **B. Buscar la fecha en cualquier parte de la página.** Descartada: casaría con la fecha de
+  publicación, la de otro artículo o la del pie.
+- **C. Buscarla solo dentro de `price_terms`.** Elegida.
+
+### Decisión
+**Un precio de prensa se fusiona solo únicamente si el verificador encuentra en su `url` la cifra bajo
+su versión y el texto literal de `price_terms`, ese texto respalda `price_date` y la tarifa no pasa de
+6 meses; cualquier otra cosa, también no poder leer la página, espera a una persona.**
+
+Los puntos siguen la numeración de esta ADR. Los precios `pvp` y `financed` no cambian en nada.
+
+18. **Forma, en `evals.ts`.** `tier: T3` vale en un precio solo con `price_kind: press`, y `press`
+    exige `T3`; `pvp` y `financed` siguen exigiendo `T1`. El verificador no lo repite: solo corre con
+    la CI en verde (ADR-0011, punto 2), y la CI pasa esos mismos evals.
+19. **Medio no admitido, en `evals.ts`: error**, así que la ejecución acaba en `eval_failed` y la CI en
+    rojo. La fuente de un `press` tiene que cumplir:
+    - está en el registro, con `tier: T3`, `prices` en `kind` y `name`, `terms_url` y `terms_checked`
+      (data-model.md, 8.3, regla 7). La regla 7 se comprueba también en el propio fichero de la fuente;
+    - **el host de `url` es el de una de las `urls` de esa fuente, o un subdominio suyo**, como ya se
+      exige a las reviews (ADR-0017). Esto no está hoy en data-model.md para los precios: sin ello, el
+      registro de un medio admitido taparía una página de otro que no lo está.
+20. **Cuándo se comprueba.** Un `press` entra si es nuevo o si cambió `value`, `url`, `price_terms`,
+    `price_date`, `price_kind`, `source_id` o `page_name`. Entran siempre juntos la cifra y el texto, los
+    dos contra `price.url`. Si solo cambia `retrieved`, no se vuelve a comprobar, como hoy.
+21. **Cifra y texto.** La cifra se busca y se ancla a su versión como en los puntos 9 y 16, y
+    `price_terms`, como cadena literal («Cómo se busca»). Para `press`, *encontrado sin versión* **sí
+    bloquea**: RF-16 pide el precio «para esa versión». Si la página la nombra de otra forma, la
+    solución es `page_name`.
+22. **El texto respalda `price_date`** si `price_terms` contiene esa fecha **con la misma precisión**:
+    - para `"2026-11"`, el mes en letra, completo o abreviado (`nov`, `sep`, `sept`), y el año de cuatro
+      cifras, sin distinguir mayúsculas y con espacios, `de`, `del`, `/`, `-`, coma o punto entre medias
+      («noviembre 2026», «Julio / 2026», «nov. de 2026»); o `11/2026`;
+    - para `"2026-11-03"`, `03/11/2026` (también con `-` o `.`, y sin ceros), `2026-11-03` o «3 de
+      noviembre de 2026». El día y el mes se leen en el orden español;
+    - una fecha con día no respalda un `price_date` de solo mes: el dato lleva la precisión del texto
+      (data-model.md). Un año suelto no respalda nada;
+    - si el texto trae además una fecha de un **mes anterior** a `price_date`, bloquea. Es el caso
+      «tarifa de julio 2026, actualizado en diciembre 2026», en el que se elegiría la fecha equivocada
+      para pasar el límite.
+23. **Antigüedad.** El último día válido es `price_date` (el último día del mes si solo trae el mes) más
+    6 meses de calendario; si ese día no existe, el último del mes. `"2026-11-03"` vale hasta el
+    2027-05-03, `"2026-06"` hasta el 2026-12-30 y `"2026-08"` hasta el 2027-02-28, ese día incluido.
+    - `evals.ts`: **error** si `retrieved` es posterior a ese día; **aviso** de antigüedad (`stale`) si
+      solo lo es la fecha de hoy, para que el refresco lo relea (data-model.md, «Antigüedad»);
+    - `verify-data.ts`: **bloquea** si es posterior la fecha de la pasada de fusión. Cubre la PR que
+      esperó hasta caducar: la CI sigue en verde, pero la web no mostraría ese precio (CA-32).
+24. **Quién admite un medio.** Una persona, siempre, y sin cambiar ADR-0011: añadir `prices` a una fuente
+    existente es un cambio de `kind` (punto 13) y una fuente T3 nueva nunca entra sola (punto 11). Una
+    PR que admita el medio y traiga sus precios espera entera.
+25. **Qué pasa en cada caso.** «Persona» es `merger:needs-human` con el motivo en el comentario.
+
+    | Caso | Dónde | Resultado |
+    |---|---|---|
+    | `T3` con `pvp` o `financed`, o `press` con otro `tier` | `evals.ts` | error |
+    | Medio no admitido, o `url` en un host que no es suyo | `evals.ts` | error |
+    | Tarifa de más de 6 meses en su `retrieved` | `evals.ts` | error |
+    | Tarifa que cumple 6 meses antes de fusionarse | verificador | persona |
+    | 200 y la cifra no está, o está bajo otra versión | verificador | persona (como hoy) |
+    | 200 y la cifra está sin versión | verificador | persona (nuevo) |
+    | 200 y falta el texto literal de `price_terms` | verificador | persona (nuevo en `press`) |
+    | El texto no respalda `price_date` | verificador | persona |
+    | 401, 403, 429, 5xx, tiempo agotado o `robots.txt` | verificador | persona (nuevo) |
+    | 404, 410 o host que no resuelve | verificador | persona (como hoy) |
+    | Su URL queda fuera de la muestra | verificador | persona (nuevo) |
+    | Sustituye a un `pvp` o `financed` de la misma versión | verificador | persona |
+    | Todo comprobado | verificador | no bloquea; deciden las demás reglas |
+
+    La penúltima regla protege CA-27: el código no puede saber si la marca sigue dando precio, pero sí
+    ver que el diff cambia uno T1 por uno de prensa.
+
+    **Si el medio retira la cifra después de fusionar**, el verificador no se entera: solo mira los
+    cambios de una PR. Lo ve el refresco mensual (ADR-0010); mientras tanto, lo acota el límite de 6 meses.
+26. **La muestra.** Las URL con un `press` van primero, luego las de otros precios y luego el resto. El
+    tope sigue en 10.
+
+### Qué cambia en el código
+Lo implementa una persona en una sesión, con sus pruebas, en **una sola PR**. Si `evals.ts` admitiera
+`press` antes que el verificador, los precios de prensa se fusionarían con las reglas de hoy, sin
+buscar su texto y con un 403 sin bloquear.
+
+**`factory/verify-data.ts`**
+- Dos funciones puras exportadas: `pressLimit(priceDate)`, el último día válido (punto 23), y
+  `termsBackDate(terms, priceDate)` (punto 22). Van aquí porque `evals.ts` ya importa de este módulo;
+  al revés habría un ciclo.
+- `Item` gana `press?: true`. `Changes` gana `press: { file, path, why }[]`: los motivos que no
+  necesitan la página (fecha sin respaldo, tarifa caducada, sustituye a un precio T1). `Verification` lo
+  copia.
+- `changedItems(file, base, head, today)`: para un `press`, la condición del punto 20 y sus dos
+  elementos, con `price_terms` contra `node.url`. `today` es opcional y por defecto es hoy, para no tocar
+  las pruebas que ya existen.
+- `sample`: el orden del punto 26.
+- `verify`: `blocking` es cierto también si hay algún motivo en `press`, o si un elemento `press` sale
+  `unanchored`, está en una URL `unchecked` o queda fuera de la muestra.
+- `report`: una línea por cada precio de prensa que bloquea, con fichero, ruta, valor, URL y motivo. Hoy
+  esos casos solo salen en las listas informativas de abajo.
+- `summary`: gana `press`, los precios de prensa comprobados enteros, para `ops/merges/` (RNF-4).
+
+**`factory/evals.ts`**
+- `rawShape`: `price_date` entre las claves de `price`; `press` como tercer `price_kind`; el `tier` según
+  el tipo (punto 18). Un `press` exige `price_terms` no vacío y `price_date` real, con forma `YYYY-MM` o
+  `YYYY-MM-DD` y no posterior a `retrieved` (con solo mes, se compara el mes), no admite
+  `price_terms_url` y no pasa de `pressLimit` en su `retrieved`. `pvp` y `financed` no admiten
+  `price_date`.
+- El medio se comprueba con la función interna `cited`, la de las reviews, con `kind` `prices` y tier
+  `T3`: ya mira `kind`, las tres claves, que el `tier` sea el de la fuente y el host. Hay que subirla por
+  encima del recorrido de `versions`: es una `const` que hoy se declara después.
+- `registry`: una fuente `T3` con `prices` en `kind` exige `name`, `terms_url` y `terms_checked`. Las T1
+  con `prices` no.
+- `dataWarnings`: aviso `stale` si hoy es posterior a `pressLimit`. El de 45 días sigue igual.
+
+**`factory/merge.ts`**, lo justo para que lo anterior llegue a la fusión: `dataChanges` acumula también
+`press` y pasa la fecha de la pasada a `changedItems`; el motivo, hoy «hay valores que no están en su
+página», añade «o precios de prensa sin comprobar»; y el comentario de fusión da la cifra `press`.
+
+### Casos de prueba
+Con datos ficticios y el `fetch` falso que ya usan. El caso base es `36990`, `price_date: "2026-11"`,
+`price_terms: "PVP de la tarifa de noviembre 2026, sin descuentos ni promociones"`, `retrieved:
+2026-12-01`, fecha de la pasada 2026-12-11 y una página con el nombre de la versión, la cifra y el texto.
+
+`factory/tests/verify-data.test.ts`:
+1. El caso base no bloquea y `summary` cuenta 1 en `press`.
+2. La página da otra cifra: bloquea, con el valor y la URL.
+3. La cifra está y el texto literal no: bloquea. Con el texto repartido en dos párrafos, se encuentra.
+4. La cifra está bajo otra versión: bloquea. Sin ninguna versión cerca: bloquea; el mismo caso con `pvp`
+   no. Con el `page_name` que usa la página: no bloquea.
+5. 403, 500 y `robots.txt` que prohíbe: bloquean con `press` y siguen sin bloquear con `pvp`. 404:
+   bloquea.
+6. `termsBackDate`, sí: «noviembre 2026», «Julio / 2026» con `"2026-07"`, «nov. de 2026», «11/2026»,
+   «3 de noviembre de 2026» y «03/11/2026» con `"2026-11-03"`. No: otro mes, «2026» suelto, «03/11/2026»
+   con `"2026-11"`, «03/11/2026» con `"2026-03-11"`, y «tarifa de julio 2026, actualizado en diciembre
+   2026» con `"2026-12"`.
+7. `pressLimit`: los tres ejemplos del punto 23.
+8. Con `"2026-06"`, la pasada del 2026-12-30 no bloquea y la del 2026-12-31 sí.
+9. Solo cambia `price_date`, o solo `price_terms`: entran la cifra y el texto. Solo cambia `retrieved`:
+   no entra nada.
+10. Un `press` donde la base tenía `pvp`: bloquea. Donde tenía `null`: no.
+11. Once URL con `press`: bloquea por la que queda fuera. Una con `press` y once con `pvp`: la de
+    `press` está en la muestra y no bloquea.
+
+`factory/tests/evals.test.ts`:
+1. El caso base, con un medio admitido, pasa.
+2. Fallan: `press` con `T1`; `pvp` y `financed` con `T3`; `press` sin `price_terms`, sin `price_date` o
+   con `price_terms_url`; `pvp` y `financed` con `price_date`; `price_date` igual a `"2026"`, a
+   `"2026-13"` o posterior a `retrieved`.
+3. Fallan: una fuente sin `prices` en `kind`, sin `terms_url`, con `tier: T1` o fuera del registro; y una
+   `url` en el host de **otro** medio registrado. Un subdominio del medio pasa.
+4. Registro: una fuente `T3` con `prices` y sin `name`, `terms_url` o `terms_checked` falla, aunque
+   ningún precio la cite. Una `T1` con `prices` y sin esas claves pasa.
+5. `"2026-06"` con `retrieved: 2026-12-30` pasa y con `2026-12-31` falla. El que pasa, validado con fecha
+   de hoy 2027-01-05, da un aviso `stale` y ningún error.
+
+`factory/tests/merge.test.ts`: `dataChanges` suma los motivos `press` de dos ficheros de la misma PR. Es
+donde se perderían en silencio. Hoy no se exporta: hay que exportarla para probarla. La prueba que ya
+llama a `verify` con `{ items: [], unverifiable: [] }` necesita también `press: []`.
+
+### Consecuencias
+- **Lo bueno:** ningún precio de prensa se publica solo sin que el código haya visto la cifra, su versión
+  y su texto en la página, en la pasada que lo fusiona.
+- **Lo bueno:** un medio excluido por sus términos no puede colarse con el `source_id` de otro.
+- **Lo malo: más PR para una persona, y enteras.** Un solo precio de prensa sin comprobar para la PR,
+  aunque sus demás datos estén bien. Un 500 pasajero basta, porque no se reintenta. No está medido
+  cuántas serán; conviene que los precios de prensa vayan en PR propias, pero eso es criterio de la cola.
+- **Lo malo: el texto caduca con el mes.** Las fichas de Diariomotor dan la fecha en su texto
+  («noviembre 2026», medición del 2026-11-20). Si el medio la cambia entre la lectura y la fusión, el
+  texto literal ya no está y la PR va a una persona, aunque el precio sea el mismo.
+- **Lo malo: los artículos sin fecha en el texto no sirven.** En esa medición, los de Motorpasión no la
+  mostraban. RF-16 ya la exige, así que el único medio útil hoy puede ser Diariomotor.
+- **Lo malo: no se comprueba que el texto diga «sin descuentos ni promociones».** Se comprueba que es
+  literal y que lleva la fecha; qué dice lo lee el Revisor. Una lista de frases admitidas daría bloqueos
+  falsos y no entendería una negación.
+- **Lo malo: el código no ve lo que falta.** Ni un precio T1 que el Researcher no encontró, ni un segundo
+  medio que leyó y discrepa (CA-25), ni una cifra copiada por el medio con error.
+- **Lo malo: una redirección a otro host registrado se sigue aceptando**, porque `readPage` solo mira el
+  registro entero. El punto 19 comprueba la `url` escrita, no la final.
+- **Lo malo: el cálculo de los 6 meses se repite en la web**, que es otro paquete. Si no cuentan igual, un
+  precio válido para el validador no se vería, o al revés. Los ejemplos del punto 23 tienen que estar en
+  las pruebas de los dos.
+
+**Pendiente al aceptarla (no se hace aquí):**
+- `data-model.md`: añadir a la regla 5 de la sección 6 la comprobación del host y el cálculo del último
+  día, y quitar los «sin implementar todavía» cuando el código esté en `main`.
+- El orden: después de esta PR de `factory/`, la web (`web/src/lib/data.ts` aún rechaza `press`), la
+  admisión del medio por una persona y, al final, los datos (bitácora, 2026-12-10).
+- `factory/eval-researcher.ts` (ADR-0026) solo mira `price_terms` si hay `price_terms_url`: no puntuará
+  el texto de un `press`. Sus casos actuales no tienen ninguno.
+
+**Preguntas abiertas:**
+1. ¿Se reintenta otra noche un 429, un 5xx o un tiempo agotado antes de avisar a una persona? Se decide
+   si RF-1 muestra muchos.
+2. ¿Debe un `press` guardado volver a comprobarse cuando solo cambia `retrieved`? Hoy no se hace con
+   ningún precio.
+
+**Fuentes (repositorio, leídas el 2026-12-11):** `factory/verify-data.ts`, `factory/evals.ts`,
+`factory/merge.ts`, `factory/fetch-page.ts`, `factory/check-urls.ts`, `factory/eval-researcher.ts`,
+`web/src/lib/data.ts`, los `data/sources/*.yaml` con `tier: T3` y
+`docs/bitacora/2026-11/2026-11-20T0132-0c321434.md`. No se ha abierto ninguna página de un medio.
