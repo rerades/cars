@@ -269,6 +269,9 @@ const rawShape: Check = (ctx) => {
         cited(p, `${at}.price`, "prices", ["T3"]);
         if (typeof p.price_terms !== "string" || !p.price_terms.trim()) fail(`${at}.price: press needs price_terms`);
         if ("price_terms_url" in p) fail(`${at}.price: press must not have price_terms_url, its text is in url`);
+        // data-model.md, section 8: what a medium's own page says about the figure (km77: «Descuento oficial 0 €»).
+        const must = srcs.get(p.source_id)?.press_terms;
+        if (typeof must === "string" && typeof p.price_terms === "string" && !p.price_terms.includes(must)) fail(`${at}.price.price_terms: a press price of ${p.source_id} must contain «${must}»`);
         const limit = pressLimit(p.price_date);
         if (!limit) fail(`${at}.price.price_date: press needs a real date, "YYYY-MM" or "YYYY-MM-DD"`);
         else if (p.price_date > String(p.retrieved).slice(0, p.price_date.length)) fail(`${at}.price.price_date: ${p.price_date} is after retrieved ${p.retrieved}`);

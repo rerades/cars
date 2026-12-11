@@ -138,11 +138,14 @@ export async function readPage(url: string, fetchImpl: typeof fetch = fetch, hos
   const res = await fetchImpl(target, init());
   if (!res.ok) {
     await res.body?.cancel();
-    return { status: res.status, finalUrl: res.url || url, text: "" };
+    return { status: res.status, finalUrl: res.url || url, text: "", title: "" };
   }
   const finalUrl = res.url || url;
   if (!hostAllowed(new URL(finalUrl).hostname, hosts)) throw new Refused(`redirected to ${finalUrl}, not a registered source`, "rejected");
-  return { status: res.status, finalUrl, text: htmlToText(await res.text()) };
+  const html = await res.text();
+  // The <title> lives in <head>, which htmlToText drops; the data verifier anchors a price by it (ADR-0020, «Título de la página»).
+  const title = htmlToText(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+  return { status: res.status, finalUrl, text: htmlToText(html), title };
 }
 
 export async function fetchPage(url: string, keywords: string[], fetchImpl: typeof fetch = fetch, hosts = registeredHosts(), today = new Date()) {

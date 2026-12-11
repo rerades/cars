@@ -5,7 +5,7 @@
   dos cifras): aceptada (2026-10-27). Enmienda «Nombre de la versión en la página» (campo opcional
   `price.page_name` con el nombre literal que da la página del precio; `name` no cambia): aceptada
   (2026-10-28). **Enmienda «Precio de prensa» (`price_kind: press`): aceptada (2026-12-11)** e implementada en `factory/` el mismo día; ver
-  «Enmienda (2026-12-10)», al final.
+  «Enmienda (2026-12-10)», al final. **Enmienda «Título de la página»: aceptada e implementada (2026-12-11)**, al final.
 - **Fecha:** 2026-10-26
 
 ## Contexto
@@ -762,8 +762,8 @@ llama a `verify` con `{ items: [], unverifiable: [] }` necesita también `press:
 **Pendiente al aceptarla:**
 - `data-model.md`: ~~añadir a la regla 5 de la sección 6 la comprobación del host y el cálculo del último
   día~~ (hecho al aceptarla, en «Precio de prensa»), ~~y quitar los «sin implementar todavía» cuando el código esté en `main`~~ (hecho en las PR de `factory/` y de la web).
-- El orden: ~~la PR de `factory/`~~ (hecha), ~~la web~~ (hecha), la
-  admisión del medio por una persona y, al final, los datos (bitácora, 2026-12-10).
+- El orden: ~~la PR de `factory/`~~ (hecha), ~~la web~~ (hecha), ~~la
+  admisión del medio por una persona~~ (`km77-es`, 2026-12-11) y, al final, los datos (bitácora, 2026-12-10).
 - `factory/eval-researcher.ts` (ADR-0026) solo mira `price_terms` si hay `price_terms_url`: no puntuará
   el texto de un `press`. Sus casos actuales no tienen ninguno.
 
@@ -777,3 +777,40 @@ llama a `verify` con `{ items: [], unverifiable: [] }` necesita también `press:
 `factory/merge.ts`, `factory/fetch-page.ts`, `factory/check-urls.ts`, `factory/eval-researcher.ts`,
 `web/src/lib/data.ts`, los `data/sources/*.yaml` con `tier: T3` y
 `docs/bitacora/2026-11/2026-11-20T0132-0c321434.md`. No se ha abierto ninguna página de un medio.
+
+## Enmienda «Título de la página» (2026-12-11)
+
+- **Estado:** aceptada e implementada (2026-12-11) por el responsable, al admitir `km77-es`.
+
+**Contexto.** km77, el primer medio admitido para el precio de prensa, tiene una página por versión. El
+nombre de la versión está en el título (`<title>` y `<h1>`, «Porsche Macan 4 (2024) | Precio y ficha
+técnica»), unos veinte párrafos por encima de la cifra. El anclaje del punto 9 solo mira los
+`ANCHOR_LINES` (3) párrafos anteriores, así que la cifra salía «sin versión» y, por el punto 21, cada
+precio de prensa de km77 iba a una persona. Comprobado con la página real del Macan 4 el 2026-12-11.
+
+**Decisión.** Si ningún párrafo cercano a la cifra nombra una versión, el `<title>` de la página puede
+anclarla: vale si nombra **una sola** versión del fichero (por `name` o `page_name`, con la regla del
+nombre más largo del punto 9) y es la del valor. Un título que nombra otra versión, varias o ninguna
+deja la cifra sin anclar, como antes. Un párrafo que pone la cifra bajo otra versión sigue mandando
+sobre el título (sigue siendo «otra versión»).
+
+**Qué cambia en el código.** `readPage` (`factory/fetch-page.ts`) devuelve también el texto del
+`<title>`, que `htmlToText` quitaba con el `<head>`; `check` (`factory/verify-data.ts`) lo recibe y lo
+usa solo para una cifra sin dueño. Pruebas en `factory/tests/verify-data.test.ts`: el título con su
+versión ancla; con otra, con el nombre del modelo o con dos versiones, no; un `page_name` en el título
+ancla; un párrafo bajo otra versión gana al título. Comprobado contra la página real: el Macan 4 con
+86.372 € pasa y con 86.999 € bloquea.
+
+**Además (validador, no verificador).** El registro de un medio puede traer `press_terms`, el texto que
+contiene el `price_terms` de cada precio de prensa suyo (data-model.md, sección 8). En km77 es
+«Descuento oficial 0 €»: su cifra ya lleva restado el descuento, y como el verificador exige
+`price_terms` literal en la página, una versión con descuento no puede pasar.
+
+**Consecuencias.**
+- **Lo bueno:** un precio de km77 bien escrito se fusiona sin una persona, como el resto de los datos.
+- **Lo malo:** en una página de modelo cuyo título nombra una versión que se llama como el modelo
+  («Macan»), una cifra de otra versión que coincida con la suya contaría como anclada. Para que pase,
+  la cifra tiene que ser la del dato; la URL de km77 es la de la versión, nunca la del modelo
+  (data-model.md, «km77»).
+- **Fuentes (2026-12-11):** `https://www.km77.com/coches/porsche/macan/2024/estandar/estandar/macan-4/datos`
+  y la medición de la bitácora de ese día.

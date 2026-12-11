@@ -1,6 +1,6 @@
 /**
  * Data verifier of PRD-007 RF-8 (ADR-0020 and its amendments «Versión y unidad», «Nombre de la
- * versión en la página» and «Enmienda (2026-12-10)», the press price): code without a model, the last rule of the merge pass (merge.ts). For a data PR it reads again, with the rules of
+ * versión en la página», «Enmienda (2026-12-10)», the press price, and «Título de la página»): code without a model, the last rule of the merge pass (merge.ts). For a data PR it reads again, with the rules of
  * fetch-page.ts, the pages cited by the new or changed values and looks for each number (and each
  * price_terms) in the visible text. A value that is not there sends the PR to a person; so does a press
  * price that could not be checked in full.
@@ -203,8 +203,11 @@ export function namesIn(line: string, names: string[]): string[] {
   return found;
 }
 
-/** Looks for one value in the paragraphs of its page. */
-export function check(item: Item, lines: string[]): Finding {
+/**
+ * Looks for one value in the paragraphs of its page. `title` is the page's <title>: when no paragraph near a hit
+ * names a version, a title that names only this one anchors it (amendment «Título de la página»).
+ */
+export function check(item: Item, lines: string[], title = ""): Finding {
   if (item.kind === "terms") {
     const want = item.value.toString().replace(SPACES, " ").trim();
     const found = lines.join(" ").replace(SPACES, " ").includes(want);
@@ -240,7 +243,10 @@ export function check(item: Item, lines: string[]): Finding {
       if (o.includes(item.version)) return { item, status: "found", detail: [] };
       if (o.length && !other) other = { line: h.line, owner: o[0] };
     }
-    if (!other) return { item, status: "unanchored", detail: [] };
+    if (!other) {
+      const inTitle = [...new Set(namesIn(title, [...new Set([...names, ...pages.map(([, p]) => p)])]).flatMap(versionsOf))];
+      return { item, status: inTitle.length === 1 && inTitle[0] === item.version ? "found" : "unanchored", detail: [] };
+    }
     const own = named.findIndex((n) => n.includes(item.version!));
     return {
       item,
@@ -319,7 +325,7 @@ export async function verify(changes: Changes, deps: VerifyDeps = {}): Promise<V
     // ponytail: the gap is between pages of a host; readPage asks robots.txt and the page back to back.
     if (seen.has(host)) await sleep(HOST_GAP_MS);
     seen.add(host);
-    let page: { status: number; text: string };
+    let page: { status: number; text: string; title?: string };
     try {
       page = await readPage(url, fetchImpl, hosts);
     } catch (e) {
@@ -337,7 +343,7 @@ export async function verify(changes: Changes, deps: VerifyDeps = {}): Promise<V
       continue;
     }
     const lines = page.text.split("\n");
-    results.push({ url, kind: "read", why: `HTTP ${page.status}`, chars: page.text.length, items, findings: items.map((it) => check(it, lines)) });
+    results.push({ url, kind: "read", why: `HTTP ${page.status}`, chars: page.text.length, items, findings: items.map((it) => check(it, lines, page.title)) });
   }
   const v = { urls: results, outOfSample, unverifiable: changes.unverifiable, press: changes.press };
   const blocking = v.press.length > 0 || pressPrices(v).some((p) => p.why.length) ||

@@ -84,6 +84,6 @@ fuera de la carpeta de cada agente; solo se activan cuando existe `FACTORY_AGENT
   diario (#1405) y el alimentador de ADR-0018 encola solas las historias con `factory:ready`
   cuando sus `**Depende de:**` están cerradas.
 - Hecho también: el precio de prensa (`price_kind: press`), comprobado en `factory/` (ADR-0020, enmienda del 2026-12-10) y
-  pintado en la web. Falta que una persona admita el primer medio. Hasta entonces nadie escribe esos precios.
+  pintado en la web. Primer medio admitido: `km77-es` (2026-12-11), solo con «Descuento oficial 0 €».
 - Pendiente: la migración de las imágenes a
   `data/images/` (en la cola, Researcher).

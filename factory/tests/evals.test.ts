@@ -261,6 +261,11 @@ describe("precio de prensa (ADR-0020, enmienda del 2026-12-10)", () => {
     assert.deepEqual(validate(BODY).errors, []);
     assert.deepEqual(validate(change(BODY, "https://www.prensa.example/coche", "https://coches.prensa.example/coche")).errors, []);
   });
+  test("press_terms de la fuente: el price_terms tiene que contenerlo", () => {
+    const terms = /price_terms: "?([^"\n]+)/.exec(PRESS)![1];
+    assert.deepEqual(validate(BODY, PRESS_MEDIUM + `press_terms: "${terms.slice(0, 12)}"\n`).errors, []);
+    assert.match(validate(BODY, PRESS_MEDIUM + 'press_terms: "Descuento oficial 0 €"\n').errors.join("\n"), /price_terms: a press price of prensa-ejemplo must contain «Descuento oficial 0 €»/);
+  });
   test("cada regla de la forma rechaza su error", () => {
     const cases: [string, string, RegExp][] = [
       ["retrieved: 2026-12-01\n      tier: T3", "retrieved: 2026-12-01\n      tier: T1", /versions\[0\]\.price\.tier: must be T3/],

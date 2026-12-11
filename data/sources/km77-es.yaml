@@ -1,0 +1,26 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: km77-es
+name: km77
+brand: (varias; medio del motor)
+tier: T3
+market: ES
+kind: [ prices ]
+terms_url: https://www.km77.com/aviso-legal
+terms_checked: 2026-12-11
+press_terms: "Descuento oficial 0 €"
+urls:
+  home: https://www.km77.com/
+  robots: https://www.km77.com/robots.txt
+  legal: https://www.km77.com/aviso-legal
+image_license: "" # no se usan imágenes de este medio
+notes: >
+  Medio del motor español. Admitido para el precio de prensa (price_kind: press) por una persona el 2026-12-11
+  (PRD-001 RF-16; ADR-0001, enmienda del 2026-12-05). Términos leídos el 2026-12-11: prohíben la reproducción,
+  distribución y comunicación pública de sus contenidos «con fines comerciales» sin autorización; esta web no tiene
+  fines comerciales, así que no excluyen usar su información (ADR-0001, regla 6). robots.txt permite /coches/
+  (bloquea /comparador/, /buscador/ y /coches/mediciones-propias/). Cada versión tiene su página
+  /coches/<marca>/<modelo>/<año>/.../<versión>/datos con «Precio», «Descuento oficial», «Precio sin impuestos» y
+  «Tarifa de MM/AAAA». La cifra de «Precio» ya lleva restado el descuento oficial: solo vale si el descuento es 0 €
+  (press_terms). Cómo se escribe: data-model.md, sección 4, «Precio de prensa», «km77».
+last_verified: 2026-12-11
+status: active
