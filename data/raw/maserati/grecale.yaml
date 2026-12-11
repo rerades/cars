@@ -14,15 +14,13 @@ versions:
     price: null
 images:
   - file: data/images/maserati/grecale/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Maserati_Grecale_Folgore_%282024%29_%2854093864426%29.jpg/1280px-Maserati_Grecale_Folgore_%282024%29_%2854093864426%29.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Maserati_Grecale_Folgore_(2024)_(54093864426).jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/2026_Maserati_Grecale_Folgore_Auto_Zuerich_2026_IMG_8832.jpg/1280px-2026_Maserati_Grecale_Folgore_Auto_Zuerich_2026_IMG_8832.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:2026_Maserati_Grecale_Folgore_Auto_Zuerich_2026_IMG_8832.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
-    license: CC-BY-2.0
-    attribution: "Charles from Port Chester, New York, CC BY 2.0, vía Wikimedia Commons"
+    retrieved: 2026-12-11
+    license: CC-BY-SA-4.0
+    attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "La web oficial maserati.com/es devuelve 403: sin precio T1. price: null."
   - "Confirmar qué versión se vende hoy: modelo 2026 con 580 km (prensa de octubre de 2025) frente a la de 502 km; los precios 2026 no estaban publicados en octubre de 2025."
   - "launch: hibridosyelectricos dice que la venta ya había comenzado el 20/12/2023, sin fecha de inicio."
-  - "Imágenes: no se han buscado en Wikimedia Commons en esta ejecución."
-  - "Imagen (2026-12-04): rechazada, causa `angulo`: es una vista trasera en tres cuartos."

@@ -25,10 +25,10 @@ versions:
     price: null
 images:
   - file: data/images/mercedes-benz/cla/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Mercedes-Benz_CLA_250%2B_Coup%C3%A9_%28C174%2C_2025%29_%2854837710776%29.jpg/1280px-Mercedes-Benz_CLA_250%2B_Coup%C3%A9_%28C174%2C_2025%29_%2854837710776%29.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA_250%2B_Coup%C3%A9_(C174,_2025)_(54837710776).jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mercedes-Benz_CLA_250%2B_Coup%C3%A9_%28C174%2C_2026%29_%2855212233029%29.jpg/1280px-Mercedes-Benz_CLA_250%2B_Coup%C3%A9_%28C174%2C_2026%29_%2855212233029%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA_250+_Coupé_(C174,_2026)_(55212233029).jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-13
+    retrieved: 2026-12-11
     license: CC0-1.0
     attribution: null
 reviews:
@@ -49,4 +49,3 @@ open_questions:
   - "Las baterías del IDAE (58 y 85 kWh) no indican si son útiles o brutas (basis unknown)."
   - "Tracción de CLA 200 y CLA 250+ no confirmada en ninguna fuente leída; solo se registra la del 350 4MATIC."
   - "launch: el artículo de 14/05/2025 publica el PVP en España, pero no la fecha de inicio de venta; sin dato (data-model.md, sección 4)."
-  - "Imagen (2026-11-18): rechazada, causa `cortado`: el CLA aparece pequeño y trasero, detrás de una valla y con otro coche al lado (también causas `angulo` y `calidad`, la parte útil mide unos 200 px). Falta un tres cuartos delantero del CLA eléctrico sin obstáculos."
