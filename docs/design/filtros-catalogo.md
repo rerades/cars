@@ -349,5 +349,5 @@ cumple WCAG 3.2.2 aunque los resultados se actualicen al momento, porque el camb
    implementación; se pide que no anuncie cada tecla.
 3. **Lista de marcas con scroll interno (> 10 opciones).** La región desplazable contiene casillas enfocables,
    así que se recorre con teclado; axe (`scrollable-region-focusable`) lo confirma en CI.
-4. **Prueba de colores forzados** del estado marcado de casillas y del anillo de foco: no se puede comprobar en
-   papel.
+4. ~~**Prueba de colores forzados** del estado marcado de casillas y del anillo de foco: no se puede comprobar en
+   papel.~~ Resuelto el 2026-12-11: lo prueba `web/e2e/colores-forzados.spec.ts` (PR #1510).

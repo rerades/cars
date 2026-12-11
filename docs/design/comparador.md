@@ -709,7 +709,9 @@ Decididas por el responsable del producto al aceptar este diseño:
 
 1. **Comprobación a 320 px con texto al 200 %** con datos reales de 3 columnas (nombres de Polestar y Renault,
    «58 kWh, sin especificar si es útil o bruta»): en papel cabe sin desbordar, pero la legibilidad hay que
-   verla en un navegador.
+   verla en un navegador. **Visto el 2026-12-11 (PR #1512):** `web/e2e/comparar.spec.ts` comprueba que nada desborda
+   ni se corta, pero la cifra del precio se parte por dentro («21 / .9 / 74») y la etiqueta «Precio con oferta» sale
+   letra a letra. Entra como mejora provisional; la forma legible está en la cola (`diseno-comparador-texto-200`).
 2. **Anuncios de la región de estado** en VoiceOver y NVDA: no se puede verificar en papel.
 3. ~~**Cargando y error** dependen de la ADR del comparador.~~ Resuelto: ADR-0014 (aceptada) pide los datos
    aparte, así que los dos estados se quedan.
