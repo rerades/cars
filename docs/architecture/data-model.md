@@ -318,13 +318,18 @@ RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el v
   términos, registrados el 2026-10-21, no lo prohíben); coches.com y quecochemecompro.com no, hasta
   que se lean y registren sus términos. Añadir `prices` a un medio es un cambio de `data/sources/`
   que hace el Researcher, no este documento.
+- **La `url` es del medio citado:** su host es el de una de las `urls` de la fuente, o un subdominio suyo, como en
+  las reviews (ADR-0020, «Enmienda (2026-12-10)», punto 19). Si no, es un error del validador. Sin implementar
+  todavía.
 - **Discrepancia entre medios:** si se han leído dos o más medios admitidos y dan cifras distintas
   para la misma versión, la versión queda con `price: null` y una línea en `open_questions` con las
   cifras, los medios y sus URL. **No se marca `needs_review`** y el modelo se publica (RF-16, CA-25;
   ADR-0001, regla 3 con su enmienda). No se elige ninguna cifra ni se promedian (regla 7). Un precio
   de prensa distinto de un precio T1 no es una discrepancia: manda el T1.
 - **Antigüedad: 6 meses como máximo** (PRD-001, RF-16 y CA-32, 2026-12-10), contados desde
-  `price_date`; si solo trae el mes, desde el último día de ese mes. Una tarifa más antigua no se guarda
+  `price_date`; si solo trae el mes, desde el último día de ese mes. Son meses de calendario y el último día
+  cuenta; si ese día no existe, es el último del mes: `"2026-11-03"` vale hasta el 2027-05-03, `"2026-06"` hasta el
+  2026-12-30 y `"2026-08"` hasta el 2027-02-28 (ADR-0020, «Enmienda (2026-12-10)», punto 23). Una tarifa más antigua no se guarda
   ni cuenta como discrepancia. El validador rechaza un `press` cuyo `price_date` ya pasaba de 6 meses en
   su `retrieved` y solo avisa si los ha cumplido después, para que el refresco lo relea; mientras tanto,
   la web lo trata en el build como `price: null`. Sin implementar todavía.
