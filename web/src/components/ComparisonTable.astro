@@ -99,6 +99,9 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
     <p class="mt-1" data-slot="dealRow" hidden>
       <span class="cmp-badge cmp-badge--deal" data-slot="deal"></span>
     </p>
+    <p data-slot="pressRow" hidden><span class="cmp-badge cmp-badge--press">{t("ficha.precio.prensa")}</span></p>
+    <p class={note} data-slot="press" hidden><a class={`relative z-10 py-4 ${link}`} rel="noopener" data-slot="pressLink"></a><time data-slot="pressDate"></time><time data-slot="pressRead"></time></p>
+    <p class="text-small text-ink-900" data-slot="pressNote" hidden>{t("ficha.precio.prensaNota")}</p>
     <p class={note} data-slot="source" hidden>
       <span data-slot="before"></span><a class={link} rel="noopener" data-slot="sourceLink"></a><span data-slot="after"></span>
       <span data-slot="unofficial" hidden></span>
@@ -501,6 +504,22 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
           slot(source, "after").textContent = after;
           show(slot(source, "unofficial"), c.unofficial ? t("ficha.nota.noOficial") : null);
         }
+        for (const name of ["pressRow", "press", "pressNote"]) slot(td, name).hidden = c.press === null;
+        if (c.press) {
+          const link = slot(td, "pressLink") as HTMLAnchorElement;
+          link.href = c.press.url;
+          link.textContent = c.press.name;
+          link.before(c.press.before);
+          link.after(c.press.middle);
+          const date = slot(td, "pressDate") as HTMLTimeElement;
+          date.dateTime = c.press.iso;
+          date.textContent = c.press.date;
+          date.after(`. ${c.press.readBefore}`);
+          const read = slot(td, "pressRead") as HTMLTimeElement;
+          read.dateTime = c.press.readIso;
+          read.textContent = c.press.readDate;
+          read.after(c.press.readAfter);
+        }
         show(slot(td, "note"), c.note);
         const terms = slot(td, "terms") as HTMLAnchorElement;
         terms.hidden = c.terms === null;
@@ -607,6 +626,8 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
     line-height: var(--text-badge--line-height); padding: 0.125rem 0.5rem;
   }
   .cmp-badge--soon { background: var(--color-soon-bg); color: var(--color-soon-fg); margin-top: 0.5rem; }
+  /* Outlined, the offer badge is filled: told apart without colour (comparador.md, «Precio de prensa en la celda»). */
+  .cmp-badge--press { background: var(--color-surface); border: 1px solid var(--color-line); color: var(--color-ink-900); }
   .cmp-badge--deal { background: var(--color-deal-bg); color: var(--color-deal-fg); }
 
   .cmp-terms { border-top: 2px solid var(--color-ink-900); margin-top: 2.5rem; padding-top: 1.5rem; }

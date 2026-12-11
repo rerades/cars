@@ -1,5 +1,5 @@
 import { PRICE_BANDS } from "./catalog.ts";
-import type { ModelRecord, Sourced, Tier, Version } from "./data.ts";
+import type { ModelRecord, Price, Sourced, Tier, Version } from "./data.ts";
 import { SEGMENTS } from "./filter.ts";
 
 /**
@@ -58,6 +58,16 @@ export interface Candidate {
 const RANKING_TIERS: readonly Tier[] = ["T1", "T2"];
 
 /**
+ * The price a ranking may use: the brand's (`pvp` or `financed`). A press price counts as no price, for
+ * the place and for the price band (PRD-001 CA-26; ADR-0015, amendment of 2026-12-10). Every use of the
+ * price in the rankings goes through here.
+ */
+export function brandPrice(version: Pick<Version, "price">): Price | null {
+  const kind = version.price?.price_kind;
+  return kind === "pvp" || kind === "financed" ? version.price : null;
+}
+
+/**
  * Versions that may enter `ranking` (RF-11, RF-6, RF-4): models not under review and `on_sale`;
  * with the figure present, not null and of tier T1 or T2. A version without it is left out: it is
  * never set to 0 nor deduced from another field, another version or `specs`.
@@ -69,7 +79,7 @@ export function candidates(models: readonly ModelRecord[], ranking: RankingId | 
   for (const model of models) {
     if (model.needs_review || model.status.value !== "on_sale") continue;
     for (const version of model.versions) {
-      const figure: Sourced<number> | null | undefined = version[field];
+      const figure: Sourced<number> | null | undefined = field === "price" ? brandPrice(version) : version[field];
       if (!figure || typeof figure.value !== "number") continue;
       if (!RANKING_TIERS.includes(figure.tier)) continue;
       out.push({ model, version, figure });
@@ -161,7 +171,7 @@ export function bandOf(price: number | null | undefined): string | null {
 function facetsOf(item: Rankable | { segment: string | null; price_band: string | null }) {
   if ("price_band" in item) return { segment: item.segment, band: item.price_band };
   const c = item as Candidate;
-  return { segment: c.model.segment?.value ?? null, band: bandOf(c.version.price?.value) };
+  return { segment: c.model.segment?.value ?? null, band: bandOf(brandPrice(c.version)?.value) };
 }
 
 /**
@@ -225,7 +235,7 @@ const collator = new Intl.Collator("es", { sensitivity: "base", numeric: true })
  * one skips: 1, 2, 2, 4), and cuts at 10 (RF-7). Equal figures go in alphabetical order of brand,
  * model and `name`. If a tie crosses the tenth place, the first ones in that order get in, silently.
  * Fewer than 10 candidates: no padding. All battery bases are ordered together (RF-10); the price
- * ranking takes every priced version, `financed` included. Pure: no input is modified.
+ * ranking takes every version with a price of the brand, `financed` included. Pure: no input is modified.
  * The one function that numbers, for the build (no filters) and the browser script (#376).
  */
 export function rankPlaces<T extends Rankable>(

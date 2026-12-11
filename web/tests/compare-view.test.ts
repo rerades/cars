@@ -88,7 +88,7 @@ describe("cellView (RF-2, RF-3, RF-5)", () => {
   test("CA-15: no «better/worse», score or difference in any cell", () => {
     for (const f of FIELDS) {
       const keys = Object.keys(cellView(f, fullV!)).sort();
-      assert.deepEqual(keys, ["deal", "missing", "note", "source", "terms", "text", "unofficial"]);
+      assert.deepEqual(keys, ["deal", "missing", "note", "press", "source", "terms", "text", "unofficial"]);
     }
   });
 });

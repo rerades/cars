@@ -87,7 +87,7 @@ describe("price band filter (RF-9, RF-10, CA-9)", () => {
     const c = (price: number | undefined) =>
       ({
         model: { brand: "a", brand_name: "A", model: "m", segment: { value: "urbano" } },
-        version: { name: "v", price: price === undefined ? undefined : { value: price } },
+        version: { name: "v", price: price === undefined ? undefined : { value: price, price_kind: "pvp" } },
         figure: { value: 1 },
       }) as never;
     assert.equal(passesFilters(c(30000), { segment: null, priceBand: "hasta-30000-euros" }), true);

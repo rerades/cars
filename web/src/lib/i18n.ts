@@ -8,7 +8,7 @@ export const es = {
   "pagina.saltar": "Saltar a los resultados",
   "pagina.portada.tituloDocumento": "siete3 · Coches eléctricos en Europa y España",
   "pagina.portada.entrada":
-    "Una referencia de los coches eléctricos que se venden en Europa, con foco en España. Para cada modelo, el precio de la marca en España sin ayudas y la autonomía WLTP, cada dato con su fuente y su fecha.",
+    "Una referencia de los coches eléctricos que se venden en Europa, con foco en España. Para cada modelo, el precio en España sin ayudas y la autonomía WLTP, cada dato con su fuente y su fecha.",
   // Plural forms of `portada.contador`, picked with Intl.PluralRules (see homeCountLabel).
   "portada.contador.one": "{n} modelo en el catálogo",
   "portada.contador.other": "{n} modelos en el catálogo",
@@ -16,7 +16,7 @@ export const es = {
   "portada.proximamente.entrada": "Modelos anunciados que aún no están a la venta en España. Primero, los que llegan antes.",
   "pagina.coches.titulo": "Coches eléctricos",
   "pagina.coches.entrada":
-    "Todos los modelos eléctricos del mercado español: los que están a la venta, los anunciados y los descatalogados. Precio de la marca en España sin ayudas y autonomía WLTP.",
+    "Todos los modelos eléctricos del mercado español: los que están a la venta, los anunciados y los descatalogados. Precio en España sin ayudas y autonomía WLTP.",
   "pagina.marca.titulo": "Coches eléctricos {marca}",
   "pagina.marca.entrada":
     "Los modelos eléctricos de {marca} en España, a la venta, anunciados y descatalogados, con su precio desde sin ayudas y su autonomía WLTP.",
@@ -55,7 +55,7 @@ export const es = {
   "pagina.precio.masDe45000.entrada":
     "Modelos eléctricos cuyo precio desde en España supera los 45.000 €, sin descontar ayudas.",
   "pagina.precio.coletilla":
-    "Si el precio es de una oferta de la marca, lo verás marcado como «Precio con oferta». Los modelos sin precio confirmado no aparecen aquí.",
+    "Si el precio es de una oferta de la marca, lo verás marcado como «Precio con oferta». Si la marca no publica precio y lo da un medio, lo verás como «Precio según prensa». Los modelos sin precio confirmado no aparecen aquí.",
   "pagina.autonomia.masDe400.titulo": "Coches eléctricos con más de 400 km de autonomía",
   "pagina.autonomia.masDe400.entrada":
     "Modelos eléctricos con al menos una versión que llega a 400 km de autonomía WLTP o más.",
@@ -100,6 +100,12 @@ export const es = {
   "tarjeta.estado.proximamenteFecha": "Próximamente · {fecha}",
   "tarjeta.estado.descatalogado": "Descatalogado",
   "tarjeta.oferta": "Precio con oferta",
+  "tarjeta.prensa": "Precio según prensa",
+  // Source line of a press price, on the card, the model page and the comparator (PRD-001 RF-16).
+  "precio.prensa.fuente": "Fuente: {medio}, {tarifa}",
+  "precio.prensa.tarifaMes": "tarifa de {fecha}",
+  "precio.prensa.tarifaDia": "tarifa del {fecha}",
+  "precio.prensa.consultado": "Consultado el {fecha}.",
   "tarjeta.fotoModificada": "Foto: {atribucion} (modificada)",
   "ficha.titulo": "{marca} {modelo}",
   "ficha.estado.rotulo": "Estado",
@@ -107,6 +113,8 @@ export const es = {
   "ficha.segmento.editorial": "clasificación editorial, {fecha}",
   "ficha.versiones.titulo": "Versiones",
   "ficha.versiones.entrada": "Ordenadas por precio, de menor a mayor. Precios en España con IVA y sin ayudas.",
+  "ficha.versiones.entradaPrensa":
+    "El precio «Desde» de arriba cuenta solo los precios de la marca, no los de prensa.",
   "ficha.versiones.caption": "Versiones de {marca} {modelo}, ordenadas por precio",
   "ficha.versiones.captionParte":
     "Versiones de {marca} {modelo}, ordenadas por precio (versiones {desde} a {hasta} de {total})",
@@ -145,6 +153,7 @@ export const es = {
   "ficha.cifras": "Cifras clave",
   "ficha.cifras.precio": "Desde",
   "ficha.cifras.precioOferta": "Desde · Precio con oferta",
+  "ficha.cifras.precioPrensa": "Desde · Precio según prensa",
   "ficha.cifras.autonomia": "Autonomía WLTP máxima",
   "ficha.cifras.potencia": "Potencia máxima",
   "ficha.cifras.bateria": "Batería mayor",
@@ -160,6 +169,8 @@ export const es = {
   "ficha.bateria.gross": "{kwh} kWh, bruta",
   "ficha.bateria.unknown": "{kwh} kWh, sin especificar si es útil o bruta",
   "ficha.precio.oferta": "Precio con oferta",
+  "ficha.precio.prensa": "Precio según prensa",
+  "ficha.precio.prensaNota": "Sale de una única fuente y no es el PVP de la marca.",
   "ficha.precio.ultimo": "Último precio publicado",
   "ficha.precio.porConfirmar": "Precio por confirmar",
   "ficha.precio.fuente": "Fuente: {fuente}, {fecha}",
@@ -329,6 +340,13 @@ export const es = {
   "ranking.cifra.base.gross": "bruta",
   "ranking.cifra.base.unknown": "sin especificar si es útil o bruta",
   "ranking.precio.dato": "el precio",
+  // The price ranking does not use `ranking.fuera.*`: a version left out may show a press price on its page.
+  "ranking.precio.fuera.n":
+    "{n} versiones a la venta se han quedado fuera por no tener un precio publicado por la marca. Los precios según prensa no cuentan.",
+  "ranking.precio.fuera.uno":
+    "1 versión a la venta se ha quedado fuera por no tener un precio publicado por la marca. Los precios según prensa no cuentan.",
+  "ranking.precio.fuera.ninguna":
+    "Ninguna versión a la venta se ha quedado fuera: todas tienen un precio publicado por la marca.",
   "ranking.autonomia.dato": "la autonomía WLTP",
   "ranking.bateria.dato": "la capacidad de batería",
   "ranking.potencia.dato": "la potencia",

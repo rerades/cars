@@ -5,7 +5,7 @@ export const MAX_TABLE_COLUMNS = 5;
 
 /**
  * Order of the versions on the model page (RF-3, CA-3): by `price.value` ascending, `financed`
- * included. Equal prices and versions without price keep the file order (the sort is stable);
+ * and `press` included. Equal prices and versions without price keep the file order (the sort is stable);
  * those without price go last. Names are not deduplicated: the schema already forbids repeats.
  */
 export function sortVersions<T extends Pick<Version, "price">>(versions: readonly T[]): T[] {

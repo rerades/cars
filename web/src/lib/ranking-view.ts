@@ -152,7 +152,14 @@ export interface LeftOutView {
 export function leftOutView(models: readonly ModelRecord[], ranking: RankingId | RankingDef): LeftOutView {
   const def = typeof ranking === "string" ? rankingById(ranking) : ranking;
   const count = leftOut(models, def).length;
-  const dato = t(`${def.textKey}.dato` as MessageKey);
-  const key = count === 0 ? "ranking.fuera.ninguna" : count === 1 ? "ranking.fuera.uno" : "ranking.fuera.n";
-  return { count, text: t(key, { n: count, dato }) };
+  return { count, text: leftOutText(def, count === 0 ? "ninguna" : count === 1 ? "uno" : "n", count) };
+}
+
+/**
+ * The left-out note for the build and, with `{n}` as `n`, its template for the filter script. The price
+ * ranking has its own texts: a version left out may show a press price on its model page.
+ */
+export function leftOutText(def: RankingDef, form: "ninguna" | "uno" | "n", n: number | string): string {
+  if (def.field === "price") return t(`ranking.precio.fuera.${form}`, { n });
+  return t(`ranking.fuera.${form}`, { n, dato: t(`${def.textKey}.dato` as MessageKey) });
 }

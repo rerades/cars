@@ -172,11 +172,11 @@ describe("offer price and terms, left-out count and empty state of the rankings 
   test("RF-15: the singular, and zero left out says so; the sentence is always there", () => {
     const html = page(main, "mas-baratos");
     // price: 3 Mix + Bat none 3 ranked; the 17 other on-sale versions have no price
-    assert.match(text(/data-left-out[^>]*>([\s\S]*?)<\/p>/.exec(html)![1]), /^17 versiones a la venta se han quedado fuera por no tener publicado el precio/);
+    assert.match(text(/data-left-out[^>]*>([\s\S]*?)<\/p>/.exec(html)![1]), /^17 versiones a la venta se han quedado fuera por no tener un precio publicado por la marca\. Los precios según prensa no cuentan\./);
     const noneOut = page(noBlock, "mas-baratos");
     assert.equal(
       text(/data-left-out[^>]*>([\s\S]*?)<\/p>/.exec(noneOut)![1]),
-      "Ninguna versión a la venta se ha quedado fuera: todas tienen publicado el precio.",
+      "Ninguna versión a la venta se ha quedado fuera: todas tienen un precio publicado por la marca.",
     );
   });
 

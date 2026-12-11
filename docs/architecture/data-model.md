@@ -293,7 +293,7 @@ se escribe siempre para distinguir "no hay precio" de "no se miró".
 
 **Vigente desde el 2026-12-10, con la «Enmienda (2026-12-05)» de
 [ADR-0001](adr/0001-fuentes-de-datos.md).** Lo pide [PRD-001](../product/prd/PRD-001-catalogo-modelos.md)
-RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`. El validador ya lo admite (2026-12-11); la web todavía lo rechaza.
+RF-16 (CA-24 a CA-27). El validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) lo admiten desde el 2026-12-11. El Researcher no escribe precios de prensa hasta que una persona admita el primer medio (sección 8).
 
 - **Cuándo:** solo si ninguna fuente T1 da PVP ni precio `financed` de esa versión. Un precio T1
   encontrado después **sustituye** al de prensa (la versión tiene un solo `price`, así que no queda
