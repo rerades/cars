@@ -293,7 +293,7 @@ se escribe siempre para distinguir "no hay precio" de "no se miró".
 
 **Vigente desde el 2026-12-10, con la «Enmienda (2026-12-05)» de
 [ADR-0001](adr/0001-fuentes-de-datos.md).** Lo pide [PRD-001](../product/prd/PRD-001-catalogo-modelos.md)
-RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`: hoy los dos lo rechazan.
+RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`. El validador ya lo admite (2026-12-11); la web todavía lo rechaza.
 
 - **Cuándo:** solo si ninguna fuente T1 da PVP ni precio `financed` de esa versión. Un precio T1
   encontrado después **sustituye** al de prensa (la versión tiene un solo `price`, así que no queda
@@ -319,8 +319,7 @@ RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el v
   que se lean y registren sus términos. Añadir `prices` a un medio es un cambio de `data/sources/`
   que hace el Researcher, no este documento.
 - **La `url` es del medio citado:** su host es el de una de las `urls` de la fuente, o un subdominio suyo, como en
-  las reviews (ADR-0020, «Enmienda (2026-12-10)», punto 19). Si no, es un error del validador. Sin implementar
-  todavía.
+  las reviews (ADR-0020, «Enmienda (2026-12-10)», punto 19). Si no, es un error del validador.
 - **Discrepancia entre medios:** si se han leído dos o más medios admitidos y dan cifras distintas
   para la misma versión, la versión queda con `price: null` y una línea en `open_questions` con las
   cifras, los medios y sus URL. **No se marca `needs_review`** y el modelo se publica (RF-16, CA-25;
@@ -332,7 +331,7 @@ RF-16 (CA-24 a CA-27). El Researcher no escribe precios de prensa hasta que el v
   2026-12-30 y `"2026-08"` hasta el 2027-02-28 (ADR-0020, «Enmienda (2026-12-10)», punto 23). Una tarifa más antigua no se guarda
   ni cuenta como discrepancia. El validador rechaza un `press` cuyo `price_date` ya pasaba de 6 meses en
   su `retrieved` y solo avisa si los ha cumplido después, para que el refresco lo relea; mientras tanto,
-  la web lo trata en el build como `price: null`. Sin implementar todavía.
+  la web lo trata en el build como `price: null` (la parte de la web, sin implementar todavía).
 
 Ejemplo (ficticio; `prensa-ejemplo` no es una fuente real):
 
@@ -390,8 +389,7 @@ Lo que una comprobación automática tendrá que rechazar (la comprobación es t
    «hasta (el) DD/MM/AAAA» con una fecha anterior a su `retrieved` falla: la oferta ya había
    terminado al leerla (ADR-0010, punto 8). Si la fecha es anterior a hoy, solo avisa, como un
    precio viejo, para que el refresco lo relea.
-   **Con el precio de prensa** (sección 4; aceptado el 2026-12-10, sin implementar todavía en
-   `factory/evals.ts`, donde `press` sigue fallando): `price_kind` es `pvp`, `financed` o `press`; `pvp` y `financed` exigen
+   **Con el precio de prensa** (sección 4; en `factory/evals.ts` desde el 2026-12-11): `price_kind` es `pvp`, `financed` o `press`; `pvp` y `financed` exigen
    `tier: T1`, y `press` exige `tier: T3` (sustituye a «`tier: T1`» de arriba). Un `press` tiene
    `price_terms` no vacío, `price_date` con forma `YYYY-MM` o `YYYY-MM-DD` y no posterior a su
    `retrieved`, y no tiene `price_terms_url`; `price_date` solo aparece en `press`. Su `source_id`
@@ -603,7 +601,7 @@ misma para todas las fuentes, pero no genera aviso de antigüedad (8.3, regla 6)
    vencida. El aviso de `retrieved` de ADR-0010 es solo de precios, que nunca son `E`, así que un
    `segment` `E` no avisa por su fecha. Si un día ese aviso se amplía a otros campos, los `E` quedan
    fuera.
-7. **Medios admitidos para precio de prensa** (sección 4, «Precio de prensa»; sin implementar todavía): una fuente
+7. **Medios admitidos para precio de prensa** (sección 4, «Precio de prensa»): una fuente
    con `tier: T3` y `prices` en `kind` tiene `name`, `terms_url` (`https://`) y `terms_checked`, como
    en la regla 5. El validador no juzga los términos (ADR-0001, regla 6): eso queda en `notes`.
 

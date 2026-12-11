@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { REPO } from "../orchestrator.ts";
 import {
-  agentMergeBlocker, changedSourceBlocker, citedImages, citedSources, imageEntries, newSourceBlocker, resolvedTree, retouchBlocker,
+  agentMergeBlocker, changedSourceBlocker, citedImages, citedSources, dataChanges, imageEntries, newSourceBlocker, resolvedTree, retouchBlocker,
   retouchEscaped, reviewedCommit, type AgentPr, type RetouchFacts,
 } from "../merge.ts";
 import { verify } from "../verify-data.ts";
@@ -252,5 +252,35 @@ test("imageEntries reads each cited image with its YAML and edits", () => {
 });
 
 test("the data verifier does not block a diff with no values to verify (ADR-0025, point 9)", async () => {
-  assert.equal((await verify({ items: [], unverifiable: [] })).blocking, false);
+  assert.equal((await verify({ items: [], unverifiable: [], press: [] })).blocking, false);
+});
+
+test("dataChanges adds up the press reasons of every file, with the day of the pass (ADR-0020, point 23)", () => {
+  const repo = mkdtempSync(join(tmpdir(), "merge-press-"));
+  const g = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t",
+    "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", ...args], { cwd: repo, encoding: "utf8" }).trim();
+  const paths = ["data/raw/acme/volta.yaml", "data/raw/acme/ohm.yaml"];
+  const write = (price: string) => {
+    for (const f of paths) {
+      mkdirSync(join(repo, dirname(f)), { recursive: true });
+      writeFileSync(join(repo, f), `versions:\n  - name: Uno\n    price: ${price}\n`);
+    }
+    g("add", "-A");
+    g("commit", "-q", "-m", "x");
+    return g("rev-parse", "HEAD");
+  };
+  try {
+    g("init", "-q", "-b", "main");
+    g("remote", "add", "origin", repo);
+    write("null");
+    g("checkout", "-q", "-b", "pr");
+    const head = write('{value: 36990, url: "https://www.prensa.example/p", price_kind: press, price_terms: "tarifa de junio 2026", price_date: "2026-06"}');
+    const pr = { ...green, headRefOid: head, files: paths.map((path) => ({ path, changeType: "MODIFIED" })) };
+    assert.deepEqual(dataChanges(pr, repo, "2026-12-30").press, []);
+    const late = dataChanges(pr, repo, "2026-12-31");
+    assert.deepEqual(late.press.map((p) => p.file), paths);
+    assert.equal(late.items.length, 4);
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+  }
 });

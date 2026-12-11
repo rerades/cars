@@ -228,6 +228,87 @@ describe("reviews y resultados de pruebas (ADR-0017)", () => {
   });
 });
 
+describe("precio de prensa (ADR-0020, enmienda del 2026-12-10)", () => {
+  const PRESS_DAY = "2026-12-11";
+  const PRENSA = "data/sources/prensa-ejemplo.yaml";
+  const OTHER = "data/sources/otra-prensa.yaml";
+  const medium = (id: string, host: string) => `id: ${id}\ntier: T3\nkind: [prices]\nname: Prensa Ejemplo\n`
+    + `terms_url: https://www.${host}/legal\nterms_checked: 2026-11-20\nurls: { home: https://www.${host}/ }\nlast_verified: 2026-11-20\n`;
+  const PRESS_MEDIUM = medium("prensa-ejemplo", "prensa.example");
+  /** The press example of data-model.md, section 4, in place of the first version's price. */
+  const PRESS = /Ejemplo \(ficticio; `prensa-ejemplo`[\s\S]*?```yaml\n([\s\S]*?)```/.exec(DATA_MODEL)![1];
+  const BODY = EXAMPLE.replace(/    price:\n(?: {6}.*\n)+/, () => PRESS);
+  const validate = (body: string, source = PRESS_MEDIUM, today = PRESS_DAY) => {
+    const dir = mkdtempSync(join(tmpdir(), "press-"));
+    try {
+      for (const [f, text] of Object.entries({ ...SOURCES, [PRENSA]: source, [OTHER]: medium("otra-prensa", "otra.example"), [VOLTA]: body })) {
+        mkdirSync(dirname(join(dir, f)), { recursive: true });
+        writeFileSync(join(dir, f), text);
+      }
+      return validateData(dir, today);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  };
+  const change = (text: string, from: string, to: string) => {
+    const out = text.replace(from, () => to);
+    assert.notEqual(out, text, `fixture did not change: ${from}`);
+    return out;
+  };
+
+  test("el ejemplo de data-model.md, con su medio admitido, pasa; también en un subdominio", () => {
+    assert.ok(BODY.includes("price_kind: press"), "press example not found");
+    assert.deepEqual(validate(BODY).errors, []);
+    assert.deepEqual(validate(change(BODY, "https://www.prensa.example/coche", "https://coches.prensa.example/coche")).errors, []);
+  });
+  test("cada regla de la forma rechaza su error", () => {
+    const cases: [string, string, RegExp][] = [
+      ["retrieved: 2026-12-01\n      tier: T3", "retrieved: 2026-12-01\n      tier: T1", /versions\[0\]\.price\.tier: must be T3/],
+      ["price_kind: press", "price_kind: pvp", /versions\[0\]\.price\.tier: must be T1/],
+      ["price_kind: press", "price_kind: financed", /versions\[0\]\.price\.tier: must be T1/],
+      ["price_kind: press", "price_kind: pvp", /versions\[0\]\.price: only press has price_date/],
+      ["price_kind: press", "price_kind: financed", /versions\[0\]\.price: only press has price_date/],
+      ["price_kind: press", "price_kind: prensa", /price_kind: must be pvp, financed or press/],
+      ["price_terms: ", "note: ", /press needs price_terms/],
+      ["price_kind: press", "price_kind: press\n      price_terms_url: https://www.prensa.example/x", /press must not have price_terms_url/],
+      ['      price_date: "2026-11"\n', "", /price_date: press needs a real date/],
+      ['price_date: "2026-11"', 'price_date: "2026"', /price_date: press needs a real date/],
+      ['price_date: "2026-11"', 'price_date: "2026-13"', /price_date: press needs a real date/],
+      ['price_date: "2026-11"', 'price_date: "2027-01"', /price_date: 2027-01 is after retrieved 2026-12-01/],
+      ['price_date: "2026-11"', 'price_date: "2026-12-02"', /price_date: 2026-12-02 is after retrieved 2026-12-01/],
+      ["source_id: prensa-ejemplo", "source_id: nadie-es", /source_id nadie-es is not in the registry/],
+      ["source_id: prensa-ejemplo", "source_id: otra-prensa", /versions\[0\]\.price\.url: host www\.prensa\.example is not one of the source's urls/],
+    ];
+    for (const [from, to, error] of cases) {
+      const { errors } = validate(change(BODY, from, to));
+      assert.ok(errors.some((e) => error.test(e)), `${error}: ${JSON.stringify(errors)}`);
+    }
+    assert.deepEqual(validate(change(BODY, 'price_date: "2026-11"', 'price_date: "2026-12"')).errors, [], "the month it was read is not later");
+  });
+  test("el medio: prices en kind, términos y tier T3", () => {
+    const errors = (from: string, to: string) => validate(BODY, change(PRESS_MEDIUM, from, to)).errors.join("\n");
+    assert.match(errors("kind: [prices]", "kind: [announcements]"), /versions\[0\]\.price: source prensa-ejemplo needs kind prices/);
+    assert.match(errors("terms_url: https://www.prensa.example/legal\n", ""), /versions\[0\]\.price: source prensa-ejemplo needs name, terms_url and terms_checked/);
+    assert.match(errors("tier: T3", "tier: T1"), /versions\[0\]\.price\.tier: must be the source's \(T1\)/);
+  });
+  test("registro: una T3 con prices exige nombre y términos aunque nadie la cite; una T1, no", () => {
+    for (const key of ["name", "terms_url", "terms_checked"]) {
+      const source = PRESS_MEDIUM.replace(new RegExp(`^${key}: .*\\n`, "m"), "");
+      assert.match(validate(EXAMPLE, source).errors.join(), new RegExp(`prensa-ejemplo\\.yaml: a T3 source with kind prices needs ${key}`));
+      assert.deepEqual(validate(EXAMPLE, source.replace("tier: T3", "tier: T1")).errors, [], key);
+    }
+  });
+  test("antigüedad: error si ya había caducado al leerla, aviso si caduca después", () => {
+    const june = (retrieved: string) => change(change(BODY, 'price_date: "2026-11"', 'price_date: "2026-06"'), "retrieved: 2026-12-01", `retrieved: ${retrieved}`);
+    const read = validate(june("2026-12-30"), PRESS_MEDIUM, "2027-01-05");
+    assert.deepEqual(read.errors, []);
+    const warned = (r: typeof read) => r.warnings.filter((w) => /press price of 2026-06 was valid until 2026-12-30/.test(w.message)).map((w) => w.stale);
+    assert.deepEqual(warned(read), [true]);
+    assert.deepEqual(warned(validate(june("2026-12-30"), PRESS_MEDIUM, "2026-12-30")), []);
+    assert.match(validate(june("2026-12-31"), PRESS_MEDIUM, "2027-01-05").errors.join(), /before retrieved 2026-12-31: more than 6 months/);
+  });
+});
+
 test("el Retocador solo cambia file y edits de una imagen y open_questions (ADR-0025, punto 7)", () => {
   const dir = mkdtempSync(join(tmpdir(), "evals-retouch-"));
   const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...args], { cwd: dir, encoding: "utf8" });
