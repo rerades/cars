@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
-import { fileOf, urlOf } from "../scripts/design-shot.ts";
+import { fileOf, tailCrop, urlOf } from "../scripts/design-shot.ts";
 
 const WEB = resolve(import.meta.dirname, "..");
 const SLUG = "prueba-de-fuga";
@@ -50,4 +50,17 @@ test("targets of design-shot: pages and prototypes", () => {
   assert.match(a, /^comparar-[0-9a-f]{6}-390\.png$/);
   assert.equal(a, fileOf("/comparar/?v=renault%2Fr5&v=mercedes-benz%2Fgla%2FGLA+250%2B", 390));
   assert.notEqual(a, fileOf("/comparar/?v=renault%2Fr5", 390));
+});
+
+test("design-shot foot shot: name and crop", () => {
+  assert.equal(fileOf("/marcas/citroen/", 390, true), "marcas-citroen-fin-390.png");
+  assert.equal(fileOf("/", 1280, true), "portada-fin-1280.png");
+  assert.match(fileOf("/comparar/?v=a", 390, true), /^comparar-[0-9a-f]{6}-fin-390\.png$/);
+  // Fits in the main shot: no foot.
+  assert.equal(tailCrop(2400), null);
+  assert.equal(tailCrop(1000), null);
+  // Longer than twice the cut: the last 2400 px.
+  assert.deepEqual(tailCrop(6000), { top: 3600, height: 2400 });
+  // Slightly longer: only what the main shot left out.
+  assert.deepEqual(tailCrop(2900), { top: 2400, height: 500 });
 });

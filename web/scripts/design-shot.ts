@@ -6,6 +6,8 @@
  *   node web/scripts/design-shot.ts tarjeta-a         one prototype
  *   node web/scripts/design-shot.ts /coches/ /        real pages
  *   node web/scripts/design-shot.ts --out <dir> ...   output dir (default docs/design/refs)
+ *
+ * A real page taller than MAX_HEIGHT also gets a `-fin` PNG with its last pixels (the foot).
  */
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -29,11 +31,22 @@ export function urlOf(target: string): string {
  * Output file name of a target: `/marcas/tesla/` -> `marcas-tesla-390.png`, `/` -> `portada-390.png`.
  * A query string (`/comparar/?v=…`) becomes a short hash, because upload-artifact rejects `?` in names.
  */
-export function fileOf(target: string, width: number): string {
+export function fileOf(target: string, width: number, tail = false): string {
   const [path, query] = target.split("?");
   const slug = path.split("/").filter(Boolean).join("-") || "portada";
   const suffix = query ? `-${createHash("sha1").update(query).digest("hex").slice(0, 6)}` : "";
-  return `${slug}${suffix}-${width}.png`;
+  return `${slug}${suffix}${tail ? "-fin" : ""}-${width}.png`;
+}
+
+/**
+ * Crop of the page foot: the last `max` px, or what the main shot left out if that is less.
+ * `null` when the page fits in the main shot.
+ */
+export function tailCrop(height: number, max = MAX_HEIGHT): { top: number; height: number } | null {
+  if (height <= max) return null;
+  const rest = height - max;
+  const h = Math.min(max, rest);
+  return { top: height - h, height: h };
 }
 
 /** A free port, because a busy one would make `astro dev` silently move to another. */
@@ -110,6 +123,15 @@ async function main(): Promise<void> {
           .toFile(file);
         const cut = height > MAX_HEIGHT ? ` (recortada: medía ${height} px)` : "";
         console.log(`${file}${cut}`);
+        const foot = target.startsWith("/") ? tailCrop(height) : null;
+        if (foot) {
+          const footFile = join(out, fileOf(target, width, true));
+          await sharp(shot)
+            .extract({ left: 0, top: foot.top, width, height: foot.height })
+            .png({ palette: true, quality: 80, compressionLevel: 9 })
+            .toFile(footFile);
+          console.log(`${footFile} (pie: desde ${foot.top} px)`);
+        }
         await page.close();
       }
     }
