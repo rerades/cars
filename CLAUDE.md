@@ -83,5 +83,7 @@ fuera de la carpeta de cada agente; solo se activan cuando existe `FACTORY_AGENT
 - Hecho también: la cola larga. `--next` salta las tareas de un agente que ya llegó a su tope
   diario (#1405) y el alimentador de ADR-0018 encola solas las historias con `factory:ready`
   cuando sus `**Depende de:**` están cerradas.
+- Hecho también: la comprobación del precio de prensa (`price_kind: press`) en `factory/` (ADR-0020, enmienda del
+  2026-12-10). Falta la web y, después, que una persona admita el primer medio. Hasta entonces nadie escribe esos precios.
 - Pendiente: la migración de las imágenes a
   `data/images/` (en la cola, Researcher).

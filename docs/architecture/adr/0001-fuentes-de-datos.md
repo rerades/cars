@@ -135,7 +135,7 @@ Cambios sobre el texto de arriba (el anterior sigue vigente en todo lo demás):
   `tier: T3` en un precio `press` y buscar también el texto que lo respalda). Y el validador
   (`factory/evals.ts`, hoy «`price.tier: must be T1`») lo cambia el Desarrollador según data-model.md.
 - ~~Hasta que esta enmienda se acepte, el Researcher no escribe precios de prensa en `data/` (PRD-001,
-  sección 8).~~ → 2026-12-10: aceptada. El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`: hoy los dos lo rechazan.
+  sección 8).~~ → 2026-12-10: aceptada. El Researcher no escribe precios de prensa hasta que el validador (`factory/evals.ts`) y la web (`web/src/lib/data.ts`) admitan `press`. El validador lo admite desde el 2026-12-11; la web todavía lo rechaza.
 
 **Preguntas abiertas:**
 1. ~~Antigüedad máxima de la tarifa citada por el medio: la decide una persona (PRD-001, sección 8).

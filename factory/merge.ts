@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { retouchOnlyChange } from "./evals.ts";
-import { notify, REPO, STATE_DIR } from "./orchestrator.ts";
+import { clock, notify, REPO, STATE_DIR } from "./orchestrator.ts";
 import { escapedBy, factoryMerged } from "./trust.ts";
 import { changedItems, report, summary, verify, type Changes, type Verification } from "./verify-data.ts";
 
@@ -423,15 +423,16 @@ function bringUpToDate(pr: AgentPr, main: string, repo: string): string {
 }
 
 /** The new or changed values of the data/raw/ YAMLs of the PR, base against head (ADR-0020). */
-function dataChanges(pr: AgentPr, repo: string): Changes {
+export function dataChanges(pr: AgentPr, repo: string, today: string): Changes {
   const base = mergeBase(pr, repo);
   const at = (sha: string, path: string) => parse(git(["show", `${sha}:${path}`], repo));
-  const out: Changes = { items: [], unverifiable: [] };
+  const out: Changes = { items: [], unverifiable: [], press: [] };
   for (const f of pr.files) {
     if (!f.path.startsWith("data/raw/") || !/\.ya?ml$/.test(f.path)) continue;
-    const c = changedItems(f.path, f.changeType === "ADDED" ? null : at(base, f.path), at(pr.headRefOid, f.path));
+    const c = changedItems(f.path, f.changeType === "ADDED" ? null : at(base, f.path), at(pr.headRefOid, f.path), today);
     out.items.push(...c.items);
     out.unverifiable.push(...c.unverifiable);
+    out.press.push(...c.press);
   }
   return out;
 }
@@ -522,9 +523,9 @@ export async function mergePass(o: MergeOptions): Promise<{ log: string[]; recor
         // The verifier reads third-party pages, so it only runs once every other rule holds.
         let verification: Verification | undefined;
         if (!blocker && pr.files.some((f) => f.path.startsWith("data/raw/"))) {
-          verification = await verify(dataChanges(pr, repo));
+          verification = await verify(dataChanges(pr, repo, clock(now, "Europe/Madrid").day));
           if (verification.blocking) {
-            blocker = "verificador de datos (RF-8): hay valores que no están en su página";
+            blocker = "verificador de datos (RF-8): hay valores que no están en su página o precios de prensa sin comprobar";
             details = report(verification);
           }
         }
@@ -580,7 +581,8 @@ function merge(pr: AgentPr, month: string, now: Date, repo: string, verification
   const verify = verification && summary(verification);
   const verified = verify ? `verificador de datos (RF-8): ${verify.urls} URL leídas, ${verify.found} valores encontrados, ` +
     `${verify.unanchored} sin versión, ${verify.no_unit} sin unidad, ${verify.unchecked} URL no comprobables, ` +
-    `${verify.out_of_sample} valores fuera de la muestra y ${verify.unverifiable} no verificables por código; ` : "";
+    `${verify.out_of_sample} valores fuera de la muestra, ${verify.unverifiable} no verificables por código y ` +
+    `${verify.press} precios de prensa comprobados enteros; ` : "";
   gh(["pr", "comment", String(pr.number), "--body", `🏭 Fusión automática (ADR-0011) del SHA ${pr.headRefOid}. ` +
     "Comprobado: rama de agente; `review:ok` sin `review:needs-human` ni `merger:*`; el último veredicto cita ese SHA o el commit del que se puso al día (punto 15); " +
     `sin conflictos; checks terminados en verde (${checks.join(", ")}); todo el diff en ` +

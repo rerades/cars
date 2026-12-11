@@ -4,7 +4,7 @@
   Enmienda «Versión y unidad» (precio junto al nombre de su versión; unidad para números de una o
   dos cifras): aceptada (2026-10-27). Enmienda «Nombre de la versión en la página» (campo opcional
   `price.page_name` con el nombre literal que da la página del precio; `name` no cambia): aceptada
-  (2026-10-28). **Enmienda «Precio de prensa» (`price_kind: press`): aceptada (2026-12-11)**, sin implementar; ver
+  (2026-10-28). **Enmienda «Precio de prensa» (`price_kind: press`): aceptada (2026-12-11)** e implementada en `factory/` el mismo día; ver
   «Enmienda (2026-12-10)», al final.
 - **Fecha:** 2026-10-26
 
@@ -517,7 +517,7 @@ Contexto propio de la enmienda.
 
 ## Enmienda (2026-12-10)
 
-- **Estado:** aceptada (2026-12-11) por el responsable. Nada de esta sección está en el código todavía.
+- **Estado:** aceptada (2026-12-11) por el responsable. Implementada en `factory/` el 2026-12-11; falta la web.
 - **Fecha:** 2026-12-11. El título lleva la fecha en que se aceptó el precio de prensa.
 
 ### Contexto
@@ -759,10 +759,10 @@ llama a `verify` con `{ items: [], unverifiable: [] }` necesita también `press:
   precio válido para el validador no se vería, o al revés. Los ejemplos del punto 23 tienen que estar en
   las pruebas de los dos.
 
-**Pendiente al aceptarla (no se hace aquí):**
+**Pendiente al aceptarla:**
 - `data-model.md`: ~~añadir a la regla 5 de la sección 6 la comprobación del host y el cálculo del último
-  día~~ (hecho al aceptarla, en «Precio de prensa»), y quitar los «sin implementar todavía» cuando el código esté en `main`.
-- El orden: después de esta PR de `factory/`, la web (`web/src/lib/data.ts` aún rechaza `press`), la
+  día~~ (hecho al aceptarla, en «Precio de prensa»), ~~y quitar los «sin implementar todavía» cuando el código esté en `main`~~ (hecho en la PR de `factory/`; queda el de la web).
+- El orden: ~~la PR de `factory/`~~ (hecha), la web (`web/src/lib/data.ts` aún rechaza `press`), la
   admisión del medio por una persona y, al final, los datos (bitácora, 2026-12-10).
 - `factory/eval-researcher.ts` (ADR-0026) solo mira `price_terms` si hay `price_terms_url`: no puntuará
   el texto de un `press`. Sus casos actuales no tienen ninguno.

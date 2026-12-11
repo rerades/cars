@@ -1,9 +1,9 @@
 /**
- * Data verifier of PRD-007 RF-8 (ADR-0020 and its amendments «Versión y unidad» and «Nombre de la
- * versión en la página»): code without a
- * model, the last rule of the merge pass (merge.ts). For a data PR it reads again, with the rules of
+ * Data verifier of PRD-007 RF-8 (ADR-0020 and its amendments «Versión y unidad», «Nombre de la
+ * versión en la página» and «Enmienda (2026-12-10)», the press price): code without a model, the last rule of the merge pass (merge.ts). For a data PR it reads again, with the rules of
  * fetch-page.ts, the pages cited by the new or changed values and looks for each number (and each
- * price_terms) in the visible text. A value that is not there sends the PR to a person.
+ * price_terms) in the visible text. A value that is not there sends the PR to a person; so does a press
+ * price that could not be checked in full.
  */
 import { classify } from "./check-urls.ts";
 import { PAGE as IDAE_PAGE } from "./fetch-idae.ts";
@@ -28,9 +28,13 @@ export interface Item {
   names?: string[];
   /** [version name, price.page_name] of the versions that have one (amendment «Nombre de la versión en la página»). */
   pageNames?: [string, string][];
+  /** The figure or the price_terms of a press price: not being able to check it blocks (point 21). */
+  press?: true;
 }
 export interface Unverifiable { file: string; path: string; value: unknown }
-export interface Changes { items: Item[]; unverifiable: Unverifiable[] }
+/** Why a press price needs a person, when the page is not needed to know it. */
+export interface PressReason { file: string; path: string; why: string }
+export interface Changes { items: Item[]; unverifiable: Unverifiable[]; press: PressReason[] }
 
 type Status = "found" | "missing" | "other" | "unanchored" | "no_unit";
 export interface Finding { item: Item; status: Status; detail: string[] }
@@ -47,6 +51,7 @@ export interface Verification {
   urls: UrlResult[];
   outOfSample: Item[];
   unverifiable: Unverifiable[];
+  press: PressReason[];
 }
 
 type Node = Record<string, unknown>;
@@ -78,23 +83,86 @@ export function sourcedByPath(doc: unknown): Map<string, { node: Node; field: st
   return out;
 }
 
-/** The Sourced values of `head` that are new or changed their value or url against `base` (ADR-0020). */
-export function changedItems(file: string, base: unknown, head: unknown): Changes {
+const MONTHS = ["ene(?:ro)?", "feb(?:rero)?", "mar(?:zo)?", "abr(?:il)?", "may(?:o)?", "jun(?:io)?", "jul(?:io)?", "ago(?:sto)?",
+  "sep(?:t|tiembre)?|setiembre", "oct(?:ubre)?", "nov(?:iembre)?", "dic(?:iembre)?"];
+const MONTH = `(?<!\\p{L})(${MONTHS.map((m) => `(?:${m})`).join("|")})`;
+/** What may stand between a month and its year: «noviembre de 2026», «Julio / 2026», «nov. 2026». */
+const GAP = "(?:[\\s/.,–-]|del?(?!\\p{L}))+";
+const monthOf = (word: string) => MONTHS.findIndex((m) => new RegExp(`^(?:${m})$`, "i").test(word)) + 1;
+
+/**
+ * The last day a press price of that date is valid (point 23): 6 calendar months after price_date, or
+ * after the last day of its month if it has no day. Undefined if it is not a real YYYY-MM or YYYY-MM-DD.
+ */
+export function pressLimit(priceDate: unknown): string | undefined {
+  const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(typeof priceDate === "string" ? priceDate : "");
+  if (!m) return undefined;
+  const [year, month] = [Number(m[1]), Number(m[2])];
+  const lastDay = (monthIndex: number) => new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+  const day = m[3] ? Number(m[3]) : lastDay(month - 1);
+  if (month < 1 || month > 12 || day < 1 || day > lastDay(month - 1)) return undefined;
+  return new Date(Date.UTC(year, month + 5, Math.min(day, lastDay(month + 5)))).toISOString().slice(0, 10);
+}
+
+/** Whether the literal text gives price_date, with its precision and no date of an earlier month (point 22). */
+export function termsBackDate(terms: unknown, priceDate: unknown): boolean {
+  if (typeof terms !== "string" || typeof priceDate !== "string") return false;
+  const dates: string[] = [];
+  const add = (y: string, m: string | number, d?: string) => {
+    const date = [y, String(m).padStart(2, "0"), ...(d ? [d.padStart(2, "0")] : [])].join("-");
+    if (pressLimit(date)) dates.push(date);
+    return " | ";
+  };
+  // The dates with a day go first and leave the text, so «03/11/2026» does not also count as «11/2026».
+  terms
+    .replace(/(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)/g, (_, y, m, d) => add(y, m, d))
+    .replace(/(?<!\d)(\d{1,2})([/.-])(\d{1,2})\2(\d{4})(?!\d)/g, (_, d, _sep, m, y) => add(y, m, d))
+    .replace(new RegExp(`(?<!\\d)(\\d{1,2})(?:\\s+de\\s+|[/-])${MONTH}${GAP}(\\d{4})(?!\\d)`, "giu"), (_, d, m, y) => add(y, monthOf(m), d))
+    .replace(new RegExp(`${MONTH}${GAP}(\\d{4})(?!\\d)`, "giu"), (_, m, y) => add(y, monthOf(m)))
+    .replace(/(?<!\d)(\d{1,2})\/(\d{4})(?!\d)/g, (_, m, y) => add(y, m));
+  return dates.includes(priceDate) && !dates.some((d) => d.slice(0, 7) < priceDate.slice(0, 7));
+}
+
+/** A press price is checked again if any of these changed (point 20). */
+const PRESS_KEYS = ["value", "url", "price_terms", "price_date", "price_kind", "source_id", "page_name"];
+
+/**
+ * The Sourced values of `head` that are new or changed their value or url against `base` (ADR-0020).
+ * `today`, the day of the merge pass, is only for the age of the press prices.
+ */
+export function changedItems(file: string, base: unknown, head: unknown, today = new Date().toISOString().slice(0, 10)): Changes {
   const before = sourcedByPath(base);
   const items: Item[] = [];
   const unverifiable: Unverifiable[] = [];
+  const press: PressReason[] = [];
   for (const [path, { node, field, version, anchor: a }] of sourcedByPath(head)) {
     const old = before.get(path)?.node;
-    if (!old || old.value !== node.value || old.url !== node.url) {
-      const anchor = field === "price" && version !== undefined && a ? { version, names: a.names, pageNames: a.pageNames } : {};
+    const isPress = field === "price" && node.price_kind === "press";
+    if (!old || (isPress ? PRESS_KEYS : ["value", "url"]).some((k) => old[k] !== node[k])) {
+      const anchor = {
+        ...(field === "price" && version !== undefined && a ? { version, names: a.names, pageNames: a.pageNames } : {}),
+        ...(isPress ? { press: true as const } : {}),
+      };
       if (typeof node.value === "number") items.push({ file, path, field, value: node.value, url: String(node.url), kind: "number", ...anchor });
       else unverifiable.push({ file, path, value: node.value });
+      if (isPress) {
+        const limit = pressLimit(node.price_date);
+        const because = (why: string) => press.push({ file, path, why });
+        if (!termsBackDate(node.price_terms, node.price_date)) because(`price_terms no respalda price_date (${node.price_date})`);
+        if (!limit || today > limit) because(`la tarifa (${node.price_date}) pasa de 6 meses: valía hasta ${limit ?? "una fecha que no se puede calcular"}`);
+        if (old && old.price_kind !== "press") because(`sustituye a un precio de la marca (${old.price_kind}, ${old.value})`);
+        // A press price has no price_terms_url: its text is in the page of the figure.
+        if (typeof node.price_terms === "string") {
+          items.push({ file, path: `${path}.price_terms`, field: "price_terms", value: node.price_terms, url: String(node.url), kind: "terms", press: true });
+        }
+        continue;
+      }
     }
     if (typeof node.price_terms === "string" && typeof node.price_terms_url === "string" && (!old || old.price_terms !== node.price_terms)) {
       items.push({ file, path: `${path}.price_terms`, field: "price_terms", value: node.price_terms, url: node.price_terms_url, kind: "terms" });
     }
   }
-  return { items, unverifiable };
+  return { items, unverifiable, press };
 }
 
 const SPACES = /[\s   ]+/g;
@@ -190,21 +258,45 @@ export function check(item: Item, lines: string[]): Finding {
   return { item, status: withUnit ? "found" : "no_unit", detail: [] };
 }
 
-/** At most MAX_URLS distinct URLs: those with a price or price_terms first, then by URL (ADR-0020, «La muestra»). */
+/** At most MAX_URLS distinct URLs: press prices first, then the other prices and price_terms, then by URL (point 26). */
 export function sample(items: Item[]): { urls: Map<string, Item[]>; outOfSample: Item[] } {
   const byUrl = new Map<string, Item[]>();
   for (const it of items) (byUrl.get(it.url) ?? byUrl.set(it.url, []).get(it.url)!).push(it);
-  const pricey = (u: string) => byUrl.get(u)!.some((it) => it.field === "price" || it.field === "price_terms");
-  const order = [...byUrl.keys()].sort((a, b) => Number(pricey(b)) - Number(pricey(a)) || a.localeCompare(b));
+  const rank = (u: string) => Math.max(...byUrl.get(u)!.map((it) => (it.press ? 2 : it.field === "price" || it.field === "price_terms" ? 1 : 0)));
+  const order = [...byUrl.keys()].sort((a, b) => rank(b) - rank(a) || a.localeCompare(b));
   return {
     urls: new Map(order.slice(0, MAX_URLS).map((u) => [u, byUrl.get(u)!])),
     outOfSample: order.slice(MAX_URLS).flatMap((u) => byUrl.get(u)!),
   };
 }
 
+const PRESS_WHY: Record<Status, string> = {
+  found: "",
+  missing: "no está en la página",
+  other: "está bajo otra versión",
+  unanchored: "está sin ninguna versión cerca (si la página la llama de otra forma, falta page_name)",
+  no_unit: "está sin unidad",
+};
+
+/** Each press price of the diff with every reason that it is not checked in full; none means checked (point 25). */
+function pressPrices(v: Omit<Verification, "blocking">): { item: Item; why: string[] }[] {
+  const all = [...v.urls.flatMap((r) => r.items), ...v.outOfSample];
+  return all.filter((it) => it.press && it.kind === "number").map((item) => {
+    const same = (file: string, path: string) => file === item.file && (path === item.path || path === `${item.path}.price_terms`);
+    const why = v.press.filter((p) => same(p.file, p.path)).map((p) => p.why);
+    const r = v.urls.find((u) => u.url === item.url);
+    if (!r) why.push("su URL quedó fuera de la muestra");
+    else if (r.kind !== "read") why.push(`no se pudo leer la página (${r.why})`);
+    for (const f of r?.findings ?? []) {
+      if (same(f.item.file, f.item.path) && f.status !== "found") why.push(`${f.item.kind === "terms" ? "el texto de price_terms" : "la cifra"} ${PRESS_WHY[f.status]}`);
+    }
+    return { item, why };
+  });
+}
+
 export type VerifyDeps = { fetchImpl?: typeof fetch; hosts?: Set<string>; sleep?: (ms: number) => Promise<void> };
 
-/** Reads the sampled pages and checks their values. Blocks on missing, other version, broken or rejected. */
+/** Reads the sampled pages and checks their values. Blocks on missing, other version, broken or rejected, and on any press price not checked in full. */
 export async function verify(changes: Changes, deps: VerifyDeps = {}): Promise<Verification> {
   const { fetchImpl = fetch, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = deps;
   const { urls, outOfSample } = sample(changes.items);
@@ -247,9 +339,10 @@ export async function verify(changes: Changes, deps: VerifyDeps = {}): Promise<V
     const lines = page.text.split("\n");
     results.push({ url, kind: "read", why: `HTTP ${page.status}`, chars: page.text.length, items, findings: items.map((it) => check(it, lines)) });
   }
-  const blocking = results.some((r) => r.kind === "broken" || r.kind === "rejected" ||
-    r.findings.some((f) => f.status === "missing" || f.status === "other"));
-  return { blocking, urls: results, outOfSample, unverifiable: changes.unverifiable };
+  const v = { urls: results, outOfSample, unverifiable: changes.unverifiable, press: changes.press };
+  const blocking = v.press.length > 0 || pressPrices(v).some((p) => p.why.length) ||
+    results.some((r) => r.kind === "broken" || r.kind === "rejected" || r.findings.some((f) => f.status === "missing" || f.status === "other"));
+  return { blocking, ...v };
 }
 
 /** The counts that go to the merge comment and to the `verify` field of ops/merges/ (point 12). */
@@ -264,6 +357,8 @@ export function summary(v: Verification) {
     unchecked: v.urls.filter((r) => r.kind === "unchecked").length,
     out_of_sample: v.outOfSample.length,
     unverifiable: v.unverifiable.length,
+    /** Press prices checked in full: figure, version, text, date and age. */
+    press: pressPrices(v).filter((p) => !p.why.length).length,
   };
 }
 
@@ -272,6 +367,7 @@ const where = (it: Item) => `\`${it.file}\` \`${it.path}\` = ${it.kind === "term
 /** The comment of a PR that the verifier sends to a person (ADR-0020, «Qué deja»). */
 export function report(v: Verification): string {
   const out: string[] = ["**Verificador de datos (RF-8, ADR-0020)**", ""];
+  for (const { item, why } of pressPrices(v)) if (why.length) out.push(`- Precio de prensa sin comprobar: ${where(item)} en ${item.url}: ${why.join("; ")}.`);
   for (const r of v.urls) {
     if (r.kind === "broken" || r.kind === "rejected") {
       out.push(`- ${r.url} — ${r.kind === "broken" ? "rota" : "rechazada por las reglas de fetch-page.ts"} (${r.why}). Valores que la citan:`);

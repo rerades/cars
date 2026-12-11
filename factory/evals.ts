@@ -8,7 +8,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, sep } from "node:path";
 import { parse } from "yaml";
 import { imageProblem } from "./fetch-image.ts";
-import { norm } from "./verify-data.ts";
+import { norm, pressLimit } from "./verify-data.ts";
 
 export interface EvalResult {
   passed: number;
@@ -46,7 +46,7 @@ function sources(ctx: Ctx): Map<string, Record<string, any>> {
 
 const sourceIds = (ctx: Ctx) => new Set(sources(ctx).keys());
 
-/** ADR-0017: a source with one of these kinds also needs name, terms_url and terms_checked. */
+/** ADR-0017: a source with one of these kinds also needs name, terms_url and terms_checked (and a T3 with prices, ADR-0020, point 19). */
 const LINK_KINDS = ["reviews", "tests"];
 const isHttps = (v: unknown) => typeof v === "string" && /^https:\/\/[^\s/]+/.test(v);
 const hostOf = (v: unknown) => {
@@ -92,10 +92,13 @@ const registry: Check = (ctx) =>
     if (!["T1", "T2", "T3"].includes(s.tier)) out.push(`${file}: tier must be T1, T2 or T3`);
     if (!s.urls || !Object.keys(s.urls).length) out.push(`${file}: missing urls`);
     if (!isDay(s.last_verified, ctx.today)) out.push(`${file}: last_verified must be a past date`);
-    if (Array.isArray(s.kind) && s.kind.some((k: unknown) => LINK_KINDS.includes(k as string))) {
-      if (typeof s.name !== "string" || !s.name.trim()) out.push(`${file}: kind reviews or tests needs name`);
-      if (!isHttps(s.terms_url)) out.push(`${file}: kind reviews or tests needs terms_url, an https URL`);
-      if (!("terms_checked" in s)) out.push(`${file}: kind reviews or tests needs terms_checked`);
+    const kinds: unknown[] = Array.isArray(s.kind) ? s.kind : [];
+    const medium = kinds.some((k) => LINK_KINDS.includes(k as string)) ? "kind reviews or tests"
+      : s.tier === "T3" && kinds.includes("prices") ? "a T3 source with kind prices" : undefined;
+    if (medium) {
+      if (typeof s.name !== "string" || !s.name.trim()) out.push(`${file}: ${medium} needs name`);
+      if (!isHttps(s.terms_url)) out.push(`${file}: ${medium} needs terms_url, an https URL`);
+      if (!("terms_checked" in s)) out.push(`${file}: ${medium} needs terms_checked`);
     }
     if ("terms_checked" in s && !isDay(s.terms_checked, ctx.today)) out.push(`${file}: terms_checked must be a past date`);
     return out;
@@ -208,6 +211,27 @@ const rawShape: Check = (ctx) => {
     if (data.versions !== undefined && !Array.isArray(data.versions)) fail("versions: must be a list");
     if (data.status?.value === "on_sale" && !versions.length) fail("versions: on_sale needs at least one");
     const names = new Set<string>();
+    /** What reviews, test results and press prices check against the registry: kind, presentation keys, tier and the URL's host. */
+    const cited = (e: Record<string, any>, at: string, kind: string, tiers: string[]) => {
+      // A missing tier or url is already reported, by the list or by rawData.
+      if (e.tier && !tiers.includes(e.tier)) fail(`${at}.tier: must be ${tiers.join(" or ")}`);
+      if (e.url && !isHttps(e.url)) fail(`${at}.url: must be an https URL`);
+      const src = srcs.get(e.source_id);
+      if (!src) return; // reported as not in the registry
+      if (!Array.isArray(src.kind) || !src.kind.includes(kind)) fail(`${at}: source ${e.source_id} needs kind ${kind}`);
+      if (!src.name || !src.terms_url || !src.terms_checked) {
+        fail(`${at}: source ${e.source_id} needs name, terms_url and terms_checked`);
+      }
+      if (e.tier && e.tier !== src.tier) fail(`${at}.tier: must be the source's (${src.tier})`);
+      // A medium's link points to that medium (RF-5): its host is one of the source's, or a subdomain.
+      const host = hostOf(e.url);
+      const bases = Object.values(src.urls ?? {}).flat().map((u) => hostOf(u)?.replace(/^www\./, ""));
+      if (host && !bases.some((b) => b && (host === b || host.endsWith(`.${b}`)))) {
+        fail(`${at}.url: host ${host} is not one of the source's urls`);
+      }
+      if ("version" in e && !names.has(e.version)) fail(`${at}.version: ${e.version} is not a version of this file`);
+    };
+
     versions.forEach((v: unknown, i: number) => {
       const at = `versions[${i}]`;
       if (!obj(v)) return fail(`${at}: must be a map`);
@@ -224,20 +248,32 @@ const rawShape: Check = (ctx) => {
       sourced(v.drivetrain, `${at}.drivetrain`, oneOf(DRIVES));
       if (!("price" in v)) return fail(`${at}.price: missing (write null if there is none)`);
       const p = v.price;
-      sourced(p, `${at}.price`, positive, ["unit", "price_kind", "price_terms", "price_terms_url", "page_name"]);
+      sourced(p, `${at}.price`, positive, ["unit", "price_kind", "price_terms", "price_terms_url", "price_date", "page_name"]);
       if (!obj(p)) return;
       if ("page_name" in p && (typeof p.page_name !== "string" || !norm(p.page_name) || norm(p.page_name) === norm(String(v.name)))) {
         fail(`${at}.price.page_name: must be text other than the version name`);
       }
       if (p.unit !== "EUR") fail(`${at}.price.unit: must be EUR`);
-      if (p.tier !== "T1") fail(`${at}.price.tier: must be T1`);
+      if (p.price_kind !== "press") {
+        if (p.tier !== "T1") fail(`${at}.price.tier: must be T1`);
+        if ("price_date" in p) fail(`${at}.price: only press has price_date`);
+      }
       if (p.price_kind === "financed") {
         if (!p.price_terms || !p.price_terms_url) fail(`${at}.price: financed needs price_terms and price_terms_url`);
         const end = offerEnd(p.price_terms);
         if (end && String(p.retrieved) > end) fail(`${at}.price: the offer ended ${end}, before retrieved ${p.retrieved}: store the price the page shows now, or null (ADR-0010, point 8)`);
       } else if (p.price_kind === "pvp") {
         if ("price_terms" in p || "price_terms_url" in p) fail(`${at}.price: pvp must not have price_terms`);
-      } else fail(`${at}.price.price_kind: must be pvp or financed`);
+      } else if (p.price_kind === "press") {
+        // ADR-0020, points 18, 19 and 23; whether the text backs price_date is for verify-data.ts.
+        cited(p, `${at}.price`, "prices", ["T3"]);
+        if (typeof p.price_terms !== "string" || !p.price_terms.trim()) fail(`${at}.price: press needs price_terms`);
+        if ("price_terms_url" in p) fail(`${at}.price: press must not have price_terms_url, its text is in url`);
+        const limit = pressLimit(p.price_date);
+        if (!limit) fail(`${at}.price.price_date: press needs a real date, "YYYY-MM" or "YYYY-MM-DD"`);
+        else if (p.price_date > String(p.retrieved).slice(0, p.price_date.length)) fail(`${at}.price.price_date: ${p.price_date} is after retrieved ${p.retrieved}`);
+        else if (String(p.retrieved) > limit) fail(`${at}.price: the press price of ${p.price_date} was valid until ${limit}, before retrieved ${p.retrieved}: more than 6 months`);
+      } else fail(`${at}.price.price_kind: must be pvp, financed or press`);
     });
 
     const wltp = versions.map((v: any) => v?.wltp_km?.value).filter(positiveInt);
@@ -285,26 +321,6 @@ const rawShape: Check = (ctx) => {
       if (Array.isArray(data[key])) return data[key];
       fail(`${key}: must be a list`);
       return [];
-    };
-    /** What both lists check against the registry: kind, presentation keys, tier and the URL's host. */
-    const cited = (e: Record<string, any>, at: string, kind: string, tiers: string[]) => {
-      // A missing tier or url is already reported, by the list or by rawData.
-      if (e.tier && !tiers.includes(e.tier)) fail(`${at}.tier: must be ${tiers.join(" or ")}`);
-      if (e.url && !isHttps(e.url)) fail(`${at}.url: must be an https URL`);
-      const src = srcs.get(e.source_id);
-      if (!src) return; // reported as not in the registry
-      if (!Array.isArray(src.kind) || !src.kind.includes(kind)) fail(`${at}: source ${e.source_id} needs kind ${kind}`);
-      if (!src.name || !src.terms_url || !src.terms_checked) {
-        fail(`${at}: source ${e.source_id} needs name, terms_url and terms_checked`);
-      }
-      if (e.tier && e.tier !== src.tier) fail(`${at}.tier: must be the source's (${src.tier})`);
-      // A medium's link points to that medium (RF-5): its host is one of the source's, or a subdomain.
-      const host = hostOf(e.url);
-      const bases = Object.values(src.urls ?? {}).flat().map((u) => hostOf(u)?.replace(/^www\./, ""));
-      if (host && !bases.some((b) => b && (host === b || host.endsWith(`.${b}`)))) {
-        fail(`${at}.url: host ${host} is not one of the source's urls`);
-      }
-      if ("version" in e && !names.has(e.version)) fail(`${at}.version: ${e.version} is not a version of this file`);
     };
 
     const urls = new Set<string>();
@@ -465,6 +481,8 @@ function dataWarnings(ctx: Ctx): DataWarning[] {
       if (days(r) > STALE_DAYS) warn(`versions[${i}].price.retrieved ${r} is older than ${STALE_DAYS} days`, true);
       const end = v?.price?.price_kind === "financed" ? offerEnd(v.price.price_terms) : undefined;
       if (end && end < ctx.today) warn(`versions[${i}].price: the offer ended ${end}; the refresh applies ADR-0010, point 8`, true);
+      const limit = v?.price?.price_kind === "press" ? pressLimit(v.price.price_date) : undefined;
+      if (limit && ctx.today > limit) warn(`versions[${i}].price: the press price of ${v.price.price_date} was valid until ${limit}; the refresh reads it again`, true);
     });
     // ADR-0017, points 9 to 11
     for (const key of ["reviews", "test_results"]) {

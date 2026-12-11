@@ -1,7 +1,7 @@
-/** Tests for the data verifier (ADR-0020 and its amendments «Versión y unidad» and «Nombre de la versión en la página»). Run: pnpm test */
+/** Tests for the data verifier (ADR-0020 and its amendments «Versión y unidad», «Nombre de la versión en la página» and «Enmienda (2026-12-10)»). Run: pnpm test */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { changedItems, numberPattern, report, summary, verify, type Changes } from "../verify-data.ts";
+import { changedItems, numberPattern, pressLimit, report, summary, termsBackDate, verify, type Changes } from "../verify-data.ts";
 
 const HOSTS = new Set(["acme.es"]);
 const PRICES = "https://www.acme.es/precios";
@@ -154,4 +154,130 @@ test("at most 10 URLs, prices first and then by URL; the rest is listed as out o
   assert.equal(v.urls.length, 10);
   assert.equal(v.urls[0].url, "https://www.acme.es/zz");
   assert.deepEqual(v.outOfSample.map((i) => i.url), ["https://www.acme.es/f09", "https://www.acme.es/f10", "https://www.acme.es/f11"]);
+});
+
+// Press price (ADR-0020, «Enmienda (2026-12-10)»)
+const TERMS = "PVP de la tarifa de noviembre 2026, sin descuentos ni promociones";
+const PASS_DAY = "2026-12-11";
+const press = (extra = {}) => ({ ...price(36990), price_kind: "press", tier: "T3", source_id: "prensa-ejemplo", retrieved: "2026-12-01",
+  price_terms: TERMS, price_date: "2026-11", ...extra });
+const one = (p: unknown, name = "Volta 60") => doc([{ name, price: p }]);
+const pressRun = (head: unknown, page: string | number, { base = null as unknown, today = PASS_DAY, robots = "" } = {}) =>
+  run(changedItems(FILE, base, head, today), { [PRICES]: page }, robots);
+const PAGE = `<h3>Volta 60</h3><p>36.990 €</p><p>${TERMS}</p>`;
+
+test("press: the figure under its version, the literal text, its date and its age let the PR go on", async () => {
+  const v = await pressRun(one(press()), PAGE);
+  assert.equal(v.blocking, false, report(v));
+  assert.equal(summary(v).press, 1);
+  assert.equal(summary(v).found, 2);
+  const split = await pressRun(one(press()), "<h3>Volta 60</h3><p>36.990 €</p><p>PVP de la tarifa de noviembre 2026,</p><p>sin descuentos ni promociones</p>");
+  assert.equal(split.blocking, false, "the text in two paragraphs");
+});
+
+test("press: another figure or a missing text blocks, with the value, the URL and why", async () => {
+  const other = await pressRun(one(press()), PAGE.replace("36.990", "35.990"));
+  assert.equal(other.blocking, true);
+  assert.equal(summary(other).press, 0);
+  assert.match(report(other), /Precio de prensa sin comprobar: .*volta\.yaml` `versions\[Volta 60\]\.price` = `36990` en https:\/\/www\.acme\.es\/precios: la cifra no está en la página\./);
+  const noText = await pressRun(one(press()), "<h3>Volta 60</h3><p>36.990 €</p>");
+  assert.equal(noText.blocking, true);
+  assert.match(report(noText), /: el texto de price_terms no está en la página\./);
+});
+
+test("press: under another version it blocks, and so does a figure without version, unlike a pvp", async () => {
+  const two = (p: unknown) => doc([{ name: "Volta 60", price: p }, { name: "Volta 80", price: null }]);
+  const under = await pressRun(two(press()), PAGE.replace("Volta 60", "Volta 80"));
+  assert.equal(under.blocking, true);
+  assert.match(report(under), /la cifra está bajo otra versión/);
+  const nameless = PAGE.replace("Volta 60", "Acme 204 CV");
+  const unanchored = await pressRun(one(press()), nameless);
+  assert.equal(unanchored.blocking, true);
+  assert.match(report(unanchored), /la cifra está sin ninguna versión cerca/);
+  assert.equal((await pressRun(one(price(36990)), nameless)).blocking, false, "pvp");
+  assert.equal((await pressRun(one(press({ page_name: "Acme 204 CV" })), nameless)).blocking, false, "page_name");
+});
+
+test("press: a page that cannot be read blocks, unlike a pvp; a 404 blocks both", async () => {
+  for (const status of [403, 500]) {
+    const v = await pressRun(one(press()), status);
+    assert.equal(v.blocking, true, String(status));
+    assert.match(report(v), /Precio de prensa sin comprobar: .*no se pudo leer la página/);
+    assert.equal((await pressRun(one(price(36990)), status)).blocking, false, `pvp ${status}`);
+  }
+  const robots = "User-agent: *\nDisallow: /precios";
+  assert.equal((await pressRun(one(press()), PAGE, { robots })).blocking, true);
+  assert.equal((await pressRun(one(price(36990)), PAGE, { robots })).blocking, false);
+  assert.equal((await pressRun(one(press()), 404)).blocking, true);
+});
+
+test("termsBackDate: the text gives price_date with its precision and no earlier month", () => {
+  const yes: [string, string][] = [
+    ["tarifa de noviembre 2026", "2026-11"], ["Julio / 2026", "2026-07"], ["nov. de 2026", "2026-11"], ["11/2026", "2026-11"],
+    ["PRECIOS DE SEPT. DEL 2026", "2026-09"], ["Model 3 noviembre 2026", "2026-11"], ["el 3 de noviembre de 2026", "2026-11-03"],
+    ["03/11/2026", "2026-11-03"], ["3-11-2026", "2026-11-03"], ["2026-11-03", "2026-11-03"],
+    ["tarifa de julio 2026, actualizado en diciembre 2026", "2026-07"],
+  ];
+  for (const [terms, date] of yes) assert.ok(termsBackDate(terms, date), `${terms} / ${date}`);
+  const no: [unknown, unknown][] = [
+    ["tarifa de octubre 2026", "2026-11"], ["tarifa de 2026", "2026-11"], ["2026", "2026"], ["03/11/2026", "2026-11"],
+    ["3 de noviembre de 2026", "2026-11"], ["03/11/2026", "2026-03-11"], ["noviembre 2026", "2026-11-03"],
+    ["tarifa de julio 2026, actualizado en diciembre 2026", "2026-12"], ["11/07/2026, revisado 12/2026", "2026-12"],
+    ["desmayo 2026", "2026-05"], ["noviembre 20261", "2026-11"], [undefined, "2026-11"], ["noviembre 2026", undefined],
+  ];
+  for (const [terms, date] of no) assert.ok(!termsBackDate(terms, date), `${terms} / ${date}`);
+});
+
+test("pressLimit: six calendar months, the last day included; not a real date gives nothing", () => {
+  assert.equal(pressLimit("2026-11-03"), "2027-05-03");
+  assert.equal(pressLimit("2026-06"), "2026-12-30");
+  assert.equal(pressLimit("2026-08"), "2027-02-28");
+  for (const bad of ["2026", "2026-13", "2026-00", "2026-02-30", "2026-11-00", "11/2026", 2026, undefined]) assert.equal(pressLimit(bad), undefined, String(bad));
+});
+
+test("press: a tariff that turns 6 months old before the merge blocks", async () => {
+  const june = TERMS.replace("noviembre", "junio");
+  const at = (today: string) => pressRun(one(press({ price_date: "2026-06", price_terms: june })), PAGE.replace(TERMS, june), { today });
+  assert.equal((await at("2026-12-30")).blocking, false);
+  const late = await at("2026-12-31");
+  assert.equal(late.blocking, true);
+  assert.match(report(late), /la tarifa \(2026-06\) pasa de 6 meses: valía hasta 2026-12-30/);
+});
+
+test("press: a price_terms that does not give price_date blocks although it is in the page", async () => {
+  const v = await pressRun(one(press({ price_date: "2026-12" })), PAGE);
+  assert.equal(v.blocking, true);
+  assert.match(report(v), /price_terms no respalda price_date \(2026-12\)/);
+  const only = await verify({ items: [], unverifiable: [], press: [{ file: FILE, path: "versions[Volta 60].price", why: "x" }] });
+  assert.equal(only.blocking, true, "a reason blocks even without a number to look for");
+});
+
+test("press: any key that backs it brings the figure and the text in; a new retrieved alone does not", () => {
+  const changed = (extra: object) => changedItems(FILE, one(press()), one(press(extra)), PASS_DAY).items.map((i) => [i.field, i.url]);
+  const both = [["price", PRICES], ["price_terms", PRICES]];
+  for (const extra of [{ price_date: "2026-10" }, { price_terms: "otro" }, { source_id: "otro-es" }, { page_name: "Acme 204 CV" }]) {
+    assert.deepEqual(changed(extra), both, JSON.stringify(extra));
+  }
+  assert.deepEqual(changed({ retrieved: "2026-12-10" }), []);
+});
+
+test("press: taking the place of a brand price blocks; of a null, it does not (CA-27)", async () => {
+  const v = await pressRun(one(press()), PAGE, { base: one(price(36990)) });
+  assert.equal(v.blocking, true);
+  assert.match(report(v), /sustituye a un precio de la marca \(pvp, 36990\)/);
+  assert.equal((await pressRun(one(press()), PAGE, { base: one(null) })).blocking, false);
+});
+
+test("press: its URLs go first in the sample, and one left out of it blocks", async () => {
+  const at = (i: number) => `https://www.acme.es/p${String(i).padStart(2, "0")}`;
+  const pages = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [at(i), PAGE.replace("Volta 60", `V${i} X`)]));
+  const many = (make: (url: string, i: number) => unknown, n: number) =>
+    doc(Array.from({ length: n }, (_, i) => ({ name: `V${i} X`, price: make(at(i), i) })));
+  const eleven = await run(changedItems(FILE, null, many((url) => press({ url }), 11), PASS_DAY), pages);
+  assert.equal(eleven.blocking, true);
+  assert.equal(summary(eleven).press, 10);
+  assert.match(report(eleven), /en https:\/\/www\.acme\.es\/p10: su URL quedó fuera de la muestra/);
+  const last = await run(changedItems(FILE, null, many((url, i) => (i === 11 ? press({ url }) : price(36990, url)), 12), PASS_DAY), pages);
+  assert.equal(last.urls[0].url, at(11));
+  assert.equal(last.blocking, false, report(last));
 });
