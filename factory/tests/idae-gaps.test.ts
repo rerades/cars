@@ -65,13 +65,14 @@ test("gaps separa marcas nuevas de modelos nuevos en marcas que ya tenemos", () 
   assert.deepEqual(g.newModels.get("kia"), [{ marca: "Kia", modelo: "PV5", categories: ["N1", "M1"], segment: "Pequeños", versions: 2 }]);
 });
 
-test("readOurs lee el campo model y el nombre del fichero de cada tarjeta", () => {
+test("readOurs lee el campo model, el nombre del fichero y los nombres de las versiones", () => {
   const root = mkdtempSync(join(tmpdir(), "raw-"));
   mkdirSync(join(root, "renault"));
-  writeFileSync(join(root, "renault", "r5-e-tech-electrico.yaml"), "brand: renault\nbrand_name: Renault\nmodel: Renault 5 E-Tech eléctrico\n");
+  writeFileSync(join(root, "renault", "r5-e-tech-electrico.yaml"), "brand: renault\nbrand_name: Renault\nmodel: Renault 5 E-Tech eléctrico\nversions:\n  - name: Alpine A5 GTS\n");
   const renault = readOurs(root).get("renault")!;
   assert.equal(renault.brand_name, "Renault");
   assert.ok(renault.names.some((n) => sameModel(n, modelTokens("R5 E-TECH eléctrico MY2026", "Renault"))));
+  assert.ok(renault.names.some((n) => sameModel(n, modelTokens("A5 GTS", "Renault"))));
 });
 
 test("currentCsv descarga el CSV de la publicación actual solo si no está ya en la carpeta", async () => {

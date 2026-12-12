@@ -109,14 +109,16 @@ export const sameModel = (a: string[], b: string[]) => within(a, b) || within(b,
 
 export interface Ours { brand: string; brand_name: string; names: string[][] }
 
-/** Brands and model names in data/raw/: the `model` field and the file name, as tokens. */
+/** Brands and model names in data/raw/: the `model` field, the file name and the version names, as tokens. */
 export function readOurs(root = "data/raw"): Map<string, Ours> {
   const out = new Map<string, Ours>();
   for (const brand of readdirSync(root)) {
     for (const file of readdirSync(join(root, brand)).filter((f) => f.endsWith(".yaml"))) {
       const card = parse(readFileSync(join(root, brand, file), "utf8"));
       const entry: Ours = out.get(brand) ?? { brand, brand_name: String(card.brand_name ?? brand), names: [] };
-      entry.names.push(modelTokens(String(card.model ?? ""), entry.brand_name), modelTokens(file.slice(0, -5), entry.brand_name));
+      const versions: unknown[] = Array.isArray(card.versions) ? card.versions : [];
+      const names = [String(card.model ?? ""), file.slice(0, -5), ...versions.map((v) => String((v as { name?: unknown })?.name ?? ""))];
+      entry.names.push(...names.filter(Boolean).map((n) => modelTokens(n, entry.brand_name)));
       out.set(brand, entry);
     }
   }
