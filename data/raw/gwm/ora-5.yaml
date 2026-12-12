@@ -13,7 +13,18 @@ versions:
     battery_kwh: {value: 58.3, basis: unknown, note: "IDAE id 611914", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 435, note: "IDAE id 611914 (ORA 5 EV 164kW (204cv) EXPLORE); coincide con la web de la marca", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     power_kw: {value: 150, note: "IDAE id 611914; la marca publica 204 cv", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
-    price: null
+    price:
+      value: 34950
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 28.884 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 09/2026"
+      price_date: "2026-09"
+      page_name: "GWM ORA 5 EV 164 kW (204 CV) Explore (2026)"
+      note: "km77 da 204 CV / 150 kW, 58,3 kWh, 435 km WLTP y tracción delantera: coincide con la versión del fichero"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/gwm/ora-5/2026/estandar/bev/ora-5-bev/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: ORA 5 EV Advance
     battery_kwh: {value: 58.3, basis: unknown, note: "IDAE id 611915", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 435, note: "IDAE id 611915 (ORA 5 EV 164kW (204cv) ADVANCE); coincide con la web de la marca", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}

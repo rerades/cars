@@ -11,10 +11,22 @@ versions:
     battery_kwh: {value: 108.7, basis: unknown, note: "IDAE id 614843 (51JB); otra fila sin fecha, id 613544 (51BJ), da 113,4 kWh con los mismos 345 kW y 912 km; elegida la que coincide con los 108,7 kWh de motor.es", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-23, tier: T2}
     wltp_km: {value: 912, note: "IDAE id 614843; igual en id 613544", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-23, tier: T2}
     power_kw: {value: 345, note: "IDAE id 614843; motor.es publica 469 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-23, tier: T2}
-    price: null
+    price:
+      value: 63900
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 52.810 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 10/2026"
+      price_date: "2026-10"
+      page_name: "BMW i3 50 xDrive Berlina (2026)"
+      note: "km77 da 345 kW, 108,7 kWh de capacidad útil y 912 km WLTP: coincide con la versión del fichero"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/bmw/i3/2027/estandar/estandar/i3-50-xdrive2/datos"
+      retrieved: 2026-12-12
+      tier: T3
 images: []
 open_questions:
   - "Precio: bmw.es y el PressClub dieron error (fetch failed / HTTP 403 con fetch-page.ts, 2026-11-23); solo hay precios T3 (motor.es: First Edition 75.340 €; otras fuentes citan 74.650 €), que no se guardan."
   - "launch: motor.es solo dice «precios vigentes desde junio de 2026»; ninguna fuente leída da la fecha de apertura de pedidos en España."
   - "Versiones: está anunciada una versión Base (65.900 € en Alemania según otras fuentes, desde septiembre) y el IDAE trae también «i3 40 xDrive» (sin leer); confirmar la gama vigente con bmw.es."
+  - "Precio de prensa (km77-es, 2026-12-12): solo el i3 50 xDrive. km77 da también el i3 40 xDrive (58.400 €, tarifa 10/2026, https://www.km77.com/coches/bmw/i3/2027/estandar/estandar/i3-40-xdrive/datos), que no es versión del fichero (sin datos de batería ni potencia leídos); no se añade."
   - "Imágenes: la búsqueda en Commons está bloqueada por robots.txt para fetch-page.ts y no se conoce ninguna página File: del i3; sin imagen."
