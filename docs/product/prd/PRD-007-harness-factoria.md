@@ -155,6 +155,19 @@ fase 3.
   - **No cambia datos.** Arreglar una URL rota es una tarea del Researcher.
   - **Quién lo escribe:** el script va en `factory/` y lo escribe una persona, porque ningún agente
     escribe ahí (RNF-3). El workflow va en `.github/workflows/` y es de DevOps.
+- **RF-12:** **Modelos del IDAE que faltan.** `node factory/idae-gaps.ts` compara, sin modelo, el CSV
+  histórico del IDAE (fuente `idae-es`, T2) con `data/raw/` y lista los eléctricos que no tenemos:
+  primero las marcas sin carpeta y después los modelos que faltan en las marcas que ya tenemos.
+  - **Qué entra:** eléctricos puros de las categorías del alcance de PRD-001 (M1, N1, L6e y L7e) con
+    fecha de comercialización o de actualización en los últimos 24 meses, porque el CSV no dice qué
+    se sigue vendiendo.
+  - **Cortesía:** descarga el CSV a `ops/idae/` (fuera de git) solo si esa publicación no está ya, como
+    se prometió al IDAE (`data/sources/idae-es.yaml`).
+  - **No cambia datos.** La lista son candidatos: cada modelo entra en `data/raw/` con una tarea del
+    Researcher y sus propias fuentes (ADR-0001). Comparar nombres falla a veces en los dos sentidos,
+    así que la tarea confirma que el modelo falta antes de crearlo.
+  - **Quién lo escribe:** una persona, como RF-11. De momento lo ejecuta una persona y encola las
+    tareas; no está en el `allowed_tools` de ningún agente.
 
 ## 5. Requisitos no funcionales
 - **RNF-1:** Todo lo que se pueda decidir con código va sin modelo: RF-1, RF-2, RF-3, RF-4 y la
@@ -393,3 +406,4 @@ fase 3.
 | 2026-10-28 | OPEN-1 y OPEN-4 resueltas por el responsable. RF-9: N = 5, tipo = agente + primer nivel de ruta, solo `web/` de momento, estado en `ops/trust/`. RF-10 y CA-13: el retro propone como texto y no escribe en `.claude/`; semanal con umbral de 3 señales, Sonnet, 1 USD-eq por ejecución y 6 al mes. Hace falta enmendar ADR-0011 y ADR-0013 (Arquitecto). | responsable + Claude |
 | 2026-11-05 | Aceptada la ADR-0023: RF-7 y CA-9 alineados con ella. El «3 K» pasa a 3 000 caracteres (`String.length` del fichero entero, decisión del responsable); las skills son fuentes, modelos, precios, imágenes y reviews (RF-7 no nombraba reviews, ADR-0017); el tamaño de hoy en la sección 1 pasa de 9,3 K a 11 784 bytes (medido en la ADR). OPEN-3 resuelta. Sin cambio de alcance ni de otros RF o CA. | Claude |
 | 2026-11-21 | RF-10: el retro pasa de Sonnet a Opus (M2 de OPEN-4), con 1,50 USD-eq por ejecución y 10 al mes, antes de su primera ejecución. Decisión del responsable: su juicio decide qué cambia en los prompts de los demás agentes, y la diferencia es de unos 4 USD-eq al mes. Sin cambio de alcance ni de otros RF o CA. | Claude |
+| 2026-12-12 | RF-12 nuevo: `factory/idae-gaps.ts` lista los eléctricos del CSV histórico del IDAE que faltan en `data/raw/`, para descubrir modelos con una fuente T2 en lugar de marca por marca. Decisión del responsable. Alternativa descartada: pasar el CSV a `data/` directamente, que mezclaría versiones antiguas y no diría qué se vende. Sin cambio de otros RF o CA. | responsable + Claude |

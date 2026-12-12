@@ -85,5 +85,7 @@ fuera de la carpeta de cada agente; solo se activan cuando existe `FACTORY_AGENT
   cuando sus `**Depende de:**` están cerradas.
 - Hecho también: el precio de prensa (`price_kind: press`), comprobado en `factory/` (ADR-0020, enmienda del 2026-12-10) y
   pintado en la web. Primer medio admitido: `km77-es` (2026-12-11), solo con «Descuento oficial 0 €».
+- Hecho también: la lista de modelos del IDAE que faltan en `data/raw/` (`node factory/idae-gaps.ts`, PRD-007 RF-12),
+  a partir del CSV histórico del IDAE.
 - Pendiente: la migración de las imágenes a
   `data/images/` (en la cola, Researcher).
