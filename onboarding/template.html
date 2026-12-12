@@ -242,6 +242,15 @@ footer { padding-block: 32px; color: var(--muted); font-size: 13px }
       </div>
       <div class="diagram" id="handoff"></div>
       <div class="agents" id="agent-cards"></div>
+      <div class="panel">
+        <h3>Antes del código, un prototipo: <code>web/design-proto/</code></h3>
+        <p>Es la mesa de bocetos del Diseñador (ADR-0024). Son páginas <code>.astro</code> que enseñan cómo se verá una pantalla antes de que el Desarrollador la construya en <code>web/src/</code>. Usan los componentes, los datos y los textos reales, así que no se inventa nada.</p>
+        <ul class="plain">
+          <li><b>Nunca se publica.</b> Solo se ve en <code>/proto/&lt;pantalla&gt;/</code> si la web arranca con <code>DESIGN_PROTO=1</code>.</li>
+          <li><b>Se revisa en imagen.</b> <code>node web/scripts/design-shot.ts &lt;pantalla&gt;</code> deja capturas a 390 y 1280 px en <code>docs/design/refs/</code>.</li>
+          <li><b>Es desechable.</b> La historia que lleva el diseño a <code>web/src/</code> borra el prototipo. Las reglas están en <code>web/design-proto/README.md</code>.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
