@@ -25,7 +25,7 @@ versions:
       value: 52000
       unit: EUR
       price_kind: press
-      price_terms: "Descuento oficial 0 € Precio sin impuestos 42.975 € IVA 21 % Tarifa de 11/2026"
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 42.975 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
       price_date: "2026-11"
       page_name: "Lexus RZ 350e Premium Efficiency FWD (2025)"
       source_id: km77-es
@@ -41,7 +41,7 @@ versions:
       value: 52900
       unit: EUR
       price_kind: press
-      price_terms: "Descuento oficial 0 € Precio sin impuestos 43.719 € IVA 21 % Tarifa de 11/2026"
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 43.719 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
       price_date: "2026-11"
       page_name: "Lexus RZ 350e Premium FWD (2025)"
       source_id: km77-es
@@ -57,7 +57,7 @@ versions:
       value: 55900
       unit: EUR
       price_kind: press
-      price_terms: "Descuento oficial 0 € Precio sin impuestos 46.198 € IVA 21 % Tarifa de 11/2026"
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 46.198 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
       price_date: "2026-11"
       page_name: "Lexus RZ 350e Executive FWD (2025)"
       source_id: km77-es
@@ -73,7 +73,7 @@ versions:
       value: 61900
       unit: EUR
       price_kind: press
-      price_terms: "Descuento oficial 0 € Precio sin impuestos 51.157 € IVA 21 % Tarifa de 11/2026"
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 51.157 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
       price_date: "2026-11"
       page_name: "Lexus RZ 500e Executive AWD (2025)"
       source_id: km77-es
@@ -89,7 +89,7 @@ versions:
       value: 70900
       unit: EUR
       price_kind: press
-      price_terms: "Descuento oficial 0 € Precio sin impuestos 58.595 € IVA 21 % Tarifa de 11/2026"
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 58.595 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
       price_date: "2026-11"
       page_name: "Lexus RZ 500e Luxury AWD (2025)"
       source_id: km77-es
@@ -111,7 +111,7 @@ versions:
       value: 70900
       unit: EUR
       price_kind: press
-      price_terms: "Descuento oficial 0 € Precio sin impuestos 58.595 € IVA 21 % Tarifa de 11/2026"
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 58.595 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
       price_date: "2026-11"
       page_name: "Lexus RZ 550e F Sport AWD (2025)"
       source_id: km77-es
