@@ -1,0 +1,60 @@
+---
+/**
+ * Comparator at 320 px with text at 200 % (PRD-003 RNF-1, CA-17; WCAG 1.4.4, 1.4.10; docs/design/comparador.md,
+ * "Texto ampliado al 200 % a 320 px"). Each case is a 320 px iframe whose page has its root font at 200 %, so the
+ * browser lays it out as it would with enlarged text. Real data: Renault 5, Polestar 3, Megane (data/raw/).
+ */
+import "../src/styles/global.css";
+const marcos = [
+  { slug: "comparador-200-b", rotulo: "B, elegida: columnas apiladas · 320 px · 200 %", alto: 2700, area: "b", movil: true },
+  { slug: "comparador-200-hoy#cmp-f-precio", rotulo: "Hoy (PR #1512) · 320 px · 200 % · desde la fila Precio", alto: 760, area: "hoy", movil: false },
+  { slug: "comparador-200-a#cmp-f-precio", rotulo: "A, descartada: cifra a la medida de la columna · 320 px · 200 % · desde la fila Precio", alto: 760, area: "a", movil: false },
+  { slug: "comparador-200-prensa-b", rotulo: "B con precio de prensa (ficticio) · 320 px · 200 %", alto: 2120, area: "pb", movil: false },
+  { slug: "comparador-200-normal", rotulo: "B a 320 px con texto normal: igual que hoy", alto: 540, area: "n", movil: false },
+  { slug: "comparador-200-prensa-hoy#cmp-f-precio", rotulo: "Hoy con precio de prensa (ficticio) · 320 px · 200 % · desde la fila Precio", alto: 1100, area: "ph", movil: false },
+];
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comparador a 320 px con texto al 200 %</title>
+  </head>
+  <body class="p200">
+    <p class="p200-aviso">
+      <strong>Prototipo.</strong> Cada recuadro es una pantalla de 320 px con el texto al 200 %. Renault 5, Polestar 3 y
+      Megane son datos reales; la fila de precio de prensa es ficticia (aún no hay ninguno en <code>data/raw/</code>).
+      La opción B con datos reales, en la captura de 390; hoy, la opción A, la prensa y el texto normal, en la de 1280.
+    </p>
+    <div class="p200-grid">
+      {
+        marcos.map((m) => (
+          <figure class:list={["p200-fig", m.movil ? "p200-solo-movil" : "p200-solo-ancho"]} style={`grid-area: ${m.area}`}>
+            <figcaption>{m.rotulo}</figcaption>
+            <iframe src={`/proto/${m.slug.replace("#", "/#")}${m.slug.includes("#") ? "" : "/"}`} title={m.rotulo} width="320" height={m.alto} />
+          </figure>
+        ))
+      }
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  .p200 { background: var(--color-surface); color: var(--color-ink-900); margin: 0; padding: 1rem 0.75rem; }
+  .p200-aviso { border: 3px dashed var(--color-ink-900); font-size: var(--text-small); line-height: var(--text-small--line-height); padding: 0.5rem 0.75rem; }
+  .p200-grid { display: flex; flex-wrap: wrap; gap: 1.5rem 1rem; margin-top: 1rem; }
+  .p200-fig figcaption { font-size: var(--text-small); font-weight: 700; margin-bottom: 0.25rem; max-width: 320px; }
+  .p200-fig iframe { border: 0; display: block; outline: 2px dashed var(--color-ink-600); }
+  .p200-solo-ancho { display: none; }
+  @media (min-width: 768px) {
+    .p200 { padding: 1.25rem; }
+    .p200-solo-ancho { display: block; }
+    .p200-solo-movil { display: none; }
+    /* The 390 capture holds option B with real data; the 1280 one, the rest (2400 px cap). */
+    .p200-grid {
+      align-items: start; display: grid; grid-template-areas: "hoy a pb" "n ph pb"; grid-template-columns: repeat(3, 320px);
+      column-gap: 3rem;
+    }
+  }
+</style>
