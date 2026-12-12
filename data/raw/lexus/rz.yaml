@@ -21,31 +21,81 @@ versions:
     wltp_km: {value: 559, note: "coincide con la web de la marca; IDAE id 607649 (MC26)", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     power_kw: {value: 165, note: "publicado: 224 CV", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: fwd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 52000
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 42.975 € IVA 21 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Lexus RZ 350e Premium Efficiency FWD (2025)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/rz/2026/estandar/estandar/rz-350e/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: RZ 350e e-Premium FWD
     battery_kwh: {value: 77, basis: unknown, note: "IDAE id 607650 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 509, note: "IDAE id 607650 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     power_kw: {value: 165, note: "publicado: 224 CV", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: fwd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 52900
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 43.719 € IVA 21 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Lexus RZ 350e Premium FWD (2025)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/rz/2026/estandar/estandar/rz-350e-e-premium-fwd/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: RZ 350e e-Executive FWD
     battery_kwh: {value: 77, basis: unknown, note: "IDAE id 607651 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 508, note: "IDAE id 607651 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     power_kw: {value: 165, note: "publicado: 224 CV", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: fwd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 55900
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 46.198 € IVA 21 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Lexus RZ 350e Executive FWD (2025)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/rz/2026/estandar/estandar/rz-350e-e-executive-fwd/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: RZ 500e e-Executive AWD
     battery_kwh: {value: 77, basis: unknown, note: "IDAE id 607652 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 460, note: "IDAE id 607652 (MC26); la web da hasta 460 km para el RZ 500e", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     power_kw: {value: 280, note: "publicado: 380 CV; la web da el valor del RZ 500e, no de este acabado", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: awd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 61900
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 51.157 € IVA 21 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Lexus RZ 500e Executive AWD (2025)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/rz/2026/estandar/estandar/rz-500e/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: RZ 500e e-Luxury AWD
     battery_kwh: {value: 77, basis: unknown, note: "IDAE id 607653 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 457, note: "IDAE id 607653 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     power_kw: {value: 280, note: "publicado: 380 CV; la web da el valor del RZ 500e, no de este acabado", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: awd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 70900
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 58.595 € IVA 21 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Lexus RZ 500e Luxury AWD (2025)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/rz/2026/estandar/estandar/rz-500e-e-luxury-awd/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: RZ 500e e-Luxury Steer by Wire AWD
     battery_kwh: {value: 77, basis: unknown, note: "IDAE id 607654 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 458, note: "IDAE id 607654 (MC26)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
@@ -57,7 +107,17 @@ versions:
     wltp_km: {value: 463, note: "coincide con la web de la marca; IDAE id 607655 (MC26)", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     power_kw: {value: 300, note: "publicado: 408 CV", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: awd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/rz/", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 70900
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 58.595 € IVA 21 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Lexus RZ 550e F Sport AWD (2025)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/rz/2026/estandar/estandar/rz-550e/datos"
+      retrieved: 2026-12-12
+      tier: T3
 images:
   - file: data/images/lexus/rz/frontal.png
     edits: [background, plate]
@@ -71,6 +131,7 @@ open_questions:
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir el RZ actual en España (la prensa de oct-nov 2025 habla de configurador y primeras unidades en febrero de 2026, sin confirmar)."
   - "segment: la web lo presenta como «SUV eléctrico / crossover», que no es un término literal de RF-11; queda null."
   - "Precios (revisado 2026-11-03): leída con fetch-page.ts la ficha https://www.lexusauto.es/modelos/rz/ (palabras PVP, Precio, Oferta válida, 52.000): «Desde 52.000,00 €» y «El Lexus RZ parte de un precio aproximado de 52.000€, aunque depende de la motorización, el acabado y los extras que quieras incluirle». No es un PVP de una versión concreta ni lleva condiciones de oferta, así que no se asocia a ninguna versión. /modelos/rz/ofertas y /modelos/rz/versiones dan 404. El JSON de las páginas de acabados no se pudo asociar a cada versión. La prensa (T3) cita 52.000 €, 52.900 € y 55.900 € para el 350e, pero no vale como fuente de precio. price: null en todas."
+  - "Precios de prensa (2026-12-12): las seis versiones llevan precio de km77 (km77-es, «Descuento oficial 0 €», tarifa de 11/2026), que sustituye al «price: null» de arriba; la marca sigue sin dar un PVP por versión. km77 no distingue la RZ 500e e-Luxury Steer by Wire AWD, que queda sin precio. Las cifras de 500e Luxury y 550e F Sport coinciden (70.900 €) en sus dos páginas."
   - "Potencia: la web da 165 kW (350e), 280 kW (500e) y 300 kW (550e) por motorización, no por acabado; el IDAE da 167 kW en todas las MC26, que discrepa de la web (T1 prevalece)."
   - "Autonomía: solo 559 (350e Premium Efficiency) y 463 (550e) están en la web; el resto, del IDAE (T2). La web dice hasta 460 km para el 500e, coherente con 460/457/458."
   - "Batería: el IDAE da 77 kWh sin decir si es útil o bruta."

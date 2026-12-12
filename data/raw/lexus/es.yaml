@@ -26,19 +26,49 @@ versions:
     wltp_km: {value: 581, note: "IDAE id 613498 (MY27); coincide con la prensa (hasta 581 km)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     power_kw: {value: 165, note: "publicado: 224 CV", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/es/overview", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: fwd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/es/overview", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 61500
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 50.826 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 09/2026"
+      price_date: "2026-09"
+      page_name: "Lexus ES 350e Signature Efficiency FWD (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/es/2026/estandar/electrico/es-300e/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: ES 350e Signature FWD
     battery_kwh: {value: 77, basis: unknown, note: "IDAE id 613499 (MY27)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     wltp_km: {value: 538, note: "IDAE id 613499 (MY27)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     power_kw: {value: 165, note: "publicado: 224 CV", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/es/overview", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: fwd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/es/overview", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 63100
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 52.149 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 09/2026"
+      price_date: "2026-09"
+      page_name: "Lexus ES 350e Signature FWD (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/es/2026/estandar/electrico/es-350e-signature-fwd/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: ES 500e Signature AWD
     battery_kwh: {value: 75, basis: gross, note: "la ficha de especificaciones da «capacidad bruta de la batería» 75 kWh; IDAE id 613501 (MY27)", source_id: lexus-es, url: "https://www.lexusauto.es/new-cars/es/specifications", retrieved: 2026-11-03, tier: T1}
     wltp_km: {value: 494, note: "IDAE id 613501 (MY27); coincide con la ficha de especificaciones de la web", source_id: lexus-es, url: "https://www.lexusauto.es/new-cars/es/specifications", retrieved: 2026-11-03, tier: T1}
     power_kw: {value: 252, note: "publicado: 343 CV", source_id: lexus-es, url: "https://www.lexusauto.es/modelos/es/overview", retrieved: 2026-11-03, tier: T1}
     drivetrain: {value: awd, source_id: lexus-es, url: "https://www.lexusauto.es/modelos/es/overview", retrieved: 2026-11-03, tier: T1}
-    price: null
+    price:
+      value: 66100
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 54.628 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 09/2026"
+      price_date: "2026-09"
+      page_name: "Lexus ES 500e Signature AWD (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/lexus/es/2026/estandar/electrico/es-500e/datos"
+      retrieved: 2026-12-12
+      tier: T3
 images:
   - file: data/images/lexus/es/frontal.png
     edits: [background]
@@ -52,6 +82,7 @@ open_questions:
   - "launch: la web no da fecha de pedidos; la prensa (T3) habla de preventa en diciembre de 2025 y primeras unidades en abril de 2026, sin confirmar la fecha de apertura de pedidos."
   - "needs_review: no se ha podido confirmar con la web qué acabados (Omotenashi, Signature Efficiency, Signature) del ES 350e se venden hoy; la lista sale del IDAE (MY27). El acabado del ES 500e (Signature) también sale del IDAE."
   - "Precios: la web solo da «desde 61.500 €» para la gama ES (incluye híbrido 300h); los precios por versión van en JSON ilegible. La prensa cita 61.500 € (350e) y 65.500-66.100 € (500e), no válidos como fuente de precio. price: null."
+  - "Precios de prensa (2026-12-12): ES 350e Signature Efficiency, Signature y ES 500e Signature llevan precio de km77 (km77-es, «Descuento oficial 0 €», tarifa de 09/2026). ES 350e Omotenashi sigue sin precio (no hay página de km77 en esta tarea). La URL de la Signature Efficiency de km77 lleva «es-300e» en su ruta; se casa con la versión por el título que da la tarea."
   - "Batería del ES 350e: 77 kWh del IDAE, sin saber si es útil o bruta."
   - "Imagen: la foto de Commons es un ES de 8.ª generación (el eléctrico comparte carrocería); la página no dice que sea la variante eléctrica."
   - "Lexus UX 300e: no se crea fichero. El IDAE tiene homologaciones (MY21-MY24) pero la web actual del UX solo menciona el 300h y no se ha podido confirmar que se venda hoy el eléctrico."
