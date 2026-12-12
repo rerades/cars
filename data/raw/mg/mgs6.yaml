@@ -20,10 +20,10 @@ versions:
       tier: T1
 images:
   - file: data/images/mg/mgs6/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/MG_S6_EV_IMG_5213.jpg/1280px-MG_S6_EV_IMG_5213.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:MG_S6_EV_IMG_5213.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/MG_S6_EV_Auto_Zuerich_2026_IMG_8729.jpg/1280px-MG_S6_EV_Auto_Zuerich_2026_IMG_8729.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:MG_S6_EV_Auto_Zuerich_2026_IMG_8729.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
+    retrieved: 2026-12-12
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0"
 open_questions:
@@ -32,4 +32,3 @@ open_questions:
   - "Batería, autonomía WLTP y carga DC: la ficha no los publica; vacíos. La potencia '77kW' no se guarda por ambigüedad (batería o potencia)."
   - "El pie legal cita 'Luxury 77kw' como versión del precio y muestra 'Luxury AWD 77kW'; falta aclarar si el precio corresponde a la AWD."
   - "Precio: solo hay PVP con descuento ligado a financiación; falta un PVP limpio (configurador no leído)."
-  - "Imagen (2026-12-01): rechazada, causa `pegado`: rótulo del concesionario «WURST» y su web, legibles en el marco de la matrícula; el script no los tapó (0 matrículas detectadas)."
