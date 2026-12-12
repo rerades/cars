@@ -38,7 +38,7 @@ export interface CardView {
     pageUrl: string;
     /** The image has `edits`: a car cut out on transparency (RF-15, ADR-0025). */
     edited: boolean;
-    /** The credit line: "Foto: {attribution} (modificada)" when edited, the attribution as is otherwise; null without attribution. */
+    /** The credit line: "Foto: {attribution} (modificada)" when edited, "Foto: {attribution}" otherwise; null without attribution. */
     credit: string | null;
   } | null;
   /**
@@ -69,7 +69,7 @@ function imageView(img: ModelImage): NonNullable<CardView["image"]> {
     credit: img.attribution
       ? edited
         ? t("tarjeta.fotoModificada", { atribucion: img.attribution })
-        : img.attribution
+        : t("tarjeta.foto", { atribucion: img.attribution })
       : null,
   };
 }

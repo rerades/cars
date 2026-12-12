@@ -30,7 +30,7 @@ sobre el wireframe y los tamaños de abajo:
   en `--text-body` peso 600, **dentro del mismo `h3 > a`** que el modelo, como pide «Estructura y jerarquía» (el
   prototipo la pone fuera del enlace y en un `h2`: en `web/src/` va como dice esta especificación).
 - **Orden visual y del DOM**: marca y modelo (enlace) → segmento → etiqueta de estado → las dos cifras → pie con
-  «Comparar» y la atribución de la foto. El segmento sube junto al nombre y la atribución baja al pie porque las
+  «Comparar» y el icono del crédito de la foto (ver «Crédito de la foto: un icono»). El segmento sube junto al nombre y la atribución baja al pie porque las
   cifras tienen que quedar justo debajo del nombre (`direccion.md`).
 - **Precio y autonomía como cifras** (la cifra de B, `a/Cifra.astro`): número en `--text-figure-l` y
   `--font-stretch-narrow`, etiqueta pequeña debajo («Desde» / «Autonomía WLTP», en el DOM `dt` antes que `dd`), dos
@@ -39,8 +39,8 @@ sobre el wireframe y los tamaños de abajo:
   número en dos líneas estrechas de `ink-600` (`on-dark-muted` en franja oscura) que suman su altura: la fila no
   salta. Sustituyen a «Desde 31.223 €» y «Hasta 557 km WLTP» en una línea, con los mismos datos.
 - **Etiqueta «Próximamente»**: `soon-bg` `#c6f24e` con `soon-fg` `#0b1217` (14,56), `--radius-pill`.
-- **Enlace de toda la pantalla**: el `::after` del enlace del nombre cubre la pantalla; «Comparar» y la atribución
-  quedan por encima (`z-index`) y siguen siendo enlaces propios. Foco: anillo de 3 px dentro de la pantalla
+- **Enlace de toda la pantalla**: el `::after` del enlace del nombre cubre la pantalla; «Comparar» y el crédito de
+  la foto quedan por encima (`z-index`) y siguen siendo enlaces propios. Foco: anillo de 3 px dentro de la pantalla
   (`outline-offset: -6px`), `brand-600` en franja clara y `on-dark` en la oscura (18,86).
 - **LCP**: solo la primera pantalla carga la foto sin `loading="lazy"` (en móvil, la segunda ya no está a la vista).
 
@@ -170,7 +170,7 @@ Tokens: solo existentes (`--size-focus-ring`, `--color-brand-600`, `--color-on-d
 | **Sin autonomía** | «Autonomía por confirmar» en `ink-600` | RF-12, CA-15 |
 | **Sin segmento** | «Segmento por confirmar» en `ink-600`, en el mismo sitio que el segmento (no se oculta la línea: RF-12 pide mostrar el modelo igual, con el aviso) | RF-12, CA-15 |
 | **Sin imagen con licencia** | Silueta del segmento (o genérica si tampoco hay segmento) en el hueco; ver «Imagen y silueta» | RF-8, CA-17 |
-| **Texto largo** | Marca y modelo: hasta 2 líneas y se parte (`overflow-wrap`); nunca se recorta con puntos suspensivos, la etiqueta baja de línea. Atribución: hasta 2 líneas. Las tarjetas de una fila igualan alto y el precio queda alineado abajo | — |
+| **Texto largo** | Marca y modelo: hasta 2 líneas y se parte (`overflow-wrap`); nunca se recorta con puntos suspensivos, la etiqueta baja de línea. Atribución: un icono, con el texto en un tooltip (ver «Crédito de la foto: un icono»). Las tarjetas de una fila igualan alto y el precio queda alineado abajo | — |
 | **Requiere revisión** (`needs_review`) | No se avisa al visitante en la tarjeta | Pregunta abierta 3 de `filtros-catalogo.md` |
 
 Combinaciones: «Próximamente» + «Precio con oferta» + con precio son compatibles; «Descatalogado» +
@@ -241,7 +241,8 @@ Móvil (390)                     Escritorio (≥ 1024), pantalla impar          
     44 % como mucho: entre los dos queda al menos un 6 % libre. El alto de la pantalla (31,5 rem mínimo) no cambia.
 - **Velo**: ninguno. El contraste del texto es el de la franja lisa: `on-dark` 18,86 y `on-dark-muted` 10,61 sobre
   `ink-950` (`tokens.md`), mejor que el 9,1 / 5,1 del velo.
-- **Crédito (CA-23)**: en el pie, en el sitio de la atribución, «Foto: {attribution} (modificada)» con la clave
+- **Crédito (CA-23)**: desde el 2026-12-12, un icono con el texto en un tooltip (ver «Crédito de la foto: un icono»);
+  lo que sigue es lo que se vio hasta entonces. En el pie, en el sitio de la atribución, «Foto: {attribution} (modificada)» con la clave
   nueva `tarjeta.fotoModificada` (copy abajo), enlazado a `page_url` como la atribución normal (ADR-0012), `ink-600`
   de la franja oscura (`on-dark-muted`, 10,61), subrayado, por encima del `::after` del enlace de la pantalla. «(modificada)»
   va siempre que la entrada tenga `edits`, y **nunca se separa** de la atribución: si parte línea, parte con ella
@@ -322,6 +323,35 @@ como «Precio según prensa».»
 
 También la descripción general del sitio (`i18n.ts`), que promete «el precio de la marca en España sin ayudas»: pasa a
 «el precio en España sin ayudas» en la misma PR que publique los precios de prensa (decidido el 2026-12-11).
+
+### Crédito de la foto: un icono (ADR-0012, punto 6; CA-23) — 2026-12-12
+
+Decisión del responsable (2026-12-12): el texto «Foto: {atribución}» en el pie era largo y distraía. Se sustituye por un
+**icono discreto** en el mismo sitio. Vale para la tarjeta y para los tres sitios de la ficha (primera pantalla, foto
+retocada y «Más imágenes», `ficha-modelo.md`). Componente: `web/src/components/PhotoCredit.astro`.
+
+- **Icono**: una cámara dibujada (SVG de trazo, `currentColor`, 1,125 rem), `aria-hidden`. Color `ink-600`
+  (`on-dark-muted` en franja oscura, 10,61) y `ink-900` al pasar el puntero. Sin subrayado.
+- **Enlace**: el icono es el enlace a `page_url` (ADR-0012), con caja táctil de `--spacing-touch` (44 px). Los
+  márgenes negativos hacen que la caja crezca hacia fuera, así que el dibujo se alinea con el texto de al lado. En la
+  tarjeta queda por encima del `::after` de la pantalla: el que sube de capa es el pie entero (`relative z-10`).
+- **Texto**: el de siempre, «Foto: {atribución}» o «Foto: {atribución} (modificada)» (`tarjeta.foto`,
+  `tarjeta.fotoModificada`, `ficha.imagen.atribucion`, `ficha.imagen.atribucionModificada`). Va dentro del
+  enlace, así que es su **nombre accesible**, y se ve como **tooltip** al pasar el puntero o al llegar con el teclado
+  (`:hover`, `:focus-visible`). Oculto con `opacity: 0`, nunca con `display` ni `visibility`, para que siga
+  nombrando el enlace. «(modificada)» nunca se separa de la atribución (CA-23).
+- **Tooltip**: encima de la fila del icono, desde su borde izquierdo y nunca más ancho que ella (`max-width:
+  min(20rem, 100%)`): la fila, o el `figcaption`, lleva `position: relative`. Fondo `ink-950`, texto `on-dark`
+  (18,86), borde de 1 px `on-dark-muted` (se ve en las dos franjas y en colores forzados), `text-small`, parte
+  línea con `overflow-wrap: anywhere`. Sin transición. No recibe el puntero (`pointer-events: none`).
+- **Táctil**: no hay hover; tocar el icono abre la página de la foto, que lleva el autor y la licencia. CC BY y CC
+  BY-SA 4.0 dan por cumplida la atribución con un enlace a un recurso que la contiene (sección 3(a)(2); ADR-0012,
+  opción 2).
+- **Lector de pantalla**: «Foto: Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons (modificada), enlace».
+- **Sin `attribution`**: no hay icono, como antes no había pie.
+
+Sin copy nuevo. `tarjeta.foto` ya estaba en este documento, pero faltaba en `i18n.ts`: la tarjeta pintaba la
+atribución sin «Foto:». Se añade con este cambio.
 
 ## Lector de pantalla
 El encabezado y el enlace se leen «Cupra Tavascan» (la marca va dentro, ver «Estructura»), y el resto de la

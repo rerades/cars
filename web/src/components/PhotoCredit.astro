@@ -1,0 +1,72 @@
+---
+/**
+ * Photo credit (ADR-0012 point 6; tarjeta-modelo.md and ficha-modelo.md, «Crédito de la foto»): a discreet camera
+ * icon linked to the image's `page_url`. The full credit is the link's text, so it is its accessible name; it is
+ * shown as a tooltip on hover and on keyboard focus. A tap or a click opens `page_url`.
+ *
+ * The tooltip is positioned against the nearest positioned ancestor, which the caller provides: the row or the
+ * caption the icon sits in, so the tooltip never gets wider than that row. The link itself is not positioned.
+ */
+interface Props {
+  href: string;
+  /** The composed credit: «Foto: {attribution}» or «Foto: {attribution} (modificada)». */
+  text: string;
+}
+const { href, text } = Astro.props;
+---
+
+<a href={href} class="photo-credit" data-credit>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path
+      d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linejoin="round"></path>
+    <circle cx="12" cy="13" r="3.25" fill="none" stroke="currentColor" stroke-width="1.75"></circle>
+  </svg>
+  <span class="photo-credit-tip">{text}</span>
+</a>
+
+<style>
+  .photo-credit {
+    align-items: center;
+    color: var(--color-ink-600);
+    display: inline-flex;
+    justify-content: center;
+    /* The touch box grows outwards, so the glyph lines up with the text around it. */
+    margin-inline: calc((1.125rem - var(--spacing-touch)) / 2);
+    min-height: var(--spacing-touch);
+    min-width: var(--spacing-touch);
+  }
+  .photo-credit:hover {
+    color: var(--color-ink-900);
+  }
+  .photo-credit svg {
+    height: 1.125rem;
+    width: 1.125rem;
+  }
+  /* Invisible but kept in the accessibility tree (opacity, not display or visibility): it names the link. */
+  .photo-credit-tip {
+    background: var(--color-ink-950);
+    border: 1px solid var(--color-on-dark-muted);
+    border-radius: 0.375rem;
+    bottom: 100%;
+    color: var(--color-on-dark);
+    font-size: var(--text-small);
+    left: 0;
+    line-height: var(--text-small--line-height);
+    max-width: min(20rem, 100%);
+    opacity: 0;
+    overflow-wrap: anywhere;
+    padding: 0.375rem 0.625rem;
+    pointer-events: none;
+    position: absolute;
+    width: max-content;
+    z-index: 2;
+  }
+  .photo-credit:hover .photo-credit-tip,
+  .photo-credit:focus-visible .photo-credit-tip {
+    opacity: 1;
+  }
+</style>

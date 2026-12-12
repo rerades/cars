@@ -150,3 +150,4 @@ Decididas por el responsable del producto. Cada una se ha llevado ya a los RF y 
 | 2026-11-11 | Decisión 16: las versiones se ven como bloques en todas las anchuras, sin tabla comparativa. Ajustados RF-3 y CA-3 | Rod / Claude |
 | 2026-12-05 | Precio de prensa (PRD-001, RF-16, decidido el 2026-12-05): RF-4 enmendada (texto anterior conservado), aclaración en RF-9 y excepciones en CA-4 y CA-9. Sin RF ni CA nuevos. RF-3 (orden de versiones) no se toca: queda por decidir si una versión con solo precio de prensa se ordena por él | Claude |
 | 2026-12-10 | RF-3 aclarado y CA-3 ampliado: el precio de prensa cuenta para ordenar las versiones | responsable + Claude |
+| 2026-12-12 | La atribución de RF-12 se ve como un icono enlazado a la página de la foto, con el texto en un tooltip (PRD-001, sección 8, «Resueltas (2026-12-12)»). Sin cambios en RF ni CA | responsable + Claude |

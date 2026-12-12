@@ -160,9 +160,8 @@ principal con su atribución.
   `fetchpriority="high"` y ancho y alto declarados.
 - `alt` = `ficha.imagen.alt`: «{marca} {modelo}, imagen 1 de {n}». No se describe el contenido de la foto
   porque no hay dato que lo diga (ADR-0001); el `alt` no puede inventarlo.
-- Si `attribution` no es `null`: debajo, `figcaption` con «Foto: {attribution}» (`ficha.imagen.atribucion`),
-  `text-small`, `on-dark-muted` sobre la franja oscura (10,61), el texto del dato tal cual, al final de los
-  enlaces de la cabecera. Si es `null`, no hay pie.
+- Si `attribution` no es `null`: debajo, `figcaption` con el crédito «Foto: {attribution}» (`ficha.imagen.atribucion`),
+  al final de los enlaces de la cabecera. Si es `null`, no hay pie. Desde el 2026-12-12 es un icono con el texto en un tooltip, enlazado a `page_url`: ver «Crédito de la foto: un icono» en `tarjeta-modelo.md`.
 - **Sin imagen con licencia**: la primera pantalla sigue siendo oscura y lleva, en lugar de la foto, la silueta del
   segmento (o la genérica si no hay segmento) en el hueco de la imagen retocada (entre la ruta y el nombre en móvil,
   la mitad derecha en `lg`), apoyada abajo, trazo de 2 px en `--color-silhouette` de la franja oscura (2,34), nunca
@@ -210,8 +209,8 @@ Móvil (390)                        Escritorio (≥ 1024)
   la ruta hasta encima de las cifras), apoyado abajo. Las cifras clave siguen a todo el ancho, debajo de los dos.
   El `h1` sigue en `--text-display`: a 1280 px «Renault 4 / E-Tech / eléctrico» cabe en su mitad en tres líneas,
   por palabras (captura). La fila de segmento, enlaces y crédito parte en líneas dentro de la mitad.
-- **Crédito (CA-23)**: `figcaption` «Foto: {attribution} (modificada)» (`ficha.imagen.atribucionModificada`), en el
-  mismo sitio y estilo que la atribución normal (`text-small`, `on-dark-muted`, 10,61), en su propia línea al final
+- **Crédito (CA-23)**: Desde el 2026-12-12 es un icono con el texto en un tooltip, enlazado a `page_url`: ver «Crédito de la foto: un icono» en `tarjeta-modelo.md`. El texto es «Foto: {attribution} (modificada)»
+  (`ficha.imagen.atribucionModificada`), en el mismo sitio que la atribución normal, en su propia línea al final
   de la fila de enlaces (en `lg` también, porque la fila está en media pantalla). «(modificada)» no se separa de la
   atribución. Si `attribution` es `null`, sin pie.
 - **`alt`**: el mismo `ficha.imagen.alt` («{marca} {modelo}, imagen 1 de {n}»); no dice «modificada», eso lo dice el
@@ -228,7 +227,7 @@ Copy nuevo (RNF-4): `ficha.imagen.atribucionModificada` «Foto: {attribution} (m
 - **Abajo**, sobre la parte sólida del velo: `h1` en dos líneas, la marca en `--text-body` peso 600 y el modelo en
   `--text-display`, anchura `--font-stretch-wide`; cada palabra del modelo es un bloque que no se parte por dentro
   (los nombres largos bajan de línea por palabras: «R5 E-Tech / eléctrico»). Debajo, en una fila que parte línea:
-  etiqueta de estado, segmento, «Ver en la web de la marca», «Comparar» y la atribución.
+  etiqueta de estado, segmento, «Ver en la web de la marca», «Comparar» y el icono del crédito de la foto.
 - **Móvil:** todo en una columna; la foto ocupa la parte de arriba de la pantalla y se funde con la franja.
 - **`lg`:** la foto a todo el ancho, el texto a la izquierda sobre el velo, sin columnas.
 
@@ -518,8 +517,8 @@ no para cada versión.» Así queda rotulado «del modelo» y separado de las ve
 - Sin JavaScript y sin ampliación: todas visibles a la vez, sin carrusel, sin miniaturas que cambien la
   principal (eso pediría JS o `:target`, que ensucia el historial). Las 6 están en el HTML servido (CA-12).
 - `alt` `ficha.imagen.alt` con su número: «Cupra Tavascan, imagen 3 de 6». `figcaption` con la atribución si
-  existe, como en la principal.
-- Las imágenes no son enlaces ni paradas de foco.
+  existe, como en la principal (el icono de «Crédito de la foto», `tarjeta-modelo.md`).
+- Las imágenes no son enlaces ni paradas de foco; el icono del crédito sí lo es (ADR-0012, punto 6).
 
 ### Imagen retocada en «Más imágenes» (RF-12, CA-12, CA-23, ADR-0025) — 2026-11-20
 
@@ -540,7 +539,8 @@ y [`refs/mas-imagenes-retocadas-1280.png`](refs/mas-imagenes-retocadas-1280.png)
   lados y 0,25 rem abajo, para que el techo o el retrovisor no toquen el borde (EV9, el más alto del prototipo). El
   coche se ve entero.
 - **Tratamiento**: el filtro común (`saturate(0.72) contrast(1.06) brightness(0.86)`), sin velo ni tono.
-- **Crédito (CA-23)**: `figcaption` «Foto: {attribution} (modificada)» (`ficha.imagen.atribucionModificada`), con el
+- **Crédito (CA-23)**: Desde el 2026-12-12 es un icono con el texto en un tooltip, enlazado a `page_url`: ver «Crédito de la foto: un icono» en `tarjeta-modelo.md`. Lo que sigue es lo que se vio hasta entonces.
+  `figcaption` «Foto: {attribution} (modificada)» (`ficha.imagen.atribucionModificada`), con el
   estilo de siempre (`text-small`, `ink-600` de la franja: 7,53 sobre `surface`, 6,61 sobre `surface-muted`, 10,61 sobre
   la oscura, ver `tokens.md`). «(modificada)» no se separa de la atribución; si parte línea, baja con ella (captura a
   390 px). Sin `attribution`, no hay pie.
@@ -879,7 +879,7 @@ sublista de pruebas usa `data-reviews-pruebas` (#601). Son para las pruebas, no 
    del contenido; quien lo quiera antes llega por el landmark `nav` «Secciones de la página».
 
 En la cabecera, el orden es el de la primera pantalla: ruta → marcas de nota del estado y del segmento → «Ver en la
-web de la marca» → «Comparar» → enlace de la atribución; después, la fuente del precio y las marcas de nota de las
+web de la marca» → «Comparar» → icono del crédito de la foto; después, la fuente del precio y las marcas de nota de las
 cifras clave.
 
 Las imágenes, los `h2` y los textos no son paradas de foco. Los destinos de ancla (`#condiciones-{n}`,
@@ -892,7 +892,7 @@ Recorrido de Tavascan, de arriba abajo:
 1. «Ruta de navegación, navegación.» «Coches, enlace.» «Cupra, enlace.» «Tavascan, página actual.»
 2. «Cupra Tavascan, encabezado nivel 1.» «Segmento: SUV compacto, Fuente 1, enlace.» La nota del segmento.
    «Ver en la web de la marca (web de Cupra, sitio externo), enlace.»
-3. «Figura. Cupra Tavascan, imagen 1 de 1. Foto: Alexander Migl…»
+3. «Figura. Cupra Tavascan, imagen 1 de 1. Foto: Alexander Migl…, enlace» (el nombre del icono del crédito).
 4. «Versiones, encabezado nivel 2.» Cada bloque, igual en todas las anchuras: «Tavascan VZ, encabezado nivel 3»,
    «Autonomía WLTP: 533 km, Fuente 3, enlace», «Precio: Precio por confirmar», y la tabla de dos columnas como lista
    de pares («Batería: por confirmar»…).

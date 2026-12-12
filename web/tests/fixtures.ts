@@ -90,7 +90,7 @@ export const imageEntry = (extra: Record<string, unknown> = {}) => ({
   source_id: "wikimedia-commons",
   retrieved: "2026-09-20",
   license: "CC-BY-SA-4.0",
-  attribution: "Foto: A. Author, CC BY-SA 4.0",
+  attribution: "A. Author, CC BY-SA 4.0",
   ...extra,
 });
 
