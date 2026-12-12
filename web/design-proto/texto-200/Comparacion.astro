@@ -1,0 +1,164 @@
+---
+/**
+ * Comparator at 320 px with text at 200 % (docs/design/comparador.md, "Texto ampliado al 200 % a 320 px").
+ * `hoy`: production CSS. `a`: figure shrunk to the column (discarded). `b`: columns stacked when they are too narrow
+ * for the text (chosen). Real data from data/raw/ for Renault 5, Polestar 3 and Megane; the press row is FICTIONAL
+ * (no press price in data/raw/ yet) and is labelled so in the capture.
+ */
+import { loadModels, type ModelRecord, type Version } from "../../src/lib/data.ts";
+import { formatDate, formatNumber, sourceName } from "../../src/lib/format.ts";
+import { t } from "../../src/lib/i18n.ts";
+import Detalle from "../prensa/Detalle.astro";
+import { LARGO } from "../prensa/datos.ts";
+
+interface Props {
+  variante: "hoy" | "a" | "b";
+  prensa?: boolean;
+}
+const { variante, prensa = false } = Astro.props;
+
+const { models } = loadModels();
+const pick = (file: string, version?: string): { m: ModelRecord; v: Version } => {
+  const m = models.find((x) => x.file.endsWith(file));
+  if (!m) throw new Error(`missing ${file}`);
+  const v = version ? m.versions.find((x) => x.name === version) : m.versions[0];
+  if (!v) throw new Error(`missing version ${version}`);
+  return { m, v };
+};
+const cols = [
+  pick("r5-e-tech-electrico.yaml", "evolution 150 CV autonomía confort"),
+  pick("polestar-3.yaml"),
+  pick("megane-e-tech-electrico.yaml", "techno 220 CV autonomía confort"),
+];
+// Proposed key comparador.celda.coche: "{modelo} · {version}" (only visible when stacked).
+const car = (m: string, v: string) => `${m} · ${v}`;
+const ficticios = [
+  { brand: "Marca Ejemplo", model: "Coche Ejemplo", name: "Versión Ejemplo" },
+  { brand: "Marca Ejemplo", model: "Otro Ejemplo", name: "Versión Ejemplo" },
+  { brand: "Marca Ejemplo", model: "Tercer Ejemplo", name: "Versión Ejemplo" },
+];
+---
+
+<div class:list={["cmp-table-host", `v-${variante}`]} data-cols="3">
+  {
+    !prensa ? (
+      <table class="cmp-table" role="table">
+        <thead class="band-dark" role="rowgroup">
+          <tr role="row">
+            {cols.map(({ m, v }, i) => (
+              <th scope="col" role="columnheader" id={`cmp-col-${i + 1}`}>
+                <a href="#" class="cmp-head-link">
+                  <span class="cmp-head-brand">{m.brand_name}</span>
+                  <span class="cmp-head-model">{m.model}</span>
+                </a>
+                <span class="cmp-head-version">{v.name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th class="cmp-row-label" colspan="3" scope="rowgroup" role="rowheader" id="cmp-f-precio">{t("ficha.campo.precio")}</th>
+          </tr>
+          <tr role="row">
+            {cols.map(({ m, v }, i) => (
+              <td role="cell" headers={`cmp-col-${i + 1} cmp-f-precio`}>
+                <span class="cmp-cell-car" aria-hidden="true">{car(m.model, v.name)}</span>
+                {v.price ? (
+                  <>
+                    <p class="cmp-value cmp-fig-box">
+                      <span class="cmp-fig"><span class="cifra__valor">{formatNumber(v.price.value)}</span> <span class="cifra__unidad">€</span></span>
+                    </p>
+                    {v.price.price_kind === "financed" && (
+                      <p><span class="cmp-badge cmp-badge--deal">{t("ficha.precio.oferta")}</span></p>
+                    )}
+                    <p class="text-small text-ink-600">
+                      Fuente: <a href="#" class="text-brand-600 underline">{sourceName(v.price.url)}</a>, {formatDate(v.price.retrieved)}
+                    </p>
+                    {v.price.price_kind === "financed" && (
+                      <a href="#" class="inline-flex min-h-touch items-center text-small text-brand-600 underline">{t("ficha.precio.verCondiciones")}</a>
+                    )}
+                  </>
+                ) : (
+                  <p><span class="cmp-fig-missing">{t("ficha.precio.porConfirmar")}</span></p>
+                )}
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    ) : (
+      <table class="cmp-table" role="table">
+        <thead class="band-dark" role="rowgroup">
+          <tr role="row">
+            {ficticios.map((f) => (
+              <th scope="col" role="columnheader">
+                <a href="#" class="cmp-head-link">
+                  <span class="cmp-head-brand">{f.brand}</span>
+                  <span class="cmp-head-model">{f.model}</span>
+                </a>
+                <span class="cmp-head-version">{f.name}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th class="cmp-row-label" colspan="3" scope="rowgroup" role="rowheader" id="cmp-f-precio">{t("ficha.campo.precio")}</th></tr>
+          <tr role="row">
+            <td role="cell">
+              <span class="cmp-cell-car" aria-hidden="true">{car(ficticios[0].model, ficticios[0].name)}</span>
+              <p class="cmp-value cmp-fig-box"><span class="cmp-fig"><span class="cifra__valor">36.273</span> <span class="cifra__unidad">€</span></span></p>
+              <Detalle prensa={LARGO} badge="comparador" />
+            </td>
+            <td role="cell">
+              <span class="cmp-cell-car" aria-hidden="true">{car(ficticios[1].model, ficticios[1].name)}</span>
+              <p class="cmp-value cmp-fig-box"><span class="cmp-fig"><span class="cifra__valor">23.456</span> <span class="cifra__unidad">€</span></span></p>
+              <p><span class="cmp-badge cmp-badge--deal">{t("ficha.precio.oferta")}</span></p>
+            </td>
+            <td role="cell">
+              <span class="cmp-cell-car" aria-hidden="true">{car(ficticios[2].model, ficticios[2].name)}</span>
+              <p><span class="cmp-fig-missing">{t("ficha.precio.porConfirmar")}</span></p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    )
+  }
+</div>
+
+<style is:global>
+  /* Only shown when stacked (option B). */
+  .cmp-cell-car { display: none; }
+
+  /* Options A and B: a figure never breaks inside (production lets it break with `anywhere`). */
+  @supports (container-type: inline-size) {
+    :is(.v-a, .v-b) .cmp-fig .cifra__valor { overflow-wrap: normal; white-space: nowrap; }
+  }
+
+  /* Option A (discarded): the figure shrinks to fit its column; the labels keep breaking anywhere. */
+  /* Table cells cannot be size containers: the figure needs a block wrapper inside the cell. */
+  .v-a .cmp-fig-box { container-type: inline-size; }
+  .v-a .cmp-fig { font-size: min(var(--text-figure-s), 40cqi); }
+
+  /*
+   * Option B (chosen): the host is a container; when each column would have less than 5.5 rem the table stacks.
+   * `rem` in a container query follows the root font size, so it only fires with enlarged text: at 320 px and
+   * 100 % the host is 288 px = 18 rem (> 16.5 rem, 3 columns) and nothing changes.
+   */
+  .v-b { container: cmp / inline-size; }
+  @container cmp (width < 16.5rem) {
+    .v-b[data-cols="3"] .cmp-table,
+    .v-b[data-cols="3"] .cmp-table :is(thead, tbody, tr, th, td) { display: block; }
+    .v-b[data-cols="3"] .cmp-table thead th + th { border-left: 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+    .v-b[data-cols="3"] .cmp-table td + td { border-left: 0; border-top: 1px solid var(--color-line-soft); }
+    .v-b[data-cols="3"] .cmp-table thead th { hyphens: manual; padding-block: 0.75rem; }
+    .v-b[data-cols="3"] .cmp-table :is(th, td) { overflow-wrap: break-word; }
+    .v-b[data-cols="3"] .cmp-table td { padding-block: 0.75rem 1rem; }
+    .v-b[data-cols="3"] .cmp-row-label { padding-block: 1.25rem 0.25rem !important; }
+    .v-b[data-cols="3"] .cmp-cell-car {
+      color: var(--color-ink-600); display: block; font-size: var(--text-small); font-weight: 600;
+      line-height: var(--text-small--line-height); margin-bottom: 0.5rem;
+    }
+  }
+  /* 2 columns: the same rules under `@container cmp (width < 11rem)` with [data-cols="2"] (not drawn here). */
+</style>

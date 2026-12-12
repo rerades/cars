@@ -1,0 +1,33 @@
+---
+/**
+ * A page meant to be shown inside a 320 px iframe of comparador-200.astro. `escala` is the root font size: 200 is
+ * what a browser does with text enlarged to 200 % (WCAG 1.4.4), and `rem` paddings grow with it, as they would.
+ */
+import "../../src/styles/global.css";
+import ComparisonTable from "../../src/components/ComparisonTable.astro";
+import Comparacion from "./Comparacion.astro";
+interface Props {
+  escala: 100 | 200;
+  variante: "hoy" | "a" | "b";
+  prensa?: boolean;
+}
+const { escala, variante, prensa = false } = Astro.props;
+---
+
+<html lang="es" style={`font-size: ${escala}%`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marco {variante} {escala}</title>
+  </head>
+  <body class="marco-200">
+    <Comparacion variante={variante} prensa={prensa} />
+    {/* Only for its global styles. */}
+    <div hidden><ComparisonTable /></div>
+  </body>
+</html>
+
+<style is:global>
+  .marco-200 { background: var(--color-surface); color: var(--color-ink-900); margin: 0; padding: 0 1rem 1rem; }
+  .marco-200 .cmp-table-host { margin-top: 0; }
+</style>

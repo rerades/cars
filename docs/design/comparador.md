@@ -458,6 +458,7 @@ fuente y no es el PVP de la marca.». Lo que cambia aquí:
 | Medios que discrepan, o tarifa de más de 6 meses | «Precio por confirmar», sin fuente ni nota (CA-5; PRD-001, CA-25 y CA-32) |
 | El visitante cambia a una versión con precio de prensa | La celda se repinta con etiqueta y nota; el anuncio de `comparador.anuncio.cambio` no cambia |
 | Medio largo, 3 columnas, 320 px | Parte dentro de la palabra; sin scroll horizontal (comprobado) |
+| 320 px con el texto ampliado | La tabla se apila: etiqueta y medio parten por palabras y la cifra va entera (ver «Texto ampliado a 320 px», 2026-12-12) |
 
 Contraste sobre `surface`: Badge y nota `ink-900` 18,86; contorno `line` 4,83; fuente `ink-600` 7,53; enlace `brand-600`
 7,59. Foco: el enlace al medio ocupa el sitio del enlace de fuente del precio. Lector de pantalla: todo es texto de la
@@ -479,8 +480,101 @@ Si dos columnas comparten exactamente el mismo `price_terms`, se repite: cada en
   scroll horizontal ni en la tabla ni en la página.
 - No se usa la alternativa de RNF-1 (tabla con scroll propio o presentación distinta): la tabla de 3 columnas
   cumple a 320 px y conserva la comparación lado a lado.
-- Texto ampliado al 200 % (WCAG 1.4.4) a 320 px: las columnas siguen sin desbordar, a costa de muchas líneas
-  por celda. Ver Pendientes.
+- ~~Texto ampliado al 200 % (WCAG 1.4.4) a 320 px: las columnas siguen sin desbordar, a costa de muchas líneas
+  por celda. Ver Pendientes.~~ Sustituido el 2026-12-12: ver «Texto ampliado a 320 px» justo debajo.
+
+### Texto ampliado a 320 px (RNF-1, CA-17; WCAG 1.4.4 y 1.4.10) — 2026-12-12
+
+Prototipo `web/design-proto/comparador-200.astro`: cada recuadro es un `iframe` de 320 px cuya página
+(`comparador-200-*.astro`) pone la raíz al 200 %, que es lo que hace el navegador con el texto ampliado; los rellenos y
+márgenes en `rem` crecen con él, como en la web. Renault 5 (evolution 150 CV, «Precio con oferta»), Polestar 3 (sin
+precio) y Megane (techno 220 CV, «Precio con oferta») salen de `data/raw/`; la fila de prensa es **ficticia** (aún no hay
+ningún precio de prensa en `data/raw/`) y lo dice el prototipo. Capturas:
+[`refs/comparador-200-390.png`](refs/comparador-200-390.png) (opción elegida, datos reales) y
+[`refs/comparador-200-1280.png`](refs/comparador-200-1280.png) (hoy, la opción descartada, la prensa y el texto normal).
+
+**Qué tiene que cumplir** (lo que se vio en la PR #1512 y no se cumple hoy):
+1. **Una cifra nunca se parte por dentro.** «22.879» se lee entera o no se pinta así; la unidad («€», «km») sí puede
+   bajar de línea.
+2. **Las etiquetas parten por palabras**: «Precio con / oferta», «Precio según / prensa». Nunca letra a letra.
+3. **La página no se desplaza en horizontal** y nada se recorta (RNF-1, CA-17; WCAG 1.4.10).
+4. **Con el texto a tamaño normal no cambia nada**, en ninguna anchura, 320 px incluidos.
+
+#### Opciones comparadas
+
+| | A. Cifra a la medida de la columna | **B. Columnas apiladas (elegida)** | C. Scroll horizontal de la tabla |
+|---|---|---|---|
+| Cómo | La cifra baja de tamaño con la columna (`min(--text-figure-s, 40cqi)`) | Si cada columna se queda por debajo de lo que pide el texto, cada versión pasa a ocupar el ancho entero, una debajo de otra | La tabla conserva sus columnas y se desplaza dentro de su caja |
+| Cifra entera | Sí, pero a ~18 px: **más pequeña que con texto normal** (32 px) | Sí, a su tamaño ampliado | Sí |
+| Etiquetas por palabras | **No**: «Precio» a 200 % mide ~90 px y la columna deja ~53 px; encoger la etiqueta incumple 1.4.4 | Sí (~256 px de ancho) | Sí, si se ensanchan las columnas |
+| Sin scroll horizontal | Sí | Sí | **No**: la página no, pero la tabla sí; a 200 % se ve una columna y media |
+| Texto normal | Igual que hoy | Igual que hoy | Igual que hoy |
+
+- **A se descarta** porque no resuelve las etiquetas (siguen letra a letra, se ve en la captura de 1280) y porque una cifra
+  que se hace más pequeña al ampliar el texto va en contra de WCAG 1.4.4.
+- **C se descarta**: WCAG 1.4.10 lo admite en tablas de datos, pero para comparar tres precios habría que desplazar en dos
+  direcciones, y se perdería justo lo que pide RF-1 (verlas juntas) sin ganar nada frente a B.
+- **B se elige**: con el texto ampliado las tres columnas no caben lado a lado de forma legible en 320 px; apiladas, cada
+  dato sigue debajo de su rótulo de campo y en el orden de las columnas. Es la «presentación distinta» que ya admite
+  RNF-1 y solo aparece cuando hace falta.
+
+#### Cómo funciona B (sin JavaScript nuevo)
+
+- `.cmp-table-host` es un contenedor: `container: cmp / inline-size`, y lleva `data-cols="{n}"` (2 o 3), que el script
+  ya conoce al pintar la tabla.
+- La tabla se apila con `@container cmp (width < {umbral})`. Las unidades `rem` de una consulta de contenedor siguen
+  el tamaño de letra de la raíz, así que el umbral **solo se alcanza con texto ampliado**:
+
+  | Columnas | Umbral (5,5 rem por columna) | 320 px, texto normal | 320 px, 200 % | 390 px, 200 % | 1280 px, 200 % |
+  |---|---|---|---|---|---|
+  | 3 | `16.5rem` | 288 px = 18 rem: no se apila | 256 px = 8 rem: se apila | 326 px = 10,2 rem: se apila | no se apila |
+  | 2 | `11rem` | 18 rem: no | 8 rem: se apila | 10,2 rem: se apila | no |
+
+  5,5 rem salen de la cifra más ancha de hasta 99.999 € (6 caracteres en `--text-figure-s`, ~4,5 rem medidos en el
+  prototipo) más 1 rem de relleno de celda. La palabra más larga de las etiquetas («Precio», «oferta», «prensa») cabe con
+  holgura en ese ancho. Las consultas de contenedor no admiten `var()` en la condición: los umbrales van como constantes,
+  sin token nuevo.
+- **Cifras de 7 caracteres** (100.000 € o más; hoy, versiones de Porsche): miden ~5,2 rem y no caben en una columna de
+  6 rem ni con texto normal; hoy ya se parten. El script pone `data-cifra-larga` en el anfitrión cuando alguna cifra de la
+  tabla tiene 7 caracteres o más, y el umbral pasa a **6,25 rem por columna** (3 columnas: `18.75rem`; 2: `12.5rem`). Así
+  una comparación a 3 columnas con un Porsche se apila también a 320 px con texto normal: es el único caso en que el
+  texto normal cambia, y cambia porque hoy esa cifra ya se lee rota.
+- Dentro de `@supports (container-type: inline-size)`, `.cmp-fig .cifra__valor` pasa a `white-space: nowrap` y
+  `overflow-wrap: normal` (hoy, `anywhere`). Sin soporte de consultas de contenedor se queda todo como hoy: mejor una cifra
+  partida que una que desborda.
+- Apilada (dentro de la consulta):
+  - `table`, `thead`, `tbody`, `tr`, `th`, `td` pasan a `display: block`. Primero las cabeceras de versión, una debajo de
+    otra en la franja oscura, separadas por una línea del 35 % de `on-dark` (decorativa); después cada campo: su rótulo y,
+    debajo, un bloque por versión separado por `line-soft`.
+  - Cada celda muestra arriba **a qué coche pertenece**, porque la cabecera ya queda lejos: `comparador.celda.coche`
+    («{modelo} · {nombre}»), `text-small`, peso 600, `ink-600`. Este texto está en el DOM siempre, oculto con
+    `display: none` cuando no se apila, y lleva `aria-hidden="true"`: el lector de pantalla ya lo anuncia por `headers`.
+  - `overflow-wrap: break-word` en lugar de `anywhere` y `hyphens: manual` en la cabecera: con ~256 px de ancho las
+    palabras caben enteras; solo una cadena sin espacios más ancha que la línea (un dominio, un nombre de medio raro)
+    parte por dentro.
+  - Relleno de celda `0.75rem 0.5rem 1rem`; rótulo de campo `1.25rem` arriba.
+- La tabla lleva **roles explícitos** (`role="table"`, `rowgroup`, `row`, `columnheader` en las cabeceras de versión,
+  `rowheader` en los rótulos de campo, `cell` en los valores). Sin ellos, algunos navegadores dejan de exponer la tabla al
+  cambiar el `display`. Con texto normal no cambian nada.
+
+#### Qué se ve y qué se oye
+
+| Estado | Qué se ve |
+|---|---|
+| 320 px, texto normal | Igual que hoy (recuadro «B a 320 px con texto normal») |
+| 320 px, 200 %, 3 columnas | Cabeceras apiladas; en «Precio», tres bloques: coche, cifra entera, etiqueta en 2 líneas por palabras, fuente, condiciones |
+| Sin precio | Bloque con su coche y «Precio por confirmar» |
+| Precio de prensa | Cifra entera; «Precio según / prensa»; el medio largo parte por palabras; la nota entera en 3 líneas |
+| Nombre de versión largo («Long Range Dual Motor MY2025 km0 (Pilot Pack y Plus Pack)») | 4 líneas en la cabecera y 5 en el rótulo de cada celda; nada se corta |
+| Texto ampliado y escritorio | No se apila mientras quepan 5,5 rem por columna |
+
+- **Orden de foco y de lectura**: el del DOM, que no cambia: enlaces de las cabeceras 1 a 3 y después, campo a campo, los
+  enlaces de cada celda. Apilado, el orden visual coincide con el del DOM (WCAG 1.3.2, 2.4.3).
+- **Zonas táctiles**: las mismas (`--size-touch`).
+- **Contraste**: rótulo del coche `ink-600` sobre `surface` 7,53; el resto, los pares ya calculados en «Tokens y contraste
+  de esta sección» y en «Precio de prensa en la celda».
+- RF-13, CA-15: apilada, ninguna versión cambia de color, peso ni orden; todas usan los mismos estilos.
+- El prototipo dibuja el caso de 3 columnas; el de 2 es la misma regla con su umbral.
 
 ## Fuentes y notas (RF-4, CA-5)
 
@@ -647,6 +741,7 @@ Se reutilizan sin duplicar: `ficha.campo.*`, `ficha.porConfirmar`, `ficha.bateri
 | `comparador.tabla.caption` | Comparación de {n} versiones, una por columna |
 | `comparador.fichaSr` | (ficha del modelo) |
 | `comparador.condiciones.entrada` | {marca} {modelo}, {nombre} |
+| `comparador.celda.coche` | {modelo} · {nombre} (solo se ve con la tabla apilada; `aria-hidden`) |
 | `comparador.vacio.texto` | Para comparar hacen falta al menos 2 coches. Añádelos aquí o elígelos en el catálogo. |
 | `comparador.vacio.unoMas` | Añade al menos un coche más para ver la comparación. |
 | `comparador.vacio.catalogo` | Ver el catálogo |
@@ -712,6 +807,9 @@ Decididas por el responsable del producto al aceptar este diseño:
    verla en un navegador. **Visto el 2026-12-11 (PR #1512):** `web/e2e/comparar.spec.ts` comprueba que nada desborda
    ni se corta, pero la cifra del precio se parte por dentro («21 / .9 / 74») y la etiqueta «Precio con oferta» sale
    letra a letra. Entra como mejora provisional; la forma legible está en la cola (`diseno-comparador-texto-200`).
+   **Especificado el 2026-12-12:** «Texto ampliado a 320 px» (columnas apiladas con consulta de contenedor). Queda por
+   implementar en `ComparisonTable.astro` y por ampliar `web/e2e/comparar.spec.ts` para que compruebe que ninguna cifra se
+   parte y que las etiquetas no parten por dentro de una palabra.
 2. **Anuncios de la región de estado** en VoiceOver y NVDA: no se puede verificar en papel.
 3. ~~**Cargando y error** dependen de la ADR del comparador.~~ Resuelto: ADR-0014 (aceptada) pide los datos
    aparte, así que los dos estados se quedan.
