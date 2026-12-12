@@ -5,11 +5,15 @@ tier: T1
 market: EU
 kind: [ announcements, specs ]
 urls:
-  press: https://newsroom.changaneurope.com
-  spain_launch: https://newsroom.changaneurope.com/changan-lands-in-spain-with-the-debut-of-its-electric-brand-deepal-and-the-launch-of-the-new-s05-and-s07
-image_license: "" # el comunicado no incluye términos de uso de imágenes: no publicar imágenes de esta web
+  press: https://www.changaneurope.com/es/explora-changan/prensa-y-medios
+  press_uk: https://www.changaneurope.com/uk/discover/press-media
+image_license: "" # las notas de prensa no incluyen términos de uso de imágenes: no publicar imágenes de esta web
 notes: >
-  Sala de prensa oficial de Changan Europe. Verificado (2026-10-19): responde; robots.txt solo bloquea /subscribe/ y
-  /unsubscribe. Comunicado del 2026-01-29 sobre el lanzamiento en España de Deepal S05 y S07.
-last_verified: 2026-10-19
+  Sala de prensa oficial de Changan Europe en su web corporativa (www.changaneurope.com), sección «Prensa y medios»
+  de España. Verificado (2026-12-12): responde; robots.txt solo bloquea rutas técnicas (/admin/, /bin/, /Config/,
+  /contest/, etc.), no /es/. El 2026-12-12 las URL anteriores de newsroom.changaneurope.com (portada y comunicado del
+  2026-01-29 sobre el lanzamiento en España de Deepal S05 y S07) dan HTTP 404 con fetch-page.ts, y su robots.txt
+  también; se retiran. Aunque la búsqueda web aún lista páginas de ese dominio, no se pueden leer.
+  El listado español muestra notas de 2026 (S07 renovado, 06/08/2026; S05 PHEV desde 22.390 €, 17/06/2026).
+last_verified: 2026-12-12
 status: active
