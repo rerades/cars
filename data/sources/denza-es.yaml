@@ -11,6 +11,6 @@ urls:
   legal: https://www.denza.com/es/terms-of-use
 image_license: "" # términos de uso: solo uso personal no comercial; cualquier otro uso exige permiso escrito de BYD. No publicar imágenes de esta web
 notes: >
-  Verificado (2026-10-19): denza.com/es responde ("Sitio Oficial | Denza España"; sitio de BYD, términos de uso a nombre de BYD); robots.txt permite todo (User-agent * Allow /). Modelos listados: Z9GT, D9, BAO 5, Z. Las fichas y el configurador no publican versiones, precios, batería, autonomía ni potencia (solo tracción total de tres motores y "Gran turismo inteligente"), ni dicen si hay pedidos abiertos. Sin datos para data/raw/. El IDAE no tiene la marca DENZA. En España solo se anuncian Z9GT (BEV y PHEV DM) y D9 (solo PHEV, fuera de alcance).
-last_verified: 2026-10-19
+  Verificado (2026-10-19): denza.com/es responde ("Sitio Oficial | Denza España"; sitio de BYD, términos de uso a nombre de BYD); robots.txt permite todo (User-agent * Allow /). Modelos listados: Z9GT, D9, BAO 5, Z. Las fichas y el configurador no publican versiones, precios, batería, autonomía ni potencia (solo tracción total de tres motores y "Gran turismo inteligente"), ni dicen si hay pedidos abiertos. Sin datos para data/raw/. El IDAE no tiene la marca DENZA. En España solo se anuncian Z9GT (BEV y PHEV DM) y D9 (solo PHEV, fuera de alcance). Releído el 2026-12-12 con fetch-page.ts: robots.txt «Allow: /»; la ficha de Z9GT solo devuelve textos de formularios y la lista Z9GT, D9, BAO 5, Z, sin versiones, precios ni estado de pedidos.
+last_verified: 2026-12-12
 status: active

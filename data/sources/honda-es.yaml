@@ -15,6 +15,9 @@ notes: >
   formularios de concesionario; comprobado el 2026-10-17). La gama de coches nuevos
   (/cars/new/range/electric.html) solo lista híbridos (Jazz, Civic, HR-V, ZR-V, CR-V, Prelude) y un híbrido
   enchufable; el e:Ny1 ya no aparece como modelo pedible (solo en el texto alternativo de una imagen). Sin sala de
-  prensa localizada. No se ha usado como fuente de ningún valor de data/raw/.
-last_verified: 2026-10-17
+  prensa localizada. No se ha usado como fuente de ningún valor de data/raw/. Releído el 2026-12-12 con fetch-page.ts:
+  robots.txt igual (Allow: / y dos Disallow de búsqueda y contacto con concesionario); /cars/new/range/electric.html
+  redirige a https://www.honda.es/cars.html, cuya gama (Jazz, Jazz Crosstar, Prelude, Civic, HR-V, ZR-V, CR-V, CR-V
+  Plug-in Hybrid) es toda híbrida: ningún BEV a la venta.
+last_verified: 2026-12-12
 status: active
