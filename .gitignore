@@ -11,3 +11,4 @@ ops/worktrees/
 # Local Claude Code state (autoharness), never committed
 **/.claude/autoharness/
 factory/retouch-vision
+ops/idae/

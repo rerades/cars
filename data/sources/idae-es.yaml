@@ -17,7 +17,7 @@ notes: >
   coches vendidos en España, por versión. T2 como documentación de homologación (ADR-0001). Da autonomía WLTP, potencia
   eléctrica, capacidad de batería (sin decir si es útil o bruta: basis unknown), consumo y MTMA. No da precio ni dice
   qué versiones siguen a la venta: mezcla homologaciones actuales y antiguas. Se lee con
-  `node factory/fetch-idae.ts <MARCA>`, porque la tabla llega por un POST con token que WebFetch no envía. robots.txt
+  `node factory/fetch-idae.ts <MARCA>`, porque la tabla llega por un POST con token que WebFetch no envía. `node factory/idae-gaps.ts` lee el CSV histórico (en ops/idae/, sin datos de batería ni de potencia) y lista los eléctricos que faltan en data/raw/ (PRD-007, RF-12). robots.txt
   lo permite todo (comprobado el 2026-10-09). Registrada a mano para Tesla, cuya web bloquea toda lectura automática.
   Términos (2026-11-26): el aviso legal de idae.es solo permite un uso privado y personal de los contenidos salvo
   consentimiento previo por escrito del IDAE. El responsable lo pidió por escrito el 2026-11-24 (SICER) para el CSV
