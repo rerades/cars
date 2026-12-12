@@ -11,12 +11,34 @@ versions:
     battery_kwh: {value: 112.5, basis: unknown, note: "IDAE id 613527 (07/2026)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     wltp_km: {value: 611, note: "IDAE id 613527 (07/2026)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     power_kw: {value: 335, note: "IDAE id 613527 (07/2026)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
-    price: null
+    price:
+      value: 121400
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 100.331 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 08/2026"
+      price_date: "2026-08"
+      page_name: "BMW i7 50 xDrive (2026)"
+      note: "km77 da 455 CV / 335 kW y 112,5 kWh útiles: coincide con la versión del fichero (km77 da 727 km WLTP, el IDAE 611)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/bmw/i7/2026/estandar/estandar/i7-50-xdrive/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: i7 60 xDrive
     battery_kwh: {value: 112.5, basis: unknown, note: "IDAE id 613528 (07/2026); la homologación de 11/2023 (id 600152) era de 101,7 kWh", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     wltp_km: {value: 624, note: "IDAE id 613528 (07/2026); id 600152 (11/2023) también 624 km", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     power_kw: {value: 400, note: "IDAE id 613528 (07/2026)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
-    price: null
+    price:
+      value: 141750
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 117.149 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 08/2026"
+      price_date: "2026-08"
+      page_name: "BMW i7 60 xDrive (2026)"
+      note: "km77 da 544 CV / 400 kW y 112,5 kWh útiles: coincide con la versión del fichero (km77 da 727 km WLTP, el IDAE 624)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/bmw/i7/2026/estandar/estandar/i7-60-xdrive/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: i7 M70 xDrive
     battery_kwh: {value: 112.4, basis: unknown, note: "IDAE id 613529 (07/2026); ids 600150 (07/2023) y 600151 (11/2023) eran de 101,7 kWh", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     wltp_km: {value: 559, note: "IDAE id 613529 (07/2026); id 600151 (11/2023) también 559 km, id 600150 (07/2023) 560 km", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
@@ -34,6 +56,7 @@ images:
 open_questions:
   - "Precio: bmw.es y press.bmwgroup.com no se pueden leer (fetch failed / HTTP 403); sin PVP T1, price null en todas las versiones."
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3. Las homologaciones de 07/2026 (50, 60 y M70 xDrive) son las más recientes; el i7 eDrive50 (2023) no tiene fila posterior y no se ha incluido. Confirmar en bmw.es."
+  - "Precio de prensa (km77-es, 2026-12-12): el i7 M70 xDrive no se escribe. km77 da 500 kW y 686 km WLTP (190.600 €, tarifa 08/2026, https://www.km77.com/coches/bmw/i7/2026/estandar/estandar/i7-m70-xdrive/datos) y el fichero 485 kW y 559 km (IDAE): no es la misma versión sin más. En 50 y 60 xDrive coinciden potencia y batería pero km77 da 727 km WLTP frente a 611 y 624 del IDAE; revisar cuál es vigente."
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída."
   - "Segmento: ninguna fuente leída lo clasifica con el término de RF-11."
   - "Tracción, carga DC/AC: no publicadas en las fuentes leídas."

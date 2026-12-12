@@ -11,7 +11,18 @@ versions:
     battery_kwh: {value: 39.8, basis: unknown, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
     wltp_km: {value: 300, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
     dc_max_kw: {value: 100, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
-    price: null
+    price:
+      value: 21175
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 17.500 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 12/2026"
+      price_date: "2026-12"
+      page_name: "Leapmotor B03 Eléctrico 40 kWh Look Pro (2026)"
+      note: "km77 da batería de 39,8 kWh, 300 km WLTP y tracción delantera: coincide con la versión del fichero (la ficha de la marca la llama «39,8 kWh Look Pro»)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/leapmotor/b03/2027/estandar/estandar/b03-electrico-40-kwh-look-pro/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: B03 ProMax 53 kWh
     battery_kwh: {value: 53, basis: unknown, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
     wltp_km: {value: 390, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
