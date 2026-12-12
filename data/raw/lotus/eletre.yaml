@@ -32,7 +32,8 @@ versions:
     drivetrain: {value: awd, note: "publicado: tracción total, un motor por eje", source_id: motor-es, url: "https://www.motor.es/noticias/precio-lotus-eletre-2025107274.html", retrieved: 2026-11-03, tier: T3}
     price: null
 images:
-  - file: data/images/lotus/eletre/frontal.jpg
+  - file: data/images/lotus/eletre/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Lotus_Eletre_Automesse_Ludwigsburg_2025_DSC_2658.jpg/1280px-Lotus_Eletre_Automesse_Ludwigsburg_2025_DSC_2658.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Lotus_Eletre_Automesse_Ludwigsburg_2025_DSC_2658.jpg"
     source_id: wikimedia-commons
