@@ -2,6 +2,7 @@
 import "../../../styles/global.css";
 import { cardView, type CardView } from "../../../lib/card.ts";
 import ModelFigure from "../../../components/ModelFigure.astro";
+import PhotoCredit from "../../../components/PhotoCredit.astro";
 import SegmentSilhouette from "../../../components/SegmentSilhouette.astro";
 import ReviewsStrip from "../../../components/ReviewsStrip.astro";
 import SourcesBlock from "../../../components/SourcesBlock.astro";
@@ -258,7 +259,7 @@ const inner = "mx-auto w-full max-w-page px-4 md:px-6 lg:px-8";
           }
           {
             cutout && mainImage && heroCredit(mainImage) && (
-              <p class="hero-credit-line" data-credit>{heroCredit(mainImage)}</p>
+              <p class="hero-credit-line"><PhotoCredit href={mainImage.page_url} text={heroCredit(mainImage)!} /></p>
             )
           }
       </div>
@@ -311,7 +312,7 @@ const inner = "mx-auto w-full max-w-page px-4 md:px-6 lg:px-8";
               loading="eager"
               fetchpriority="high"
             />
-            {captionOf(mainImage) && <figcaption class={`${inner} hero-credit`}>{captionOf(mainImage)}</figcaption>}
+            {captionOf(mainImage) && <figcaption class={`${inner} hero-credit`}><PhotoCredit href={mainImage.page_url} text={captionOf(mainImage)!} /></figcaption>}
           </figure>
         ) : (
           <div class="hero-silhouette" data-slot="silhouette" data-main-image>
@@ -437,10 +438,6 @@ const inner = "mx-auto w-full max-w-page px-4 md:px-6 lg:px-8";
     display: contents;
   }
   .hero-credit {
-    color: var(--color-on-dark-muted);
-    font-size: var(--text-small);
-    line-height: var(--text-small--line-height);
-    overflow-wrap: anywhere;
     padding-bottom: 1rem;
   }
   .hero-name {
@@ -487,11 +484,9 @@ const inner = "mx-auto w-full max-w-page px-4 md:px-6 lg:px-8";
     order: 2;
     padding-top: 1rem;
   }
+  /* The tooltip of the credit (PhotoCredit) is positioned against this line. */
   .hero-credit-line {
-    color: var(--color-on-dark-muted);
-    font-size: var(--text-small);
-    line-height: var(--text-small--line-height);
-    overflow-wrap: anywhere;
+    position: relative;
   }
   /* Segment silhouette (siluetas-segmento.md, "la silueta en la pantalla"): in the same slot as the retouched car,
      between the route and the name, thin and muted, standing on the slot's bottom; never under the text. */

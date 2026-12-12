@@ -3,10 +3,11 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import { imageRelPath, type ModelImage } from "../lib/data.ts";
 import CutoutPhoto from "./CutoutPhoto.astro";
+import PhotoCredit from "./PhotoCredit.astro";
 
 /**
  * One licensed image of the model page (docs/design/ficha-modelo.md, RF-12): 16:9 figure with a
- * caption only when the data has an attribution. All text arrives by props (RNF-4).
+ * caption (the PhotoCredit icon) only when the data has an attribution. All text arrives by props (RNF-4).
  */
 interface Props {
   image: ModelImage;
@@ -67,7 +68,7 @@ const src = rel ? Object.entries(files).find(([key]) => key.endsWith(`/${rel}`))
         )}
       </div>
       )}
-      {caption && <figcaption class="text-small text-ink-600 [overflow-wrap:anywhere]">{caption}</figcaption>}
+      {caption && <figcaption class="relative"><PhotoCredit href={image.page_url} text={caption} /></figcaption>}
     </figure>
   )
 }

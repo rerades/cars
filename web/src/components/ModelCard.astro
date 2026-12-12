@@ -4,6 +4,7 @@ import type { CardView } from "../lib/card.ts";
 import { imageRelPath } from "../lib/data.ts";
 import Cifra from "./Cifra.astro";
 import CutoutPhoto from "./CutoutPhoto.astro";
+import PhotoCredit from "./PhotoCredit.astro";
 import PressSource from "./PressSource.astro";
 import ScreenPhoto from "./ScreenPhoto.astro";
 import SegmentSilhouette from "./SegmentSilhouette.astro";
@@ -101,12 +102,12 @@ const priceLabel = card.dealLabel ? `${card.labels.price} · ${card.dealLabel}` 
       </dl>
       {
         (card.compare || (src && card.image?.attribution)) && (
-          <p class="screen-foot">
+          <p class="screen-foot relative z-10">
             {card.compare && (
               <a href={card.compare.href} class="enlace-comparar relative z-10 inline-flex min-h-touch items-center text-small font-bold text-brand-600 underline hover:text-brand-800">{card.compare.label}<span class="sr-only"> {card.compare.srLabel}</span></a>
             )}
             {src && card.image?.attribution && (
-              <a href={card.image.pageUrl} class="relative z-10 inline-flex min-h-touch items-center text-small text-ink-600 underline [overflow-wrap:anywhere] hover:text-brand-800">{card.image.credit}</a>
+              <PhotoCredit href={card.image.pageUrl} text={card.image.credit} />
             )}
           </p>
         )

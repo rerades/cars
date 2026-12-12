@@ -87,7 +87,7 @@ describe("model card image or silhouette (built HTML)", () => {
     assert.equal(cards.length, 18);
     for (const c of cards) assert.match(c, /<img\b|<svg\b/);
     assert.match(card("WithImage"), /<img\b/);
-    assert.doesNotMatch(card("WithImage"), /<svg\b/);
+    assert.doesNotMatch(card("WithImage"), /data-slot="silhouette"/);
     // tarjeta-modelo.md, "la tarjeta es una pantalla": a photo makes a dark band, a silhouette a light one.
     assert.match(/<li\b[^>]*>/.exec(card("WithImage"))![0], /\bband-dark\b/);
     for (const c of cards.filter((c) => !/<img\b/.test(c))) assert.match(/<li\b[^>]*>/.exec(c)![0], /\bband-light\b/);
@@ -105,7 +105,11 @@ describe("model card image or silhouette (built HTML)", () => {
     assert.match(img, /height="\d+"/);
     assert.match(img, /\salt(="")?[\s>]/); // `alt` and `alt=""` are the same empty text
     assert.ok(c.indexOf("<img") < c.indexOf("Foto: A. Author"), "attribution goes below the image");
-    assert.match(c, /<a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Acme_Volta\.png"[^>]*>Foto: A\. Author, CC BY-SA 4\.0<\/a>/);
+    // The credit is a camera icon linked to page_url; the full text is the link text (its accessible name) and
+    // the tooltip (tarjeta-modelo.md, «Crédito de la foto»).
+    const credit = /<a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Acme_Volta\.png"[^>]*data-credit[^>]*>[\s\S]*?<\/a>/.exec(c)?.[0] ?? "";
+    assert.match(credit, /<svg\b[^>]*aria-hidden="true"/);
+    assert.match(credit, /<span class="photo-credit-tip"[^>]*>Foto: A\. Author, CC BY-SA 4\.0<\/span>/);
     // No attribution text, no attribution link.
     // (The card's other links are the sheet and "Comparar", not an attribution.)
     assert.equal([...card("NoAttribution").matchAll(/<a\b(?![^>]*href="\/comparar\/)/g)].length, 1);
