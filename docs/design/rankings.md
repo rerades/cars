@@ -428,6 +428,89 @@ contradiría la ficha, que enseña un precio con su medio. Lo sustituyen estas c
 
 El texto cubre a la vez las versiones sin precio y las de solo prensa, y no da un recuento aparte: RF-15 pide un número.
 
+### Con un filtro de tramo de precio (RF-9, RF-15, CA-18) — 2026-12-12
+
+Responde a la pregunta abierta 1 de ADR-0015, «Enmienda (2026-12-10)».
+
+**Problema.** Con un tramo elegido, las versiones sin precio (o con solo precio de prensa) no pasan el filtro (RF-9), así
+que nunca están en el conjunto sobre el que RF-15 cuenta. En «Más baratos» el número sale siempre 0 y la nota dice
+«Ninguna versión a la venta se ha quedado fuera: todas tienen un precio publicado por la marca», cuando sí se han quedado
+fuera, y justo por esa razón. En los otros cuatro rankings el número es cierto, pero «Ninguna versión a la venta se ha
+quedado fuera» también se lee como si no faltara nadie, y las versiones sin precio que tienen la cifra han desaparecido.
+Con el filtro de segmento solo no pasa: ese filtro no aparta a nadie por falta de la cifra ni del precio, así que la
+nota de siempre sigue siendo cierta y **no cambia**.
+
+**Decisión: la nota no se oculta; con un tramo elegido cambia de texto.** Ocultarla dejaría la página sin decir cuántas
+se quedan fuera con filtros, que es lo que pide RF-15. El texto nuevo hace dos cosas:
+
+1. **Dice a qué conjunto se refiere el número** («de este tramo de precio» o «de este segmento y tramo de precio»). El
+   número es el mismo que ya calcula la función pura con `out[]` y los filtros (ADR-0015, Decisión, puntos 1 y 2): las
+   entradas de `out[]` con el tramo elegido y, si hay, el segmento elegido. Cumple RF-15 («contadas sobre el mismo
+   conjunto que se muestra») sin cambiar el cálculo.
+2. **Añade una frase fija** que dice que sin precio de la marca no se entra en ningún tramo. Es una regla (RF-9), no un
+   recuento, así que es cierta con cualquier dato y no pide ninguna clave nueva en el JSON ni ningún número más (RF-15
+   pide uno). Sale siempre que haya un tramo elegido, haya o no versiones sin precio en el segmento.
+
+**Cuándo sale cada texto** (lo decide solo el estado de los dos select; el número `{n}` es el de RF-15):
+
+| Filtros | Rankings de autonomía, batería, potencia y carga | Ranking de precio |
+|---|---|---|
+| Ninguno o solo segmento | `ranking.fuera.*` (sin cambios) | `ranking.precio.fuera.*` (sin cambios) |
+| Tramo, solo o con segmento | `ranking.fuera.tramo.*` + `ranking.fuera.tramo.sinPrecio` | `ranking.precio.fuera.tramo.*` + `ranking.precio.fuera.tramo.sinPrecio` |
+
+`{ambito}` vale `ranking.fuera.ambito.tramo` si solo hay tramo y `ranking.fuera.ambito.segmentoTramo` si hay los dos.
+`*` es `.n` / `.uno` / `.ninguna` según `{n}`, como hasta ahora. Las dos frases van en el **mismo párrafo**, una
+detrás de otra, con el mismo estilo (`text-small`, `ink-600`, `--width-prose`).
+
+| Clave | Texto |
+|---|---|
+| `ranking.fuera.ambito.tramo` | de este tramo de precio |
+| `ranking.fuera.ambito.segmentoTramo` | de este segmento y tramo de precio |
+| `ranking.fuera.tramo.n` | {n} versiones a la venta {ambito} se han quedado fuera por no tener publicado {dato} con fuente verificable. |
+| `ranking.fuera.tramo.uno` | 1 versión a la venta {ambito} se ha quedado fuera por no tener publicado {dato} con fuente verificable. |
+| `ranking.fuera.tramo.ninguna` | Ninguna versión a la venta {ambito} se ha quedado fuera: todas tienen publicado {dato}. |
+| `ranking.fuera.tramo.sinPrecio` | Las versiones sin un precio publicado por la marca no entran en ningún tramo, aunque tengan publicado {dato}. Los precios según prensa no cuentan. |
+| `ranking.precio.fuera.tramo.n` | {n} versiones a la venta {ambito} se han quedado fuera por no tener un precio publicado por la marca. |
+| `ranking.precio.fuera.tramo.uno` | 1 versión a la venta {ambito} se ha quedado fuera por no tener un precio publicado por la marca. |
+| `ranking.precio.fuera.tramo.ninguna` | Ninguna versión a la venta {ambito} se ha quedado fuera. |
+| `ranking.precio.fuera.tramo.sinPrecio` | Las versiones sin un precio publicado por la marca no entran en ningún tramo. Los precios según prensa no cuentan. |
+
+Ejemplos (ilustrativos, no datos):
+
+- «Más autonomía», tramo «Hasta 30.000 €», 2 versiones del tramo sin autonomía: «2 versiones a la venta de este tramo
+  de precio se han quedado fuera por no tener publicado la autonomía WLTP con fuente verificable. Las versiones sin un
+  precio publicado por la marca no entran en ningún tramo, aunque tengan publicado la autonomía WLTP. Los precios según
+  prensa no cuentan.»
+- «Más baratos», segmento «SUV compacto» y tramo «De 30.000 a 45.000 €»: «Ninguna versión a la venta de este segmento y
+  tramo de precio se ha quedado fuera. Las versiones sin un precio publicado por la marca no entran en ningún tramo. Los
+  precios según prensa no cuentan.»
+
+Por qué así:
+
+- **`ranking.precio.fuera.tramo.ninguna` no lleva «: todas tienen un precio publicado por la marca»**: dentro de un
+  tramo es una tautología y, leída sola, es la frase falsa de la pregunta. La razón la da la segunda frase.
+- **En «Más baratos» `{n}` casi siempre es 0** con un tramo, porque una versión de `out[]` suele tener el tramo `null`.
+  Se dejan las formas `.n` y `.uno` porque la función pura puede devolver otro número (una entrada de `out[]` con
+  tramo, si los datos la producen) y el texto tiene que seguir siendo cierto sin que el diseño dependa de ese caso.
+- **«de este tramo de precio» y no el nombre del tramo**: el tramo elegido ya se ve en su select, encima; repetirlo
+  obligaría a una clave por tramo y por combinación con el segmento.
+- **Sin recuento de las versiones sin precio**: se podría sacar del JSON (las de `entries[]` y `out[]` con tramo `null`
+  del segmento elegido), pero sería un segundo número en la nota y RF-15 pide uno. Ver la pregunta para Producto en
+  «Preguntas abiertas».
+
+**Estados que no cambian.** Sin JS no hay filtros, así que siempre sale `ranking.fuera.*` o `ranking.precio.fuera.*`
+(RNF-1, CA-18 se comprueba así, sin filtros). En el vacío filtrado la nota sigue debajo, con el texto de esta tabla.
+Si el JSON no llega al cambiar un select, el select vuelve a su valor y la nota se queda como estaba, igual que la lista
+(«Estados», «Error al filtrar»). Abrir una URL con `precio=` válido pinta primero la nota sin filtros del HTML y la
+cambia cuando el script aplica los filtros, junto con la lista.
+
+**Lector de pantalla.** No hay región viva nueva: sigue siendo solo `ranking.resumen` (WCAG 4.1.3, una sola región
+viva por página). Al elegir un tramo, el lector anuncia el resumen, p. ej. «3 versiones» o «Ninguna versión», y nada
+más; el foco se queda en el select. La nota se lee al llegar a ella en el orden de lectura, después de la lista, con las
+dos frases seguidas: «Ninguna versión a la venta de este tramo de precio se ha quedado fuera. Las versiones sin un
+precio publicado por la marca no entran en ningún tramo. Los precios según prensa no cuentan.» Es un `<p>` sin rol ni
+`aria-live`; el script cambia su `textContent` entero, no lo divide en nodos.
+
 ## Filtros de segmento y de precio (RF-8, RF-9, RF-10, RNF-1, CA-8, CA-9, CA-11)
 
 Dos `<select>` nativos con `<label>` visible, en una fila (`md`+) o uno debajo de otro (móvil), entre la
@@ -471,6 +554,7 @@ controles no hace falta abrir ni cerrar nada. Ver Pregunta 3 sobre la selección
 | Cifra T3, ausente o `null` | La versión no aparece; cuenta en la nota de RF-15 | RF-4, RF-6, CA-4, CA-6, CA-18 |
 | Modelo sin segmento | «Segmento por confirmar»; sale al filtrar por segmento | RF-8, CA-8 |
 | Versión sin precio en otro ranking | Aparece si tiene la cifra; sale al filtrar por tramo | RF-9, CA-9 |
+| Filtro de tramo elegido | La nota de RF-15 cambia a `ranking.fuera.tramo.*` o `ranking.precio.fuera.tramo.*`, más la frase `…tramo.sinPrecio` («Con un filtro de tramo de precio») | RF-9, RF-15 |
 | `announced`, `discontinued`, `needs_review` | No aparecen ni cuentan en RF-15 | RF-11, CA-10 |
 | `note` | Bajo la fuente, literal | RF-2 |
 | Sin JS | Lista completa sin filtrar; `ranking.filtros.sinJs` en lugar de los controles | RNF-1, CA-14 |
@@ -533,7 +617,7 @@ Recorrido de «Más autonomía», de arriba abajo:
 4. «Puestos, encabezado nivel 2.» «10 versiones.» «Puestos, lista, 10 elementos.»
 5. Cada puesto: «Puesto 2, empate, Cupra Tavascan, enlace, encabezado nivel 3.» «Endurance.» «Segmento: SUV
    compacto.» «557 km.» «Fuente: cupra.com, enlace, 24 sep 2026.»
-6. La nota de RF-15.
+6. La nota de RF-15 (con un tramo elegido, sus dos frases; ver «Con un filtro de tramo de precio»).
 
 Por encabezados se salta a cada puesto («Puesto 1, Polestar Polestar 3»): el número va **dentro** del `h3`,
 fuera del enlace (ver «Qué lleva un puesto»). Ninguna etiqueta depende del color: «Precio con oferta», «fuente no oficial» y «empate» son
@@ -558,6 +642,7 @@ Desde un ranking **no** se enlaza a los demás rankings: CA-13 limita los enlace
 ## Copy (RNF-4: claves para i18n, sin textos fijos en los componentes)
 
 Además de las de las tablas anteriores (`ranking.{x}.titulo`, `.entrada`, `.orden`, `.dato`, `ranking.fuera.*`,
+`ranking.precio.fuera.*`, `ranking.fuera.tramo.*`, `ranking.precio.fuera.tramo.*`, `ranking.fuera.ambito.*`,
 `explorar.ranking*`):
 
 | Clave | Texto |
@@ -612,3 +697,16 @@ Resueltas por el responsable del producto el 2026-10-14, al revisar la PR #311:
 3. ~~**Uno o varios segmentos a la vez.**~~ Uno, con un `<select>`, como dicen RF-8 y CA-8.
 4. ~~**Enlaces a los rankings en las demás páginas del catálogo.**~~ Solo en `/coches` (PRD-001, RF-14).
 5. ~~**Empate cortado en el puesto 10.**~~ Sin aviso, como dice RF-7.
+
+Respondida por Diseño el 2026-12-12:
+
+6. ~~**Nota de RF-15 con un filtro de tramo** (ADR-0015, «Enmienda (2026-12-10)», pregunta abierta 1).~~ La nota no se
+   oculta: con un tramo elegido, solo o con segmento, dice a qué conjunto se refiere el número y añade que sin precio
+   de la marca no se entra en ningún tramo. Vale para los cinco rankings. Ver «Versiones que se quedan fuera», «Con un
+   filtro de tramo de precio».
+
+Abierta (2026-12-12), no bloquea:
+
+7. **¿Contar también las versiones sin precio que el tramo deja fuera?** El JSON ya permite contarlas (tramo `null` en
+   `entries[]` y `out[]`), pero sería un segundo número en la nota, y RF-15 pide uno. Esta especificación no lo pinta;
+   si Producto lo quiere, primero va a RF-15.
