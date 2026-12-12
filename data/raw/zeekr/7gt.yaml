@@ -35,14 +35,13 @@ versions:
     price: null
 images:
   - file: data/images/zeekr/7gt/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Zeekr_7GT_%2801%29.jpg/1280px-Zeekr_7GT_%2801%29.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Zeekr_7GT_(01).jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Zeekr_7GT_Auto_Zuerich_2026_IMG_8738.jpg/1280px-Zeekr_7GT_Auto_Zuerich_2026_IMG_8738.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Zeekr_7GT_Auto_Zuerich_2026_IMG_8738.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-27
+    retrieved: 2026-12-12
     license: CC-BY-SA-4.0
-    attribution: "Y.Leclercq, CC BY-SA 4.0"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-11-30): rechazada, causa `recorte`: la máscara deja pegado al paragolpes trasero un trípode de la feria; hoja en ops/retouch/20261130-023006-bf6870/zeekr-7gt-frontal.jpg."
   - "launch: la web no da la fecha desde la que se puede pedir; los medios solo dicen que la marca llega a España en 2026 (motor16, 2026-05-28). Sin fecha fiable."
   - "segment: la ficha lo llama «gran turismo 100 % eléctrico», término que no está en la lista de RF-11."
   - "Precios de Long Range RWD Launch Edition y Privilege AWD Launch Edition: la ficha no los publica (la prensa da 52.890 € y 59.325 €, T3, no se usa)."

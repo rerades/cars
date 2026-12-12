@@ -27,14 +27,13 @@ versions:
     price: null
 images:
   - file: data/images/volvo/es90/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Volvo_ES90_Auto_Zuerich_2025_DSC_2985.jpg/1280px-Volvo_ES90_Auto_Zuerich_2025_DSC_2985.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Volvo_ES90_Auto_Zuerich_2025_DSC_2985.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Volvo_ES90_%40_World_of_Volvo_%282025-03-08%29_01.jpg/1280px-Volvo_ES90_%40_World_of_Volvo_%282025-03-08%29_01.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Volvo_ES90_@_World_of_Volvo_(2025-03-08)_01.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-14
-    license: CC-BY-SA-4.0
-    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
+    retrieved: 2026-12-12
+    license: CC-BY-4.0
+    attribution: "Axadem, CC BY 4.0, vía Wikimedia Commons"
 open_questions:
   - "Web oficial volvocars.com/es devuelve 403 (reintentado el 2026-11-02): precios sin leer (price null) y versiones sin confirmar en T1."
   - "Versiones tomadas del IDAE (MY27). La única confirmación de venta es un comparador (T3) que pide confirmarlo con un concesionario; coches.com no trata el ES90."
   - "launch: ninguna fuente da la fecha desde la que se pide en España."
-  - "Imagen (2026-11-24): rechazada, causa `recorte`: tras quitar el fondo quedan restos del cable de carga enchufado y la tapa de carga abierta pegados a la aleta trasera (hoja en ops/retouch/20261124-010007-21cad2/volvo-es90-frontal.jpg)."
