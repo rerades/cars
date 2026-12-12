@@ -46,10 +46,10 @@ versions:
     price: null
 images:
   - file: data/images/nissan/leaf/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Nissan_Leaf_%28ZE2%29_IMG_6876.jpg/1280px-Nissan_Leaf_%28ZE2%29_IMG_6876.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Nissan_Leaf_(ZE2)_IMG_6876.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Nissan_Leaf_%28ZE2%29_Auto_Zuerich_2025_DSC_3011.jpg/1280px-Nissan_Leaf_%28ZE2%29_Auto_Zuerich_2025_DSC_3011.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Nissan_Leaf_(ZE2)_Auto_Zuerich_2025_DSC_3011.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-13
+    retrieved: 2026-12-12
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 reviews:
@@ -59,7 +59,6 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 open_questions:
-  - "Imagen (2026-11-25): rechazada sin retocar, causa `angulo`: es una vista trasera (el nombre del fichero es frontal.jpg), y además lleva rótulo «Autohaus SCHMIDT www.nissan.de» en la placa (`pegado`). Se busca un tres cuartos delantero sin rotulación."
   - "reviews: motorpasion-es no tiene una prueba del Leaf de tercera generación (solo la noticia de presentación); solo hay review de diariomotor-es."
   - "launch: nissan.es no publica la fecha de inicio de venta en España; sin fuente T1/T2."
   - "segment: ninguna fuente registrada lo clasifica; no se asigna."
