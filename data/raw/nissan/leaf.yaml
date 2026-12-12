@@ -13,37 +13,107 @@ versions:
     battery_kwh: {value: 52, basis: unknown, note: "IDAE id 608902", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     wltp_km: {value: 445, note: "IDAE id 608902; la ficha de nissan.es dice 445 km pendiente de homologación", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     power_kw: {value: 130, note: "IDAE id 608902; publicado: 177 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
-    price: null
+    price:
+      value: 33025
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 27.293 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Nissan LEAF 52 kWh 4x2 Engage (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/nissan/leaf/2026/estandar/estandar/leaf-52-kwh/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Leaf Engage+ 52 kWh
     battery_kwh: {value: 52, basis: unknown, note: "IDAE id 608903", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     wltp_km: {value: 434, note: "IDAE id 608903", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     power_kw: {value: 130, note: "IDAE id 608903; publicado: 177 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
-    price: null
+    price:
+      value: 38580
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 31.884 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 07/2026"
+      price_date: "2026-07"
+      page_name: "Nissan LEAF 52 kWh 4x2 Engage+ (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/nissan/leaf/2026/estandar/estandar/leaf-52-kwh-4x2-engageplus/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Leaf Advance 52 kWh
     battery_kwh: {value: 52, basis: unknown, note: "IDAE id 608907 (Advance + V2L)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     wltp_km: {value: 427, note: "IDAE id 608907 (Advance + V2L)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     power_kw: {value: 130, note: "IDAE id 608907; publicado: 177 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
-    price: null
+    price:
+      value: 42560
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 35.174 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 07/2026"
+      price_date: "2026-07"
+      page_name: "Nissan LEAF 52 kWh 4x2 Advance (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/nissan/leaf/2026/estandar/estandar/leaf-52-kwh-4x2-advance/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Leaf Evolve 52 kWh
     battery_kwh: {value: 52, basis: unknown, note: "IDAE id 608909 (Evolve + V2L)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     wltp_km: {value: 419, note: "IDAE id 608909 (Evolve + V2L)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     power_kw: {value: 130, note: "IDAE id 608909; publicado: 177 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
-    price: null
+    price:
+      value: 44480
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 36.760 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 07/2026"
+      price_date: "2026-07"
+      page_name: "Nissan LEAF 52 kWh 4x2 Evolve (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/nissan/leaf/2026/estandar/estandar/leaf-52-kwh-4x2-evolve/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Leaf Engage 75 kWh
     battery_kwh: {value: 75, basis: unknown, note: "IDAE id 608911", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     wltp_km: {value: 623, note: "«La autonomía de 623 km hace referencia al LEAF 75 kWh Engage»; el IDAE (id 608911) da 622 km; prevalece la web (T1)", source_id: nissan-es, url: "https://www.nissan.es/cf/vehiculos/nuevos-vehiculos/leaf", retrieved: 2026-11-01, tier: T1}
     power_kw: {value: 160, note: "IDAE id 608911; publicado: 217 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
-    price: null
+    price:
+      value: 37755
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 31.202 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Nissan LEAF 75 kWh 4x2 Engage (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/nissan/leaf/2026/estandar/estandar/leaf-75-kwh/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Leaf Engage+ 75 kWh
     battery_kwh: {value: 75, basis: unknown, note: "IDAE id 608912", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     wltp_km: {value: 606, note: "IDAE id 608912", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     power_kw: {value: 160, note: "IDAE id 608912; publicado: 217 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
-    price: null
+    price:
+      value: 43580
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 36.017 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 07/2026"
+      price_date: "2026-07"
+      page_name: "Nissan LEAF 75 kWh 4x2 Engage+ (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/nissan/leaf/2026/estandar/estandar/leaf-75-kwh-4x2-engageplus/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Leaf Advance 75 kWh
     battery_kwh: {value: 75, basis: unknown, note: "IDAE id 608916 (Advance + V2L)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     wltp_km: {value: 595, note: "IDAE id 608916 (Advance + V2L)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     power_kw: {value: 160, note: "IDAE id 608916; publicado: 217 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
-    price: null
+    price:
+      value: 46960
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 38.810 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 07/2026"
+      price_date: "2026-07"
+      page_name: "Nissan LEAF 75 kWh 4x2 Advance (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/nissan/leaf/2026/estandar/estandar/leaf-75-kwh-4x2-advance/datos"
+      retrieved: 2026-12-12
+      tier: T3
 images:
   - file: data/images/nissan/leaf/frontal.jpg
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Nissan_Leaf_%28ZE2%29_IMG_6876.jpg/1280px-Nissan_Leaf_%28ZE2%29_IMG_6876.jpg"
@@ -66,4 +136,5 @@ open_questions:
   - "Precio (revisado 2026-11-01): ninguna versión tiene precio. nissan.es/cf/.../leaf solo da cuotas y precios financiados (oferta válida hasta el 30/11/2026; la lectura del 2026-11-01 muestra 'Por 150€ /mes' para Engage 52 kWh), sin nota por versión, y el ejemplo de la nota 3 (28.000 € al contado, 27.000 € financiando) incluye el Plan Auto+ de 3.375 € y 900 € CAE: precio con ayudas públicas restadas, no se guarda (se quitó el que había). Hay un catálogo PDF enlazado cuyo contenido no se pudo leer y ninguna tarifa PDF en nissan.es. Sin PVP limpio."
   - "La ficha de nissan.es no publica potencia; potencia y batería salen del IDAE (T2) y no distinguen batería útil o bruta."
   - "Versiones Advance y Evolve: el IDAE solo las tiene con V2L; confirmar el nombre comercial en el configurador."
+  - "Precio de prensa (2026-12-12): km77-es (descuento oficial 0 €, tarifas 07/2026 y 11/2026) da precio para las siete versiones del fichero. Evolve 75 kWh (km77 leaf-75-kwh-4x2-evolve, 48.880 €, tarifa 07/2026) no está en el fichero (quitado hasta confirmarlo en nissan.es): no se guarda. Emparejamiento por batería y acabado del nombre; la potencia no se ha contrastado con km77."
   - "Leaf 75 kWh: motor.es (2026-10-13) lista Engage, Engage+ y Advance V2L con 75 kWh; el Evolve 75 kWh (IDAE id 608918, 584 km, 160 kW) no aparece en nissan.es ni en motor.es y se ha quitado hasta confirmarlo."
