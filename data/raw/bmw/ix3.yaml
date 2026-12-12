@@ -48,6 +48,7 @@ reviews:
     tier: T3
     version: iX3 50 xDrive
 open_questions:
+  - "Revisión de precios 2026-12-12: fetch-page.ts no pudo leer ninguna fuente T1 de BMW (bmw.es ficha, datos técnicos y configurador: fetch failed; press.bmwgroup.com, comunicados del iX3 50 xDrive y del iX3 40: HTTP 403). Sin PVP vigente leído: iX3 50 xDrive se queda en 69.900 € (comunicado de 2025-11, sin reverificar) e iX3 40 en price: null. km77 daba 73.150 € («Tarifa de 10/2026») pero no se escribe como pvp; reintentar."
   - "Refresco 2026-11-05: fetch-page.ts no pudo leer ninguna fuente de BMW (press.bmwgroup.com: HTTP 403 en los dos comunicados y en la home; bmw.es: fetch failed en la ficha y la home). Valores, fechas y last_verified de las fuentes se quedan como estaban; reintentar."
   - "Reviews (2026-10-24): Diariomotor no tiene una prueba del iX3 actual (solo noticias, ficha y una prueba en vídeo del iX3 de 2021, generación anterior)."
   - "Segmento sin fuente: la ficha bmw.es no se pudo abrir y el comunicado no lo clasifica (el iX3 se aloja en /coches-bmw/x/, familia X)."
