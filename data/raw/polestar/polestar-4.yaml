@@ -26,12 +26,12 @@ versions:
     price: null   # sin PVP ni precio financiado visible para esta versión
 images:
   - file: "data/images/polestar/polestar-4/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Polestar_4_Auto_Zuerich_2024_DSC_6581.jpg/1280px-Polestar_4_Auto_Zuerich_2024_DSC_6581.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Polestar_4_Auto_Zuerich_2024_DSC_6581.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Polestar_4_%282024%29_%2854832849679%29.jpg/1280px-Polestar_4_%282024%29_%2854832849679%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Polestar_4_(2024)_(54832849679).jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-12
-    license: "CC-BY-SA-4.0"
-    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
+    retrieved: 2026-12-12
+    license: "CC0"
+    attribution: "Charles from Port Chester, New York, CC0, via Wikimedia Commons"
 reviews:
   - title: "Conocemos el Polestar 4: un eléctrico que no es ni SUV ni berlina y por eso puede ser el mejor Polestar"
     url: "https://www.motorpasion.com/coches-electricos/polestar-4-2024-primer-contacto"
@@ -39,7 +39,6 @@ reviews:
     retrieved: 2026-10-27
     tier: T3
 open_questions:
-  - "Imagen (2026-11-29): rechazada, causa `pegado`: rotulación de prueba de conducción («Polestar 4 Test drive», «Book a test drive») en puerta y luna trasera; sin retocar. Buscar otra foto sin rótulos."
   - "reviews: diariomotor-es no tiene una prueba del Polestar 4 (solo noticias y la ficha); motorpasion-es, un primer contacto de la carrocería coupé con batería de 100 kWh y 544 CV, como la ficha (da 610 km de autonomía, la ficha 620 km)."
   - "49.900 € incluye descuento exclusivo de marca (financed); oferta válida hasta el 30/12/2026 (leída 2026-11-05). El SUV 'desde 54.390 €' anotado en el registro (2026-09-22) no se ha reverificado ni guardado."
   - "Batería útil, WLTP de Dual Motor y carga AC no figuran en la ficha."
