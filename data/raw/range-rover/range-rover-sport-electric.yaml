@@ -14,37 +14,97 @@ versions:
     wltp_km: {value: 609, note: "EV450", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     power_kw: {value: 331, note: "publicado: 331 kW (450 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
-    price: null
+    price:
+      value: 120450
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 99.545 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Range Rover Sport Dynamic SE EV450 118,5kWh Eléctrico (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/range-rover/sport/2024/estandar/electric/sport-dynamic-se-ev450-1185kwh-electrico/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Dynamic HSE EV450
     battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     wltp_km: {value: 609, note: "EV450", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     power_kw: {value: 331, note: "publicado: 331 kW (450 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
-    price: null
+    price:
+      value: 128700
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 106.364 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 09/2026"
+      price_date: "2026-09"
+      page_name: "Range Rover Sport Dynamic HSE EV450 118,5kWh Eléctrico (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/range-rover/sport/2024/estandar/electric/sport-dynamic-hse-ev450-1185kwh-electrico/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Dynamic HSE EV550
     battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     wltp_km: {value: 601, note: "EV550", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     power_kw: {value: 405, note: "publicado: 405 kW (550 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
-    price: null
+    price:
+      value: 140600
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 116.198 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Range Rover Sport Dynamic HSE EV550 118,5kWh Eléctrico (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/range-rover/sport/2024/estandar/electric/sport-dynamic-hse-ev550-1185kwh-electrico/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Autobiography EV450
     battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     wltp_km: {value: 609, note: "EV450", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     power_kw: {value: 331, note: "publicado: 331 kW (450 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
-    price: null
+    price:
+      value: 138150
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 114.174 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Range Rover Sport Autobiography EV450 118,5kWh Eléctrico (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/range-rover/sport/2024/estandar/electric/sport-autobiography-ev450-1185kwh-electrico/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: Autobiography EV550
     battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     wltp_km: {value: 601, note: "EV550", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     power_kw: {value: 405, note: "publicado: 405 kW (550 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
-    price: null
+    price:
+      value: 150250
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 124.174 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 09/2026"
+      price_date: "2026-09"
+      page_name: "Range Rover Sport Autobiography EV550 118,5kWh Eléctrico (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/range-rover/sport/2024/estandar/electric/sport-autobiography-ev550-1185kwh-electrico/datos"
+      retrieved: 2026-12-12
+      tier: T3
   - name: First Edition EV550
     battery_kwh: {value: 118.5, basis: usable, note: "«Batería útil 118,5 kWh»", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     wltp_km: {value: 601, note: "EV550", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     power_kw: {value: 405, note: "publicado: 405 kW (550 CV)", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/range-rover-sport-electric-precio-espana-versiones/", retrieved: 2026-12-06, tier: T3}
     drivetrain: {value: awd, note: "motor.es: «el sistema de tracción total es específico»", source_id: motor-es, url: "https://www.motor.es/noticias/range-rover-sport-electric-2027-oficial-2026116713.html", retrieved: 2026-12-06, tier: T3}
-    price: null
+    price:
+      value: 153350
+      unit: EUR
+      price_kind: press
+      price_terms: "Descuento oficial 0 € Precio sin impuestos 126.736 € IVA 21 % Impuesto de matriculación 0 % Tarifa de 11/2026"
+      price_date: "2026-11"
+      page_name: "Range Rover Sport First Edition EV550 118,5kWh Eléctrico (2026)"
+      source_id: km77-es
+      url: "https://www.km77.com/coches/range-rover/sport/2024/estandar/electric/sport-first-edition-ev550-1185kwh-electrico/datos"
+      retrieved: 2026-12-12
+      tier: T3
 images:
   - file: data/images/range-rover/range-rover-sport-electric/frontal.jpg
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Range_Rover_Sport_Electric_Auto_Zuerich_2026_IMG_8928.jpg/1280px-Range_Rover_Sport_Electric_Auto_Zuerich_2026_IMG_8928.jpg"
@@ -57,7 +117,7 @@ open_questions:
   - "status: la web oficial (electric.html) ofrece «CONFIGURA TU VEHÍCULO» y «CONDÚCELO EN PRIMICIA» pero no dice que se pueda pedir; la apertura de pedidos en España la dicen solo dos medios T3. motor.es añade que no debería llegar a las carreteras hasta comienzos de 2027 (entregas). Confirmar con T1."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (el artículo de autonomiacocheselectricos es del 2026-10-01 y dice «un mes después del Range Rover Electric», sin fecha)."
   - "segment: motor.es lo llama «SUV deportivo eléctrico de lujo», sin tamaño ni letra de segmento; no es un término de RF-11. segment null."
-  - "Precio: la web oficial no muestra PVP del eléctrico (models-and-specifications.html da «Precio desde 101.250 €» sin separar motorización y su selector de motor solo lista PHEV y microhíbrido; el configurador no se lee). autonomiacocheselectricos (T3, no vale como precio) cita 120.450 € (Dynamic SE EV450), 128.700 € (Dynamic HSE EV450), 140.600 € (Dynamic HSE EV550) y 153.350 € (First Edition EV550). Todos price: null."
+  - "Precio: la web oficial no muestra PVP del eléctrico (models-and-specifications.html da «Precio desde 101.250 €» sin separar motorización y su selector de motor solo lista PHEV y microhíbrido; el configurador no se lee). Las seis versiones llevan precio de prensa de km77 (price_kind: press, «Descuento oficial 0 €», leído el 2026-12-12 con fetch-page.ts), hasta que haya un PVP T1."
   - "Versiones: la lista Dynamic SE/HSE/Autobiography/First Edition y su combinación con EV450/EV550 sale de autonomiacocheselectricos (T3); la web oficial no las lista. Dynamic SE EV550 y First Edition EV450 aparecen como «—» (no existen). Falta el PVP de Autobiography EV450/EV550 para confirmarlas (solo se deduce del salto de 12.100 €); mantener needs_review hasta confirmar con T1."
   - "Potencia: la web oficial (cita de Revista Car) y motor.es hablan de «dos motores de 260 kW, 550 CV»; el artículo de autonomiacocheselectricos da 331 kW (EV450) y 405 kW (EV550). Se usa este último, que es el único con cifra por versión; no concuerda con 2 x 260 kW."
   - "wltp: la web oficial pone 609 km con asterisco («estimaciones del fabricante… se actualizarán con los resultados de las pruebas certificadas»); el IDAE no tiene datos de Range Rover (fetch-idae.ts falla). 601 km del EV550 solo en T3."
