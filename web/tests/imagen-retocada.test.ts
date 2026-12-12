@@ -12,6 +12,10 @@ import { imageEntry, pngBytes, sourced } from "./fixtures.ts";
 
 const WEB = join(import.meta.dirname, "..");
 const read = (p: string) => readFileSync(p, "utf8");
+// The photo credit (PhotoCredit): a camera icon linked to page_url, the full text in its tooltip, which names the link.
+const credit = (text: string) =>
+  new RegExp(`<a href="https://commons\\.wikimedia\\.org/[^"]*"[^>]*data-credit[^>]*><svg[\\s\\S]*?</svg><span class="photo-credit-tip"[^>]*>${text}</span></a>`);
+const CUT = String.raw`Foto: Ann Author, CC BY-SA 4\.0 \(modificada\)`;
 
 describe("retouched image (built HTML)", () => {
   let root: string;
@@ -59,7 +63,7 @@ describe("retouched image (built HTML)", () => {
 
   test("CA-23: the card of a retouched image says the photo is modified, linked to its page", () => {
     const c = card(read(join(out, "coches/index.html")), "Cut");
-    assert.match(c, /<a [^>]*href="https:\/\/commons\.wikimedia\.org[^"]*"[^>]*>Foto: Ann Author, CC BY-SA 4\.0 \(modificada\)<\/a>/);
+    assert.match(c, credit(CUT));
   });
 
   test("the card fits the car whole: a cut-out box, no ScreenPhoto (no cover, scrim, vignette or tone), empty alt", () => {
@@ -104,7 +108,7 @@ describe("retouched image (built HTML)", () => {
 
   test("first screen of the ficha: credit «(modificada)» in its own line in the text, the image eager and high priority", () => {
     const h = header(ficha("Cut"));
-    assert.match(h, /<p class="hero-credit-line" data-credit>Foto: Ann Author, CC BY-SA 4\.0 \(modificada\)<\/p>/);
+    assert.match(h, new RegExp(`<p class="hero-credit-line"[^>]*>${credit(CUT).source}</p>`));
     assert.ok(h.indexOf("data-web-marca") < h.indexOf("data-credit"), "credit after the links row");
     assert.ok(h.indexOf("data-credit") < h.indexOf("data-cifras"), "credit inside the text, above the key figures");
     assert.match(h, /class="hero-cutout"/);
@@ -119,11 +123,11 @@ describe("retouched image (built HTML)", () => {
 
   test("without attribution there is no credit; without `edits` the normal photo; without image the silhouette", () => {
     assert.doesNotMatch(header(ficha("Nocredit")), /data-credit|Foto:/);
-    assert.doesNotMatch(card(read(join(out, "coches/index.html")), "Nocredit"), /screen-foot[^>]*>[^<]*<a[^>]*>Foto/);
+    assert.doesNotMatch(card(read(join(out, "coches/index.html")), "Nocredit"), /data-credit|Foto:/);
     const plain = header(ficha("Plain"));
     assert.match(plain, /screen-photo/);
     assert.doesNotMatch(plain, /cutout|\(modificada\)/);
-    assert.match(plain, /<figcaption[^>]*>Foto: Ann Author/);
+    assert.match(plain, new RegExp(`<figcaption[^>]*>${credit("Foto: Ann Author, CC BY-SA 4\\.0").source}</figcaption>`));
     const c = card(read(join(out, "coches/index.html")), "Plain");
     assert.match(c, /screen-photo/);
     assert.doesNotMatch(c, /\(modificada\)/);
@@ -140,7 +144,7 @@ describe("retouched image (built HTML)", () => {
     assert.match(cut, /data-more-cutout/);
     assert.match(cut, /class="cutout-photo"/);
     assert.doesNotMatch(cut, /object-cover/);
-    assert.match(cut, /<figcaption[^>]*>Foto: Ann Author, CC BY-SA 4\.0 \(modificada\)<\/figcaption>/);
+    assert.match(cut, new RegExp(`<figcaption[^>]*>${credit(CUT).source}</figcaption>`));
     const img = /<img\b[^>]*>/.exec(cut)![0];
     assert.match(img, /alt="Acme More, imagen 2 de 4"/);
     assert.doesNotMatch(img, /modificada/);
@@ -149,14 +153,14 @@ describe("retouched image (built HTML)", () => {
     assert.match(img, /\bheight="\d+"/);
     assert.match(img, /sizes="\(min-width: 1440px\) 475px, \(min-width: 1024px\) 33vw, \(min-width: 768px\) 50vw, 100vw"/);
     assert.match(img, /\.webp/);
-    assert.doesNotMatch(cut, /\.png/i);
+    assert.doesNotMatch(cut, /(?:src|srcset)="[^"]*\.png/i); // the credit links the Commons page, which may end in .png
     // no attribution → cut-out without credit
     assert.match(nocredit, /data-more-cutout/);
     assert.doesNotMatch(nocredit, /figcaption/);
     // no edits → normal photo, cover, normal credit
     assert.doesNotMatch(plain, /data-more-cutout|cutout-photo|modificada/);
     assert.match(plain, /object-cover/);
-    assert.match(plain, /<figcaption[^>]*>Foto: Bob Plain/);
+    assert.match(plain, new RegExp(`<figcaption[^>]*>${credit("Foto: Bob Plain, CC BY 4\\.0").source}</figcaption>`));
   });
 
   test("«Más imágenes» box: ink-950 background, 0.75 rem padding at the top and sides, 0.25 rem at the bottom, same 16:9 cell", () => {

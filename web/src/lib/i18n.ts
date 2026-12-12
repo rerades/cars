@@ -106,6 +106,7 @@ export const es = {
   "precio.prensa.tarifaMes": "tarifa de {fecha}",
   "precio.prensa.tarifaDia": "tarifa del {fecha}",
   "precio.prensa.consultado": "Consultado el {fecha}.",
+  "tarjeta.foto": "Foto: {atribucion}",
   "tarjeta.fotoModificada": "Foto: {atribucion} (modificada)",
   "ficha.titulo": "{marca} {modelo}",
   "ficha.estado.rotulo": "Estado",

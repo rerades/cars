@@ -73,12 +73,12 @@ describe("model page images (built HTML)", () => {
     assert.equal(tags.length, 6);
     assert.deepEqual(tags.map((t) => attr(t, "alt")), [1, 2, 3, 4, 5, 6].map((i) => `Acme Many, imagen ${i} de 6`));
     for (const t of tags.slice(1)) assert.equal(attr(t, "loading"), "lazy");
-    const captions = [...html.matchAll(/<figcaption[^>]*>([^<]*)<\/figcaption>/g)].map((m) => m[1]);
+    const captions = [...html.matchAll(/<figcaption[\s\S]*?class="photo-credit-tip"[^>]*>([^<]*)<\/span><\/a><\/figcaption>/g)].map((m) => m[1]);
     assert.deepEqual(captions, ["Foto: Author 1", "Foto: Author 3", "Foto: Author 4", "Foto: Author 5", "Foto: Author 6"]);
     assert.doesNotMatch(html, /Author 7|Author 8/);
   });
 
-  test("RF-12: «Más imágenes» is a list of figures with 1/2/3 columns, no links, no JavaScript", () => {
+  test("RF-12: «Más imágenes» is a list of figures with 1/2/3 columns, no links but the credits, no JavaScript", () => {
     const html = page("Many");
     const sec = /<section[^>]*data-more-images[\s\S]*?<\/section>/.exec(html)![0];
     assert.match(sec, /<h2[^>]*>Más imágenes<\/h2>/);
@@ -86,7 +86,10 @@ describe("model page images (built HTML)", () => {
     assert.match(sec, /grid-cols-1/);
     assert.match(sec, /md:grid-cols-2/);
     assert.match(sec, /lg:grid-cols-3/);
-    assert.doesNotMatch(sec, /<a\b|tabindex|<button/);
+    // The images are not links; the only links are the photo credits (PhotoCredit, to page_url).
+    assert.equal([...sec.matchAll(/<a\b/g)].length, [...sec.matchAll(/<a\b[^>]*data-credit/g)].length);
+    assert.equal([...sec.matchAll(/data-credit/g)].length, 4);
+    assert.doesNotMatch(sec, /tabindex|<button/);
     // Only the key figures' count-up script (#1041) is allowed.
     assert.doesNotMatch(html.replace(/<script\b[^>]*>(?=(?:(?!<\/script>)[\s\S])*data-cifras)[\s\S]*?<\/script>/g, ""), /<script\b/i);
   });
