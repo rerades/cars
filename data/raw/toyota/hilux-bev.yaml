@@ -21,18 +21,17 @@ versions:
     price: null
 images:
   - file: data/images/toyota/hilux-bev/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/2026_Toyota_Hilux_BEV.jpg/1280px-2026_Toyota_Hilux_BEV.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:2026_Toyota_Hilux_BEV.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_9215.jpg/1280px-Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_9215.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_9215.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-11-29
-    license: CC0
-    attribution: "TTTNIS, 2026 Toyota Hilux BEV, vía Wikimedia Commons"
+    retrieved: 2026-12-12
+    license: CC-BY-SA-4.0
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "Estado: la única fuente que dice que se puede pedir es motor.es (T3). toyota.es/empresas/coches/hilux muestra la ficha eléctrica pero sin fecha ni confirmación de pedidos; needs_review."
   - "Precio: toyota.es solo da «Desde 36.848,18 € (IVA no incluido)» para el Hilux en general, sin separar la versión eléctrica ni el IVA incluido. motor.es (T3) da 69.750 € (GX) y 73.750 € (VX) con «sin incluir descuentos u otras promociones», pero T3 no vale como precio; price null."
   - "launch: motor.es solo dice «Precios vigentes desde Marzo / 2026» y que las primeras unidades llegarían a partir de mayo; ninguna fuente da la fecha de apertura de pedidos como tal. null."
   - "segment: ninguna fuente lo dice con un término de RF-11 (es una pick-up Doble Cabina); null. Es un vehículo comercial ligero, no turismo ni furgón: confirmar si entra en el catálogo."
   - "Versiones: nombres GX y VX de motor.es, con datos del IDAE. Discrepan IDAE MY27 (211,5 kW) y NG26 (144 kW, 260 km); motor.es y la marca publican 144 kW (196 CV). Las filas no traen fecha. Se usa la MY27 porque su 257 km coincide con la web (T1), pero la potencia podría ser 144 kW."
-  - "Imágenes (2026-11-29): descartadas por interior, https://commons.wikimedia.org/wiki/File:Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_8916.jpg y ..._IMG_8917.jpg; y por librea y personas, https://commons.wikimedia.org/wiki/File:Toyota_HiLux_Electric_20260910.JPG. La elegida (CC0) es un Hilux BEV expuesto en Japón; puede diferir en detalles de la versión europea."
-  - "Imagen (2026-12-07): rechazada, causa `pegado`: pegatinas de exposición (pictogramas con círculo rojo) pegadas en las dos puertas y en el lateral de la caja, visibles a la vista normal de la foto. Hace falta un tres cuartos delantero sin pegatinas."
+  - "Imágenes (2026-11-29): descartadas por interior, https://commons.wikimedia.org/wiki/File:Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_8916.jpg y ..._IMG_8917.jpg; y por librea y personas, https://commons.wikimedia.org/wiki/File:Toyota_HiLux_Electric_20260910.JPG. Rechazada el 2026-12-07 la 2026_Toyota_Hilux_BEV.jpg (pegatinas de exposición en puertas y caja) y el 2026-12-12 descartadas Toyota_Hilux_XPN225_BEV_PIMS_2026*.jpg (cortada o con personas delante). La actual, Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_9215.jpg, es de Auto Zürich 2026."
   - "No faltan más modelos en Toyota, Lexus, Mazda y Suzuki: Urban Cruiser eléctrico no se vende en España (Toyota España lo descartó; no figura en toyota.es/coches), bZ4X Touring sin ficha en toyota.es (toyota.es/coches/bz4x-touring redirige al listado), Lexus UX en lexusauto.es es solo 300h (la web del UX no menciona 300e), Mazda MX-30 sin ficha legible (mazda.es/gama/mazda-mx-30-electrico/ da 404) y Suzuki solo tiene e Vitara."
