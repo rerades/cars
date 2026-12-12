@@ -38,6 +38,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-12): rechazada, causa `angulo`: es una vista trasera tres cuartos (el archivo se llama frontal.jpg), y además otro 02 queda pegado al lado derecho del coche. Hoja: ops/retouch/20261212-011510-4d231f/lynk-co-02-frontal.jpg. Hace falta un tres cuartos delantero o un lateral."
   - "launch: la web no da la fecha desde la que se puede pedir el 02 en España."
   - "segment: la web lo llama «crossover coupé urbano», que no está en la lista de RF-11."
   - "02 More: la tarjeta dice «Desde 39.495 €» (motor.es, T3, da 39.495 € para More en 2024), pero la ficha no lo etiqueta como PVP; price null hasta confirmarlo en el configurador."
