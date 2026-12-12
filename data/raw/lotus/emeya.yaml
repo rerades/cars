@@ -26,7 +26,8 @@ versions:
     power_kw: {value: 675, note: "publicado: 675 kW (918 CV)", source_id: hibridosyelectricos-es, url: "https://www.hibridosyelectricos.com/coches/lotus-emeya-ya-tiene-precio-en-espana-hasta-918-cv-0-100-km-h-en-278-segundos_86667_102.html", retrieved: 2026-11-03, tier: T3}
     price: null
 images:
-  - file: data/images/lotus/emeya/frontal.jpg
+  - file: data/images/lotus/emeya/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Lotus_Emeya_Auto_Zuerich_2024_DSC_6171.jpg/1280px-Lotus_Emeya_Auto_Zuerich_2024_DSC_6171.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Lotus_Emeya_Auto_Zuerich_2024_DSC_6171.jpg"
     source_id: wikimedia-commons

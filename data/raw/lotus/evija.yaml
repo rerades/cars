@@ -22,6 +22,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Calreyn88, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-12): rechazada, causa `recorte`: la máscara del retoque elimina el alerón trasero (visible en el original, detrás de la gente) y deja restos de fondo en el borde; el modelo conserva la foto sin retocar. Hoja en ops/retouch/20261212-010009-219daf/lotus-evija-frontal.jpg. Además la foto tiene público delante y detrás del coche: buscar otra con el coche libre."
   - "needs_review: la venta en España solo la dice un medio (motor16-es, febrero de 2026). La serie está limitada a 130 unidades y ninguna fuente leída dice si quedan unidades para pedir hoy."
   - "Precio: sin PVP de una fuente T1. La portada https://www.lotuscars.com/es-ES/ (leída el 2026-12-06) lista el Evija sin precio; https://www.lotuscars.com/es-ES/evija dio timeout dos veces con fetch-page.ts. El precio de autonomiacocheselectricos-es es T3 y no se guarda. El IDAE no tiene la marca Lotus (fetch-idae.ts LOTUS)."
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir en España."
