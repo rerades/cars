@@ -1,0 +1,27 @@
+# Researcher — Iveco eDaily. Fuentes: iveco-es (T1, estado), idae-es (T2, especificaciones). Consultado 2026-12-13.
+brand: iveco
+brand_name: Iveco
+model: eDaily
+status: {value: on_sale, note: "IVECO España lo lista en su gama actual con furgón y chasis cabina («eDAILY»); no da fecha de pedidos ni precio", source_id: iveco-es, url: "https://www.iveco.com/spain/Misiones/Entregas-urbanas", retrieved: 2026-12-13, tier: T1}
+launch: null
+segment: null
+needs_review: true
+versions:
+  - name: eDaily Panel VAN 72C14E
+    battery_kwh: {value: 111, basis: unknown, note: "IDAE id 604063, 'eDaily Panel VAN 72C14E - Incompleto' (MTMA 7.200 kg)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    wltp_km: {value: 200, note: "IDAE id 604063", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 140, note: "IDAE id 604063", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+  - name: eDaily Chasis Frontis 72C14E
+    battery_kwh: {value: 111, basis: unknown, note: "IDAE id 604064, 'eDaily Chasis Frontis 72C14E - Incompleto' (MTMA 7.200 kg)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    wltp_km: {value: 200, note: "IDAE id 604064", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 140, note: "IDAE id 604064", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+images: []
+open_questions:
+  - "launch: ninguna fuente leída da la fecha desde la que se puede pedir en España."
+  - "segment: IVECO España lo presenta como furgón y chasis cabina, sin término de RF-11 ni equivalencia de la tabla."
+  - "Precio: IVECO España no publica PVP en las páginas leídas. Sin T1, price: null."
+  - "Versiones: el IDAE homologa para el eDaily solo filas de 7.200 kg (eDaily ACCESS, Chasis Frontis, Line H2, Panel VAN); la tarea habla de hasta 3,5 t y esas filas no las trae. Se recogen solo Panel VAN y Chasis Frontis 72C14E (111 kWh); ninguna fuente dice qué versiones se venden hoy; de ahí needs_review."
+  - "El IDAE también tiene 'eDaily ACCESS Electrica 4p' (148 kWh, 250 km) y 'Chasis Frontis 72C14E L' (148 kWh, 200 km), no recogidas."
+  - "Imágenes: Commons tiene Category:Iveco eDaily (5 ficheros: autobús de Busworld 2023 y fotos genéricas de IAA 2024); no pude confirmar que ninguna muestre la furgoneta eDaily, así que no se descarga ninguna."

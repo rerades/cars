@@ -1,0 +1,19 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: iveco-es
+brand: Iveco
+tier: T1
+market: ES
+kind: [ specs, announcements ]
+urls:
+  home: https://www.iveco.com/spain/
+  delivery-missions: https://www.iveco.com/spain/Misiones/Entregas-urbanas
+  alternative-fuels-missions: https://www.iveco.com/spain/Misiones/Combustibles-alternativos
+image_license: "" # sin términos escritos de uso de imágenes revisados: no publicar imágenes de esta web
+notes: >
+  Web oficial de IVECO España. robots.txt: https://www.iveco.com/robots.txt devuelve HTTP 404 con fetch-page.ts
+  (leído 2026-12-13), es decir, no hay robots.txt y no hay restricciones declaradas. La portada y las
+  páginas de misiones listan eDAILY (furgón y chasis cabina) y eMOOVY (3,5 t) en la gama actual.
+  No publican precios ni fichas con cifras en las páginas leídas; las especificaciones salen del IDAE (idae-es).
+  La página /spain/productos/daily/edaily/ no existe (404).
+last_verified: 2026-12-13
+status: active
