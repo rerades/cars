@@ -1,17 +1,17 @@
 brand: hyundai
 brand_name: Hyundai
 model: IONIQ 9
-status: {value: on_sale, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-12-13, tier: T1}
 segment: {value: suv_grande, note: "la ficha lo presenta como SUV eléctrico de 7 plazas", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-10-31, tier: T1}
 needs_review: false
 specs:
-  wltp_max_km: {value: 620, note: "hasta 620 km", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-10-31, tier: T1}
-  dc_max_kw: {value: 350, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-10-31, tier: T1}
+  wltp_max_km: {value: 620, note: "hasta 620 km", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-12-13, tier: T1}
+  dc_max_kw: {value: 350, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-12-13, tier: T1}
 versions:
   - name: 218 CV 110 kWh RWD STAR
-    battery_kwh: {value: 110.3, basis: unknown, note: "la ficha da 110,3 kWh", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-10-31, tier: T1}
-    power_kw: {value: 160, note: "ficha: 160 kW (218 CV)", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-10-31, tier: T1}
-    drivetrain: {value: rwd, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-10-31, tier: T1}
+    battery_kwh: {value: 110.3, basis: unknown, note: "la ficha da 110,3 kWh", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 160, note: "ficha: 160 kW (218 CV)", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: rwd, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq9.html", retrieved: 2026-12-13, tier: T1}
     price:
       value: 70080
       unit: EUR
@@ -20,7 +20,7 @@ versions:
       note: "la ficha muestra «IONIQ 9 218CV 110kWh RWD STAR PVP: 70.080 € (no incluye descuentos)»"
       source_id: hyundai-es
       url: "https://www.hyundai.com/es/es/modelos/ioniq9.html"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-13
       tier: T1
 images:
   - file: data/images/hyundai/ioniq-9/frontal.png
@@ -33,4 +33,5 @@ images:
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "launch: la ficha no da fecha de inicio de venta en España."
+  - "segment: no refrescado el 2026-12-13. La ficha dice «SUV eléctrico de tres filas» y versiones de 6 o 7 plazas, sin letra de segmento: no está en la tabla de equivalencias de data-model.md, así que `suv_grande` no se sostiene con la regla. Una persona debe decidir si pasa a `null`."
   - "Versiones AWD y AWD Performance (acabados ENERGY, CALLIGRAPHY, BLACK INK): la ficha cita sus motores (AWD 70+160 kW; AWD Performance 160+160 kW) pero no su potencia total ni su precio; el configurador no se pinta sin scripts."

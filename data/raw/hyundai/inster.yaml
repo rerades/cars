@@ -2,16 +2,16 @@
 brand: hyundai
 brand_name: Hyundai
 model: INSTER
-status: {value: on_sale, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-12-13, tier: T1}
 segment: {value: suv_pequeno, note: "la ficha lo presenta como SUV eléctrico urbano compacto", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-10-31, tier: T1}
 needs_review: false
 specs:
-  wltp_max_km: {value: 370, note: "hasta 370 km (49 kWh, llantas de 15\")", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-10-31, tier: T1}
-  battery_kwh_options: {value: [42, 49], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-10-31, tier: T1}
+  wltp_max_km: {value: 370, note: "hasta 370 km (49 kWh, llantas de 15\")", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-12-13, tier: T1}
+  battery_kwh_options: {value: [42, 49], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-12-13, tier: T1}
 versions:
   - name: 97 CV 42 kWh MAXX
-    battery_kwh: {value: 42, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-10-31, tier: T1}
-    power_kw: {value: 71, note: "publicado: 97 CV", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-10-31, tier: T1}
+    battery_kwh: {value: 42, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 71, note: "publicado: 97 CV", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/inster.html", retrieved: 2026-12-13, tier: T1}
     price:
       value: 26950
       unit: EUR
@@ -20,7 +20,7 @@ versions:
       note: "la ficha muestra «INSTER 97CV 42kWh MAXX PVP: 26.950 € (no incluye descuentos)» en su ejemplo de financiación"
       source_id: hyundai-es
       url: "https://www.hyundai.com/es/es/modelos/inster.html"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-13
       tier: T1
 images:
   - file: data/images/hyundai/inster/frontal.png
@@ -35,9 +35,10 @@ reviews:
   - title: "Probamos el Hyundai Inster: pequeño por fuera, mega-práctico por dentro y con un precio que ya me hace plantearme en serio los coches eléctricos para usar todos los días"
     url: "https://www.motorpasion.com/pruebas-de-coches/prueba-hyundai-inster-2025"
     source_id: motorpasion-es
-    retrieved: 2026-10-22
+    retrieved: 2026-12-13
     tier: T3
 open_questions:
   - "reviews: sin prueba del Inster en diariomotor-es (solo noticias, ofertas y fichas)."
   - "launch: la ficha no da fecha de inicio de venta en España."
-  - "Refresco 2026-10-31: el «Desde 15.555 €» de la ficha ya no aparece; ahora solo el PVP de la MAXX 42 kWh (26.950 €). Otros acabados (Entry/L, TOP, Lounge, Cross) y la batería de 49 kWh, sin PVP T1; falta leer el configurador (no se pinta sin scripts)."
+  - "Precio solo de la MAXX 42 kWh (26.950 €, releído el 2026-12-13). Otros acabados (Entry/L, TOP, Lounge, Cross) y la batería de 49 kWh, sin PVP T1; falta leer el configurador (no se pinta sin scripts)."
+  - "segment: no refrescado el 2026-12-13. La ficha dice ahora «SUV compacto totalmente eléctrico / vehículo eléctrico urbano» y «vehículo del segmento A»; ni «segmento A» ni «SUV compacto» están en la tabla de equivalencias de data-model.md, así que `suv_pequeno` no se sostiene con la regla. Una persona debe decidir si pasa a `null`."

@@ -1,17 +1,17 @@
 brand: hyundai
 brand_name: Hyundai
 model: KONA Eléctrico
-status: {value: on_sale, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-12-13, tier: T1}
 segment: {value: suv_pequeno, note: "la ficha lo presenta como SUV subcompacto", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
 needs_review: false
 specs:
-  wltp_max_km: {value: 510, note: "hasta 510 km (65 kWh, 17\")", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
-  battery_kwh_options: {value: [48, 65], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
-  drivetrains: {value: [fwd], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
+  wltp_max_km: {value: 510, note: "hasta 510 km (65 kWh, 17\")", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-12-13, tier: T1}
+  battery_kwh_options: {value: [48, 65], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-12-13, tier: T1}
+  drivetrains: {value: [fwd], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-12-13, tier: T1}
 versions:
   - name: 204 CV 65 kWh BLACK LINE
-    battery_kwh: {value: 65, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
-    power_kw: {value: 150, note: "publicado: 204 CV", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
+    battery_kwh: {value: 65, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 150, note: "publicado: 204 CV", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-12-13, tier: T1}
     price:
       value: 42510
       unit: EUR
@@ -20,10 +20,10 @@ versions:
       note: "la ficha muestra «PVP: 42.510 € (no incluye descuentos)» para KONA EV 204CV 65kWh BLACK LINE"
       source_id: hyundai-es
       url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-13
       tier: T1
   - name: 48 kWh
-    battery_kwh: {value: 48, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-10-31, tier: T1}
+    battery_kwh: {value: 48, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/kona-electrico.html", retrieved: 2026-12-13, tier: T1}
     price: null
 images:
   - file: data/images/hyundai/kona-electrico/frontal.jpg
@@ -37,9 +37,10 @@ reviews:
   - title: "Probamos el Hyundai Kona Eléctrico: un SUV eléctrico familiar al que le vendría bien más batería para viajar"
     url: "https://www.motorpasion.com/pruebas-de-coches/prueba-hyundai-kona-electrico-2024"
     source_id: motorpasion-es
-    retrieved: 2026-10-23
+    retrieved: 2026-12-13
     tier: T3
 open_questions:
   - "reviews: diariomotor-es no tiene una prueba del Kona Eléctrico de la generación actual (la que hay es de la primera generación); solo hay review de motorpasion-es."
   - "launch: la ficha no da fecha de inicio de venta en España (solo menciona 2024)."
+  - "segment: no refrescado el 2026-12-13. La ficha dice «SUV subcompacto», que no está en la lista de RF-11 ni en la tabla de equivalencias de data-model.md, así que `suv_pequeno` no se sostiene con la regla. Una persona debe decidir si pasa a `null`."
   - "Precio solo de la versión BLACK LINE de 65 kWh; la versión de 48 kWh y el resto de acabados, sin precio T1 localizado. El configurador no se pinta sin scripts."
