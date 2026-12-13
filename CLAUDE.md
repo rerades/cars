@@ -24,7 +24,8 @@ Node >= 24 (ejecuta TypeScript directamente, sin compilar). Sin Python. El gesto
 - **Nada se inventa**: los datos de coches llevan fuente, URL y fecha (ADR-0001).
 - **Secretos**: `.secrets/` está en `.gitignore` y no se lee ni se commitea nunca.
 - **Idiomas**: la documentación (`docs/`, bitácora, README) y la conversación con el agente, en
-  español. El código, los mensajes de commit y el título y cuerpo de las PR, en inglés. Formato de
+  español. El código, los mensajes de commit y el título y cuerpo de las PR, en inglés, salvo los
+  textos que publica la factoría con la marca `🏭 [agente o script]`, que van en español. Formato de
   commit: `tipo(ámbito): asunto`. El código escrito hasta ahora tiene los comentarios en español:
   se pasa a inglés cuando se toque, no en una pasada aparte. Los textos que la CLI muestra al
   usuario (`run.ts`, `bitacora.ts`) siguen en español.

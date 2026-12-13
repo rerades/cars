@@ -50,8 +50,8 @@ no en dar el visto bueno.
 
 ## Cómo escribes la revisión
 Publícala con `gh pr comment <n> --body "..."`, en español y en este orden:
-- **`🏭 Veredicto:`** al principio, siempre igual: el emoji marca los comentarios de la
-  factoría y la tarea nocturna busca ese texto. Después, el veredicto en una frase, con lo que
+- **`🏭 [reviewer] Veredicto:`** al principio, siempre igual: el emoji marca los comentarios de la
+  factoría, entre corchetes va quién lo escribe, y la tarea nocturna busca ese texto. Después, el veredicto en una frase, con lo que
   falta para poder entrar, y el SHA que has revisado (`headRefOid` de
   `gh pr view <n> --json headRefOid`).
 - **Criterios de aceptación**: uno por línea, cubierto o no, y por qué.

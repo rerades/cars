@@ -10,14 +10,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { retouchOnlyChange } from "./evals.ts";
-import { clock, notify, REPO, STATE_DIR } from "./orchestrator.ts";
+import { clock, notify, REPO, STATE_DIR, VERDICT } from "./orchestrator.ts";
 import { escapedBy, factoryMerged } from "./trust.ts";
 import { changedItems, report, summary, verify, type Changes, type Verification } from "./verify-data.ts";
 
 export const AGENT_BRANCH = /^agent\/([^/]+)\/([^/]+)$/;
 export const ALLOWED_PATHS = ["data/raw/", "data/images/", "data/sources/", "docs/bitacora/"];
 export const MERGES_DIR = join(STATE_DIR, "ops", "merges");
-const VERDICT = "🏭 Veredicto";
 const REVIEWER_NEEDS_HUMAN = "review:needs-human";
 // The merge pass never touches review:* labels: those are the Reviewer's (ADR-0011, point 14).
 // merger:needs-human only on PRs with review:ok; merger:unreviewed on those with no verdict.
@@ -44,7 +43,7 @@ export interface AgentPr {
 const CONFLICT = "tiene conflictos con main";
 
 /** The body of the last verdict comment of the Reviewer, or undefined. */
-const lastVerdict = (pr: AgentPr) => pr.comments.filter((c) => c.body.trimStart().startsWith(VERDICT)).at(-1)?.body;
+const lastVerdict = (pr: AgentPr) => pr.comments.filter((c) => VERDICT.test(c.body)).at(-1)?.body;
 
 /**
  * Why the PR cannot be merged by the factory, or null when it can (ADR-0011, point 2).
@@ -583,7 +582,7 @@ function merge(pr: AgentPr, month: string, now: Date, repo: string, verification
     `${verify.unanchored} sin versión, ${verify.no_unit} sin unidad, ${verify.unchecked} URL no comprobables, ` +
     `${verify.out_of_sample} valores fuera de la muestra, ${verify.unverifiable} no verificables por código y ` +
     `${verify.press} precios de prensa comprobados enteros; ` : "";
-  gh(["pr", "comment", String(pr.number), "--body", `🏭 Fusión automática (ADR-0011) del SHA ${pr.headRefOid}. ` +
+  gh(["pr", "comment", String(pr.number), "--body", `🏭 [merge.ts] Fusión automática (ADR-0011) del SHA ${pr.headRefOid}. ` +
     "Comprobado: rama de agente; `review:ok` sin `review:needs-human` ni `merger:*`; el último veredicto cita ese SHA o el commit del que se puso al día (punto 15); " +
     `sin conflictos; checks terminados en verde (${checks.join(", ")}); todo el diff en ` +
     (pr.headRefName.startsWith("agent/retoucher/")
@@ -613,7 +612,7 @@ function flag(pr: AgentPr, reason: string, label: string, repo: string, details 
   gh(["pr", "edit", String(pr.number), "--add-label", label, "--add-assignee", "@me",
     ...(preview ? ["--add-label", PREVIEW] : [])], repo);
   gh(["pr", "comment", String(pr.number), "--body",
-    `🏭 Espera a una persona (ADR-0011): ${reason}. SHA ${pr.headRefOid}.${details ? `\n\n${details}` : ""}`], repo);
+    `🏭 [merge.ts] Espera a una persona (ADR-0011): ${reason}. SHA ${pr.headRefOid}.${details ? `\n\n${details}` : ""}`], repo);
 }
 
 /** The PRs that wait for a person, for --status. Empty when gh is not available. */

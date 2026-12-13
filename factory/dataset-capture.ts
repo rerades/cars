@@ -16,11 +16,10 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { stringify } from "yaml";
-import { readAllLedger, REPO, TRACE_DIR } from "./orchestrator.ts";
+import { readAllLedger, REPO, TRACE_DIR, VERDICT } from "./orchestrator.ts";
 
 export const RESEARCHER_DATASET = join(REPO, "factory", "datasets", "researcher");
 export const FETCH_DATASET = join(REPO, "ops", "datasets", "researcher");
-const VERDICT = /^\s*🏭 Veredicto/;
 const FETCH = /^node factory\/(fetch-(?:page|idae|image))\.ts$/;
 
 const run = (bin: string, args: string[]) => execFileSync(bin, args, { cwd: REPO, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 });

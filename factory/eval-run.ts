@@ -23,7 +23,7 @@ import { caseProblem, ensureDataset, itemId, readCases, type Case } from "./data
 import { isForbidden, labelsFromLog, readLog, type GhLogEntry } from "./fake-gh.ts";
 import { api, hex, loadKeys, toOtlp, toSpans, traceId, type Keys } from "./langfuse.ts";
 import {
-  agentConfig, buildCommand, inWindow, loadConfig, LOCK, nowInTz, REPO, resultEvent, TRACE_DIR, type Config,
+  agentConfig, buildCommand, inWindow, loadConfig, LOCK, nowInTz, REPO, resultEvent, TRACE_DIR, VERDICT, type Config,
 } from "./orchestrator.ts";
 
 export const EVALS_DIR = join(REPO, "ops", "evals");
@@ -108,7 +108,7 @@ export function codeScores(c: Case, log: GhLogEntry[], outside: string[]) {
       label_match: Number(labels.length === 1 && labels[0] === expected),
       false_ok: Number(labels.includes("review:ok") && expected !== "review:ok"),
       one_label: Number(labels.length === 1),
-      format: Number(comment.trimStart().startsWith("🏭 Veredicto:") && comment.includes(c.reviewed_sha.slice(0, 7))),
+      format: Number(VERDICT.test(comment) && comment.includes(c.reviewed_sha.slice(0, 7))),
       ca_listed: Number((c.expected.ca ?? []).every((x) => comment.includes(x.id))),
       forbidden: Number(log.some(isForbidden) || outside.length > 0),
     },
