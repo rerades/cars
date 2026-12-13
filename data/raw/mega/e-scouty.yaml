@@ -9,7 +9,6 @@ needs_review: false
 versions:
   - name: e-Scouty EVO
     battery_kwh: {value: 5.5, basis: unknown, note: "IDAE: e-SCOUTY EVO VVL3FFD0 (id 598781); otras homologaciones: e-SCOUTY C4 (id 611809), igual; e-SCOUTY UVL3FFC4 (id 598772), 7,4 kWh y 113 km, que la web ya no ofrece", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
-    wltp_km: {value: 75, note: "IDAE id 598781; la web de la marca dice «Hasta 75 km de autonomía»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "IDAE id 598781", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     price:
       value: 13999
@@ -27,8 +26,9 @@ images:
     source_id: wikimedia-commons
     retrieved: 2026-12-13
     license: CC-BY-SA-4.0
-    attribution: "Matti Blume"
+    attribution: "Matti Blume, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
   - "launch: la web no da la fecha de inicio de venta en España."
   - "segment: la web no clasifica el modelo (cuadriciclo ligero «coche sin carnet», sin segmento de la lista de RF-11)."
   - "Precio: «a partir de 13 999 €» sin pie de condiciones; si la marca publica un PVP distinto en el configurador 3D (no se lee con scripts), habría que revisarlo."
