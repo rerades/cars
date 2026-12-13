@@ -36,4 +36,5 @@ open_questions:
   - "launch: motor.es habla de configurador abierto en octubre de 2023, pero no se ha leído una fecha de inicio de venta fiable; null."
   - "segment: ninguna fuente leída da un término de la lista de RF-11 para el Cooper; null."
   - "Descartada la generación anterior (F56, Cooper SE 03/2021, id 609162)."
+  - "Imagen (2026-12-13): rechazada, causa `pegado`: etiqueta de exportación «TA26658» pegada en el parabrisas, legible a la vista normal de la foto (hoja en ops/retouch/20261213-011509-4ffd6a/mini-cooper-frontal.jpg)."
   - "Reviews: no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo lleva needs_review: true (PRD-006, RF-4). Consultado 2026-10-24."
