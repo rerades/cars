@@ -11,17 +11,14 @@ specs:
 versions:
   - name: L1H1
     battery_kwh: {value: 64, basis: gross, note: "«batería de 64 kWh de capacidad bruta»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 339, note: "IDAE id 614106 (eDeliver 5 L1H1)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 120, note: "«120 kW (163 CV) y un par de 240 Nm»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
     price: null
   - name: L2H1
     battery_kwh: {value: 64, basis: gross, note: "«batería de 64 kWh de capacidad bruta»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 324, note: "IDAE id 614107 (eDeliver 5 L2H1)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 120, note: "«120 kW (163 CV) y un par de 240 Nm»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
     price: null
   - name: L2H1 Doble Cabina
     battery_kwh: {value: 64, basis: gross, note: "tabla de la ficha: batería 64 kWh en las tres configuraciones", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 332, note: "IDAE id 614108 (eDeliver 5 L2H1 DC); se asume que «DC» es la doble cabina, la web no lo dice", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 120, note: "«120 kW (163 CV) y un par de 240 Nm»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
     price: null
 images:
@@ -35,6 +32,5 @@ images:
 open_questions:
   - "Precio: la web da «Desde 29.300€*» para el L1H1 con «descuentos promocionales», «Transporte e impuestos no incluidos» y «Oferta válida hasta el 31/12/2026». No es un PVP con IVA y la cifra sin IVA no se convierte (regla 7): price: null en las tres versiones. Sin precio de prensa válido (km77-es no se ha leído)."
   - "launch: ninguna fuente leída da la fecha desde la que se pide en España; Motor16 (artículo del 12 julio 2026) dice que «acaba de aterrizar en España» pero no fija fecha de inicio de pedidos."
-  - "WLTP: la web da solo «hasta 335 km»; las cifras por versión salen del IDAE (339, 324 y 332 km) y la del L1H1 supera los 335 de la web. Sin resolver cuál es la oficial."
+  - "WLTP: la web da solo «hasta 335 km» y el IDAE da 339, 324 y 332 km por versión (ids 614106, 614107 y 614108), más que la web en el L1H1. Las fuentes no cuadran: sin wltp_km, como en Kia (#1573). La fila del IDAE «L2H1 DC» tampoco se asocia a la doble cabina sin una fuente que lo diga."
   - "Potencia: la web dice 120 kW y Motor16 121 kW; se guarda la de la marca."
-  - "Doble cabina: el IDAE la llama «L2H1 DC»; asociación supuesta."

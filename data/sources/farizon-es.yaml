@@ -12,8 +12,7 @@ image_license: "" # sin términos de uso de imágenes verificados: no publicar i
 notes: >
   Alta (2026-12-13). Farizon no tiene web propia en España que haya podido leer (farizon.es no carga con fetch-page.ts):
   su distribuidor y concesionario oficial es Caetano (Madrid y Málaga), cuya sección caetano.es/farizon/ publica la gama,
-  los precios de catálogo y la ficha técnica. Se trata como T1 por ser el importador oficial; si una persona prefiere T2,
-  hay que cambiarlo. robots.txt de caetano.es leído con fetch-page.ts el 2026-12-13: permite todo salvo /admin, /api/,
+  los precios de catálogo y la ficha técnica. T1 por ser el importador oficial (decisión de una persona del 2026-12-13, ADR-0001). robots.txt de caetano.es leído con fetch-page.ts el 2026-12-13: permite todo salvo /admin, /api/,
   /favoritos, /confirmar-solicitud/, /reserva/, /interno/, /vehiculo/, /buscador, /busqueda, /stock-vn y /stock-vo; no
   bloquea /farizon/. Gama: SV (SuperVan) y V7E. La ficha de la SV da el precio de catálogo con y sin IVA, «sin ofertas,
   ayudas ni gastos de matriculación», con tarifa de diciembre de 2026. En el IDAE (idae-es) la marca es FARIZON.
