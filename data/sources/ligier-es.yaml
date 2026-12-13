@@ -1,0 +1,21 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: ligier-es
+brand: Ligier
+tier: T1
+market: ES
+kind: [ specs, prices, announcements ]
+urls:
+  home: https://www.ligier.es/
+  models: https://www.ligier.es/vehiculos/js50/
+  configurator: https://store.ligier.es/
+image_license: "" # sin términos de uso de imágenes verificados: no publicar imágenes de esta web
+notes: >
+  Verificado (2026-12-13): ligier.es es la web de Ligier en España (teléfono español, "más de 80 distribuidores en toda
+  España"; la web no se declara oficial con esas palabras). robots.txt leído con fetch-page.ts el 2026-12-13: "User-agent: *"
+  con "Disallow: /wp/wp-admin/" (y "Allow: /wp/wp-admin/admin-ajax.php"); el resto está permitido. La ficha del JS50 da
+  "de 15 490€ IVA INCLUIDO *", "de 17 490€" y "de 21 490€" por acabado (Select, Elite, Ultimate) sin separar diésel y
+  eléctrico, con asterisco, y la versión eléctrica "batería de 11,04 kWh, hasta 164 km de autonomía¹"; no se guardan precios.
+  No publica la potencia ni la autonomía WLTP (el ciclo es WMTC): esas cifras salen del IDAE (idae-es). El configurador
+  (store.ligier.es) no está registrado como host propio.
+last_verified: 2026-12-13
+status: active

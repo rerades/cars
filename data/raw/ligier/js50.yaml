@@ -1,0 +1,26 @@
+# Researcher — Ligier JS50 eléctrico. Fuentes: ligier-es (T1), idae-es (T2). Consultado 2026-12-13.
+brand: ligier
+brand_name: Ligier
+model: JS50
+status: {value: on_sale, note: "la ficha ofrece el JS50 «con motorización diésel o eléctrica» y la versión eléctrica con batería de 11,04 kWh", source_id: ligier-es, url: "https://www.ligier.es/vehiculos/js50/", retrieved: 2026-12-13, tier: T1}
+launch: null
+segment: null
+needs_review: false
+versions:
+  - name: JS50 CE4A
+    battery_kwh: {value: 11.04, basis: unknown, note: "la web dice «batería de 11,04 kWh» (el IDAE, ids 614760 y 614764, 11 kWh)", source_id: ligier-es, url: "https://www.ligier.es/vehiculos/js50/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 5.6, note: "IDAE id 614760", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+  - name: JS50 DE4A
+    battery_kwh: {value: 11.04, basis: unknown, note: "la web dice «batería de 11,04 kWh» (el IDAE, ids 614760 y 614764, 11 kWh)", source_id: ligier-es, url: "https://www.ligier.es/vehiculos/js50/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 5.6, note: "IDAE id 614764", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+images: []
+open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
+  - "launch: la web no da la fecha de inicio de venta en España."
+  - "segment: la web no clasifica el modelo (cuadriciclo «coche sin carnet»)."
+  - "Nombres de versión: el IDAE da solo códigos (CE4A, DE4A); la web vende por acabados (Select, Elite, Ultimate) y no dice a qué código corresponde cada uno. Los nombres son los códigos del IDAE."
+  - "Precio: la ficha da «de 15 490€», «de 17 490€» y «de 21 490€ IVA INCLUIDO *» por acabado sin separar diésel y eléctrico, y con asterisco; no se guarda ningún precio."
+  - "Otras homologaciones eléctricas del IDAE (JS50 CE1A/CE2A/CE3A, DE1A/DE2A/DE3A: 63, 123 y 192 km) no coinciden con la batería de la web actual y no se han creado; el JS60 y el Myli son otros modelos."
+  - "Foto: la única de Commons (Ligier_JS50_2025_front.jpg) no permite saber si es la versión eléctrica; no se usa (decisión del 2026-12-13)."
