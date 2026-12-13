@@ -1,0 +1,19 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: mega-es
+brand: Mega
+tier: T1
+market: ES
+kind: [ specs, prices, announcements ]
+urls:
+  home: https://www.aixam-mega.com/es/
+  models: https://www.aixam-mega.com/es/gama-mega
+  configurator: https://www.aixam-mega.com/es/configurador-3d
+image_license: "" # sin términos de uso de imágenes verificados: no publicar imágenes de esta web
+notes: >
+  Verificado (2026-12-13): aixam-mega.com/es/ es la sección española del grupo Aixam-Mega (menú Gama MEGA, red de
+  concesionarios en España, configurador 3D); aixam-mega.es redirige (301) a aixam-mega.com. robots.txt leído con
+  fetch-page.ts el 2026-12-13: "User-agent: *" con "Disallow: /webservice/"; el resto está permitido. La página de la gama
+  MEGA da el e-Scouty EVO "a partir de 13 999 €" y "Hasta 75 km de autonomía"; no da potencia ni batería (salen del IDAE,
+  idae-es). Aixam y e-Aixam (misma web) son otras marcas del grupo.
+last_verified: 2026-12-13
+status: active

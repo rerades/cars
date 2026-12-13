@@ -1,0 +1,35 @@
+# Researcher — Mega e-Scouty. Fuentes: mega-es (T1), idae-es (T2). Consultado 2026-12-13.
+brand: mega
+brand_name: Mega
+model: e-Scouty
+status: {value: on_sale, note: "la gama MEGA eléctrica se ofrece con precio «a partir de 13 999 €» y configurador", source_id: mega-es, url: "https://www.aixam-mega.com/es/gama-mega", retrieved: 2026-12-13, tier: T1}
+launch: null
+segment: null
+needs_review: false
+versions:
+  - name: e-Scouty EVO
+    battery_kwh: {value: 5.5, basis: unknown, note: "IDAE: e-SCOUTY EVO VVL3FFD0 (id 598781); otras homologaciones: e-SCOUTY C4 (id 611809), igual; e-SCOUTY UVL3FFC4 (id 598772), 7,4 kWh y 113 km, que la web ya no ofrece", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    wltp_km: {value: 75, note: "IDAE id 598781; la web de la marca dice «Hasta 75 km de autonomía»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 6, note: "IDAE id 598781", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price:
+      value: 13999
+      unit: EUR
+      price_kind: pvp
+      note: "la página da «a partir de 13 999 €» para la única versión de la gama MEGA; no habla de oferta ni de ayudas"
+      source_id: mega-es
+      url: "https://www.aixam-mega.com/es/gama-mega"
+      retrieved: 2026-12-13
+      tier: T1
+images:
+  - file: data/images/mega/e-scouty/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Mega_e-Scouty%2C_BAS_24%2C_Brussels_%28P1170405-RR%29.jpg/1280px-Mega_e-Scouty%2C_BAS_24%2C_Brussels_%28P1170405-RR%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Mega_e-Scouty,_BAS_24,_Brussels_(P1170405-RR).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "Matti Blume"
+open_questions:
+  - "launch: la web no da la fecha de inicio de venta en España."
+  - "segment: la web no clasifica el modelo (cuadriciclo ligero «coche sin carnet», sin segmento de la lista de RF-11)."
+  - "Precio: «a partir de 13 999 €» sin pie de condiciones; si la marca publica un PVP distinto en el configurador 3D (no se lee con scripts), habría que revisarlo."
+  - "Versiones anteriores del IDAE (e-SCOUTY UVL3FFC4, 113 km, 7,4 kWh) no aparecen en la web actual y no se han creado."
