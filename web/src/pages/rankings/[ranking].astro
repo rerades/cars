@@ -9,6 +9,7 @@ import RankingFilters from "../../components/RankingFilters.astro";
 import RankingPlace from "../../components/RankingPlace.astro";
 import RankingTerms from "../../components/RankingTerms.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
+import { hasLegalNotice } from "../../lib/legal.ts";
 
 export function getStaticPaths() {
   // The URL is `/rankings/<slug>`; the slug is the last segment of the table's `url`.
@@ -154,6 +155,6 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
       }
     </main>
     {/* No link of the footer is a ranking, so none is marked (pie-comun.md, "Página actual"). */}
-    <SiteFooter legal={false} />
+    <SiteFooter legal={hasLegalNotice()} />
   </body>
 </html>
