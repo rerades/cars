@@ -1,0 +1,62 @@
+# Researcher — Aixam e-Easy. Fuentes: aixam-es (T1), idae-es (T2), wikimedia-commons. Consultado 2026-12-13.
+brand: aixam
+brand_name: Aixam
+model: e-Easy
+status: {value: on_sale, note: "la web de Aixam España lista el Easy eléctrico con precio, configurador y «Pedir prueba»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/gama-e-aixam", retrieved: 2026-12-13, tier: T1}
+needs_review: false
+versions:
+  - name: Easy Access
+    battery_kwh: {value: 5.54, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/access-1", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/access-1", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/access-1", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 10499
+      unit: EUR
+      price_kind: pvp
+      page_name: Easy Access eléctrico
+      note: "la web lo da como «a partir de 10 499 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/easy/access-1"
+      retrieved: 2026-12-13
+      tier: T1
+  - name: Easy Chic
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/chic-1", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/chic-1", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/chic-1", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 12999
+      unit: EUR
+      price_kind: pvp
+      page_name: Easy Chic eléctrico
+      note: "la web lo da como «a partir de 12 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/easy/chic-1"
+      retrieved: 2026-12-13
+      tier: T1
+  - name: Easy GT
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/gt-electrico", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/gt-electrico", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/gt-electrico", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 13299
+      unit: EUR
+      price_kind: pvp
+      page_name: Easy GT eléctrico
+      note: "la web lo da como «a partir de 13 299 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/easy/gt-electrico"
+      retrieved: 2026-12-13
+      tier: T1
+images:
+  - file: data/images/aixam/e-easy/trasero.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aixam_Easy_GT_Electric_rear.jpg/1280px-Aixam_Easy_GT_Electric_rear.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Aixam_Easy_GT_Electric_rear.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "Bagnole55, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
+  - "launch: la web de Aixam España no da fecha de inicio de venta; motor.es (2026-04-14) dice que «ya se encuentra oficialmente a la venta», pero no es la fecha de apertura de pedidos. Sin valor."
+  - "segment: es un cuadriciclo ligero («coche sin carnet») y la web no lo clasifica con ningún término de la lista de RF-11; sin segmento."
+  - "Easy GT: el IDAE no lista una homologación «e-EASY GT» (solo ACCESS y CHIC), así que no hay wltp_km; la web da «hasta 113 km (ciclo WMTC)» y no se copia aquí como WLTP."

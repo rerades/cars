@@ -1,0 +1,42 @@
+# Researcher — Aixam e-Truck. Fuentes: aixam-es (T1, aixam-pro.es), wikimedia-commons. Consultado 2026-12-13.
+brand: aixam
+brand_name: Aixam
+model: e-Truck
+status: {value: on_sale, note: "la web de Aixam PRO España lista la gama e-Truck con precio y «Buscar un concesionario»", source_id: aixam-es, url: "https://www.aixam-pro.es/es/gama-e-truck", retrieved: 2026-12-13, tier: T1}
+needs_review: false
+versions:
+  - name: e-Truck Plataforma Aluminio
+    power_kw: {value: 6, note: "publicado: «6KW Programable»", source_id: aixam-es, url: "https://www.aixam-pro.es/es/e-truck/plataforma-aluminio", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 19399
+      unit: EUR
+      price_kind: pvp
+      note: "la web lo da como «Desde 19 399 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-pro.es/es/gama-e-truck"
+      retrieved: 2026-12-13
+      tier: T1
+  - name: e-Truck Furgón VAN
+    power_kw: {value: 6, note: "publicado: «6KW Programable»", source_id: aixam-es, url: "https://www.aixam-pro.es/es/e-truck/furgon-van", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 19999
+      unit: EUR
+      price_kind: pvp
+      note: "la web lo da como «Desde 19 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-pro.es/es/gama-e-truck"
+      retrieved: 2026-12-13
+      tier: T1
+images:
+  - file: data/images/aixam/e-truck/frontal.jpg
+    source_url: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Aixam_e-Truck_2025.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Aixam_e-Truck_2025.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "Xaamev, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "launch: la web no da fecha de inicio de venta en España; sin valor."
+  - "segment: la web lo presenta como «utilitario 100% eléctrico» sin carnet; no es un término de RF-11 y no se traduce, sin segmento."
+  - "Batería y wltp_km: el IDAE homologa «e-TRUCK 2F11» y «5F11» con 113 km y 7,4 kWh, pero la web de Aixam PRO dice batería LiFePO4 (Mavel) sin capacidad, «Autonomía máxima 165 km» y «100 km de autonomía» en otra ficha; las dos fuentes no cuadran y no se sabe a qué versión se aplica cada homologación, así que no se guarda ninguna. Los precios de las dos fichas también se contradicen en el pie (19 399 / 19 999 €); se usa la lista de la gama."
+  - "Los precios son «Desde» de la web, sin rótulo PVP; la página no dice si incluyen IVA ni gastos de matriculación (aixam-es, notes)."

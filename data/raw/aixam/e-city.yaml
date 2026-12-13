@@ -1,0 +1,75 @@
+# Researcher — Aixam e-City. Fuentes: aixam-es (T1), idae-es (T2), wikimedia-commons. Consultado 2026-12-13.
+brand: aixam
+brand_name: Aixam
+model: e-City
+status: {value: on_sale, note: "la web de Aixam España lista el City eléctrico con precio, configurador y «Pedir prueba»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/gama-e-aixam", retrieved: 2026-12-13, tier: T1}
+needs_review: false
+versions:
+  - name: City Pack 75 km
+    battery_kwh: {value: 5.54, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/pack", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/pack", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/pack", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 13999
+      unit: EUR
+      price_kind: pvp
+      page_name: City Pack eléctrico
+      note: "la web lo da como «a partir de 13 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/coche-sin-carnet/pack"
+      retrieved: 2026-12-13
+      tier: T1
+  - name: City Pack 113 km
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-city-electric/pack-electrico", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-city-electric/pack-electrico", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-city-electric/pack-electrico", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 14999
+      unit: EUR
+      price_kind: pvp
+      page_name: City Pack eléctrico
+      note: "la web lo da como «a partir de 14 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/coche-sin-carnet-city-electric/pack-electrico"
+      retrieved: 2026-12-13
+      tier: T1
+  - name: City Sport
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 16799
+      unit: EUR
+      price_kind: pvp
+      page_name: City Sport eléctrico
+      note: "la web lo da como «a partir de 16 799 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport"
+      retrieved: 2026-12-13
+      tier: T1
+  - name: City GTO
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/gto", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/gto", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/gto", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 17999
+      unit: EUR
+      price_kind: pvp
+      page_name: City GTO eléctrico
+      note: "la web lo da como «a partir de 17 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/coche-sin-carnet/gto"
+      retrieved: 2026-12-13
+      tier: T1
+images:
+  - file: data/images/aixam/e-city/frontal.jpg
+    source_url: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Aixam_e-City_Sport_2025_front.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Aixam_e-City_Sport_2025_front.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "Xaamev, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
+  - "launch: la web de Aixam España no da fecha de inicio de venta del e-City; sin fuente, queda sin valor."
+  - "segment: es un cuadriciclo ligero («coche sin carnet») y la web no lo clasifica con ningún término de la lista de RF-11; sin segmento."
