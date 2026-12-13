@@ -1,0 +1,20 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: maxus-es
+brand: Maxus
+tier: T1
+market: ES
+kind: [ prices, specs, announcements ]
+urls:
+  home: https://www.maxus-automotive.es/
+  edeliver-5: https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5
+  eterron-9: https://www.maxus-automotive.es/eterron-9
+image_license: "" # sin términos de uso de imágenes verificados: no publicar imágenes de esta web
+notes: >
+  Alta (2026-12-13). Web oficial de Maxus España (pie: «Copyright 2026 © Automax España, S. L.»). robots.txt leído con
+  fetch-page.ts el 2026-12-13: «User-agent: *  Disallow:» (vacío, no bloquea nada). La portada y las fichas de
+  eDeliver 5 y eTerron 9 muestran «Desde 29.300€*» y «Desde 47.871€*» con la nota «Los precios indicados incluyen descuentos
+  promocionales. Transporte e impuestos NO incluidos» y «Oferta válida hasta el 31/12/2026»: no es un PVP con IVA, así que
+  data/raw/maxus/ no guarda precio. La gama del menú incluye eDeliver 3, 5, 9, 75, DELIVER 7 y 9 (diésel), T90 EV, eTerron 9
+  y T60 Max (diésel). Las fichas no dan el WLTP por versión. En el IDAE (idae-es) la marca es MAXUS.
+last_verified: 2026-12-13
+status: active

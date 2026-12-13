@@ -23,7 +23,7 @@ const green: AgentPr = {
   files: [{ path: "data/raw/acme/volta.yaml", changeType: "MODIFIED" }, { path: IMG, changeType: "ADDED" },
     { path: "docs/bitacora/2026-10/x.md", changeType: "ADDED" }],
   comments: [{ body: "🏭 Veredicto: hay que cambiar algo. Revisado el SHA 401ef8c" },
-    { body: `🏭 Veredicto: puede entrar. Revisado el SHA ${SHA}; CI en verde.` }],
+    { body: `🏭 [reviewer] Veredicto: puede entrar. Revisado el SHA ${SHA}; CI en verde.` }],
 };
 const cited = new Set([IMG]);
 

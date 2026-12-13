@@ -256,8 +256,8 @@ export function commitState(what: string, repo = REPO, dir = STATE_DIR): string 
     if (open) return open;
     const out = execFileSync("gh", ["pr", "create", "--base", "main", "--head", STATE_BRANCH,
       "--title", "chore(factory): record factory runs", "--label", AUTOMERGE_LABEL,
-      "--body", "🏭 Factory state (ADR-0013): ledger rows of the runs since the last merge. " +
-        "The factory merges it by itself (merge commit, never squash) once CI is green."],
+      "--body", "🏭 [orchestrator.ts] Estado de la factoría (ADR-0013): las filas del registro de las ejecuciones desde la última fusión. " +
+        "La factoría la fusiona sola (merge commit, nunca squash) en cuanto la CI está en verde."],
     { cwd: repo, encoding: "utf8" });
     return out.trim().split("\n").at(-1) ?? null;
   } catch {
@@ -266,6 +266,9 @@ export function commitState(what: string, repo = REPO, dir = STATE_DIR): string 
 }
 
 export const AUTOMERGE_LABEL = "automerge";
+
+/** The Reviewer's verdict comment: «🏭 [reviewer] Veredicto:», or «🏭 Veredicto:» before 2026-12-13. */
+export const VERDICT = /^\s*🏭 (?:\[[^\]]*\] )?Veredicto/;
 
 /** The fields of `gh pr view --json` that the state PR merge rule looks at. */
 export interface StatePr {
@@ -598,15 +601,15 @@ export function fetchPageLog(stdout: string): string {
       if (e.type === "user" && c.type === "tool_result" && calls.has(c.tool_use_id)) {
         const text = typeof c.content === "string" ? c.content
           : (Array.isArray(c.content) ? c.content : []).map((p: Event) => p.text ?? "").join("\n");
-        const cut = text.length > FETCH_PAGE_CALL_CHARS ? `${text.slice(0, FETCH_PAGE_CALL_CHARS)}\n… (${text.length} chars, cut)` : text;
+        const cut = text.length > FETCH_PAGE_CALL_CHARS ? `${text.slice(0, FETCH_PAGE_CALL_CHARS)}\n… (${text.length} caracteres, cortado)` : text;
         out.push(`\`${calls.get(c.tool_use_id)}\`\n\n\`\`\`\n${cut}\n\`\`\``);
       }
     }
   }
   if (!out.length) return "";
   let log = out.join("\n\n");
-  if (log.length > FETCH_PAGE_LOG_CHARS) log = `${log.slice(0, FETCH_PAGE_LOG_CHARS)}\n\`\`\`\n… (log cut)`;
-  return `<details><summary>fetch-page.ts / fetch-idae.ts output (${out.length} calls, from the trace)</summary>\n\n${log}\n\n</details>`;
+  if (log.length > FETCH_PAGE_LOG_CHARS) log = `${log.slice(0, FETCH_PAGE_LOG_CHARS)}\n\`\`\`\n… (registro cortado)`;
+  return `<details><summary>Salida de fetch-page.ts / fetch-idae.ts (${out.length} llamadas, sacadas de la traza)</summary>\n\n${log}\n\n</details>`;
 }
 
 export function execute(cfg: Config, agent: string, task: string, now: Clock, dryRun = false): Row {
@@ -687,14 +690,14 @@ export function execute(cfg: Config, agent: string, task: string, now: Clock, dr
     // Solo se publica lo que salió bien: una tarea fallida deja la rama en local y ya.
     if (record.branch && record.outcome === "success" && cfg.global?.auto_pr) {
       const body = [
-        `🏭 Opened automatically by the factory. **Nobody has reviewed this yet.**`,
+        `🏭 [orchestrator.ts] Abierta automáticamente por la factoría. **Nadie la ha revisado todavía.**`,
         ``,
-        `- Task: ${task}`,
-        `- Run: \`${runId}\` · ${record.cost_usd} USD (${record.cost_kind}) · ${record.turns} turns`,
-        `- Agent: \`${agent}\` · model \`${record.model}\` · may only write to ${JSON.stringify(a.write_paths ?? [])}`,
-        `- Evals: ${(record.evals as { passed?: number } | undefined)?.passed ?? 0} checks passed`,
+        `- Tarea: ${task}`,
+        `- Ejecución: \`${runId}\` · ${record.cost_usd} USD (${record.cost_kind}) · ${record.turns} turnos`,
+        `- Agente: \`${agent}\` · modelo \`${record.model}\` · solo puede escribir en ${JSON.stringify(a.write_paths ?? [])}`,
+        `- Evals: ${(record.evals as { passed?: number } | undefined)?.passed ?? 0} comprobaciones superadas`,
         ``,
-        `What the agent says:`,
+        `Lo que dice el agente:`,
         ``,
         "```",
         String(record.result ?? "").slice(-1500),
