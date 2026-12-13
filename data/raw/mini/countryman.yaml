@@ -18,7 +18,8 @@ versions:
     power_kw: {value: 230, source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     price: null
 images:
-  - file: "data/images/mini/countryman/frontal.jpg"
+  - file: "data/images/mini/countryman/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Mini_Countryman_%28U25%29_SE_IMG_2244.jpg/1280px-Mini_Countryman_%28U25%29_SE_IMG_2244.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Mini_Countryman_(U25)_SE_IMG_2244.jpg"
     source_id: wikimedia-commons
