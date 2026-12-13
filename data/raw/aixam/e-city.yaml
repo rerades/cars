@@ -7,7 +7,6 @@ needs_review: false
 versions:
   - name: City Pack 75 km
     battery_kwh: {value: 5.54, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/pack", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 75, note: "IDAE «e-CITY PACK DF0A 5» (id 611810); otra homologación del IDAE con el mismo dato: «e-CITY PACK VVL3AFD1» (id 598780). La web de Aixam da «hasta 75 km» según ciclo WMTC", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/pack", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/pack", retrieved: 2026-12-13, tier: T1}
     price:
@@ -22,9 +21,8 @@ versions:
       tier: T1
   - name: City Pack 113 km
     battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-city-electric/pack-electrico", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 113, note: "IDAE «e-CITY PACK DF0A 7» (id 611811). La web de Aixam da «hasta 113 km» (ciclo WMTC)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-city-electric/pack-electrico", retrieved: 2026-12-13, tier: T1}
-    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-city-electric/pack-electrico", retrieved: 2026-12-13, tier: T1}
     price:
       value: 14999
       unit: EUR
@@ -37,7 +35,6 @@ versions:
       tier: T1
   - name: City Sport
     battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 113, note: "IDAE «e-CITY SPORT DF0A» (id 611812), la que coincide con la web («Hasta 113 km»); otra homologación: «e-CITY SPORT UVK3DF0A» (id 598773, 75 km, batería 5,5 kWh)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/sport", retrieved: 2026-12-13, tier: T1}
     price:
@@ -52,7 +49,6 @@ versions:
       tier: T1
   - name: City GTO
     battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/gto", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 113, note: "IDAE «e-CITY GTO DF0A» (id 611813). La web de Aixam da «hasta 113 km» (ciclo WMTC)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/gto", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet/gto", retrieved: 2026-12-13, tier: T1}
     price:
@@ -72,9 +68,8 @@ images:
     source_id: wikimedia-commons
     retrieved: 2026-12-13
     license: CC-BY-SA-4.0
-    attribution: Xaamev
+    attribution: "Xaamev, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
   - "launch: la web de Aixam España no da fecha de inicio de venta del e-City; sin fuente, queda sin valor."
   - "segment: es un cuadriciclo ligero («coche sin carnet») y la web no lo clasifica con ningún término de la lista de RF-11; sin segmento."
-  - "Los precios son «a partir de» de la web, sin rótulo PVP; la página no dice si incluyen IVA ni gastos de matriculación (aixam-es, notes)."
-  - "Las cifras de autonomía son del IDAE (ciclo de homologación del cuadriciclo); la web de Aixam las da «según el ciclo WMTC»."

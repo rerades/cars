@@ -7,7 +7,6 @@ needs_review: false
 versions:
   - name: Coupé Sport
     battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/sport", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 113, note: "IDAE «e-COUPE SPORT DF0A» (id 611814); otra homologación con el mismo dato: «e-COUPE SPORT UVK1DF0A» (id 598774). La web da «113 km» (ciclo WMTC)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/sport", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/sport", retrieved: 2026-12-13, tier: T1}
     price:
@@ -22,7 +21,6 @@ versions:
       tier: T1
   - name: Coupé GTi
     battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/gti", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 113, note: "IDAE «e-COUPE GTI DF0A» (id 611815), la que coincide con la web («113 km»); otra homologación: «e-COUPE GTI UVK1DF0A» (id 598775, 130 km)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/gti", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/gti", retrieved: 2026-12-13, tier: T1}
     price:
@@ -42,9 +40,9 @@ images:
     source_id: wikimedia-commons
     retrieved: 2026-12-13
     license: CC-BY-SA-4.0
-    attribution: Giu Pepis
+    attribution: "Giu Pepis, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
   - "launch: la web de Aixam España no da fecha de inicio de venta del e-Coupé; sin fuente, queda sin valor."
   - "segment: es un cuadriciclo ligero («coche sin carnet») y la web lo llama «deportivo» sin clasificarlo con un término exacto de RF-11 para este tipo de vehículo; sin segmento."
-  - "Los precios son «a partir de» de la web, sin rótulo PVP; la página no dice si incluyen IVA ni gastos de matriculación (aixam-es, notes)."
   - "Imagen: la foto de Commons es de un e-Coupé GTI de otra generación de la carrocería (612 px de ancho); no hay una más reciente con licencia válida."

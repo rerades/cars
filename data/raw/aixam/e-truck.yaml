@@ -34,7 +34,7 @@ images:
     source_id: wikimedia-commons
     retrieved: 2026-12-13
     license: CC-BY-SA-4.0
-    attribution: Xaamev
+    attribution: "Xaamev, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "launch: la web no da fecha de inicio de venta en España; sin valor."
   - "segment: la web lo presenta como «utilitario 100% eléctrico» sin carnet; no es un término de RF-11 y no se traduce, sin segmento."

@@ -7,7 +7,6 @@ needs_review: false
 versions:
   - name: Crossover Premium
     battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-crossover/premium", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 113, note: "IDAE «e-CROSSOVER DF0A» (id 611816), la que coincide con la web («113 km»); otra homologación: «e-CROSSOVER UVK2DF0A» (id 598776, 130 km)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-crossover/premium", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-crossover/premium", retrieved: 2026-12-13, tier: T1}
     price:
@@ -22,7 +21,7 @@ versions:
       tier: T1
 images: []
 open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
   - "launch: la web de Aixam España no da fecha de inicio de venta del e-Crossover; sin fuente, queda sin valor."
   - "segment: la web lo llama «SUV 100% eléctrico de los sin carnet» sin tamaño ni letra de segmento; no se traduce, sin segmento."
   - "Imagen: busqué en Wikimedia Commons (Category:Aixam vehicles y búsqueda «Aixam Crossover») y solo hay Aixam_Crossover_GTR (MSP15), un modelo térmico antiguo, y File:Aixam_Crossover_2027.jpg, que no confirma ser eléctrico; no se descargó ninguna. La web de Aixam no permite reutilizar sus fotos (aviso legal)."
-  - "Los precios son «a partir de» de la web, sin rótulo PVP; la página no dice si incluyen IVA ni gastos de matriculación (aixam-es, notes)."

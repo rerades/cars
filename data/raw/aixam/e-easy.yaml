@@ -7,7 +7,6 @@ needs_review: false
 versions:
   - name: Easy Access
     battery_kwh: {value: 5.54, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/access-1", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 75, note: "IDAE «e-EASY ACCESS GRFA» (id 611819). La web da «75 km de autonomía (según el ciclo WMTC)»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/access-1", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/access-1", retrieved: 2026-12-13, tier: T1}
     price:
@@ -22,7 +21,6 @@ versions:
       tier: T1
   - name: Easy Chic
     battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/chic-1", retrieved: 2026-12-13, tier: T1}
-    wltp_km: {value: 113, note: "IDAE «e-EASY CHIC GREA» (id 611820). La web da «hasta 113 km (según el ciclo WMTC)»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
     power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/chic-1", retrieved: 2026-12-13, tier: T1}
     drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/easy/chic-1", retrieved: 2026-12-13, tier: T1}
     price:
@@ -56,9 +54,9 @@ images:
     source_id: wikimedia-commons
     retrieved: 2026-12-13
     license: CC-BY-SA-4.0
-    attribution: Bagnole55
+    attribution: "Bagnole55, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
   - "launch: la web de Aixam España no da fecha de inicio de venta; motor.es (2026-04-14) dice que «ya se encuentra oficialmente a la venta», pero no es la fecha de apertura de pedidos. Sin valor."
   - "segment: es un cuadriciclo ligero («coche sin carnet») y la web no lo clasifica con ningún término de la lista de RF-11; sin segmento."
   - "Easy GT: el IDAE no lista una homologación «e-EASY GT» (solo ACCESS y CHIC), así que no hay wltp_km; la web da «hasta 113 km (ciclo WMTC)» y no se copia aquí como WLTP."
-  - "Los precios son «a partir de» de la web, sin rótulo PVP; la página no dice si incluyen IVA ni gastos de matriculación (aixam-es, notes). motor.es (2026-04) da 10.499 € y 12.999 € para Access y Chic, igual que la web."
