@@ -2,14 +2,14 @@
 brand: kia
 brand_name: Kia
 model: EV9
-status: {value: on_sale, source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-12-13, tier: T1}
 segment: null
 needs_review: false
 specs:
-  wltp_max_km: {value: 505, note: "hasta 505 km", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-10-31, tier: T1}
-  power_max_kw: {value: 282.6, note: "publicado: 141,3 + 141,3 kW / 384 cv", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-10-31, tier: T1}
-  battery_kwh_options: {value: [99.8], note: "la web no indica si es capacidad útil o bruta", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-10-31, tier: T1}
-  drivetrains: {value: [awd], note: "\"AWD, tracción integral\"", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-10-31, tier: T1}
+  wltp_max_km: {value: 505, note: "hasta 505 km", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-12-13, tier: T1}
+  power_max_kw: {value: 282.6, note: "publicado: 141,3 + 141,3 kW / 384 cv", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-12-13, tier: T1}
+  battery_kwh_options: {value: [99.8], note: "la web no indica si es capacidad útil o bruta", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-12-13, tier: T1}
+  drivetrains: {value: [awd], note: "\"AWD, tracción integral\"", source_id: kia-es, url: "https://www.kia.com/es/modelos/ev9/descubrelo/", retrieved: 2026-12-13, tier: T1}
 versions:
   - name: EV9 GT-Line
     battery_kwh: {value: 100, basis: unknown, note: "IDAE ids 583072 y 583073 (EV9 AWD GT-Line 7pl / 6pl), mismos valores", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-06, tier: T2}
@@ -33,7 +33,7 @@ reviews:
     tier: T3
 open_questions:
   - "reviews: diariomotor-es no tiene una prueba del EV9 (solo noticias y ficha); solo hay review de motorpasion-es."
-  - "Precio (PVP sin ayudas): no publicado en la ficha; configurador interactivo no legible. Mirado el 2026-10-23 y el 2026-10-31 (el configurador solo da condiciones de oferta financiada, caducada el 26/10/2026, sin importe por versión): ficha /descubrelo/ sin precio, sin lista de tarifas ni PDF. Los 'Desde' de concesionario (63.340 €) no se asocian a una versión ni son PVP: no se usan."
+  - "Precio (PVP sin ayudas): no publicado en la ficha; configurador interactivo no legible. Mirado el 2026-10-23, el 2026-10-31 y el 2026-12-13 (el configurador solo da una nota legal con oferta válida hasta el 31/12/2026, sin importe por modelo ni versión): ficha /descubrelo/ sin precio, sin lista de tarifas ni PDF. Los 'Desde' de concesionario (63.340 €) no se asocian a una versión ni son PVP: no se usan."
   - "launch: sin fecha de inicio de venta en España en fuente T1."
   - "segment: la ficha dice 'SUV de tres filas, hasta 7 asientos' sin categoría de tamaño explícita; queda vacío."
   - "Versiones (2026-11-06): el IDAE (idae-es, T2) solo homologa EV9 AWD GT-Line (6 y 7 plazas: 100 kWh, 283 kW, 505 km), añadido a EV9 GT-Line. No hay más versiones en el IDAE ni la ficha las lista; carga DC por versión no publicada. El IDAE no dice qué versiones se venden hoy."
