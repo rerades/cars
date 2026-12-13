@@ -27,7 +27,8 @@
   2 MB como máximo (punto 10). 2026-10-15 enmienda «Fuentes nuevas» propuesta y aceptada: una fuente nueva
   entra sola con las condiciones del punto 11; cambiar una existente sigue siendo de una persona. 2026-10-15, más tarde: enmienda «URL nuevas en
   fuentes existentes» propuesta y aceptada (punto 13). 2026-10-19 enmienda «Etiqueta de la fusión»
-  propuesta y aceptada: la fusión marca con `merger:needs-human` o `merger:unreviewed` (punto 14).
+  propuesta y aceptada: la fusión marca con `merger:needs-human` o `merger:unreviewed` (punto 14). 2026-12-13: la marca 🏭
+  lleva entre corchetes quién escribe (punto 1).
 
 ## Contexto
 Es la última decisión pendiente de `overview.md`: «Cómo publican los agentes (CI/CD, entornos,
@@ -115,7 +116,10 @@ Detalles:
    `review:changes` (hay que arreglar algo en la PR), `review:needs-human` (decide una persona) o
    `review:error` (no pudo terminar la revisión); al volver a revisar, cambia la anterior por la
    nueva. Solo `review:ok` habilita la fusión automática. Su comentario empieza por
-   `🏭 Veredicto:`, la marca de todos los comentarios de la factoría (2026-10-01). El comentario de veredicto incluye el SHA del commit que ha revisado
+   `🏭 Veredicto:`, la marca de todos los comentarios de la factoría (2026-10-01). Desde el
+   2026-12-13, la marca lleva detrás, entre corchetes, el agente o el script que escribe el texto
+   (`🏭 [reviewer] Veredicto:`, `🏭 [merge.ts] Espera a una persona`), y los textos 🏭 van en
+   español; la fusión reconoce los veredictos con corchetes y sin ellos. El comentario de veredicto incluye el SHA del commit que ha revisado
    (`headRefOid` de `gh pr view`). Nunca fusiona, aprueba ni cierra; el hook `guard_paths.ts` ya
    lo impide y se mantiene. Su prompt (`.claude/agents/reviewer.md`) tendrá que cambiar «No decides
    si entra» por esta regla de etiquetas.

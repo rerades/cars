@@ -242,7 +242,7 @@ describe("traza", () => {
       ] } }),
     ].join("\n");
     const log = orq.fetchPageLog(trace);
-    assert.match(log, /2 calls/);
+    assert.match(log, /2 llamadas/);
     assert.match(log, /fetch-idae\.ts TESLA/);
     assert.match(log, /node factory\/fetch-page\.ts https:\/\/x\.es PVP/);
     assert.match(log, /"final_url":"https:\/\/x\.es"/);

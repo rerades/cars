@@ -194,8 +194,8 @@ describe("congelar casos", () => {
   test("SHA del último veredicto, etiqueta propuesta y historia", () => {
     const comments = [
       { body: "🏭 Veredicto: cambia algo. SHA revisado: 1111111aaaa" },
-      { body: `🏭 Veredicto: puede entrar. SHA revisado: ${SHA}` },
-      { body: "🏭 Espera a una persona (ADR-0011): toca web/." },
+      { body: `🏭 [reviewer] Veredicto: puede entrar. SHA revisado: ${SHA}` },
+      { body: "🏭 [merge.ts] Espera a una persona (ADR-0011): toca web/." },
     ];
     assert.equal(reviewedSha(comments), SHA);
     assert.equal(reviewedSha([{ body: `🏭 Veredicto: cambios necesarios. Revisado: ${SHA}. CI en rojo.` }]), SHA);

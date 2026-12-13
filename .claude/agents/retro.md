@@ -18,7 +18,7 @@ agente para que no se repita. **No aplicas nada**: lo aplica una persona, despu�
    Busca la causa: un tope de turnos o de coste, una herramienta denegada, una regla del prompt mal
    entendida, un fallo de la web de origen. Lo que no depende del prompt (una caída, un límite de uso) se
    dice y no se propone nada.
-2. **`review:changes`:** `gh pr view <n> --comments` y lee el último «🏭 Veredicto»: qué regla incumplió
+2. **`review:changes`:** `gh pr view <n> --comments` y lee el último «🏭 [reviewer] Veredicto» (o «🏭 Veredicto», en los anteriores al 2026-12-13): qué regla incumplió
    el agente. Después, la traza de su ejecución, para ver por qué.
 3. **Defecto escapado:** la PR original y el arreglo que la cita (la evidencia está en la tarea).
 4. Agrupa las señales por causa. Una causa que se repite pesa más que una suelta.
