@@ -1,0 +1,40 @@
+# Researcher — Maxus eDeliver 5. Fuentes: maxus-es (T1), idae-es (T2), motor16-es (T3), wikimedia-commons. Consultado 2026-12-13.
+brand: maxus
+brand_name: Maxus
+model: eDeliver 5
+status: {value: on_sale, note: "la ficha ofrece «Solicitar Oferta» y precio «Oferta válida hasta el 31/12/2026»; la portada lista el modelo en la gama", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+launch: null
+segment: {value: furgoneta, note: "Motor16: «Hablamos de una furgoneta 100% eléctrica con un motor de 121 kW (163 CV) y una batería de 64 kWh»", source_id: motor16-es, url: "https://www.motor16.com/las-ultimas-noticias/maxus-e-deliver-5-furgoneta-electrica-espana/", retrieved: 2026-12-13, tier: T3}
+needs_review: false
+specs:
+  dc_max_kw: {value: 70, note: "«carga rápida de corriente continua (CC 70 kW)»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+versions:
+  - name: L1H1
+    battery_kwh: {value: 64, basis: gross, note: "«batería de 64 kWh de capacidad bruta»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 339, note: "IDAE id 614106 (eDeliver 5 L1H1)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 120, note: "«120 kW (163 CV) y un par de 240 Nm»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+    price: null
+  - name: L2H1
+    battery_kwh: {value: 64, basis: gross, note: "«batería de 64 kWh de capacidad bruta»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 324, note: "IDAE id 614107 (eDeliver 5 L2H1)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 120, note: "«120 kW (163 CV) y un par de 240 Nm»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+    price: null
+  - name: L2H1 Doble Cabina
+    battery_kwh: {value: 64, basis: gross, note: "tabla de la ficha: batería 64 kWh en las tres configuraciones", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 332, note: "IDAE id 614108 (eDeliver 5 L2H1 DC); se asume que «DC» es la doble cabina, la web no lo dice", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 120, note: "«120 kW (163 CV) y un par de 240 Nm»", source_id: maxus-es, url: "https://www.maxus-automotive.es/furgoneta-electrica-edeliver-5", retrieved: 2026-12-13, tier: T1}
+    price: null
+images:
+  - file: "data/images/maxus/edeliver-5/frontal.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Maxus_eDeliver_5_IAA_Transportation_2024_%28DSC02658%29.jpg/1280px-Maxus_eDeliver_5_IAA_Transportation_2024_%28DSC02658%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Maxus_eDeliver_5_IAA_Transportation_2024_(DSC02658).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "MarcelX42, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Precio: la web da «Desde 29.300€*» para el L1H1 con «descuentos promocionales», «Transporte e impuestos no incluidos» y «Oferta válida hasta el 31/12/2026». No es un PVP con IVA y la cifra sin IVA no se convierte (regla 7): price: null en las tres versiones. Sin precio de prensa válido (km77-es no se ha leído)."
+  - "launch: ninguna fuente leída da la fecha desde la que se pide en España; Motor16 (artículo del 12 julio 2026) dice que «acaba de aterrizar en España» pero no fija fecha de inicio de pedidos."
+  - "WLTP: la web da solo «hasta 335 km»; las cifras por versión salen del IDAE (339, 324 y 332 km) y la del L1H1 supera los 335 de la web. Sin resolver cuál es la oficial."
+  - "Potencia: la web dice 120 kW y Motor16 121 kW; se guarda la de la marca."
+  - "Doble cabina: el IDAE la llama «L2H1 DC»; asociación supuesta."

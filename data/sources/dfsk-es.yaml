@@ -1,0 +1,18 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: dfsk-es
+brand: DFSK
+tier: T1
+market: ES
+kind: [ announcements, specs ]
+urls:
+  home: https://dfsk.es/
+  ec75: https://dfsk.es/ec75/
+image_license: "" # sin términos de uso de imágenes verificados: no publicar imágenes de esta web
+notes: >
+  Alta (2026-12-13). Web oficial de DFSK Ibérica (importador para España y Portugal; teléfono +34 968 47 60 10).
+  robots.txt leído con fetch-page.ts el 2026-12-13: solo bloquea /wp-admin/ (salvo admin-ajax), /wp-login.php, búsquedas
+  (?s=, ?p=) y feeds/adjuntos; no bloquea /ec75/. La portada lista el eC75 en «Vehículos Comerciales Eléctricos» y /ec75/
+  existe, pero fetch-page.ts solo lee el menú: la ficha se pinta con scripts, así que no sale precio, versiones ni
+  especificaciones. No se usa para precios.
+last_verified: 2026-12-13
+status: active
