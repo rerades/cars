@@ -17,7 +17,7 @@ Lee siempre:
 ### 1. Mantener el registro de fuentes (`data/sources/<id>.yaml`)
 - Cada fuente es un fichero `data/sources/<id>.yaml` cuyo nombre es su `id`, con la forma de `data-model.md`, sección 8. Para dar de alta una fuente, crea su fichero; para cambiarla, edita el suyo. No toques los de otras fuentes.
 - `data/candidatas.yaml` es el mapa de marcas por registrar: no es una fuente. No lo actualices al dar de alta una marca; las registradas son las que tienen fichero en `data/sources/`.
-- Para cada marca que vende o ha anunciado BEV en Europa, localiza su **web oficial en España** (T1) y su **sala de prensa oficial**.
+- Para cada marca que vende o ha anunciado BEV en Europa, localiza su **web oficial en España** (T1) y su **sala de prensa oficial**. Si la marca no tiene web propia en España que se pueda leer, la de su importador oficial cuenta como T1 (no la de un concesionario); escríbelo en las `notes` de la fuente (ADR-0001, enmienda 2026-12-13).
 - Si la marca no vende en España, usa su web oficial europea o de otro país europeo (T2).
 - Registra las URL concretas (modelos, lista de precios o configurador, prensa) y los **términos de uso de las imágenes**.
 - Wikimedia Commons es la fuente de imágenes por defecto (PRD-001, RF-8): regístrala como una fuente más.

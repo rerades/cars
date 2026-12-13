@@ -17,7 +17,7 @@ Un agente **Researcher** mantiene un **registro de fuentes** (un fichero por fue
 ### Jerarquía de fiabilidad
 | Nivel | Tipo de fuente | Uso |
 |---|---|---|
-| **T1** | Web oficial de la marca en España (configurador, lista de precios, ficha técnica) y sala de prensa oficial | Fuente preferente para precio, specs e imágenes |
+| **T1** | Web oficial de la marca en España (configurador, lista de precios, ficha técnica) y sala de prensa oficial. Si la marca no tiene web propia en España que se pueda leer, la de su importador oficial en España (enmienda 2026-12-13) | Fuente preferente para precio, specs e imágenes |
 | **T2** | Web oficial de la marca en otro país europeo o a nivel europeo; documentación de homologación; organismos de pruebas independientes (enmienda 2026-10-20) | Specs, y modelos aún no disponibles en España; resultados de pruebas y enlaces a ellas (ADR-0017) |
 | **T3** | Medios del motor reconocidos, bases de datos especializadas | Solo para confirmar datos o para anuncios. Nunca como única fuente de precio. Fuente de los enlaces a sus propias reviews (enmienda 2026-10-20, ADR-0017) |
 
@@ -150,3 +150,11 @@ Cambios sobre el texto de arriba (el anterior sigue vigente en todo lo demás):
 3. ~~¿Una discrepancia con un artículo cuya tarifa es claramente anterior también deja la versión
    vacía? RF-16 dice que sí, sin excepciones; si se quiere otra cosa, es un cambio de PRD.~~ →
    2026-12-10: una tarifa de más de 6 meses no cuenta como discrepancia; dentro de los 6 meses, sí.
+
+## Enmienda (2026-12-13): importador oficial como T1
+
+Farizon no tiene web propia en España que se pueda leer; su gama y sus precios están en la web de su
+importador oficial, Caetano (#1579). Una persona decidió que esa web cuenta como T1: hace de web de la
+marca en España. Solo vale cuando la marca no tiene web propia legible, y para el importador oficial,
+no para un concesionario cualquiera. La fuente lo dice en sus `notes`. Descartado tratarla como T2,
+porque la marca se quedaba sin precio.
