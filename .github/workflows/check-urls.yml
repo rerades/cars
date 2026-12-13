@@ -47,16 +47,16 @@ jobs:
           fi
           echo "$marker"
           # --label fails if the label is missing; --force creates it or leaves it as is.
-          gh label create "$LABEL" --force --color d93f0b --description "Broken source URLs in data/"
+          gh label create "$LABEL" --force --color d93f0b --description "URL rotas en las fuentes de data/"
           number=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
           if [ "$broken" -gt 0 ]; then
             if [ -n "$number" ]; then
               gh issue edit "$number" --body-file body.md
             else
-              gh issue create --title "Broken source URLs in data/" --body-file body.md --label "$LABEL"
+              gh issue create --title "URL rotas en las fuentes de data/" --body-file body.md --label "$LABEL"
             fi
           elif [ -n "$number" ]; then
-            gh issue comment "$number" --body "No broken URLs in the pass of $(date -u +%F). Closing."
+            gh issue comment "$number" --body "🏭 [check-urls.yml] Ninguna URL rota en la pasada del $(date -u +%F). Se cierra."
             gh issue close "$number"
           else
             echo "No broken URLs and no open issue."
