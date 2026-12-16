@@ -101,6 +101,19 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
           <h2 id="resultados" tabindex="-1" class="sr-only">{t("resultados.titulo")}</h2>
           {
             cards.length > 0 ? (
+              <Fragment>
+              {filters && (
+                <Fragment>
+                  {/* A URL with a query string will be filtered by the script: keep the cards after the first from
+                      loading their photos until it has run (RNF-2). The script removes the flag when it is done. */}
+                  <script is:inline>if (location.search) document.documentElement.dataset.pendingFilter = "";</script>
+                  <style is:global>
+                    html[data-pending-filter] [data-model]:not(:first-child) {
+                      display: none;
+                    }
+                  </style>
+                </Fragment>
+              )}
               <ul
                 data-results
                 aria-labelledby="resultados"
@@ -110,6 +123,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
                   <ModelCard card={card} href={`/marcas/${card.key}/`} facts={filters?.facts[i]} eager={i === 0} />
                 ))}
               </ul>
+              </Fragment>
             ) : (
               <div class="mx-auto mt-4 max-w-page px-4 md:px-6 lg:px-8">
                 <p class="text-body text-ink-900">{emptyText}</p>

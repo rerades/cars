@@ -324,6 +324,8 @@ const groups = [
       }
     }
 
+    let renderPass = 0;
+
     function update(updateUrl = true) {
       const f = readForm();
       // Same sortModels as the build (sort.ts); appending moves the nodes, hidden ones included.
@@ -333,6 +335,27 @@ const groups = [
         el.hidden = !ok;
         return ok;
       });
+      // The build marks the first card of the unfiltered list as eager (LCP, RNF-2). With filters or another order
+      // that card may be hidden and the first visible one is still lazy: promote it, so its photo is not deferred.
+      const firstImg = shown[0]?.el.querySelector<HTMLImageElement>("img");
+      if (firstImg && firstImg.loading === "lazy") {
+        firstImg.loading = "eager";
+        firstImg.setAttribute("fetchpriority", "high");
+      }
+      // First pass of a URL with a query string: the other photos would share the slow link with the first one and
+      // delay it, so the cards after it appear when it has loaded (or after a second at most). Any later update wins.
+      const pass = ++renderPass;
+      if ("pendingFilter" in document.documentElement.dataset && firstImg && !firstImg.complete) {
+        const rest = shown.slice(1);
+        for (const { el } of rest) el.hidden = true;
+        const reveal = () => {
+          if (pass === renderPass) for (const { el } of rest) el.hidden = false;
+        };
+        firstImg.addEventListener("load", reveal, { once: true });
+        firstImg.addEventListener("error", reveal, { once: true });
+        setTimeout(reveal, 1000);
+      }
+      delete document.documentElement.dataset.pendingFilter;
       const n = shown.length;
       if (counter) counter.textContent = n === 0 ? msg.zero! : n === 1 ? msg.one! : fill(msg.many, { n });
       if (list) list.hidden = n === 0;
