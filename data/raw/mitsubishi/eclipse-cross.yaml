@@ -26,6 +26,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0"
 open_questions:
+  - "Imagen (2026-12-16): rechazada, causa `pegado`: rotulación del concesionario (Autohaus Bauer) y textos de consumo/autonomía pegados en el lateral, legibles a la vista normal; además es una vista trasera (`angulo`) y el coche es negro. Buscar un tres cuartos delantero sin rotulación y de otro color."
   - "Precio: la ficha del modelo da «desde 43.050 €» (Kaiteki) y «desde 47.900 €» (Kaiteki+), que incluyen campaña comercial (no es un PVP limpio). La página de oferta (promocion_eclipsecrossev) está vigente hasta el 31/12/26, pero no nombra la versión y da otros importes («Precio al contado 37.750,00 €», con Programa Auto+ y Plan CAE), que no concilian con la ficha. No se guarda ningún precio."
   - "Autonomía: la web da 626 km y el IDAE 632 km; se usa la web (T1) solo a nivel de modelo (specs) porque no se confirma la cifra por versión."
   - "launch: la web no da la fecha desde la que se puede pedir en España."
