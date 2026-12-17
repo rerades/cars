@@ -1,13 +1,13 @@
 brand: hyundai
 brand_name: Hyundai
 model: IONIQ 3
-status: {value: on_sale, note: "la página de condiciones de lanzamiento abre la reserva («Reserva ya») y da PVP", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3/ioniq-3-condiciones-unicas.html", retrieved: 2026-10-31, tier: T1}
-segment: {value: compacto, note: "la ficha lo presenta como hatchback eléctrico compacto", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, note: "la ficha da precio de partida («cuesta desde 29.995 € de precio de venta recomendado, sin descuentos») y un ejemplo de financiación; la página de condiciones de lanzamiento, que abría la reserva, ahora redirige a la ficha", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-12-13, tier: T1}
+segment: {value: compacto, note: "la ficha dice «El Hyundai IONIQ 3 es un vehículo eléctrico compacto»", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-12-13, tier: T1}
 needs_review: false
 specs:
-  battery_kwh_options: {value: [42.2, 61], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-10-31, tier: T1}
-  power_max_kw: {value: 107.8, note: "ficha: 107,8 kW (147 CV)", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-10-31, tier: T1}
-  wltp_max_km: {value: 497, note: "ficha: «más de 497 km» (Long Range)", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-10-31, tier: T1}
+  battery_kwh_options: {value: [42.2, 61], source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-12-13, tier: T1}
+  power_max_kw: {value: 107.8, note: "ficha: 107,8 kW (147 CV)", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-12-13, tier: T1}
+  wltp_max_km: {value: 497, note: "ficha: «hasta 497 km» (Long Range, 61 kWh)", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-12-13, tier: T1}
 versions:
   - name: 135 CV 61 kWh N LINE
     battery_kwh: {value: 61, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3/ioniq-3-condiciones-unicas.html", retrieved: 2026-10-31, tier: T1}
@@ -22,6 +22,19 @@ versions:
       url: "https://www.hyundai.com/es/es/modelos/ioniq3/ioniq-3-condiciones-unicas.html"
       retrieved: 2026-10-31
       tier: T1
+  - name: 147 CV 42 kWh SELECT
+    battery_kwh: {value: 42.2, basis: unknown, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 107.8, note: "ficha: 107,8 kW (147 CV)", source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq3.html", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 29995
+      unit: EUR
+      price_kind: pvp
+      page_name: "147CV 42kWh SELECT"
+      note: "la ficha dice «cuesta desde 29.995 € de precio de venta recomendado, sin descuentos, en la versión SELECT de 147 CV y 42,2 kWh» y su ejemplo de financiación «IONIQ 3 147CV 42kWh SELECT PVP: 29.995 € (no incluye descuentos)»"
+      source_id: hyundai-es
+      url: "https://www.hyundai.com/es/es/modelos/ioniq3.html"
+      retrieved: 2026-12-13
+      tier: T1
 images:
   - file: data/images/hyundai/ioniq-3/frontal.png
     edits: [background, plate]
@@ -32,6 +45,8 @@ images:
     license: CC-BY-3.0
     attribution: "AutoGids, CC BY 3.0, via Wikimedia Commons"
 open_questions:
-  - "Estado: needs_review lo quitó una persona el 2026-10-07 tras leer la página de condiciones (reserva abierta y PVP del N Line 61 kWh). Refresco 2026-10-31: el PVP sigue igual; el ejemplo de financiación (oferta, no el PVP) ahora dice «hasta el 31/10/2026»."
-  - "launch: sin fecha en la ficha ni en la página de condiciones."
-  - "Solo una versión con precio (N Line 61 kWh); la de 42,2 kWh y el resto de acabados, sin PVP T1 localizado. El configurador no se pinta sin scripts."
+  - "Estado: needs_review lo quitó una persona el 2026-10-07 tras leer la página de condiciones (reserva abierta y PVP del N Line 61 kWh)."
+  - "launch: sin fecha en la ficha."
+  - "N LINE 135 CV 61 kWh: el 2026-12-13 la ficha (ioniq3.html) ya no muestra su PVP de 39.995 € y la página de condiciones redirige a ella. El precio, la batería y la potencia de esa versión conservan su fecha del 2026-10-31 (no releídos) y no se confirma que se siga vendiendo con ese precio."
+  - "Resto de acabados, sin PVP T1 localizado. El configurador no se pinta sin scripts."
+  - "WLTP por versión no registrado: la ficha da 344 km (42,2 kWh) y 497 km (61 kWh) para la batería, no por versión."
