@@ -141,7 +141,7 @@ describe("/coches built page", () => {
     const module = scripts.find((s) => s.startsWith("<script type=\"module\""));
     assert.match(module ?? "", /^<script type="module" src="\/_astro\/CatalogFilters[^"]*\.js">$/);
     const inline = scripts.find((s) => s !== module);
-    assert.match(inline ?? "", /^<script>if \(location\.search\) document\.documentElement\.dataset\.pendingFilter = "";$/);
+    assert.match(inline ?? "", /^<script>\(function\(\)\{[^<]*pendingFilter[^<]*$/);
     assert.match(html, /<h1[^>]*>Coches eléctricos<\/h1>/);
     assert.match(html, /<title>Coches eléctricos · siete3<\/title>/);
   });

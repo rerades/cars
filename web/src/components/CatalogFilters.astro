@@ -345,19 +345,26 @@ const groups = [
       // First pass of a URL with a query string: the other photos would share the slow link with the first one and
       // delay it, so the cards after it appear when it has loaded (or after a second at most). Any later update wins.
       const pass = ++renderPass;
+      const n = shown.length;
+      const announce = () => {
+        if (counter) counter.textContent = n === 0 ? msg.zero! : n === 1 ? msg.one! : fill(msg.many, { n });
+      };
       if ("pendingFilter" in document.documentElement.dataset && firstImg && !firstImg.complete) {
         const rest = shown.slice(1);
         for (const { el } of rest) el.hidden = true;
+        // The live region says the number only when the cards are all there, not while one is showing.
         const reveal = () => {
-          if (pass === renderPass) for (const { el } of rest) el.hidden = false;
+          if (pass !== renderPass) return;
+          for (const { el } of rest) el.hidden = false;
+          announce();
         };
         firstImg.addEventListener("load", reveal, { once: true });
         firstImg.addEventListener("error", reveal, { once: true });
         setTimeout(reveal, 1000);
+      } else {
+        announce();
       }
       delete document.documentElement.dataset.pendingFilter;
-      const n = shown.length;
-      if (counter) counter.textContent = n === 0 ? msg.zero! : n === 1 ? msg.one! : fill(msg.many, { n });
       if (list) list.hidden = n === 0;
       if (empty) empty.hidden = n !== 0;
       const active = activeCount(f);

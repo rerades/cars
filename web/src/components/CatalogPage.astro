@@ -104,9 +104,10 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
               <Fragment>
               {filters && (
                 <Fragment>
-                  {/* A URL with a query string will be filtered by the script: keep the cards after the first from
-                      loading their photos until it has run (RNF-2). The script removes the flag when it is done. */}
-                  <script is:inline>if (location.search) document.documentElement.dataset.pendingFilter = "";</script>
+                  {/* A URL with a filter parameter (filtros-catalogo.md) will be filtered by the script: keep the cards
+                      after the first from loading their photos until it has run (RNF-2). The module removes the flag
+                      when it is done; if it never runs, the flag goes away by itself after the same 1 s. */}
+                  <script is:inline>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(["marca","segmento","precio_min","precio_max","autonomia","traccion","estado","orden"].some(function(k){return q.has(k)})){d.dataset.pendingFilter="";setTimeout(function(){delete d.dataset.pendingFilter},1000)}})();</script>
                   <style is:global>
                     html[data-pending-filter] [data-model]:not(:first-child) {
                       display: none;
