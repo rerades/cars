@@ -6,7 +6,8 @@ import { join, resolve } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { es } from "../src/lib/i18n.ts";
 import type { RankingJson, RankingJsonEntry } from "../src/lib/ranking-data.ts";
-import { dealOfEntry, filteredState, leftOutCount, leftOutKey, summaryKey } from "../src/lib/ranking-state.ts";
+import { dealOfEntry, filteredState, leftOutCount, leftOutKey, leftOutScope, summaryKey } from "../src/lib/ranking-state.ts";
+import { leftOutText } from "../src/lib/ranking-view.ts";
 import { RANKINGS, rankingById, termsAnchorId } from "../src/lib/rankings.ts";
 
 /**
@@ -67,6 +68,29 @@ describe("state after filtering (#377)", () => {
     assert.equal(leftOutKey(0), "ranking.fuera.ninguna");
     assert.equal(leftOutKey(1), "ranking.fuera.uno");
     assert.equal(leftOutKey(2), "ranking.fuera.n");
+  });
+
+  test("RF-15 with a band: scope, and the two sentences of each ranking in one text", () => {
+    assert.equal(leftOutScope({ segment: null, priceBand: null }), null);
+    assert.equal(leftOutScope({ segment: "suv_compacto", priceBand: null }), null);
+    assert.equal(leftOutScope({ segment: null, priceBand: "mas-de-45000-euros" }), "tramo");
+    assert.equal(leftOutScope({ segment: "urbano", priceBand: "mas-de-45000-euros" }), "segmentoTramo");
+    for (const def of RANKINGS) {
+      const price = def.field === "price";
+      for (const scope of ["tramo", "segmentoTramo"] as const) {
+        const ambito = es[`ranking.fuera.ambito.${scope}`];
+        for (const [form, n] of [["ninguna", 0], ["uno", 1], ["n", 4]] as const) {
+          const text = leftOutText(def, form, n, scope);
+          assert.ok(text.includes(ambito), `${def.id} ${scope} ${form}: ${text}`);
+          assert.ok(text.includes("no entran en ningún tramo"), text);
+          assert.ok(!text.includes("{"), text);
+          if (n === 4) assert.ok(text.startsWith("4 versiones"), text);
+          if (form === "ninguna" && price) assert.ok(!text.includes("todas tienen"), text);
+          // The text of before the band is not what is said now.
+          assert.notEqual(text, leftOutText(def, form, n));
+        }
+      }
+    }
   });
 
   test("RF-8: places are renumbered inside the result and the summary counts them", () => {
