@@ -1,0 +1,103 @@
+---
+import "../../styles/global.css";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { t } from "../../lib/i18n.ts";
+import { legalSource, renderLegal } from "../../lib/legal.ts";
+
+/**
+ * /aviso-legal (PRD-008 RF-7, docs/design/pie-comun.md "Página /aviso-legal"). The text is Markdown written by
+ * the product owner (web/src/content/aviso-legal.md). Without it getStaticPaths returns no path, so the page
+ * does not exist in dist/. The rest parameter makes the route match "/aviso-legal/" itself.
+ */
+export function getStaticPaths() {
+  const source = legalSource();
+  return source === null ? [] : [{ params: { slug: undefined }, props: { body: renderLegal(source) } }];
+}
+
+const { body } = Astro.props;
+const title = t("avisoLegal.titulo");
+const documentTitle = t("pagina.tituloDocumento", { titulo: title, sitio: t("sitio.nombre") });
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{documentTitle}</title>
+    <link rel="canonical" href={new URL("/aviso-legal/", Astro.site).href} />
+  </head>
+  <body>
+    <header class="band-dark">
+      <div class="mx-auto max-w-page px-4 py-8 md:px-6 lg:px-8">
+        <h1 class="text-display font-bold leading-[0.98] [font-stretch:var(--font-stretch-wide)] [overflow-wrap:anywhere]">{title}</h1>
+      </div>
+    </header>
+    <main class="band-white">
+      <div class="mx-auto max-w-page px-4 py-8 md:px-6 lg:px-8">
+        <div class="legal" set:html={body} />
+      </div>
+    </main>
+    <SiteFooter legal={true} current="/aviso-legal" />
+  </body>
+</html>
+
+<style is:global>
+  /* Long text (pie-comun.md, "Cuerpo"). */
+  .legal {
+    max-width: var(--container-prose);
+    font-size: var(--text-body);
+    line-height: 1.625; /* a little more air than --text-body for long reading */
+    color: var(--color-ink-900);
+    overflow-wrap: anywhere;
+  }
+  .legal h2 {
+    margin: 2rem 0 0.75rem; /* 8, 3 */
+    font-size: var(--text-version);
+    line-height: 1.15;
+    font-weight: 800;
+    font-stretch: var(--font-stretch-wide);
+    letter-spacing: -0.035em;
+  }
+  .legal h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: var(--text-body);
+    font-weight: 700;
+  }
+  .legal > :first-child {
+    margin-top: 0;
+  }
+  .legal p,
+  .legal ul,
+  .legal ol {
+    margin: 1rem 0 0; /* 4 */
+  }
+  .legal h2 + p,
+  .legal h2 + ul,
+  .legal h2 + ol,
+  .legal h3 + p,
+  .legal h3 + ul,
+  .legal h3 + ol {
+    margin-top: 0;
+  }
+  .legal ul,
+  .legal ol {
+    padding-left: 1.5rem; /* 6 */
+  }
+  .legal ul {
+    list-style: disc; /* Tailwind's preflight removes the markers */
+  }
+  .legal ol {
+    list-style: decimal;
+  }
+  .legal li + li {
+    margin-top: 0.5rem; /* 2 */
+  }
+  .legal a {
+    color: var(--color-brand-600);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .legal a:hover {
+    color: var(--color-brand-800);
+  }
+</style>

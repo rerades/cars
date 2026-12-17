@@ -1,0 +1,29 @@
+# Researcher — Piaggio Porter NPE. Fuentes: motor-es (T3, venta en España), idae-es (T2, especificaciones). Consultado 2026-12-13.
+brand: piaggio
+brand_name: Piaggio
+model: Porter NPE
+status: {value: on_sale, note: "Motor.es lista versiones 2026 del Porter NPE con precio y 'Stock limitado'; no pude leer la web oficial de Piaggio (HTTP 403)", source_id: motor-es, url: "https://www.motor.es/piaggio/porter-npe-comercial/", retrieved: 2026-12-13, tier: T3}
+launch: null
+segment: null
+needs_review: true
+versions:
+  - name: Porter NPE Chasis DEE 2650
+    battery_kwh: {value: 42, basis: unknown, note: "IDAE id 605767, 'PORTER Npe CHASIS DEE 2650'", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    wltp_km: {value: 255, note: "IDAE id 605767", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 150, note: "IDAE id 605767", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+  - name: Porter NPE Chasis DEE 3070
+    battery_kwh: {value: 42, basis: unknown, note: "IDAE id 605770, 'PORTER Npe CHASIS DEE 3070'", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    wltp_km: {value: 255, note: "IDAE id 605770", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 150, note: "IDAE id 605770", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+images: []
+open_questions:
+  - "Web oficial de Piaggio Vehículos Comerciales (commercial.piaggio.com/en_EN/porter-npe/): fetch-page.ts devuelve HTTP 403, no se pudo leer ni su robots.txt; no se registra la fuente."
+  - "launch: Piaggio presentó el Porter NPE en noviembre de 2025 según prensa, pero ninguna fuente leída da la fecha desde la que se puede pedir en España."
+  - "segment: sin término de RF-11 ni equivalencia de la tabla en una fuente leída."
+  - "Precio: motor.es da 'Desde 45.133 €' para NPE rueda sencilla 265 chassis, pero no es T1 y su página no dice que sea sin descuentos con fecha de tarifa; km77-es no se ha consultado. price: null."
+  - "Versiones: de las 6 filas del IDAE (Chasis DEE 2650/3070, Deck 220/280, Tipper 220/280, mismos valores) solo se recogen dos; motor.es las nombra distinto (NPE rueda sencilla 265/307 chasis, caja fija, volquete). Ninguna fuente confirma la equivalencia, de ahí needs_review."
+  - "Motor.es da 200 km y 204 CV; el IDAE 255 km WLTP y 150 kW (= 204 CV). Se usa el IDAE (T2)."
+  - "Imágenes: Commons tiene una subcategoría Piaggio Porter NPe (2 ficheros) cuyos nombres no pude ver; las otras fotos del Porter son NP6 u otras generaciones. No se descarga ninguna."
+  - "Goupil (G2, G6) no se da de alta: sin web de Goupil para España ni distribuidor español; ver bitácora."

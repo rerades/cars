@@ -109,7 +109,7 @@ export function report(verdicts: Map<string, Verdict>, cited: Map<string, string
     rows.slice(0, MAX_LIST).map(line).concat(rows.length > MAX_LIST ? [`- … y ${rows.length - MAX_LIST} más`] : []);
   return [
     `<!-- fuentes-rotas: broken=${broken.length} unchecked=${unchecked.length} checked=${verdicts.size} -->`,
-    `Comprobación semanal de las URL de \`data/\` (PRD-007 RF-11), ${today.toISOString().slice(0, 10)}: ` +
+    `🏭 [check-urls.ts] Comprobación semanal de las URL de \`data/\` (PRD-007 RF-11), ${today.toISOString().slice(0, 10)}: ` +
       `${verdicts.size} URL, ${broken.length} rotas y ${unchecked.length} sin comprobar.`,
     "",
     `## Rotas (${broken.length})`,

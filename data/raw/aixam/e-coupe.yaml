@@ -1,0 +1,48 @@
+# Researcher — Aixam e-Coupé. Fuentes: aixam-es (T1), idae-es (T2), wikimedia-commons. Consultado 2026-12-13.
+brand: aixam
+brand_name: Aixam
+model: e-Coupé
+status: {value: on_sale, note: "la web de Aixam España lista el Coupé eléctrico con precio, configurador y «Pedir prueba»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/gama-e-aixam", retrieved: 2026-12-13, tier: T1}
+needs_review: false
+versions:
+  - name: Coupé Sport
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/sport", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/sport", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/sport", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 17999
+      unit: EUR
+      price_kind: pvp
+      page_name: Coupé Sport eléctrico
+      note: "la web lo da como «a partir de 17 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/sport"
+      retrieved: 2026-12-13
+      tier: T1
+  - name: Coupé GTi
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/gti", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/gti", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/gti", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 18999
+      unit: EUR
+      price_kind: pvp
+      page_name: Coupé GTi eléctrico
+      note: "la web lo da como «a partir de 18 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-coupe/gti"
+      retrieved: 2026-12-13
+      tier: T1
+images:
+  - file: data/images/aixam/e-coupe/frontal.jpg
+    source_url: "https://upload.wikimedia.org/wikipedia/commons/7/75/Microcar_Aixam_eCoup%C3%A9_GTI.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Microcar_Aixam_eCoup%C3%A9_GTI.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "Giu Pepis, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
+  - "launch: la web de Aixam España no da fecha de inicio de venta del e-Coupé; sin fuente, queda sin valor."
+  - "segment: es un cuadriciclo ligero («coche sin carnet») y la web lo llama «deportivo» sin clasificarlo con un término exacto de RF-11 para este tipo de vehículo; sin segmento."
+  - "Imagen: la foto de Commons es de un e-Coupé GTI de otra generación de la carrocería (612 px de ancho); no hay una más reciente con licencia válida."

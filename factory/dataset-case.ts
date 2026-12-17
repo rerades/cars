@@ -15,7 +15,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { stringify } from "yaml";
-import { REPO } from "./orchestrator.ts";
+import { REPO, VERDICT } from "./orchestrator.ts";
 
 export const DATASET_DIR = join(REPO, "factory", "datasets", "reviewer");
 const LABELS = ["review:ok", "review:changes", "review:needs-human", "review:error"];
@@ -25,10 +25,9 @@ const run = (bin: string, args: string[]) =>
 const gh = (...args: string[]) => run("gh", args);
 const git = (...args: string[]) => run("git", args).trim();
 
-export const VERDICT = /^\s*🏭 Veredicto:/;
 // «SHA revisado: x», «SHA x» or, in some Retoucher reviews, «Revisado: x».
 const SHA = /(?:SHA(?: revisado)?|Revisado):?\s*`?([0-9a-f]{7,40})/i;
-const WAITS = /^\s*🏭 Espera a una persona/;
+const WAITS = /^\s*🏭 (?:\[[^\]]*\] )?Espera a una persona/;
 
 /** The SHA the last verdict says it reviewed. */
 export function reviewedSha(comments: { body: string }[]): string | null {

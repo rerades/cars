@@ -1,0 +1,33 @@
+# Researcher — Iveco eMoovy. Fuentes: iveco-es (T1, estado), idae-es (T2, especificaciones). Consultado 2026-12-13.
+brand: iveco
+brand_name: Iveco
+model: eMoovy
+status: {value: on_sale, note: "IVECO España lo lista en su gama actual («IVECO eMOOVY», 3.5 t); no da fecha de pedidos ni precio", source_id: iveco-es, url: "https://www.iveco.com/spain/Misiones/Combustibles-alternativos", retrieved: 2026-12-13, tier: T1}
+launch: null
+segment: null
+needs_review: true
+versions:
+  - name: eMoovy 35F14E
+    battery_kwh: {value: 63, basis: unknown, note: "IDAE id 603824, 'eMoovy 35F14E 1 batería Paso: 3500'", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    wltp_km: {value: 265, note: "IDAE id 603824", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 138, note: "IDAE id 603824", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+  - name: eMoovy 35F16E
+    battery_kwh: {value: 76, basis: unknown, note: "IDAE id 610645, 'eMoovy 35F16E 1 batería Paso: 3500'; el id 603825 (Paso: 3501) da los mismos valores", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    wltp_km: {value: 320, note: "IDAE id 610645", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    power_kw: {value: 160, note: "IDAE id 610645", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-13, tier: T2}
+    price: null
+images:
+  - file: data/images/iveco/emoovy/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Iveco_eMoovy_IAA_Transportation_2024_%28DSC02065%29.jpg/1280px-Iveco_eMoovy_IAA_Transportation_2024_%28DSC02065%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Iveco_eMoovy_IAA_Transportation_2024_(DSC02065).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "MarcelX42, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "launch: ninguna fuente leída da la fecha desde la que se puede pedir en España."
+  - "segment: IVECO España lo presenta como 'vehículo comercial eléctrico para la última milla', 3.5 t; sin término de RF-11 ni equivalencia de la tabla."
+  - "Precio: IVECO España no publica PVP en las páginas leídas (iveco.com/spain, Misiones). Sin T1, price: null."
+  - "Versiones: el IDAE (idae-es) las homologa, pero ninguna fuente leída dice cuáles se venden hoy en España; de ahí needs_review."
+  - "Tracción no publicada en las fuentes leídas (el IDAE da 4x2 en el nombre de otros modelos Iveco, no en estas filas)."

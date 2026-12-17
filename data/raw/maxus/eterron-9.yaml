@@ -1,0 +1,31 @@
+# Researcher — Maxus eTerron 9. Fuentes: maxus-es (T1), idae-es (T2), wikimedia-commons. Consultado 2026-12-13.
+brand: maxus
+brand_name: Maxus
+model: eTerron 9
+status: {value: on_sale, note: "la ficha ofrece «Solicitar Oferta» y precio «Oferta válida hasta el 31/12/2026»; la portada lista el modelo en la gama", source_id: maxus-es, url: "https://www.maxus-automotive.es/eterron-9", retrieved: 2026-12-13, tier: T1}
+launch: null
+segment: null
+needs_review: false
+specs:
+  wltp_max_km: {value: 430, note: "«hasta 430 km (ciclo combinado WLTP)»", source_id: maxus-es, url: "https://www.maxus-automotive.es/eterron-9", retrieved: 2026-12-13, tier: T1}
+versions:
+  - name: eTerron 9
+    battery_kwh: {value: 102.2, basis: unknown, note: "«La batería del MAXUS eTerron 9 tiene una capacidad de 102,2 kWh»; no dice si es útil o bruta", source_id: maxus-es, url: "https://www.maxus-automotive.es/eterron-9", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 430, note: "«autonomía de hasta 430 km (ciclo combinado WLTP)». El IDAE (id 614109) da 27 km, un dato que no cuadra con la web", source_id: maxus-es, url: "https://www.maxus-automotive.es/eterron-9", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 325, note: "«325 kW (442 CV) y un par motor de 700 Nm»", source_id: maxus-es, url: "https://www.maxus-automotive.es/eterron-9", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: awd, note: "«tracción total 4x4»", source_id: maxus-es, url: "https://www.maxus-automotive.es/eterron-9", retrieved: 2026-12-13, tier: T1}
+    price: null
+images:
+  - file: "data/images/maxus/eterron-9/frontal.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Maxus_eTerron_9_IAA_Transportation_2024_%28DSC02709%29.jpg/1280px-Maxus_eTerron_9_IAA_Transportation_2024_%28DSC02709%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Maxus_eTerron_9_IAA_Transportation_2024_(DSC02709).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "MarcelX42, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Precio: la web da «Desde 47.871€*» con «descuentos promocionales», «Transporte e impuestos NO incluidos» y «Oferta válida hasta el 31/12/2026». No es un PVP con IVA: price: null."
+  - "launch: ninguna fuente leída da la fecha desde la que se pide en España."
+  - "segment: la web lo llama «pick-up» y «primer pick-up 100% eléctrico»; «pick-up» no está en la lista de RF-11 ni en la tabla de equivalencias. segment: null."
+  - "WLTP: el IDAE da 27 km (id 614109), claramente erróneo frente a los 430 km de la web; se usa la web."
+  - "Batería: la web da 102,2 kWh y el IDAE 102; no se sabe si es útil o bruta."

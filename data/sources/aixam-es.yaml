@@ -1,0 +1,26 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: aixam-es
+brand: Aixam
+tier: T1
+market: ES
+kind: [ specs, announcements ]
+urls:
+  home: https://www.aixam-mega.com/
+  site: https://www.aixam.es/ # redirige a aixam-mega.com
+  models: https://www.aixam-mega.com/es/gama-e-aixam
+  pro: https://www.aixam-pro.es/ # gama profesional (e-Truck); mismo grupo, mismo robots.txt
+  trucks: https://www.aixam-pro.es/es/gama-e-truck
+  news: https://www.aixam-mega.com/es/noticias
+  legal: https://www.aixam-mega.com/es/informacion-legal
+image_license: "" # el aviso legal reserva todos los contenidos (incluidas imágenes) a AIXAM MEGA Ibérica SL: no publicar imágenes de esta web
+notes: >
+  Verificado (2026-12-13): aixam-mega.com es la web de AIXAM MEGA Ibérica SL, importador de Aixam en España (aixam.es
+  redirige a ella; menú de gamas, red de concesionarios, configurador 3D, «Pedir prueba»). aixam.com es la web francesa/
+  internacional y su versión «Español» enlaza a aixam-mega.com. robots.txt de aixam-mega.com, aixam.es y aixam-pro.es
+  (leído con fetch-page.ts el 2026-12-13): «User-agent: *  Disallow: /webservice/»; el resto está permitido. No hay sala de
+  prensa propia, solo /es/noticias. Los precios son «a partir de» por versión, sin condiciones de oferta ni de
+  financiación visibles, y la página no dice si incluyen IVA ni gastos de matriculación; no están rotulados «PVP». El
+  aviso legal prohíbe copiar textos e imágenes sin autorización, así que las fotos salen de Wikimedia Commons. e-Truck
+  se publica en aixam-pro.es con otro formato (Plataforma Aluminio y Furgón VAN), con autonomía 100/165 km sin ciclo.
+last_verified: 2026-12-13
+status: active

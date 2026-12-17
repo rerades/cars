@@ -271,6 +271,8 @@ export const es = {
     "Precios en España con IVA y sin ayudas. Las columnas siguen el orden que has elegido.",
   "comparador.tabla.caption": "Comparación de {n} versiones, una por columna",
   "comparador.fichaSr": "(ficha del modelo)",
+  // Which car a cell belongs to; only visible when the table is stacked (text enlarged at 320 px).
+  "comparador.celda.coche": "{modelo} · {nombre}",
   "comparador.condiciones.entrada": "{marca} {modelo}, {nombre}",
   "comparador.aviso.prefijo": "Aviso:",
   // Plural forms of `comparador.aviso.ignoradas`, picked with Intl.PluralRules (see noticeParagraphs).
@@ -357,6 +359,24 @@ export const es = {
   "ranking.fuera.uno":
     "1 versión a la venta se ha quedado fuera por no tener publicado {dato} con fuente verificable.",
   "ranking.fuera.ninguna": "Ninguna versión a la venta se ha quedado fuera: todas tienen publicado {dato}.",
+  // With a price band chosen (RF-9, RF-15): the note names its set and adds the rule that a version with no
+  // brand price enters no band (docs/design/rankings.md, "Con un filtro de tramo de precio"). `{ambito}` is one of the two below.
+  "ranking.fuera.ambito.tramo": "de este tramo de precio",
+  "ranking.fuera.ambito.segmentoTramo": "de este segmento y tramo de precio",
+  "ranking.fuera.tramo.n":
+    "{n} versiones a la venta {ambito} se han quedado fuera por no tener publicado {dato} con fuente verificable.",
+  "ranking.fuera.tramo.uno":
+    "1 versión a la venta {ambito} se ha quedado fuera por no tener publicado {dato} con fuente verificable.",
+  "ranking.fuera.tramo.ninguna": "Ninguna versión a la venta {ambito} se ha quedado fuera: todas tienen publicado {dato}.",
+  "ranking.fuera.tramo.sinPrecio":
+    "Las versiones sin un precio publicado por la marca no entran en ningún tramo, aunque tengan publicado {dato}. Los precios según prensa no cuentan.",
+  "ranking.precio.fuera.tramo.n":
+    "{n} versiones a la venta {ambito} se han quedado fuera por no tener un precio publicado por la marca.",
+  "ranking.precio.fuera.tramo.uno":
+    "1 versión a la venta {ambito} se ha quedado fuera por no tener un precio publicado por la marca.",
+  "ranking.precio.fuera.tramo.ninguna": "Ninguna versión a la venta {ambito} se ha quedado fuera.",
+  "ranking.precio.fuera.tramo.sinPrecio":
+    "Las versiones sin un precio publicado por la marca no entran en ningún tramo. Los precios según prensa no cuentan.",
   "ranking.filtros.titulo": "Filtrar",
   "ranking.filtros.todos": "Todos",
   "ranking.filtros.cualquiera": "Cualquiera",

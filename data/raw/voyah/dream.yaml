@@ -22,6 +22,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-17): rechazada, causa `angulo`: la foto es el interior (salpicadero y volante), no el coche; hay que buscar un tres cuartos delantero del exterior."
   - "Precio: voyah.es no publica precios ni configurador; price null. Diariomotor (T3, no vale como precio) da Dream BEV 109 kWh 4WD 99.150 € y Premium 4WD 103.400 €."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (Diariomotor dice solo «llegó a España en el año 2024»)."
   - "Versiones: el IDAE solo tiene «Dream AWD» (108,7 kWh); Diariomotor lista Dream 4WD y Premium 4WD (109 kWh). No se confirma qué versiones se venden hoy."

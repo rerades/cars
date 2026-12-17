@@ -1,0 +1,27 @@
+# Researcher — Aixam e-Crossover. Fuentes: aixam-es (T1), idae-es (T2). Consultado 2026-12-13.
+brand: aixam
+brand_name: Aixam
+model: e-Crossover
+status: {value: on_sale, note: "la web de Aixam España lista el Crossover eléctrico con precio, configurador y «Pedir prueba»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/gama-e-aixam", retrieved: 2026-12-13, tier: T1}
+needs_review: false
+versions:
+  - name: Crossover Premium
+    battery_kwh: {value: 7.44, basis: unknown, source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-crossover/premium", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 6, note: "publicado: 6,0 kW/8,15 CV", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-crossover/premium", retrieved: 2026-12-13, tier: T1}
+    drivetrain: {value: fwd, note: "«Configuración Delantera Transversal»", source_id: aixam-es, url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-crossover/premium", retrieved: 2026-12-13, tier: T1}
+    price:
+      value: 18999
+      unit: EUR
+      price_kind: pvp
+      page_name: Crossover Premium eléctrico
+      note: "la web lo da como «a partir de 18 999 €», sin condiciones de oferta"
+      source_id: aixam-es
+      url: "https://www.aixam-mega.com/es/coche-sin-carnet-e-crossover/premium"
+      retrieved: 2026-12-13
+      tier: T1
+images: []
+open_questions:
+  - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
+  - "launch: la web de Aixam España no da fecha de inicio de venta del e-Crossover; sin fuente, queda sin valor."
+  - "segment: la web lo llama «SUV 100% eléctrico de los sin carnet» sin tamaño ni letra de segmento; no se traduce, sin segmento."
+  - "Imagen: busqué en Wikimedia Commons (Category:Aixam vehicles y búsqueda «Aixam Crossover») y solo hay Aixam_Crossover_GTR (MSP15), un modelo térmico antiguo, y File:Aixam_Crossover_2027.jpg, que no confirma ser eléctrico; no se descargó ninguna. La web de Aixam no permite reutilizar sus fotos (aviso legal)."

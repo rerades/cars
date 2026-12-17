@@ -1,0 +1,97 @@
+# Researcher — Farizon SuperVAN (SV). Fuentes: farizon-es (T1, Caetano), idae-es (T2), wikimedia-commons. Consultado 2026-12-13.
+brand: farizon
+brand_name: Farizon
+model: SuperVAN
+status: {value: on_sale, note: "Caetano, concesionario oficial Farizon en Madrid y Málaga, publica precios de catálogo de diciembre de 2026 y «Solicitar oferta»", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+launch: {value: "2025-02", note: "«Farizon inicia su actividad comercial en España en febrero de 2025, con la distribución de sus furgonetas eléctricas»; la SV es la primera de la gama", source_id: farizon-es, url: "https://caetano.es/farizon/sobre-farizon/", retrieved: 2026-12-13, tier: T1}
+segment: {value: furgoneta, note: "la ficha dice «Furgoneta grande 100 % eléctrica, 3 plazas»", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+needs_review: false
+specs:
+  wltp_max_km: {value: 398, note: "«hasta 398 km WLTP combinados» (L3H3 con 106,4 kWh)", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+versions:
+  - name: L1H1 49 kWh LFP
+    battery_kwh: {value: 49, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 215, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 200, note: "«75 kW de potencia nominal y 200 kW de máxima» con baterías de 49 y 66 kWh; coincide con IDAE id 606998", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 47130, unit: EUR, price_kind: pvp, page_name: "Farizon SV L1H1 6,95 m³ · 49 kWh LFP · 215 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L1H1 66 kWh NCM
+    battery_kwh: {value: 66, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 294, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 200, note: "«75 kW de potencia nominal y 200 kW de máxima» con baterías de 49 y 66 kWh; coincide con IDAE id 606999", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 51365, unit: EUR, price_kind: pvp, page_name: "Farizon SV L1H1 6,95 m³ · 66 kWh NCM · 294 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L1H1 82,9 kWh LFP
+    battery_kwh: {value: 82.9, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 376, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh; coincide con IDAE id 607000", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 54995, unit: EUR, price_kind: pvp, page_name: "Farizon SV L1H1 6,95 m³ · 82,9 kWh LFP · 376 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L1H2 66 kWh NCM
+    battery_kwh: {value: 66, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 285, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 200, note: "«75 kW de potencia nominal y 200 kW de máxima» con baterías de 49 y 66 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 52575, unit: EUR, price_kind: pvp, page_name: "Farizon SV L1H2 7,92 m³ · 66 kWh NCM · 285 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L1H2 82,9 kWh LFP
+    battery_kwh: {value: 82.9, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 345, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 56205, unit: EUR, price_kind: pvp, page_name: "Farizon SV L1H2 7,92 m³ · 82,9 kWh LFP · 345 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H1 49 kWh LFP
+    battery_kwh: {value: 49, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 210, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 200, note: "«75 kW de potencia nominal y 200 kW de máxima» con baterías de 49 y 66 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 48340, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H1 8,25 m³ · 49 kWh LFP · 210 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H1 66 kWh NCM
+    battery_kwh: {value: 66, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 290, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 200, note: "«75 kW de potencia nominal y 200 kW de máxima» con baterías de 49 y 66 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 53180, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H1 8,25 m³ · 66 kWh NCM · 290 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H1 82,9 kWh LFP
+    battery_kwh: {value: 82.9, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 355, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 56810, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H1 8,25 m³ · 82,9 kWh LFP · 355 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H2 67 kWh LFP
+    battery_kwh: {value: 67, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 54995, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H2 9,39 m³ · 67 kWh LFP", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H2 82,9 kWh LFP
+    battery_kwh: {value: 82.9, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 345, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 58625, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H2 9,39 m³ · 82,9 kWh LFP · 345 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H3 66 kWh NCM
+    battery_kwh: {value: 66, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 277, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 200, note: "«75 kW de potencia nominal y 200 kW de máxima» con baterías de 49 y 66 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 57415, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H3 11,22 m³ · 66 kWh NCM · 277 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H3 67 kWh LFP
+    battery_kwh: {value: 67, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 57415, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H3 11,22 m³ · 67 kWh LFP", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L2H3 82,9 kWh LFP
+    battery_kwh: {value: 82.9, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 319, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 61045, unit: EUR, price_kind: pvp, page_name: "Farizon SV L2H3 11,22 m³ · 82,9 kWh LFP · 319 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L3H3 82,9 kWh LFP
+    battery_kwh: {value: 82.9, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 328, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh; coincide con IDAE id 607010", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 64070, unit: EUR, price_kind: pvp, page_name: "Farizon SV L3H3 13 m³ · 82,9 kWh LFP · 328 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+  - name: L3H3 106,4 kWh NCM
+    battery_kwh: {value: 106.4, basis: unknown, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    wltp_km: {value: 398, source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh; coincide con IDAE id 607009", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+    price: {value: 68910, unit: EUR, price_kind: pvp, page_name: "Farizon SV L3H3 13 m³ · 106,4 kWh NCM · 398 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
+images:
+  - file: "data/images/farizon/supervan/frontal.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Farizon_Super_Van_%28GIICOMVEC_2026%29.jpg/1280px-Farizon_Super_Van_%28GIICOMVEC_2026%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Farizon_Super_Van_(GIICOMVEC_2026).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-13
+    license: CC-BY-SA-4.0
+    attribution: "Sulthan Naufal, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Precio: «Precio de venta al público de catálogo, sin ofertas, ayudas ni gastos de matriculación» con IVA, tarifa de diciembre de 2026; la web añade que «habitualmente, el precio real de compra suele ser inferior». Se guarda como pvp."
+  - "Versiones: se registran las 15 de la tabla de precios. La ficha técnica de la misma página lista además L1H2/L2H2/L2H3 con 49 kWh y L2H2 con 66 kWh NCM (sin precio) y no tiene las de 67 kWh LFP de la tabla de precios; L2H2 y L2H3 de 67 kWh no tienen WLTP ni potencia publicados."
+  - "WLTP: salvo L1H1, L2H3 y L3H3, la web dice que «las autonomías son estimadas por Farizon». El IDAE homologa L2H2 y L3H2 de 66 kWh con 303 km, distinto de los 285 km de la web; no se usan."
+  - "Batería: la web no dice si la capacidad es útil o bruta (basis unknown). Carga DC en kW no publicada (solo «20-80 % en 30 min»)."
+  - "Farizon V7E (también vendido por Caetano e homologado en el IDAE) no se ha registrado: fuera de esta tarea."
+  - "Fuente: Farizon no tiene web propia legible en España; se usa la sección del concesionario oficial Caetano como T1 (ver notes de farizon-es)."

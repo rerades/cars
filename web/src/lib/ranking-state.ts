@@ -17,6 +17,12 @@ export function leftOutKey(n: number): "ranking.fuera.ninguna" | "ranking.fuera.
   return n === 0 ? "ranking.fuera.ninguna" : n === 1 ? "ranking.fuera.uno" : "ranking.fuera.n";
 }
 
+/** Which set the left-out note speaks of: only a price band changes the note (segment alone keeps the usual text). */
+export function leftOutScope(filters: RankingFilters): "tramo" | "segmentoTramo" | null {
+  if (filters.priceBand === null) return null;
+  return filters.segment === null ? "tramo" : "segmentoTramo";
+}
+
 /**
  * RF-15 / CA-18 with filters: the versions without a usable figure that pass the same filters as
  * the places. Counted on `out[]` of the JSON (segment and band only), with the same `passesFilters`.

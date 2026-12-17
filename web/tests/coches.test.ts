@@ -134,10 +134,14 @@ describe("/coches built page", () => {
   after(() => rmSync(root, { recursive: true, force: true }));
 
   test("RNF-1: complete HTML without JavaScript", () => {
-    // The only script is the filter enhancement (#36), one module from our own /_astro/; the content needs none.
-    const scripts = html.match(/<script\b[^>]*>/gi) ?? [];
-    assert.equal(scripts.length, 1);
-    assert.match(scripts[0], /^<script type="module" src="\/_astro\/CatalogFilters[^"]*\.js">$/);
+    // The scripts are the filter enhancement (#36), one module from our own /_astro/, and a one-line inline flag
+    // that keeps the photos of a filtered URL from loading before the module runs (RNF-2); the content needs none.
+    const scripts = html.match(/<script\b[^>]*>[^<]*/gi) ?? [];
+    assert.equal(scripts.length, 2);
+    const module = scripts.find((s) => s.startsWith("<script type=\"module\""));
+    assert.match(module ?? "", /^<script type="module" src="\/_astro\/CatalogFilters[^"]*\.js">$/);
+    const inline = scripts.find((s) => s !== module);
+    assert.match(inline ?? "", /^<script>\(function\(\)\{[^<]*pendingFilter[^<]*$/);
     assert.match(html, /<h1[^>]*>Coches eléctricos<\/h1>/);
     assert.match(html, /<title>Coches eléctricos · siete3<\/title>/);
   });

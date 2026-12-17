@@ -63,6 +63,7 @@ test("checkAll + report (CA-15): 404 is broken after one retry, 403 and robots.t
 
   const body = report(verdicts, new Map([["https://a.example/borrada", ["data/raw/acme/volta.yaml"]]]), new Date("2026-10-26"));
   assert.equal(body.split("\n")[0], "<!-- fuentes-rotas: broken=2 unchecked=2 checked=5 -->");
+  assert.match(body.split("\n")[1], /^🏭 \[check-urls\.ts\] Comprobación semanal/);
   assert.match(body, /## Rotas \(2\)\n- https:\/\/a\.example\/borrada — HTTP 404 — `data\/raw\/acme\/volta\.yaml`/);
   const [rotas, resto] = body.split("<details>");
   assert.doesNotMatch(rotas, /a\.example\/bots/, "403 is not listed as broken");

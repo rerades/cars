@@ -14,7 +14,8 @@ versions:
     drivetrain: {value: awd, note: "la web lo presenta como 4x4", source_id: voyah-es, url: "https://www.voyah.es/vehiculos/voyah-free", retrieved: 2026-11-04, tier: T1}
     price: null
 images:
-  - file: data/images/voyah/free/frontal.jpg
+  - file: data/images/voyah/free/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Voyah_Free_Auto_Zuerich_2023_1X7A1191.jpg/1280px-Voyah_Free_Auto_Zuerich_2023_1X7A1191.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Voyah_Free_Auto_Zuerich_2023_1X7A1191.jpg"
     source_id: wikimedia-commons

@@ -7,6 +7,8 @@ import { resolve } from "node:path";
 process.env.CARS_DATA_DIR ||= resolve(import.meta.dirname, "../data/raw");
 process.env.CARS_SOURCES_DIR ||= resolve(import.meta.dirname, "../data/sources");
 process.env.CARS_IMAGES_DIR ||= resolve(import.meta.dirname, "../data/images");
+// Legal notice text (PRD-008 decision 6): the page and the footer link exist only if this file has text.
+process.env.CARS_LEGAL_FILE ||= resolve(import.meta.dirname, "src/content/aviso-legal.md");
 // One instant for the whole build: the footer date (PRD-008 RF-6) and the day the press prices expire
 // (ADR-0014, amendment of 2026-12-10, point 4). The config is evaluated once, so every page gets the
 // same value even if the build crosses midnight.

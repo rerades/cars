@@ -280,6 +280,61 @@ test.describe("comparator at 320 px with text at 200 %", () => {
     if (tmp) rmSync(tmp, { recursive: true, force: true });
   });
 
+  test("figures never split inside and labels never break inside a word (columns stacked)", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`${site}/comparar/?${longThree}`);
+    await expect(page.locator("[data-compare] thead th[scope=col]")).toHaveCount(3);
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe("32px");
+
+    const result = await page.evaluate(() => {
+      /** Text nodes under `selector`, visible, with the lines (distinct tops) of each word. */
+      const inspect = (selector: string) => {
+        const words: { text: string; lines: number }[] = [];
+        let nodes = 0;
+        for (const el of document.querySelectorAll(`[data-compare] ${selector}`)) {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+            const parent = node.parentElement!;
+            if (parent.closest(".sr-only, [hidden]") || getComputedStyle(parent).display === "none") continue;
+            const text = node.textContent ?? "";
+            for (const m of text.matchAll(/\S+/g)) {
+              const tops = new Set<number>();
+              for (let i = m.index!; i < m.index! + m[0].length; i++) {
+                const r = document.createRange();
+                r.setStart(node, i);
+                r.setEnd(node, i + 1);
+                const rect = r.getClientRects()[0];
+                if (rect && rect.width > 0) tops.add(Math.round(rect.top / 4)); // 4 px: glyph heights differ a little
+              }
+              words.push({ text: m[0], lines: tops.size });
+              nodes++;
+            }
+          }
+        }
+        return { broken: words.filter((w) => w.lines > 1).map((w) => w.text), seen: nodes };
+      };
+      return {
+        figures: inspect(".cifra__valor"),
+        labels: inspect(".cmp-row-label, .cmp-badge, .cmp-fig-missing, .cmp-value--missing"),
+        stacked: getComputedStyle(document.querySelector("[data-compare] tbody")!).display === "block",
+      };
+    });
+    expect(result.stacked, "the table stacks its columns").toBe(true);
+    expect(result.figures.seen).toBeGreaterThanOrEqual(3);
+    expect(result.figures.broken, "figures split inside").toEqual([]);
+    expect(result.labels.seen).toBeGreaterThanOrEqual(10);
+    expect(result.labels.broken, "labels broken inside a word").toEqual([]);
+  });
+
+  test("with normal text at 320 px the table keeps its columns", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`${site}/comparar/?${longThree}`);
+    await expect(page.locator("[data-compare] thead th[scope=col]")).toHaveCount(3);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector("[data-compare] tbody")!).display)).not.toBe("block");
+    await expect(page.locator("[data-compare] .cmp-cell-car").first()).toBeHidden();
+  });
+
   test("no horizontal scroll, no clipped or covered cell text, controls reachable with the keyboard", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(`${site}/comparar/?${longThree}`);

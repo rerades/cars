@@ -159,7 +159,21 @@ export function leftOutView(models: readonly ModelRecord[], ranking: RankingId |
  * The left-out note for the build and, with `{n}` as `n`, its template for the filter script. The price
  * ranking has its own texts: a version left out may show a press price on its model page.
  */
-export function leftOutText(def: RankingDef, form: "ninguna" | "uno" | "n", n: number | string): string {
+export function leftOutText(
+  def: RankingDef,
+  form: "ninguna" | "uno" | "n",
+  n: number | string,
+  scope: "tramo" | "segmentoTramo" | null = null,
+): string {
+  const dato = t(`${def.textKey}.dato` as MessageKey);
+  if (scope !== null) {
+    // A price band is chosen: both sentences, in the same paragraph (rankings.md, "Con un filtro de tramo de precio").
+    const ambito = t(`ranking.fuera.ambito.${scope}` as MessageKey);
+    const price = def.field === "price";
+    const first = t(`ranking.${price ? "precio.fuera" : "fuera"}.tramo.${form}` as MessageKey, { n, ambito, dato });
+    const rule = t(`ranking.${price ? "precio.fuera" : "fuera"}.tramo.sinPrecio` as MessageKey, { dato });
+    return `${first} ${rule}`;
+  }
   if (def.field === "price") return t(`ranking.precio.fuera.${form}`, { n });
-  return t(`ranking.fuera.${form}`, { n, dato: t(`${def.textKey}.dato` as MessageKey) });
+  return t(`ranking.fuera.${form}`, { n, dato });
 }

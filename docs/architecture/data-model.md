@@ -262,7 +262,7 @@ publica en otro dominio necesita ese dominio en sus `urls`.
 |---|---|---|---|
 | `name` | texto; único dentro del fichero | sí | RF-1 |
 | `battery_kwh` | `Sourced`, número > 0; lleva además `basis`: `usable` \| `gross` \| `unknown` (obligatoria) | no | — |
-| `wltp_km` | `Sourced`, entero > 0 | no | RF-1, RF-2, RF-3 |
+| `wltp_km` | `Sourced`, entero > 0; solo una cifra del ciclo WLTP. La de ciclo WMTC (cuadriciclos, que el IDAE también lista) no se guarda aquí: el campo queda sin valor y la cifra va en `open_questions` (2026-12-13) | no | RF-1, RF-2, RF-3 |
 | `power_kw` | `Sourced`, número > 0 | no | — |
 | `drivetrain` | `Sourced`; `value`: `fwd` \| `rwd` \| `awd` | no | RF-2 |
 | `dc_max_kw` | `Sourced`, número > 0 | no | — |
@@ -288,6 +288,8 @@ se escribe siempre para distinguir "no hay precio" de "no se miró".
 | `page_name` | nombre de la versión tal como lo escribe la página de `url`, copiado literal | no; solo si la página nombra la versión junto al precio y no es ya su `name` (ADR-0020, enmienda «Nombre de la versión en la página») |
 
 `tier` de un precio `pvp` o `financed` debe ser `T1` (ADR-0001, regla 1).
+
+**«Desde» o «a partir de» (2026-12-13).** El precio de la versión que la marca (T1) publica como «desde» o «a partir de», sin condiciones de oferta, es `pvp`, aunque la página no lo rotule «PVP» ni diga si lleva IVA: una web para particulares en España anuncia con IVA. Si la página no lo dice, se escribe en la `note` del precio. Si el texto trae condiciones (descuento, financiación, fecha de validez), vale la regla de `financed`.
 
 #### Precio de prensa (`price_kind: press`)
 

@@ -37,7 +37,7 @@ describe("table, visual direction (PRD-003, comparador.md «Dirección visual»)
   });
 
   test("header row is a dark band with hyphens, the model is a link and the badge uses soon colours", () => {
-    assert.match(table, /<thead class="band-dark">/);
+    assert.match(table, /<thead class="band-dark"[^>]*>/);
     assert.match(style, /\.cmp-table thead th \{[^}]*hyphens: auto/);
     assert.match(table, /data-slot="link" class="cmp-head-link"/);
     assert.match(rule(".cmp-badge--soon"), /--color-soon-bg[\s\S]*--color-soon-fg/);

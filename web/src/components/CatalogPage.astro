@@ -8,6 +8,7 @@ import type { CardView } from "../lib/card.ts";
 import type { ExploreGroup } from "../lib/catalog.ts";
 import type { FilterPanelView } from "../lib/filter-view.ts";
 import { t } from "../lib/i18n.ts";
+import { hasLegalNotice } from "../lib/legal.ts";
 
 /**
  * Pregenerated catalog page (docs/design/paginas-catalogo.md, "Estructura común"): skip link, h1,
@@ -100,6 +101,20 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
           <h2 id="resultados" tabindex="-1" class="sr-only">{t("resultados.titulo")}</h2>
           {
             cards.length > 0 ? (
+              <Fragment>
+              {filters && (
+                <Fragment>
+                  {/* A URL with a filter parameter (filtros-catalogo.md) will be filtered by the script: keep the cards
+                      after the first from loading their photos until it has run (RNF-2). The module removes the flag
+                      when it is done; if it never runs, the flag goes away by itself after the same 1 s. */}
+                  <script is:inline>(function(){var q=new URLSearchParams(location.search),d=document.documentElement;if(["marca","segmento","precio_min","precio_max","autonomia","traccion","estado","orden"].some(function(k){return q.has(k)})){d.dataset.pendingFilter="";setTimeout(function(){delete d.dataset.pendingFilter},1000)}})();</script>
+                  <style is:global>
+                    html[data-pending-filter] [data-model]:not(:first-child) {
+                      display: none;
+                    }
+                  </style>
+                </Fragment>
+              )}
               <ul
                 data-results
                 aria-labelledby="resultados"
@@ -109,6 +124,7 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
                   <ModelCard card={card} href={`/marcas/${card.key}/`} facts={filters?.facts[i]} eager={i === 0} />
                 ))}
               </ul>
+              </Fragment>
             ) : (
               <div class="mx-auto mt-4 max-w-page px-4 md:px-6 lg:px-8">
                 <p class="text-body text-ink-900">{emptyText}</p>
@@ -138,7 +154,6 @@ const documentTitle = site ? t("pagina.tituloDocumento", { titulo: title, sitio:
           }
       </section>
     </main>
-    {/* No /aviso-legal in the build yet (PRD-008 RF-7, #1386). */}
-    <SiteFooter legal={false} current={footerCurrent} />
+    <SiteFooter legal={hasLegalNotice()} current={footerCurrent} />
   </body>
 </html>
