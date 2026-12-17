@@ -271,6 +271,8 @@ export const es = {
     "Precios en España con IVA y sin ayudas. Las columnas siguen el orden que has elegido.",
   "comparador.tabla.caption": "Comparación de {n} versiones, una por columna",
   "comparador.fichaSr": "(ficha del modelo)",
+  // Which car a cell belongs to; only visible when the table is stacked (text enlarged at 320 px).
+  "comparador.celda.coche": "{modelo} · {nombre}",
   "comparador.condiciones.entrada": "{marca} {modelo}, {nombre}",
   "comparador.aviso.prefijo": "Aviso:",
   // Plural forms of `comparador.aviso.ignoradas`, picked with Intl.PluralRules (see noticeParagraphs).
