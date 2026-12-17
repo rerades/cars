@@ -802,14 +802,16 @@ Decididas por el responsable del producto al aceptar este diseño:
 
 ## Pendientes (no se deciden en diseño)
 
-1. **Comprobación a 320 px con texto al 200 %** con datos reales de 3 columnas (nombres de Polestar y Renault,
+1. ~~**Comprobación a 320 px con texto al 200 %** con datos reales de 3 columnas (nombres de Polestar y Renault,
    «58 kWh, sin especificar si es útil o bruta»): en papel cabe sin desbordar, pero la legibilidad hay que
    verla en un navegador. **Visto el 2026-12-11 (PR #1512):** `web/e2e/comparar.spec.ts` comprueba que nada desborda
    ni se corta, pero la cifra del precio se parte por dentro («21 / .9 / 74») y la etiqueta «Precio con oferta» sale
    letra a letra. Entra como mejora provisional; la forma legible está en la cola (`diseno-comparador-texto-200`).
    **Especificado el 2026-12-12:** «Texto ampliado a 320 px» (columnas apiladas con consulta de contenedor). Queda por
    implementar en `ComparisonTable.astro` y por ampliar `web/e2e/comparar.spec.ts` para que compruebe que ninguna cifra se
-   parte y que las etiquetas no parten por dentro de una palabra.
+   parte y que las etiquetas no parten por dentro de una palabra.~~ Resuelto el 2026-12-17:
+   `web/e2e/comparar.spec.ts` comprueba a 320 px con el texto al 200 % y 3 columnas que ninguna cifra ni etiqueta
+   se parte por dentro de una palabra, y falla con el CSS anterior (PR #1624).
 2. **Anuncios de la región de estado** en VoiceOver y NVDA: no se puede verificar en papel.
 3. ~~**Cargando y error** dependen de la ADR del comparador.~~ Resuelto: ADR-0014 (aceptada) pide los datos
    aparte, así que los dos estados se quedan.
