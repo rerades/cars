@@ -35,9 +35,9 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
 </section>
 
 <template data-tpl="table">
-  <table class="cmp-table">
+  <table class="cmp-table" role="table">
     <caption class="sr-only" data-slot="caption"></caption>
-    <thead class="band-dark"><tr data-slot="head"></tr></thead>
+    <thead class="band-dark" role="rowgroup"><tr data-slot="head" role="row"></tr></thead>
   </table>
 </template>
 
@@ -58,7 +58,7 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
 </template>
 
 <template data-tpl="column">
-  <th scope="col">
+  <th scope="col" role="columnheader">
     <a data-slot="link" class="cmp-head-link">
       <span class="cmp-head-brand" data-slot="brand"></span>
       <span class="cmp-head-model" data-slot="model"></span>
@@ -87,14 +87,15 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
 </template>
 
 <template data-tpl="field">
-  <tbody>
-    <tr><th class="cmp-row-label" data-slot="label"></th></tr>
-    <tr data-slot="values"></tr>
+  <tbody role="rowgroup">
+    <tr role="row"><th class="cmp-row-label" role="rowheader" data-slot="label"></th></tr>
+    <tr data-slot="values" role="row"></tr>
   </tbody>
 </template>
 
 <template data-tpl="cell">
-  <td>
+  <td role="cell">
+    <span class="cmp-cell-car" aria-hidden="true" data-slot="car"></span>
     <p data-slot="text"></p>
     <p class="mt-1" data-slot="dealRow" hidden>
       <span class="cmp-badge cmp-badge--deal" data-slot="deal"></span>
@@ -448,6 +449,18 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
       head.append(th);
     });
 
+    // The CSS stacks the columns by container width: it needs the column count and whether a figure
+    // has 7+ characters (100.000 € or more), which needs a wider column (comparador.md, «Cómo funciona B»).
+    const host = section.querySelector<HTMLElement>("[data-table-host]")!;
+    host.dataset.cols = String(n);
+    const longFigure = picked.some(({ version }) =>
+      FIGURE_FIELDS.some((field) => {
+        const c = cellView(field, version);
+        return !c.missing && splitFigure(c.text).number.length >= 7;
+      }),
+    );
+    host.toggleAttribute("data-cifra-larga", longFigure);
+
     for (const field of FIELDS) {
       const body = clone("field");
       const label = slot(body, "label");
@@ -455,11 +468,12 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
       label.setAttribute("colspan", String(n));
       label.textContent = fieldLabel(field);
       const values = slot(body, "values");
-      picked.forEach(({ version }, i) => {
+      picked.forEach(({ model, version }, i) => {
         const c = cellView(field, version);
         const num = marks[i]!.cells[field];
         const td = clone("cell");
         td.setAttribute("headers", `cmp-col-${i + 1} cmp-f-${field}`);
+        slot(td, "car").textContent = t("comparador.celda.coche", { modelo: model.model, nombre: version.name });
         const text = slot(td, "text");
         // Same style for every cell of a row (RF-13): the style depends on the row, never on the value.
         // Price and range are figures (Cifra's type without dt/dd); the placeholder keeps its text and
@@ -616,6 +630,68 @@ const note = "text-small text-ink-600 [overflow-wrap:anywhere]";
   .cmp-fig-missing {
     color: var(--color-ink-600); display: block; font-size: max(calc(var(--text-figure-s) * 0.46), var(--text-small));
     font-stretch: var(--font-stretch-narrow); font-weight: 700; line-height: 1.1;
+  }
+  /* Which car a cell belongs to: only shown when the table is stacked (see below). */
+  .cmp-cell-car { display: none; }
+
+  /*
+   * Text enlarged at 320 px (docs/design/comparador.md, «Texto ampliado a 320 px»; WCAG 1.4.4, 1.4.10).
+   * The host is a size container; when each column would get less than 5.5 rem (6.25 rem with a figure of
+   * 7+ characters, `data-cifra-larga`) the versions stack. `rem` in a container query follows the root
+   * font size, so with normal text at 320 px nothing changes. Conditions cannot use var(): constants.
+   * Without container-query support the table stays as it was (a split figure beats an overflow).
+   */
+  @supports (container-type: inline-size) {
+    .cmp-table-host { container: cmp / inline-size; }
+    .cmp-fig .cifra__valor { overflow-wrap: normal; white-space: nowrap; }
+  }
+  /* The same rules in four cases: 2 or 3 columns, and a figure of 7+ characters stacks sooner. */
+  @container cmp (width < 16.5rem) {
+    .cmp-table-host[data-cols="3"] .cmp-table,
+    .cmp-table-host[data-cols="3"] .cmp-table :is(thead, tbody, tr, th, td) { display: block; }
+    .cmp-table-host[data-cols="3"] .cmp-table thead th + th { border-left: 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+    .cmp-table-host[data-cols="3"] .cmp-table td + td { border-left: 0; border-top: 1px solid var(--color-line-soft); }
+    .cmp-table-host[data-cols="3"] .cmp-table thead th { hyphens: manual; padding-block: 0.75rem; }
+    .cmp-table-host[data-cols="3"] .cmp-table :is(th, td) { overflow-wrap: break-word; }
+    .cmp-table-host[data-cols="3"] .cmp-table td { padding-block: 0.75rem 1rem; }
+    .cmp-table-host[data-cols="3"] .cmp-row-label { padding-block: 1.25rem 0.25rem !important; }
+    .cmp-table-host[data-cols="3"] .cmp-cell-car { display: block; margin-bottom: 0.5rem; }
+  }
+  @container cmp (width < 18.75rem) {
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-table,
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-table :is(thead, tbody, tr, th, td) { display: block; }
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-table thead th + th { border-left: 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-table td + td { border-left: 0; border-top: 1px solid var(--color-line-soft); }
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-table thead th { hyphens: manual; padding-block: 0.75rem; }
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-table :is(th, td) { overflow-wrap: break-word; }
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-table td { padding-block: 0.75rem 1rem; }
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-row-label { padding-block: 1.25rem 0.25rem !important; }
+    .cmp-table-host[data-cols="3"][data-cifra-larga] .cmp-cell-car { display: block; margin-bottom: 0.5rem; }
+  }
+  @container cmp (width < 11rem) {
+    .cmp-table-host[data-cols="2"] .cmp-table,
+    .cmp-table-host[data-cols="2"] .cmp-table :is(thead, tbody, tr, th, td) { display: block; }
+    .cmp-table-host[data-cols="2"] .cmp-table thead th + th { border-left: 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+    .cmp-table-host[data-cols="2"] .cmp-table td + td { border-left: 0; border-top: 1px solid var(--color-line-soft); }
+    .cmp-table-host[data-cols="2"] .cmp-table thead th { hyphens: manual; padding-block: 0.75rem; }
+    .cmp-table-host[data-cols="2"] .cmp-table :is(th, td) { overflow-wrap: break-word; }
+    .cmp-table-host[data-cols="2"] .cmp-table td { padding-block: 0.75rem 1rem; }
+    .cmp-table-host[data-cols="2"] .cmp-row-label { padding-block: 1.25rem 0.25rem !important; }
+    .cmp-table-host[data-cols="2"] .cmp-cell-car { display: block; margin-bottom: 0.5rem; }
+  }
+  @container cmp (width < 12.5rem) {
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-table,
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-table :is(thead, tbody, tr, th, td) { display: block; }
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-table thead th + th { border-left: 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-table td + td { border-left: 0; border-top: 1px solid var(--color-line-soft); }
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-table thead th { hyphens: manual; padding-block: 0.75rem; }
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-table :is(th, td) { overflow-wrap: break-word; }
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-table td { padding-block: 0.75rem 1rem; }
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-row-label { padding-block: 1.25rem 0.25rem !important; }
+    .cmp-table-host[data-cols="2"][data-cifra-larga] .cmp-cell-car { display: block; margin-bottom: 0.5rem; }
+  }
+  .cmp-cell-car {
+    color: var(--color-ink-600); font-size: var(--text-small); font-weight: 600; line-height: var(--text-small--line-height);
   }
   .cmp-value { display: block; }
   .cmp-value--missing { color: var(--color-ink-600); }
