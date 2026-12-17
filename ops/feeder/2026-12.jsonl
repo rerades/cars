@@ -6,3 +6,4 @@
 {"ts":"2026-12-11T00:00:07.984Z","issue":1385,"decision":"gone","agent":"developer","reason":"","deps_open":[]}
 {"ts":"2026-12-14T02:30:07.908Z","issue":1386,"decision":"rejected","agent":"developer","reason":"no son issues: #1385","deps_open":[]}
 {"ts":"2026-12-14T03:00:07.187Z","issue":1386,"decision":"ready","agent":"developer","reason":"","deps_open":[]}
+{"ts":"2026-12-17T00:00:08.059Z","issue":1386,"decision":"gone","agent":"developer","reason":"","deps_open":[]}
