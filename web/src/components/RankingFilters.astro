@@ -30,6 +30,13 @@ const messages: Record<string, string> = {
   "fuera.n": leftOutText(ranking, "n", "{n}"),
   "fuera.uno": leftOutText(ranking, "uno", 1),
   "fuera.ninguna": leftOutText(ranking, "ninguna", 0),
+  // With a price band chosen the whole note (both sentences) changes: one template per set and form.
+  "fuera.tramo.n": leftOutText(ranking, "n", "{n}", "tramo"),
+  "fuera.tramo.uno": leftOutText(ranking, "uno", 1, "tramo"),
+  "fuera.tramo.ninguna": leftOutText(ranking, "ninguna", 0, "tramo"),
+  "fuera.segmentoTramo.n": leftOutText(ranking, "n", "{n}", "segmentoTramo"),
+  "fuera.segmentoTramo.uno": leftOutText(ranking, "uno", 1, "segmentoTramo"),
+  "fuera.segmentoTramo.ninguna": leftOutText(ranking, "ninguna", 0, "segmentoTramo"),
   dealTitle: t("comparador.condiciones.entrada", { marca: "{marca}", modelo: "{modelo}", nombre: "{nombre}" }),
 };
 for (const s of SEGMENTS) messages[`segmento.${s}`] = t(`segmento.${s}` as MessageKey);
@@ -102,7 +109,7 @@ const labelText = "min-w-[5.5rem] md:min-w-0";
   } from "../lib/rankings.ts";
   import type { RankingJson, RankingJsonEntry } from "../lib/ranking-data.ts";
   import { figureParts, termsParagraphs } from "../lib/ranking-view.ts";
-  import { filteredState, leftOutKey, type DealEntry } from "../lib/ranking-state.ts";
+  import { filteredState, leftOutKey, leftOutScope, type DealEntry } from "../lib/ranking-state.ts";
 
   const root = document.querySelector<HTMLElement>("[data-ranking-filters]");
   const list = document.querySelector<HTMLElement>("[data-ranking-list]");
@@ -283,7 +290,10 @@ const labelText = "min-w-[5.5rem] md:min-w-0";
         document.querySelector("[data-filters-clear]")?.addEventListener("click", clearFilters);
       }
       summary.textContent = fmt(msg[state.summary.replace("ranking.", "")]!, { n: places.length });
-      leftOutEl.textContent = fmt(msg[leftOutKey(state.leftOut).replace("ranking.", "")]!, { n: state.leftOut });
+      // One text node: both sentences of the note are set at once, never split into nodes.
+      const form = leftOutKey(state.leftOut).replace("ranking.fuera.", "");
+      const scope = leftOutScope(f);
+      leftOutEl.textContent = fmt(msg[scope === null ? `fuera.${form}` : `fuera.${scope}.${form}`]!, { n: state.leftOut });
       setTerms(state.deals);
     }
 

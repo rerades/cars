@@ -133,6 +133,75 @@ test.describe("filters in the browser (RF-8, RF-9, RF-15)", () => {
     expect(new URL(page.url()).search).toBe("?segmento=urbano");
   });
 
+  test("RF-15 with a price band: the note names its set and adds the rule, in one paragraph (autonomy)", async ({ page }) => {
+    const rule = es["ranking.fuera.tramo.sinPrecio"].replace("{dato}", es["ranking.autonomia.dato"]);
+    const dato = es["ranking.autonomia.dato"];
+    // Band only: Alpha Sin and Alpha T3 (31,000 and 32,000 €) are out of "de 30.000 a 45.000 €"; Gamma Sin has no price.
+    await open(page, `${AUTONOMY}?precio=de-30000-a-45000-euros`);
+    await expect.poll(() => placeNames(page)).toEqual(["Alpha Dos", "Alpha Tres"]);
+    const bandOnly = `${es["ranking.fuera.tramo.n"]
+      .replace("{n}", "2")
+      .replace("{ambito}", es["ranking.fuera.ambito.tramo"])
+      .replace("{dato}", dato)} ${rule}`;
+    await expect(leftOut(page)).toHaveText(bandOnly);
+    await expect(leftOut(page)).not.toHaveText(fuera(0));
+    // One text node: the two sentences are not split into children.
+    expect(await leftOut(page).evaluate((el) => [el.childNodes.length, el.children.length])).toEqual([1, 0]);
+    await expect(summary(page)).toHaveText("2 versiones"); // the status region announces the summary only
+
+    // Band with no left-out version: the "none" form still carries the rule.
+    await priceSelect(page).selectOption("hasta-30000-euros");
+    await expect(summary(page)).toHaveText("2 versiones");
+    await expect(leftOut(page)).toHaveText(
+      `${es["ranking.fuera.tramo.ninguna"]
+        .replace("{ambito}", es["ranking.fuera.ambito.tramo"])
+        .replace("{dato}", dato)} ${rule}`,
+    );
+
+    // Segment and band: the set is "de este segmento y tramo de precio".
+    await segmentSelect(page).selectOption("suv_compacto");
+    await priceSelect(page).selectOption("de-30000-a-45000-euros");
+    await expect(summary(page)).toHaveText("2 versiones");
+    await expect(leftOut(page)).toHaveText(
+      `${es["ranking.fuera.tramo.n"]
+        .replace("{n}", "2")
+        .replace("{ambito}", es["ranking.fuera.ambito.segmentoTramo"])
+        .replace("{dato}", dato)} ${rule}`,
+    );
+
+    // Band cleared, segment kept: the usual note, with no rule (segment alone keeps the text of before).
+    await priceSelect(page).selectOption("");
+    await expect(summary(page)).toHaveText("3 versiones");
+    await expect(leftOut(page)).toHaveText(fuera(2));
+    // Everything cleared: the HTML note comes back.
+    await segmentSelect(page).selectOption("");
+    await expect(leftOut(page)).toHaveText(fuera(3));
+  });
+
+  test("RF-15 with a price band: the price ranking no longer says «todas tienen un precio publicado» (Más baratos)", async ({ page }) => {
+    const rule = es["ranking.precio.fuera.tramo.sinPrecio"];
+    await open(page, PRICE);
+    await expect(leftOut(page)).toHaveText(es["ranking.precio.fuera.n"].replace("{n}", "2")); // Gamma Mini, Gamma Sin
+
+    await priceSelect(page).selectOption("hasta-30000-euros");
+    await expect(summary(page)).toHaveText("2 versiones");
+    await expect(leftOut(page)).toHaveText(
+      `${es["ranking.precio.fuera.tramo.ninguna"].replace("{ambito}", es["ranking.fuera.ambito.tramo"])} ${rule}`,
+    );
+    await expect(leftOut(page)).not.toContainText(es["ranking.precio.fuera.ninguna"]);
+    expect(await leftOut(page).evaluate((el) => [el.childNodes.length, el.children.length])).toEqual([1, 0]);
+
+    await segmentSelect(page).selectOption("suv_compacto");
+    await expect(summary(page)).toHaveText("1 versión");
+    await expect(leftOut(page)).toHaveText(
+      `${es["ranking.precio.fuera.tramo.ninguna"].replace("{ambito}", es["ranking.fuera.ambito.segmentoTramo"])} ${rule}`,
+    );
+
+    // Segment alone: the price note of before, unchanged.
+    await priceSelect(page).selectOption("");
+    await expect(leftOut(page)).toHaveText(es["ranking.precio.fuera.ninguna"]);
+  });
+
   test("filtered empty state and «Quitar filtros»: selects, URL and focus on «Puestos»", async ({ page }) => {
     await open(page, `${AUTONOMY}?segmento=urbano&precio=mas-de-45000-euros`);
     const empty = page.locator("[data-filtered-empty]");
