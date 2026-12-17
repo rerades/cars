@@ -35,7 +35,8 @@ versions:
     drivetrain: {value: awd, note: "ALLGRIP-e, dos eAxle", source_id: suzuki-es, url: "https://auto.suzuki.es/actualidad/potencia-electrica-4x4-nuevo-suzuki-e-vitara", retrieved: 2026-11-08, tier: T1}
     price: null
 images:
-  - file: data/images/suzuki/e-vitara/frontal.jpg
+  - file: data/images/suzuki/e-vitara/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/2025_Suzuki_e_Vitara_front_view.jpg/1280px-2025_Suzuki_e_Vitara_front_view.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2025_Suzuki_e_Vitara_front_view.jpg"
     source_id: wikimedia-commons
