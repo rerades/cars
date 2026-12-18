@@ -23,7 +23,8 @@ versions:
     power_kw: {value: 442, note: "IDAE id 606389 (07/2025)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     price: null
 images:
-  - file: "data/images/bmw/i5/trasera.jpg"
+  - file: "data/images/bmw/i5/trasera.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/BMW_i5_xDrive40_M_Sportpaket_Pro_%28G60%29_%E2%80%93_f_04082025.jpg/1280px-BMW_i5_xDrive40_M_Sportpaket_Pro_%28G60%29_%E2%80%93_f_04082025.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:BMW_i5_xDrive40_M_Sportpaket_Pro_(G60)_%E2%80%93_f_04082025.jpg"
     source_id: wikimedia-commons
