@@ -1,0 +1,21 @@
+# Researcher — Shineray X30LEV. Fuentes: autonomiacocheselectricos-es (T3), idae-es (T2). Consultado 2026-12-18.
+brand: shineray
+brand_name: Shineray
+model: X30LEV
+status: {value: on_sale, note: "la página de matriculaciones (datos DGT, turismos BEV nuevos) dice que se matricula en España desde 2024 y suma 25 unidades en 2026 hasta el 16/12", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/ca/matriculacions/shineray/x30lev/", retrieved: 2026-12-18, tier: T3}
+launch: null
+segment: null
+needs_review: true
+versions:
+  - name: X30LEV M1
+    battery_kwh: {value: 42, basis: unknown, note: "IDAE id 606207, X30LEV M1 Cat. M1", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    wltp_km: {value: 253, note: "IDAE id 606207", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    power_kw: {value: 60, note: "IDAE id 606207", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    price: null
+images: []
+open_questions:
+  - "Foto: no hay ninguna. La de Commons (https://commons.wikimedia.org/wiki/File:Shineray_Haixing_X30L_EV_Shishi_01_2022-05-25.jpg) es un Shineray Haixing X30L EV en China; ninguna fuente leída confirma que sea el mismo vehículo que el X30LEV, así que la web muestra la silueta."
+  - "Versión N1 (furgón, IDAE id 606208: 42 kWh, 60 kW, 251 km WLTP): no se registra porque ninguna fuente legible confirma que se venda hoy en España. La página de matriculaciones solo cuenta turismos BEV (M1). Un artículo de Autonoción de enero de 2024 (https://www.autonocion.com/shineray-x30-lev-precio-espana/, solo leído con WebFetch: no verificado) diría que furgón y combi estaban a la venta."
+  - "Fuente T1: la web del importador (gruposhineray.es) no se puede leer: su robots.txt lo impide con fetch-page.ts (2026-12-18), así que no se da de alta fuente shineray-es. Sin precio PVP ni launch ni segmento."
+  - "Batería, WLTP y potencia: IDAE, una sola fila para M1. La web de la marca no se ha podido contrastar."
+  - "Segmento: ninguna fuente leída lo clasifica; null."
