@@ -28,7 +28,8 @@ versions:
     power_kw: {value: 240, source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2, note: "IDAE id 614252"}
     price: null
 images:
-  - file: data/images/audi/a2-e-tron/frontal.jpg
+  - file: data/images/audi/a2-e-tron/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Audi_A2_e-tron_Auto_Zuerich_2026_IMG_8601.jpg/1280px-Audi_A2_e-tron_Auto_Zuerich_2026_IMG_8601.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Audi_A2_e-tron_Auto_Zuerich_2026_IMG_8601.jpg"
     source_id: wikimedia-commons

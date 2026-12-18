@@ -53,7 +53,8 @@ versions:
     drivetrain: {value: awd, note: "el medio (14/08/2025) la da con tracción integral", source_id: hibridosyelectricos-es, url: "https://www.hibridosyelectricos.com/coches/con-hasta-1422-litros-maletero-753-km-autonomia-este-familiar-electrico-es-perfecto-viajar_81698_102.html", retrieved: 2026-11-01, tier: T3}
     price: null
 images:
-  - file: data/images/audi/a6-e-tron/frontal.jpg
+  - file: data/images/audi/a6-e-tron/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Audi_A6_e-tron_IMG_3090.jpg/1280px-Audi_A6_e-tron_IMG_3090.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Audi_A6_e-tron_IMG_3090.jpg"
     source_id: wikimedia-commons

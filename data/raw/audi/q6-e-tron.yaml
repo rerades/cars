@@ -50,7 +50,8 @@ versions:
     drivetrain: {value: awd, note: "el medio la da con tracción total", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/articulos/gama-electrica-audi-espana-que-modelo-elegir/", retrieved: 2026-10-13, tier: T3}
     price: null
 images:
-  - file: data/images/audi/q6-e-tron/frontal.jpg
+  - file: data/images/audi/q6-e-tron/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Audi_Q6_e-tron_DSC_2908.jpg/1280px-Audi_Q6_e-tron_DSC_2908.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Audi_Q6_e-tron_DSC_2908.jpg"
     source_id: wikimedia-commons
