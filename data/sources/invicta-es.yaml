@@ -1,0 +1,22 @@
+# Fuente de datos (una por fichero). La mantiene el Researcher. Esquema: docs/architecture/data-model.md, sección 8.
+id: invicta-es
+brand: Evum (Invicta Electric)
+tier: T1
+market: ES
+kind: [ prices, specs ]
+urls:
+  home: https://invictaelectric.es/
+  evum-acar: https://invictaelectric.es/tienda/evum-acar/
+  legal: https://invictaelectric.es/aviso-legal/
+image_license: "" # no se han leído sus términos de imágenes: no publicar imágenes de esta web
+notes: >
+  Invicta Electric (invictaelectric.es; invictaelectric.com redirige) vende en España el Evum aCar como «Invicta EVUM aCar»
+  (ficha con selector «Acar / Acar XL», «desde 42.757 €»). La web no se llama a sí misma «importador oficial»; Motor16
+  (T3, 2023-01-25, https://www.motor16.com/electrico/invicta-minicomercial-electrico/) dice que la venta en España «se realiza
+  en exclusiva a través de la red de concesionarios de Invicta Electric». Se trata como T1 por ser el único canal de venta
+  en España de la marca, no por una declaración expresa de importador: que lo confirme una persona. evum.de (fabricante) no está registrado.
+  robots.txt (leído con fetch-page.ts el 2026-12-18): «User-agent: * Disallow: /wp-admin/ (salvo admin-ajax), /wp-content/uploads/wc-logs/,
+  /wp-content/uploads/woocommerce_*, /*?add-to-cart=»; y un segundo «User-agent: * Disallow:» vacío; el resto está permitido. No hay sala
+  de prensa. El «desde» no dice si incluye IVA ni a qué versión corresponde.
+last_verified: 2026-12-18
+status: active

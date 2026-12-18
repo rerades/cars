@@ -1,0 +1,42 @@
+# Researcher — Evum aCar. Fuentes: invicta-es (T1), idae-es (T2). Consultado 2026-12-18.
+brand: evum
+brand_name: Evum
+model: aCar
+status: {value: on_sale, note: "Invicta Electric lo ofrece a la venta en su tienda, con selector Acar / Acar XL", source_id: invicta-es, url: "https://invictaelectric.es/tienda/evum-acar/", retrieved: 2026-12-18, tier: T1}
+launch: null
+segment: null
+needs_review: true
+versions:
+  - name: aCar
+    battery_kwh: {value: 23.5, basis: unknown, note: "IDAE: ACAR", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    wltp_km: {value: 150, note: "IDAE: ACAR", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    power_kw: {value: 20, note: "IDAE: ACAR", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    drivetrain: {value: awd, note: "la web habla de «tracción 4x4»", source_id: invicta-es, url: "https://invictaelectric.es/tienda/evum-acar/", retrieved: 2026-12-18, tier: T1}
+    price: null
+  - name: aCar XL 1
+    battery_kwh: {value: 16, basis: unknown, note: "IDAE: ACAR XL 1", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    wltp_km: {value: 91, note: "IDAE: ACAR XL 1", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    power_kw: {value: 20, note: "IDAE: ACAR XL 1", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    drivetrain: {value: awd, note: "la web habla de «tracción 4x4»", source_id: invicta-es, url: "https://invictaelectric.es/tienda/evum-acar/", retrieved: 2026-12-18, tier: T1}
+    price: null
+  - name: aCar XL 2
+    battery_kwh: {value: 23, basis: unknown, note: "IDAE: ACAR XL 2", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    wltp_km: {value: 120, note: "IDAE: ACAR XL 2", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    power_kw: {value: 20, note: "IDAE: ACAR XL 2", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    drivetrain: {value: awd, note: "la web habla de «tracción 4x4»", source_id: invicta-es, url: "https://invictaelectric.es/tienda/evum-acar/", retrieved: 2026-12-18, tier: T1}
+    price: null
+images:
+  - file: data/images/evum/acar/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Evum_aCar%2C_IAA_Mobility_2023%2C_Munich_%28P1110617%29.jpg/1280px-Evum_aCar%2C_IAA_Mobility_2023%2C_Munich_%28P1110617%29.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Evum_aCar,_IAA_Mobility_2023,_Munich_(P1110617).jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-18
+    license: CC-BY-SA-4.0
+    attribution: "Matti Blume"
+open_questions:
+  - "Versiones: la ficha de Invicta ofrece «Acar» y «Acar XL», pero no dice qué batería (16 o 23 kWh) tiene cada XL ni cuáles se entregan hoy. Las tres filas del IDAE (ACAR, ACAR XL 1, ACAR XL 2) no traen fecha de homologación. Confirmar qué versiones se venden."
+  - "Precio: la ficha da «desde 42.757 €» para el producto, sin decir a qué versión corresponde ni si incluye IVA; no se asigna a ninguna versión."
+  - "launch: ninguna fuente leída da la fecha de inicio de venta en España."
+  - "segment: Invicta lo llama «vehículo comercial 4X4», que no está en la lista de RF-11 ni en la tabla de equivalencias."
+  - "invicta-es: la web no se declara importador oficial de Evum; la exclusividad la dice Motor16 (T3, 2023). Que una persona confirme que es T1."
+  - "Batería, autonomía y potencia salen solo del IDAE (T2); la ficha de Invicta leída no las publica."
