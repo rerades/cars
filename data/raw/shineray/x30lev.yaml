@@ -1,0 +1,28 @@
+# Researcher — Shineray X30LEV. Fuentes: autonomiacocheselectricos-es (T3), idae-es (T2), wikimedia-commons. Consultado 2026-12-18.
+brand: shineray
+brand_name: Shineray
+model: X30LEV
+status: {value: on_sale, note: "la página de matriculaciones (datos DGT, turismos BEV nuevos) dice que se matricula en España desde 2024 y suma 25 unidades en 2026 hasta el 16/12", source_id: autonomiacocheselectricos-es, url: "https://autonomiacocheselectricos.es/ca/matriculacions/shineray/x30lev/", retrieved: 2026-12-18, tier: T3}
+launch: null
+segment: null
+needs_review: true
+versions:
+  - name: X30LEV M1
+    battery_kwh: {value: 42, basis: unknown, note: "IDAE id 606207, X30LEV M1 Cat. M1", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    wltp_km: {value: 253, note: "IDAE id 606207", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    power_kw: {value: 60, note: "IDAE id 606207", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-18, tier: T2}
+    price: null
+images:
+  - file: "data/images/shineray/x30lev/frontal.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Shineray_Haixing_X30L_EV_Shishi_01_2022-05-25.jpg/1280px-Shineray_Haixing_X30L_EV_Shishi_01_2022-05-25.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Shineray_Haixing_X30L_EV_Shishi_01_2022-05-25.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-18
+    license: CC-BY-SA-4.0
+    attribution: "JamesYoung8167, CC BY-SA 4.0, via Wikimedia Commons"
+open_questions:
+  - "Foto: la de Commons es un Shineray Haixing X30L EV en Shishi (China, 2022); es el mismo vehículo que el X30LEV, pero no es una unidad del mercado español."
+  - "Versión N1 (furgón, IDAE id 606208: 42 kWh, 60 kW, 251 km WLTP): no se registra porque ninguna fuente legible confirma que se venda hoy en España. La página de matriculaciones solo cuenta turismos BEV (M1). Un artículo de Autonoción de enero de 2024 (https://www.autonocion.com/shineray-x30-lev-precio-espana/, solo leído con WebFetch) dice que furgón y combi estaban a la venta."
+  - "Fuente T1: la web del importador (gruposhineray.es) no se puede leer: su robots.txt lo impide con fetch-page.ts (2026-12-18), así que no se da de alta fuente shineray-es. Sin precio PVP ni launch ni segmento."
+  - "Batería, WLTP y potencia: IDAE, una sola fila para M1. La web de la marca no se ha podido contrastar."
+  - "Segmento: ninguna fuente leída lo clasifica; null."
