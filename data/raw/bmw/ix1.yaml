@@ -18,7 +18,8 @@ versions:
     power_kw: {value: 230, note: "IDAE id 613531 (03/2026)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     price: null
 images:
-  - file: "data/images/bmw/ix1/frontal.jpg"
+  - file: "data/images/bmw/ix1/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/BMW_iX1_xDrive30_%28U11%29_%E2%80%93_f_05052024.jpg/1280px-BMW_iX1_xDrive30_%28U11%29_%E2%80%93_f_05052024.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:BMW_iX1_xDrive30_(U11)_%E2%80%93_f_05052024.jpg"
     source_id: wikimedia-commons
