@@ -18,7 +18,8 @@ versions:
     power_kw: {value: 100, source_id: motor-es, url: "https://www.motor.es/citroen/e-berlingo/", retrieved: 2026-11-07, tier: T3, note: "motor.es: «100kW», 136 CV"}
     price: null
 images:
-  - file: data/images/citroen/e-berlingo/frontal.jpg
+  - file: data/images/citroen/e-berlingo/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/2024_Citroen_e-Berlingo_Plus_-_52kWh_%28136PS%29_Electric_-_Cumulus_Grey_-_03-2025%2C_Front.jpg/1280px-2024_Citroen_e-Berlingo_Plus_-_52kWh_%28136PS%29_Electric_-_Cumulus_Grey_-_03-2025%2C_Front.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2024_Citroen_e-Berlingo_Plus_-_52kWh_(136PS)_Electric_-_Cumulus_Grey_-_03-2025,_Front.jpg"
     source_id: wikimedia-commons

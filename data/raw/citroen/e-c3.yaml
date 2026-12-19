@@ -57,7 +57,8 @@ versions:
     power_kw: {value: 83, source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2, note: "IDAE id 614461"}
     price: null
 images:
-  - file: data/images/citroen/e-c3/frontal.jpg
+  - file: data/images/citroen/e-c3/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Citro%C3%ABn_%C3%AB-C3_Auto_Zuerich_2024_DSC_6102.jpg/1280px-Citro%C3%ABn_%C3%AB-C3_Auto_Zuerich_2024_DSC_6102.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Citroën_ë-C3_Auto_Zuerich_2024_DSC_6102.jpg"
     source_id: wikimedia-commons
