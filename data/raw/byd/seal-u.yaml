@@ -20,7 +20,8 @@ versions:
     power_kw: {value: 160, note: "IDAE id 606459", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     price: null   # la promoción da un «PVPR Financiando» de SEAL U sin versión
 images:
-  - file: "data/images/byd/seal-u/frontal.jpg"
+  - file: "data/images/byd/seal-u/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/2023_BYD_Seal_U_EV%2C_06-24-2024.jpg/1280px-2023_BYD_Seal_U_EV%2C_06-24-2024.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2023_BYD_Seal_U_EV,_06-24-2024.jpg"
     source_id: wikimedia-commons

@@ -31,7 +31,8 @@ versions:
     ac_max_kw: {value: 11, note: "«cargador de a bordo de 11 kW» (sin distinguir versión)", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/seal", retrieved: 2026-11-07, tier: T1}
     price: null   # sin precio en fuente T1
 images:
-  - file: "data/images/byd/seal/frontal.jpg"
+  - file: "data/images/byd/seal/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/BYD_Seal_IAA_2023_1X7A0026.jpg/1280px-BYD_Seal_IAA_2023_1X7A0026.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:BYD_Seal_IAA_2023_1X7A0026.jpg"
     source_id: wikimedia-commons

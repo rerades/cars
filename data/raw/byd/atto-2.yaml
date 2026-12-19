@@ -27,7 +27,8 @@ versions:
     ac_max_kw: {value: 11, note: "«cargador trifásico de corriente alterna (CA) de 11 kW»", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-10-31, tier: T1}
     price: null   # el «Precio Recomendado Contado» de 31.921 € no se puede confirmar sin la ayuda del Plan Auto+; ver open_questions
 images:
-  - file: "data/images/byd/atto-2/frontal.jpg"
+  - file: "data/images/byd/atto-2/frontal.png"
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/BYD_Atto_2_IAA_2025_DSC_2247.jpg/1280px-BYD_Atto_2_IAA_2025_DSC_2247.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:BYD_Atto_2_IAA_2025_DSC_2247.jpg"
     source_id: wikimedia-commons
