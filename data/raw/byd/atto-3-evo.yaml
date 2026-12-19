@@ -18,7 +18,8 @@ versions:
     power_kw: {value: 330, note: "IDAE id 608977", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     price: null   # sin precio de esta versión en fuente T1
 images:
-  - file: "data/images/byd/atto-3-evo/frontal.jpg"
+  - file: "data/images/byd/atto-3-evo/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/BYD_Atto_3_Evo_IMG_6380.jpg/1280px-BYD_Atto_3_Evo_IMG_6380.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:BYD_Atto_3_Evo_IMG_6380.jpg"
     source_id: wikimedia-commons
