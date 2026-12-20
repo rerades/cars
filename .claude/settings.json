@@ -7,6 +7,12 @@
           { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_paths.ts\"" },
           { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/log_action.ts\"" }
         ]
+      },
+      {
+        "matcher": "^Bash$|^mcp__.*merge.*",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/no_merge_in_cloud.ts\"" }
+        ]
       }
     ],
     "PostToolUse": [
