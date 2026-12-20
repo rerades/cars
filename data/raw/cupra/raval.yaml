@@ -47,6 +47,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-20): rechazada, causa `cortado`: el coche toca el borde derecho de la foto (el script falla) y un coche blanco aparcado a su lado le tapa el morro; hay que buscar otra foto, con el coche entero y sin otro coche pegado."
   - "Batería de Plus resuelta el 2026-11-08 con el IDAE (37 kWh, T2). La web publica 37 kWh para la versión base 85 kW ('Próximamente', 2026-10-02) y no da la de Plus ni la de VZ; el IDAE da 51,5 kWh para VZ (ids 611669, 611061), que coincide con los 52 de la web. Hay filas MY26 del IDAE de Plus y VZ con WLTP menor (305 y 379 km) que la web (328 y 440): prevalece la web."
   - "Versiones: la lectura del 2026-11-08 sigue mostrando Plus, Endurance y VZ con su autonomía y potencia, y la versión de 26.000 € como 'Nueva versión próximamente'. El IDAE no dice qué se vende; no hay cambios. Tracción y carga AC no publicadas por la web ni por el IDAE."
   - "Precio: Endurance con la oferta financiada vigente hasta el 30/11/2026 (leída el 2026-11-05); sin PVP limpio. Releer en el refresco de diciembre. Plus y VZ sin precio propio."

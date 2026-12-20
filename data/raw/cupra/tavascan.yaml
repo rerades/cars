@@ -35,7 +35,8 @@ versions:
     drivetrain: {value: awd, source_id: cupra-es, url: "https://www.cupra.com/es-es/coches/tavascan", retrieved: 2026-11-08, tier: T1}
     price: null
 images:
-  - file: "data/images/cupra/tavascan/frontal.jpg"
+  - file: "data/images/cupra/tavascan/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Cupra_Tavascan_Endurance_%E2%80%93_f_18042026.jpg/1280px-Cupra_Tavascan_Endurance_%E2%80%93_f_18042026.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Cupra_Tavascan_Endurance_–_f_18042026.jpg"
     source_id: wikimedia-commons

@@ -32,7 +32,8 @@ versions:
     dc_max_kw: {value: 183, note: "dato de la ficha del modelo Born; no se atribuye por versión", source_id: cupra-es, url: "https://www.cupra.com/es-es/coches/born", retrieved: 2026-11-08, tier: T1}
     price: null   # sin PVP ni precio financiado visible
 images:
-  - file: "data/images/cupra/born/frontal.jpg"
+  - file: "data/images/cupra/born/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/2026_Cupra_Born_IMG_7683.jpg/1280px-2026_Cupra_Born_IMG_7683.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2026_Cupra_Born_IMG_7683.jpg"
     source_id: wikimedia-commons
