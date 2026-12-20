@@ -5,8 +5,10 @@ Factoría de agentes autónomos que construye y mantiene una web de coches eléc
 
 ## Entorno
 Node >= 24 (ejecuta TypeScript directamente, sin compilar). Sin Python. El gestor de paquetes es
-**pnpm** (ADR-0007), fijado en `packageManager`: `pnpm install` una vez; `pnpm test` y
-`pnpm run typecheck` antes de abrir un PR. La web vive en `web/`, con su propio `package.json`.
+**pnpm** (ADR-0007), fijado en `packageManager`. Antes de abrir un PR: `bash scripts/check.sh`
+(lo mismo que el job `test` de la CI, ~1 min). La suite completa de `web/` (`cd web && pnpm test`,
+~7 min) la corre el job `web`. La web vive en `web/`, con su propio `package.json`; cómo verla
+funcionando está en el skill `verify`.
 
 ## Lee esto antes de trabajar
 1. `docs/README.md` — mapa de la documentación.
@@ -19,10 +21,13 @@ Node >= 24 (ejecuta TypeScript directamente, sin compilar). Sin Python. El gesto
 
 ## Reglas del repositorio
 - **La documentación es el contrato.** Un cambio de alcance se hace primero en el PRD y
-  después en el código.
-- **Todo entra por PR**, nunca commit directo a `main`.
-- **Nada se inventa**: los datos de coches llevan fuente, URL y fecha (ADR-0001).
-- **Secretos**: `.secrets/` está en `.gitignore` y no se lee ni se commitea nunca.
+  después en el código, porque los agentes y el Revisor trabajan contra el PRD y sus criterios.
+- **Todo entra por PR**, nunca commit directo a `main`: lo que llega a `main` se publica en
+  `siete3.com` en cuanto pasa la CI (Render, ADR-0011).
+- **Nada se inventa**: los datos de coches llevan fuente, URL y fecha (ADR-0001), porque la web es
+  pública y la gente la usa para decidir.
+- **Secretos**: `.secrets/` está en `.gitignore` y no se lee ni se commitea nunca: el repo es
+  público, y un secreto commiteado queda filtrado aunque se borre después.
 - **Idiomas**: la documentación (`docs/`, bitácora, README) y la conversación con el agente, en
   español. El código, los mensajes de commit y el título y cuerpo de las PR, en inglés, salvo los
   textos que publica la factoría con la marca `🏭 [agente o script]`, que van en español. Formato de
@@ -47,7 +52,7 @@ terminado; `nota` para el resto. Los commits y las ejecuciones se importan, no s
 node factory/run.ts --status                    # presupuesto y ejecuciones
 node factory/run.ts <agente> "tarea" --dry-run  # ver el comando
 node factory/run.ts --next                      # primera tarea de factory/queue.yaml
-pnpm test && pnpm run typecheck                 # pruebas y tipos
+bash scripts/check.sh                           # pruebas, tipos, datos y build
 touch factory/STOP                              # parar la factoría
 ```
 Los límites están en `factory/budgets.yaml`. Cada ejecución trabaja en su propia rama
@@ -71,6 +76,13 @@ asistente no pide confirmación para lo rutinario:
   topes diarios: el responsable no revisa a diario y la factoría no debe quedarse sin trabajo.
 
 Los pasos están en los skills `factory-overnight-report` y `factory-queue-refill`.
+
+## Sesiones en la nube
+Con `CLAUDE_CODE_REMOTE=true`, el hook Stop corre `scripts/check.sh` y no deja terminar con él en
+rojo. Si un check está mal o algo no se alcanza, se dice qué bloquea en lugar de rodearlo: el
+responsable revisa esa PR sin haber visto la sesión. Allí no se fusiona (lo impide
+`.claude/hooks/no_merge_in_cloud.ts`): se sube la rama, se abre la PR y se para. Ni los tests ni los
+hooks se cambian para que pasen; si uno está mal, se explica en la PR.
 
 ## Estado actual
 - Hecho: documentación, ADR-0001 y 0002, agente Researcher, orquestador, hooks, bitácora,
