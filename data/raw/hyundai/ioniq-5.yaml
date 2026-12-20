@@ -35,7 +35,8 @@ versions:
     drivetrain: {value: awd, source_id: hyundai-es, url: "https://www.hyundai.com/es/es/modelos/ioniq5.html", retrieved: 2026-12-13, tier: T1}
     price: null
 images:
-  - file: data/images/hyundai/ioniq-5/frontal.jpg
+  - file: data/images/hyundai/ioniq-5/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/25_Hyundai_Ioniq_5_SEL.jpg/1280px-25_Hyundai_Ioniq_5_SEL.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:25_Hyundai_Ioniq_5_SEL.jpg"
     source_id: wikimedia-commons
