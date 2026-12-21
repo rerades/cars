@@ -21,6 +21,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "MarcelX42, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-21): rechazada sin retocar, causa `pegado`: pegatina circular «International Van of the Year 2026» en la puerta del conductor. Buscar una foto sin pegatinas ni distintivos añadidos."
   - "Autonomía: Kia publica «Hasta 350 km» (cifra de gama, pendiente de homologación) y el IDAE 182 km para el Medium Range MY27. No se escribe specs.wltp_max_km; una persona debe decidir cuál se muestra."
   - "Precio: la ficha no publica PVP; price: null."
   - "launch: ninguna fuente leída da la fecha de inicio de pedidos en España. status on_sale deducido de «Configura tu PV5 Chasis Cabina» / «Solicita tu oferta»; por eso needs_review: true."
