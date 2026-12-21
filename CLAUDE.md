@@ -83,6 +83,10 @@ rojo. Si un check está mal o algo no se alcanza, se dice qué bloquea en lugar 
 responsable revisa esa PR sin haber visto la sesión. Allí no se fusiona (lo impide
 `.claude/hooks/no_merge_in_cloud.ts`): se sube la rama, se abre la PR y se para. Ni los tests ni los
 hooks se cambian para que pasen; si uno está mal, se explica en la PR.
+- La imagen de la nube trae Node 22 y este repo necesita 24: empieza cada comando que use `node` o
+  `pnpm` con `export PATH=/opt/node24/bin:$PATH;` (`check.sh` ya lo hace).
+- En un hilo de un Proyecto de claude.ai no corren los hooks ni las reglas de `.claude/settings.json`:
+  ejecuta tú `bash scripts/check.sh` antes de abrir la PR, y tampoco fusiones.
 
 ## Estado actual
 - Hecho: documentación, ADR-0001 y 0002, agente Researcher, orquestador, hooks, bitácora,

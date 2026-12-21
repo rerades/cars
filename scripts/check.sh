@@ -5,6 +5,8 @@
 # tests (web/tests/aceptacion-*.test.ts). No services to start: the site is static.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# The cloud image defaults to Node 22 and keeps 24 in /opt/node24 (docs: cloud-environments).
+[ -d /opt/node24/bin ] && export PATH="/opt/node24/bin:$PATH"
 
 command -v pnpm >/dev/null || { echo "pnpm missing: npm install -g pnpm@11.19.0 (ADR-0007)"; exit 1; }
 
