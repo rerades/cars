@@ -5,21 +5,19 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, test } from "node:test";
 import { stringify } from "yaml";
+import { changedFiles, runEvals, validateData } from "../evals.ts";
 
 /**
- * PRD-001 CA-21 (RF-11, ADR-0021; data-model.md, 8.3 and the editorial exception of section 2), from the
- * coverage review #1638. Two halves:
- *   - the data validator (factory/validate-data.ts -> validateData): a `tier: E` value is only valid in
- *     `segment`, with a note and its date, citing data/sources/editorial.yaml;
+ * PRD-001 CA-21 (RF-11, ADR-0021; data-model.md, sections 2 and 8.3), from the coverage review #1638.
+ * Two halves:
+ *   - the data validator (validate-data.ts -> validateData): a `tier: E` value is only valid in `segment`,
+ *     with a note and its date, citing data/sources/editorial.yaml;
  *   - the eval of an agent run (orchestrator.ts -> runEvals over changedFiles of the run's worktree):
  *     adding, changing or deleting an E segment against main is rejected, unless the Researcher replaces
  *     it by a T1–T3 value that comes from its source by the rule and the table of RF-11.
- * The factory is run in a child process so that web/'s typecheck does not take in factory/'s code.
  * The cases factory/ does not meet yet are marked todo with issue #1682.
  * Brand, URLs and figures are fictional.
  */
-const REPO = join(import.meta.dirname, "..", "..");
-const EVALS = join(REPO, "factory", "evals.ts");
 const TODAY = "2026-12-20";
 const MODEL = "data/raw/acme/volta.yaml";
 
@@ -32,6 +30,7 @@ const SOURCES = {
     notes: "Segmento asignado por una persona cuando ninguna fuente lo clasifica (ADR-0021).", last_verified: "2026-10-27",
   }),
 };
+const { "data/sources/editorial.yaml": _editorial, ...T1_ONLY } = SOURCES;
 
 const T1 = (value: unknown, extra: Record<string, unknown> = {}) => ({
   value, source_id: "acme-es", url: "https://www.acme.example/es/volta", retrieved: "2026-12-01", tier: "T1", ...extra,
@@ -57,30 +56,26 @@ function write(files: Record<string, string>): string {
   }
   return dir;
 }
-/** Runs one export of factory/evals.ts in a child process and returns its JSON result. */
-function factory(code: string, dir: string): any {
-  const script = `import * as e from ${JSON.stringify(EVALS)}; const dir = ${JSON.stringify(dir)}; console.log(JSON.stringify(${code}));`;
-  return JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8" }));
-}
 const validate = (raw: string, sources: Record<string, string> = SOURCES): string[] =>
-  factory(`e.validateData(dir, "${TODAY}")`, write({ ...sources, [MODEL]: raw })).errors;
-const { "data/sources/editorial.yaml": _editorial, ...T1_ONLY } = SOURCES;
+  validateData(write({ ...sources, [MODEL]: raw }), TODAY).errors;
 
 /**
- * An agent run as the orchestrator sees it: a git worktree whose HEAD is main and whose uncommitted
- * changes are the run's. `after` null deletes the model file.
+ * An agent run as the orchestrator sees it: a git repo whose last commit is the base (what main had)
+ * and whose uncommitted changes are the run's, which is what changedFiles reads. The branch is "base",
+ * not "main", as in orchestrator.test.ts. `after` null deletes the model file.
  */
 function run(before: string, after: string | null): string[] {
   const dir = write({ ...SOURCES, [MODEL]: before });
   const git = (...args: string[]) => execFileSync("git", args, { cwd: dir, stdio: "pipe" });
-  git("init", "-q", "-b", "main");
-  git("add", ".");
-  git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "main");
+  git("init", "-q", "-b", "base");
+  git("config", "user.email", "test@example.com");
+  git("config", "user.name", "test");
+  git("add", "-A");
+  git("commit", "-q", "-m", "base");
   if (after === null) rmSync(join(dir, MODEL));
   else writeFileSync(join(dir, MODEL), after);
-  return factory(`e.runEvals("researcher", dir, e.changedFiles(dir), ["data/"], "${TODAY}").failed`, dir);
+  return runEvals("researcher", dir, changedFiles(dir), ["data/"], TODAY).failed;
 }
-
 /** A failure of the eval that is about the segment of the model, not about the fixture. */
 const rejectsSegment = (failed: string[]) => failed.some((f) => f.startsWith(MODEL) && /segment/.test(f));
 
