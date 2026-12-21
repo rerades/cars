@@ -4,7 +4,6 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, test } from "node:test";
-import { pathToFileURL } from "node:url";
 import { stringify } from "yaml";
 
 /**
@@ -58,20 +57,9 @@ function write(files: Record<string, string>): string {
   }
   return dir;
 }
-/**
- * Runs one export of factory/evals.ts in a child process and returns its JSON result. CI's web job installs
- * only web/'s packages, so a package factory/ cannot find from the root (yaml, which web/ also has) is
- * resolved from web/; with the root installed, nothing changes.
- */
-const WEB_URL = pathToFileURL(join(import.meta.dirname, "..", "package.json")).href;
+/** Runs one export of factory/evals.ts in a child process and returns its JSON result. */
 function factory(code: string, dir: string): any {
-  const script = [
-    `import { registerHooks } from "node:module";`,
-    `registerHooks({ resolve(spec, ctx, next) { try { return next(spec, ctx); } catch (err) {`,
-    `  if (err?.code !== "ERR_MODULE_NOT_FOUND") throw err; return next(spec, { ...ctx, parentURL: ${JSON.stringify(WEB_URL)} }); } } });`,
-    `const e = await import(${JSON.stringify(pathToFileURL(EVALS).href)}); const dir = ${JSON.stringify(dir)};`,
-    `console.log(JSON.stringify(${code}));`,
-  ].join("\n");
+  const script = `import * as e from ${JSON.stringify(EVALS)}; const dir = ${JSON.stringify(dir)}; console.log(JSON.stringify(${code}));`;
   return JSON.parse(execFileSync(process.execPath, ["--input-type=module", "-e", script], { encoding: "utf8" }));
 }
 const validate = (raw: string, sources: Record<string, string> = SOURCES): string[] =>
