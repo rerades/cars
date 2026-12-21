@@ -14,7 +14,7 @@ import { sourced } from "./fixtures.ts";
  * Coverage of the press price criteria no story cites (issue #1638):
  *   PRD-001 CA-24 to CA-27 and CA-32 (RF-16), PRD-002 CA-3, CA-4 and CA-9 (RF-3, RF-4, RF-9).
  * The cases already covered by precio-prensa.test.ts are not repeated; this file adds what was missing:
- * CA-25 (two outlets disagree), CA-26 (price band), CA-27 and CA-4 on the model page, CA-3 badge,
+ * CA-24 (card and page, label, outlet, date and single-source note, in one place), CA-25 (two outlets disagree), CA-26 (price band), CA-27 and CA-4 on the model page, CA-3 badge,
  * CA-9 (T3 says «fuente no oficial», press does not), CA-32 on the card and the second half of its example.
  * Brand, outlets and figures are fictional; the build day is fixed.
  */
@@ -83,6 +83,8 @@ describe("press price in the built site, by criterion", () => {
     writeFileSync(join(sources, "revista-es.yaml"), stringify(source("revista-es", "Revista Ejemplo", "revista")));
     writeFileSync(join(sources, "otro-es.yaml"), stringify(source("otro-es", "Otro Medio", "otro")));
     const docs = {
+      // PRD-001 CA-24: a version with no T1 price and one admitted outlet that gives its price.
+      Prensa: doc("Prensa", [version("Prensa A", press(27321))]),
       // CA-25: the Researcher found two outlets with different figures and left the price null.
       Discrepante: doc("Discrepante", [version("Disc A", null)], {
         open_questions: ["Disc A: Revista Ejemplo 29.111 € (https://www.revista.example/a), Otro Medio 31.222 € (https://www.otro.example/a)"],
@@ -107,6 +109,25 @@ describe("press price in the built site, by criterion", () => {
       env: { ...process.env, CARS_DATA_DIR: join(root, "data"), CARS_SOURCES_DIR: sources, CARS_BUILD_TIME: `${TODAY}T11:00:00Z` },
       stdio: "pipe",
     });
+  });
+
+  test("PRD-001 CA-24: card and page show the figure with «precio según prensa», the outlet and the date; the page says single source, not the brand's PVP; neither calls it PVP", () => {
+    const cardHtml = card("Prensa");
+    const html = page("marcas/acme/Prensa");
+    const [key, first] = figure(html);
+    for (const [where, block] of [["card", cardHtml], ["key figure", key!], ["version", first!]] as const) {
+      const t = text(block);
+      assert.match(t, /27\.321 €/, `${where}: the figure`);
+      assert.match(t, /precio según prensa/i, `${where}: the label`);
+      assert.ok(t.includes("Revista Ejemplo"), `${where}: the outlet`);
+      assert.match(block, new RegExp(`<a[^>]*href="${URL_}"`), `${where}: the outlet's link`);
+      assert.match(block, /<time[^>]*datetime="2026-10"/, `${where}: the date of the tariff`);
+    }
+    for (const block of [key!, first!]) assert.ok(text(block).includes("Sale de una única fuente y no es el PVP de la marca."));
+    // «PVP» only appears in that note, which says it is not one.
+    for (const t of [text(cardHtml), text(key!), text(first!)]) {
+      assert.doesNotMatch(t.replace("no es el PVP de la marca", ""), /\bPVP\b/, "never called PVP");
+    }
   });
 
   test("PRD-001 CA-25: «Precio por confirmar» on the card and the page, the model stays published, no figure anywhere", () => {
