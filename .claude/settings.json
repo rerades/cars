@@ -1,4 +1,65 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(/.secrets/**)",
+
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/scripts/check.sh)",
+      "Edit(/web/tests/aceptacion-*.test.ts)",
+
+      "Bash(git reset --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .)",
+      "Bash(git checkout -f*)",
+      "Bash(git restore *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git branch -D *)",
+
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push *+*)",
+      "Bash(git push * main)",
+      "Bash(git push *:main)",
+      "Bash(git push *:refs/heads/main)",
+      "Bash(git push * main *)",
+      "Bash(git push *--delete*)",
+      "Bash(git push * :*)",
+
+      "Bash(rm *data/*)",
+      "Bash(git rm *data/*)",
+
+      "mcp__render__create_*",
+      "mcp__render__update_*",
+      "mcp__render__trigger_*",
+      "mcp__render__suspend_*",
+      "mcp__render__resume_*",
+      "mcp__render__run_*",
+      "mcp__render__start_*",
+      "mcp__render__cancel_*",
+      "mcp__render__approve_*",
+      "mcp__render__submit_*",
+
+      "mcp__langfuse__create*",
+      "mcp__langfuse__update*",
+      "mcp__langfuse__delete*",
+      "mcp__langfuse__upsert*",
+      "mcp__langfuse__add*",
+      "mcp__langfuse__batch*",
+      "mcp__langfuse__attach*",
+      "mcp__langfuse__detach*",
+      "mcp__langfuse__set*",
+      "mcp__langfuse__run*",
+      "mcp__langfuse__refresh*",
+      "mcp__langfuse__save*",
+      "mcp__langfuse__convert*",
+      "mcp__langfuse__submit*"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -7,6 +68,12 @@
           { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_paths.ts\"" },
           { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/log_action.ts\"" }
         ]
+      },
+      {
+        "matcher": "^Bash$|^mcp__.*merge.*",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/no_merge_in_cloud.ts\"" }
+        ]
       }
     ],
     "PostToolUse": [
@@ -14,6 +81,13 @@
         "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|WebFetch|WebSearch",
         "hooks": [
           { "type": "command", "command": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/log_action.ts\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash", "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"] }
         ]
       }
     ]

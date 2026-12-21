@@ -1,0 +1,26 @@
+# Files that decide what passes, and the risky paths. One owner, so main does not require a
+# code owner review (GitHub does not let you approve your own PR, and it would stop the factory's
+# merges); this list says which changes the person reads line by line.
+
+# What a session must pass before it stops, and how it is enforced
+/scripts/check.sh                   @area73
+/.claude/hooks/                     @area73
+/.claude/settings.json              @area73
+/web/tests/aceptacion-*.test.ts     @area73
+
+# What CI checks, and who is asked
+/.github/workflows/                 @area73
+/.github/CODEOWNERS                 @area73
+
+# What merges without the person, and how much the factory spends (ADR-0002, ADR-0011, ADR-0020)
+/factory/merge.ts                   @area73
+/factory/trust.ts                   @area73
+/factory/verify-data.ts             @area73
+/factory/validate-data.ts           @area73
+/factory/budgets.yaml               @area73
+/.claude/agents/reviewer.md         @area73
+
+# The contract: sources (ADR-0001), decisions and instructions
+/data/sources/                      @area73
+/docs/architecture/adr/             @area73
+/CLAUDE.md                          @area73
