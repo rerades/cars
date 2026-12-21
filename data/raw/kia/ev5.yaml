@@ -24,7 +24,8 @@ versions:
     power_kw: {value: 160, note: "IDAE id 608209", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-06, tier: T2}
     price: null
 images:
-  - file: "data/images/kia/ev5/frontal.jpg"
+  - file: "data/images/kia/ev5/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Kia_EV5_GT-Line_Auto_Zuerich_2025_DSC_3411.jpg/1280px-Kia_EV5_GT-Line_Auto_Zuerich_2025_DSC_3411.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Kia_EV5_GT-Line_Auto_Zuerich_2025_DSC_3411.jpg"
     source_id: wikimedia-commons

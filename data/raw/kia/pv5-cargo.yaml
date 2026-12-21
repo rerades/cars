@@ -21,7 +21,8 @@ versions:
     power_kw: {value: 120, note: "IDAE ids 607476, 607478, 607479, 613719, 613721, 613722", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-13, tier: T2}
     price: null
 images:
-  - file: "data/images/kia/pv5-cargo/frontal.jpg"
+  - file: "data/images/kia/pv5-cargo/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Kia_PV5_Cargo_IMG_7825.jpg/1280px-Kia_PV5_Cargo_IMG_7825.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Kia_PV5_Cargo_IMG_7825.jpg"
     source_id: wikimedia-commons
