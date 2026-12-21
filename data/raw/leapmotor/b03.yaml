@@ -29,7 +29,8 @@ versions:
     dc_max_kw: {value: 133, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b03", retrieved: 2026-12-06, tier: T1}
     price: null
 images:
-  - file: data/images/leapmotor/b03/frontal.jpg
+  - file: data/images/leapmotor/b03/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Leapmotor_B03_-_Avant.jpg/1280px-Leapmotor_B03_-_Avant.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Leapmotor_B03_-_Avant.jpg"
     source_id: wikimedia-commons

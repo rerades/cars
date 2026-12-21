@@ -25,7 +25,8 @@ versions:
     dc_max_kw: {value: 180, note: "pestaña ProMax AWD de la ficha", source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/c10", retrieved: 2026-10-13, tier: T1}
     price: null
 images:
-  - file: data/images/leapmotor/c10/exterior.jpg
+  - file: data/images/leapmotor/c10/exterior.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2024_Leapmotor_C10_Design.jpg/1280px-2024_Leapmotor_C10_Design.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2024_Leapmotor_C10_Design.jpg"
     source_id: wikimedia-commons

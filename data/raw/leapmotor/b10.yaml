@@ -19,7 +19,8 @@ versions:
     dc_max_kw: {value: 168, note: "pestaña ProMax de la ficha", source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b10", retrieved: 2026-11-01, tier: T1}
     price: null
 images:
-  - file: "data/images/leapmotor/b10/frontal.jpg"
+  - file: "data/images/leapmotor/b10/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg/1280px-Leapmotor_B10_Design_Pro_Max_%E2%80%93_f_25012026.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Leapmotor_B10_Design_Pro_Max_–_f_25012026.jpg"
     source_id: wikimedia-commons
