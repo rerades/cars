@@ -2,7 +2,7 @@
 brand: mini
 brand_name: MINI
 model: Aceman
-status: {value: on_sale, note: "el artículo (21/06/2024) dice que se puede reservar en España; no confirmado hoy con fuente T1", source_id: hibridosyelectricos-es, url: "https://www.hibridosyelectricos.com/coches/mini-aceman-se-estrena-en-espana-37250-euros-con-hasta-218-cv-400-kilometros-autonomia_74703_102.html", retrieved: 2026-10-14, tier: T3}
+status: {value: on_sale, note: "Diariomotor (T3): «Actualmente se comercializa la primera generación, presentada en 2024» y lista precios del MINI Aceman en diciembre 2026; no confirmado con fuente T1 (mini.es no se pudo leer)", source_id: diariomotor-es, url: "https://www.diariomotor.com/coche/mini-aceman/", retrieved: 2026-12-22, tier: T3}
 launch: null
 segment: null
 needs_review: true
@@ -31,6 +31,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "status (2026-12-22): la URL anterior de hibridosyelectricos-es da HTTP 404 (fetch-page.ts). mini.es (https://www.mini.es/es_ES/home/range/all-electric-mini-aceman.html) sigue sin leerse (fetch failed); status pasa a diariomotor-es (T3)."
   - "mini.es no se pudo leer (timeouts): sin precios (price: null) ni confirmación T1 de versiones a la venta hoy."
   - "Versiones y datos del IDAE (ids 609151, 609152, 609153). Los medios dan otras cifras (Aceman E 42,5 kWh; SE 54,2 kWh, 405 km): no coinciden con el IDAE."
   - "launch: el artículo T3 es de 21/06/2024 y solo dice que se puede reservar; no da una fecha de inicio de venta; null."
