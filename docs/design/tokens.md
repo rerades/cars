@@ -8,6 +8,8 @@ Los componentes citan el token, nunca el valor. Ámbito: tarjeta y filtros de PR
 
 ## Color
 
+> **Histórica.** Paleta anterior a la dirección visual: sus valores ya no son los de `web/src/styles/global.css`. Los vigentes están en «Dirección visual», sección «Color».
+
 Junto a cada token, su luminancia relativa (L) y el par de texto/fondo con el que se usa, con su ratio
 (tabla completa en «Contraste»).
 
@@ -49,6 +51,8 @@ Para que ningún control se pinte con valores sueltos:
 Los campos no usan *placeholder* como etiqueta; si alguno lo lleva como ejemplo, va en `ink-600` (7,56).
 
 ## Contraste (WCAG 2.1 AA, RNF-3)
+
+> **Histórica.** Ratios de la paleta anterior a la dirección visual: ya no corresponden a `web/src/styles/global.css`. Las vigentes están en «Dirección visual», sección «Contraste».
 
 Calculado con la fórmula de luminancia relativa de WCAG 2.1 (linealización sRGB con umbral 0,04045 y
 exponente 2,4; ratio = (L1 + 0,05) / (L2 + 0,05)). Se ha hecho a mano, con cuatro decimales en L: margen
@@ -337,8 +341,10 @@ decorativas). Uno nuevo, calculado allí: `on-dark` frente a `on-dark-muted`, **
 enlace del texto de alrededor → los enlaces del pie van subrayados siempre.
 
 ## Pendientes (no se deciden en diseño)
-1. **Verificar las ratios con herramienta.** Están calculadas a mano (sin ejecutar nada en esta revisión);
-   el Desarrollador las confirma y axe en CI (ADR-0006) las vigila. Ninguna está a menos de 0,4 de su umbral.
+1. ~~**Verificar las ratios con herramienta.** Están calculadas a mano (sin ejecutar nada en esta revisión);
+   el Desarrollador las confirma y axe en CI (ADR-0006) las vigila. Ninguna está a menos de 0,4 de su umbral.~~
+   Resuelto el 2026-12-21: lo prueba `web/tests/tokens-contraste.test.ts` (PR #1662), que lee los colores de
+   `web/src/styles/global.css` y comprueba las 24 parejas de «Dirección visual», sección «Contraste».
 2. ~~**Modo de colores forzados** (Windows): las etiquetas pierden su fondo y el borde de tarjeta pasa a
    `CanvasText`; se espera que siga legible porque todo se dice con texto, pero hay que probarlo en un
    navegador real, no se puede comprobar en papel.~~ Resuelto el 2026-12-11: lo prueba
@@ -346,3 +352,9 @@ enlace del texto de alrededor → los enlaces del pie van subrayados siempre.
    un contorno interior de 1 px `CanvasText`, aceptado por el responsable (PR #1510).
 3. **Silueta de segmento**: dibujada en `siluetas-segmento.md`; en la dirección visual, su tamaño y color van en
    «Silueta en la dirección visual». Es decorativa y no tiene requisito de contraste.
+4. **Parejas que dependen de la foto**, fuera de `web/tests/tokens-contraste.test.ts` porque su color final no está
+   en `global.css`, sino que sale de mezclar el token con la imagen:
+   - **Velo del texto sobre foto**: `on-dark` / `on-dark-muted` sobre `ink-950` al 72 % encima del píxel más claro
+     tras `brightness(.86)` (9,1 / 5,1, el par más justo de la tabla). Sigue calculado a mano.
+   - **`cutout-floor`** (`rgb(255 255 255 / 0.07)` sobre `ink-950`, 1,18): solo decorativo, sin umbral; consta para
+     que nadie le ponga texto encima.
