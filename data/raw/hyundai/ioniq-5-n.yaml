@@ -17,6 +17,7 @@ versions:
     price: null
 images: []
 open_questions:
+  - "reviews (2026-12-22): no se añaden por needs_review: true. Candidata para cuando se quite: motorpasion-es «He probado el Hyundai Ioniq 5 N: algún día tenía que pasar, voy a hablar bien de un coche eléctrico que en teoría no debería ser tan bueno» (https://www.motorpasion.com/pruebas-de-coches/hyundai-ioniq-5-n-2026-prueba, batería de 84 kWh). Sin prueba en diariomotor-es (solo noticias y breves)."
   - "Imagen (2026-11-23): rechazada File:Hyundai_IONIQ_5_N_(NE)_front.jpg (CC BY-SA 4.0): salen personas (una dentro del coche) y otro coche al lado. Sin otra imagen revisada; images: []."
   - "Precio: la ficha no publica PVP ni importes (sin «€» en el texto leído) y el configurador no se lee con fetch-page.ts; price: null."
   - "launch: la ficha no da fecha de inicio de venta en España. status on_sale deducido de «Configúralo» / «Oferta»; por eso needs_review: true."
