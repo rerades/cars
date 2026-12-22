@@ -32,6 +32,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0"
 open_questions:
+  - "Reviews (2026-12-22): no se enlaza ninguna (el modelo tiene needs_review: true). Buscado en diariomotor.com y motorpasion.com «prueba Xpeng P7+»: solo noticias de la generación anterior del P7, fichas y precios, ninguna prueba del P7+."
   - "Refresco 2026-11-03: es.motor1.com devolvió HTTP 403 a fetch-page.ts; el retrieved de status (Motor1) no se actualiza."
   - "No se ha encontrado una web oficial de Xpeng en España: sin T1, los precios son null (Motor1 y Carwow citan 45.990 / 49.990 / 55.990 €, solo T3)."
   - "status: on_sale se apoya solo en una noticia T3 de Motor1 cuya fecha no se leyó; ninguna otra fuente confirma que el P7+ se pueda pedir hoy en España. needs_review: true."
