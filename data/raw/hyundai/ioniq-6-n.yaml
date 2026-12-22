@@ -15,6 +15,7 @@ versions:
     price: null
 images: []
 open_questions:
+  - "reviews (2026-12-22): no se añaden por needs_review: true. Candidata para cuando se quite: diariomotor-es «Prueba Hyundai Ioniq 6 N: el deportivo eléctrico que sorprende al volante» (https://www.diariomotor.com/noticia/prueba-hyundai-ioniq-6-n/, 650 CV). Sin prueba en motorpasion-es (solo presentación)."
   - "Imagen: en Commons solo se vieron fotos del IONIQ 6 N Line (acabado del IONIQ 6), no del 6 N; images: []."
   - "Precio: la ficha no publica PVP; price: null."
   - "launch y status: la ficha no da fecha de inicio de venta en España ni dice que se entregue; needs_review: true. El IDAE no tiene fila del IONIQ 6 N (2026-11-23)."
