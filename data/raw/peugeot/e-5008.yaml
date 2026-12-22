@@ -29,6 +29,13 @@ images:
     retrieved: 2026-12-10
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "Siete plazas, 748 litros de maletero y electrificado: probamos la receta SUV del Peugeot 5008 2024 (+vídeo)"
+    url: "https://www.diariomotor.com/noticia/peugeot-5008-2024-prueba/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-22): Diariomotor, la prueba del 5008 2024 trata del e-5008 de 210 CV y 73 kWh (tercera generación, como la ficha). Motorpasión: sin prueba válida; la única pieza de prueba hallada, «Peugeot 5008: llega el SUV definitivo, y cuando lo probéis tu familia y tú, no querréis otra cosa» (motorpasion.com/n/…), trata del 5008 en general y no dice qué versión se probó, así que no se enlaza; la búsqueda «prueba Peugeot E-5008 motorpasion.com» no dio otra."
   - "segment: sale de una fuente T3 (motor-es, D-SUV); www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fuente."
   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/coches-electricos-hibridos para el E-5008 Style Eléctrico 210 (157 kW), precio al contado 43.740 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (157 kW) solo en el nombre de la oferta, no se guarda como dato."
