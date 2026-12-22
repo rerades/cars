@@ -38,6 +38,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Y.Leclercq, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Reviews (2026-12-22): no buscadas; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4)."
   - "needs_review: true porque volkswagen.es no dice que se pueda pedir hoy (solo configurador y oferta); un medio T3 (motor16.com) dice «ya se puede configurar en España»."
   - "launch: sin fecha. segment: volkswagen.es no usa un término de RF-11."
   - "Life: sin precio T1. Tracción, carga DC y AC no leídos en T1."
