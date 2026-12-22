@@ -24,7 +24,8 @@ versions:
     drivetrain: {value: awd, note: "el nombre del IDAE incluye «4MATIC»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     price: null
 images:
-  - file: data/images/mercedes-benz/cla/frontal.jpg
+  - file: data/images/mercedes-benz/cla/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Mercedes-Benz_CLA_250%2B_Coup%C3%A9_%28C174%2C_2026%29_%2855212233029%29.jpg/1280px-Mercedes-Benz_CLA_250%2B_Coup%C3%A9_%28C174%2C_2026%29_%2855212233029%29.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_CLA_250+_Coupé_(C174,_2026)_(55212233029).jpg"
     source_id: wikimedia-commons
