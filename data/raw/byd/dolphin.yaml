@@ -29,6 +29,17 @@ images:
     retrieved: 2026-12-05
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons (File:BYD Dolphin IAA 2023 1X7A0040.jpg)"
+reviews:
+  - title: "23.000 €, buena calidad y a la conquista de Europa: así es el BYD Dolphin 2024, ¡y ya lo hemos probado! (+vídeo)"
+    url: "https://www.diariomotor.com/noticia/byd-dolphin-2024-prueba-video/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-22
+    tier: T3
+  - title: "Probamos el BYD Dolphin, el coche eléctrico más barato de la marca china es también uno de los más recomendables"
+    url: "https://www.motorpasion.com/pruebas-de-coches/byd-dolphin-2025-prueba"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
   - "Precio: el «PVPR Financiando» de https://www.byd.com/es-es/promociones (2026-11-07) no se guarda. La nota (2) de la misma página incluye un adelanto de 2.250 € del Plan Auto+ en los descuentos, y no queda claro si ese PVPR lo resta; las ayudas públicas nunca se restan (researcher.md). Falta un PVP sin oferta o una nota que diga que el precio no incluye la ayuda."
   - "launch: ninguna fuente da la fecha de inicio de venta en España."
