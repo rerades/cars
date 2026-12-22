@@ -36,7 +36,14 @@ images:
     retrieved: 2026-12-10
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "Prueba del Volkswagen ID. Cross"
+    url: "https://www.diariomotor.com/noticia/prueba-volkswagen-id-cross/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-22): Diariomotor enlazada (probó 211 CV con 52 kWh, como Life 155 kW). Motorpasión: buscado «prueba Volkswagen ID. Cross» en motorpasion.com; solo hay artículos de lanzamiento y precio, ninguna prueba."
   - "launch: sin fecha de inicio de pedidos en una fuente leída. segment: volkswagen.es no usa un término de RF-11."
   - "Life 155 kW: sin precio T1 en la ficha. Tracción, carga DC y AC no leídos en T1."
   - "Versiones: el IDAE homologa además Match/Life/Style de 99 kW con 37 kWh y Style 155 kW con 52 kWh; no se añaden sin fuente que diga que se venden hoy."
