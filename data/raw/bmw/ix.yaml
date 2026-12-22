@@ -32,6 +32,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Damian B Oh, CC BY-SA 4.0, vía Wikimedia Commons (https://commons.wikimedia.org/wiki/File:BMW_I20_iX_xDrive40_Black_Sapphire_Metallic_(4).jpg)"
 open_questions:
+  - "Reviews (2026-12-22): sin enlaces porque el modelo tiene needs_review: true (PRD-006, RF-4). Buscado en Diariomotor y Motorpasión: Diariomotor solo tiene la prueba del iX 2022 (generación anterior a la ficha); Motorpasión tiene «Probamos el prototipo del BMW iX…» (https://www.motorpasion.com/pruebas-de-coches/bmw-ix-2025-prototipo-prueba), sin comprobar con fetch-page.ts."
   - "Precio: bmw.es y press.bmwgroup.com no se pueden leer (fetch failed / HTTP 403); sin PVP T1, price null en todas las versiones."
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3. Se han incluido xDrive45, xDrive60 y M70 xDrive (filas sin fecha, una por versión); las xDrive40, xDrive50 y M60 (2021-2023) no se han incluido por parecer anteriores, sin que ninguna fuente lo confirme. Confirmar en bmw.es."
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída (las notas de prensa halladas son de 2021)."

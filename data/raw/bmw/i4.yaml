@@ -37,6 +37,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Damian B Oh, CC BY-SA 4.0, vía Wikimedia Commons (https://commons.wikimedia.org/wiki/File:BMW_G26E_i4_eDrive40_M_Sport_Tanzanite_Blue_II_Metallic_(1).jpg)"
 open_questions:
+  - "Reviews (2026-12-22): sin enlaces porque el modelo tiene needs_review: true (PRD-006, RF-4). Buscado en Diariomotor y Motorpasión: Diariomotor solo tiene la ficha de gama, sin prueba; Motorpasión tiene pruebas del i4 M50 (p. ej. https://www.motorpasion.com/pruebas-de-coches/prueba-bmw-i4-m50-2025), sin comprobar con fetch-page.ts ni contra la generación de la ficha."
   - "Precio: bmw.es y press.bmwgroup.com no se pueden leer (fetch failed / HTTP 403); sin PVP T1, price null en todas las versiones."
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3; las filas sin fecha (códigos HD) parecen del modelo actual, pero ni el IDAE ni otra fuente lo dicen; confirmar en bmw.es versiones y cifras vigentes (eDrive35, eDrive40, M50, M60 xDrive)."
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída."
