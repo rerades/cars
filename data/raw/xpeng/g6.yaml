@@ -28,6 +28,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Reviews (2026-12-22): no se enlaza ninguna (el modelo tiene needs_review: true). Buscado en diariomotor.com y motorpasion.com «prueba/probamos Xpeng G6»: solo noticias de precio, ofertas y carga (p. ej. diariomotor.com/noticia/precio-xpeng-g6-2026/), ninguna prueba de conducción."
   - "No se ha encontrado una web oficial de Xpeng en España (xpeng.com/es devuelve 404; xpeng.com es global y en inglés): sin T1, todos los precios son null."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir (motor.es, 2024-09-24, solo da precios vigentes desde septiembre de 2024)."
   - "segment: motor.es lo llama «SUV Coupé», que no está en la lista de RF-11: null."
