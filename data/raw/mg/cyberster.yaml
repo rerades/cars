@@ -22,6 +22,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "reviews: sin enlace (2026-12-22). diariomotor-es solo tiene ficha y noticias de diseño del Cyberster, sin prueba. motorpasion-es tiene «Nos subimos al MG Cyberster…» (https://www.motorpasion.com/coches-electricos/primer-contacto-mg-cyberster-2024), pero dice «todavía no hemos podido conducirlo» y es un contacto estático de 2024 con datos de preproducción (64 y 77 kWh, 314 y 544 CV), que no coinciden con la ficha; no se enlaza."
   - "launch: la web no publica fecha de inicio de venta en España."
   - "Precio: la ficha no lo publica; el configurador no se leyó."
   - "Versiones, batería y tracción: no publicadas en la ficha; se registra una sola versión genérica."
