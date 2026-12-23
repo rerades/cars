@@ -18,7 +18,8 @@ versions:
     dc_max_kw: {value: 174, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/b05", retrieved: 2026-11-01, tier: T1}
     price: null
 images:
-  - file: "data/images/leapmotor/b05/frontal.jpg"
+  - file: "data/images/leapmotor/b05/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg/1280px-Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Leapmotor_B05_front_Pozna%C5%84_Motor_Show_2026.jpg"
     source_id: wikimedia-commons

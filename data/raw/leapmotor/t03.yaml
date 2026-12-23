@@ -13,7 +13,8 @@ versions:
     dc_max_kw: {value: 45, source_id: leapmotor-es, url: "https://www.leapmotor.net/es-es/modelos/t03", retrieved: 2026-11-01, tier: T1}
     price: null   # el único precio publicado incluye Plan Auto+ y CAE (13.300 €); no hay PVP sin ayudas
 images:
-  - file: data/images/leapmotor/t03/frontal.jpg
+  - file: data/images/leapmotor/t03/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Leapmotor_T03_%E2%80%93_f_24032026.jpg/1280px-Leapmotor_T03_%E2%80%93_f_24032026.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Leapmotor_T03_–_f_24032026.jpg"
     source_id: wikimedia-commons
