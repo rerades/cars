@@ -95,8 +95,9 @@ agents:
     max_turns_per_run: 40
     api_key_env: RETOUCHER_API_KEY
     write_paths: [data/images/, data/raw/, ops/retouch/, docs/bitacora/]
-    # No network (ADR-0025, point 1). The script writes the pixels; git checkout and rm undo a rejected retouch.
-    allowed_tools: [Read, Glob, Grep, Edit, "Bash(node factory/retouch-image.ts:*)", "Bash(git checkout -- data/images/:*)", "Bash(rm data/images/:*)", "Bash(node factory/bitacora.ts:*)"]
+    # No network (ADR-0025, point 1). The script writes the pixels and, with --accept and --reject, deletes or
+    # restores the photo files (2026-12-23): the deny rules of #1680 refuse rm and git checkout -- under data/.
+    allowed_tools: [Read, Glob, Grep, Edit, "Bash(node factory/retouch-image.ts:*)", "Bash(node factory/bitacora.ts:*)"]
     network: false
 
   devops:
