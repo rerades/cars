@@ -31,7 +31,14 @@ images:
     retrieved: 2026-10-12
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "El Hyundai Ioniq 9 es el SUV eléctrico más cómodo que hemos probado: cinco metros de largo y dos de ancho que se mueven como una alfombra voladora"
+    url: "https://www.motorpasion.com/pruebas-de-coches/prueba-hyundai-ioniq-9-2026"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-22): Motorpasión enlazada (batería 110,3 kWh, igual que la ficha; probó la versión eCalligraphy AWD de 435 CV, que no está entre las versiones del fichero, así que sin `version`). Diariomotor: buscado «prueba Hyundai Ioniq 9» en diariomotor.com; solo hay noticias, fichas y precios, ninguna prueba."
   - "launch: la ficha no da fecha de inicio de venta en España."
   - "segment: no refrescado el 2026-12-13. La ficha dice «SUV eléctrico de tres filas» y versiones de 6 o 7 plazas, sin letra de segmento: no está en la tabla de equivalencias de data-model.md, así que `suv_grande` no se sostiene con la regla. Una persona debe decidir si pasa a `null`."
   - "Versiones AWD y AWD Performance (acabados ENERGY, CALLIGRAPHY, BLACK INK): la ficha cita sus motores (AWD 70+160 kW; AWD Performance 160+160 kW) pero no su potencia total ni su precio; el configurador no se pinta sin scripts."

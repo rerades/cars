@@ -37,7 +37,14 @@ images:
     retrieved: 2026-11-23
     license: "CC-BY-SA-4.0"
     attribution: "Brewster239, CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "He probado el Volkswagen ID. Polo: se despide para siempre de la gasolina. Ahora quiere ser un superventas eléctrico"
+    url: "https://www.motorpasion.com/pruebas-de-coches/volkswagen-id-polo-electrico-prueba-contacto-espana"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-22): Motorpasión enlazada (probó 211 CV con 52 kWh, como Life 155 kW). Diariomotor: buscado «prueba Volkswagen ID. Polo» en diariomotor.com; solo hay artículos de gama, precio y GTI, ninguna prueba de conducción."
   - "launch: la fecha de inicio de pedidos en España no la da ninguna fuente leída (hibridosyelectricos.com habla de pedidos en julio, sin fecha exacta). segment: volkswagen.es no usa un término de RF-11."
   - "Life 155 kW: sin precio (volkswagen.es solo da el del Match; el «precio de lista» de 35.070 € de un artículo T3 no es T1 y no se guarda). Tracción, carga DC y AC no leídos en T1 (el artículo T3 cita 90 kW DC con 37 kWh y 105 kW con 52 kWh; no se guarda)."
   - "Versiones: el IDAE homologa además Life 85/99 kW (37 kWh), Style 99 kW (37 kWh), Style 155 kW y 1st Edition (52 kWh) y GTI 166 kW; no se añaden sin fuente que diga que se venden hoy."

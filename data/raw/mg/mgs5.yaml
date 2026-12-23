@@ -29,6 +29,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Chanokchon, CC BY-SA 4.0"
 open_questions:
+  - "reviews: sin enlace (2026-12-22). Búsqueda de «prueba MG S5 EV / MGS5» en diariomotor-es (solo un artículo de precios, no es una prueba) y en motorpasion-es (nada); no hay review de ninguno de los dos medios."
   - "launch: la web no publica fecha de inicio de venta en España (figura como NUEVO)."
   - "segment: la web lo presenta como SUV eléctrico sin indicar tamaño; no se asigna suv_pequeno/compacto/grande sin fuente."
   - "MGS5 EV Comfort 49kW: el pie legal lo cita pero no da su precio; price null."

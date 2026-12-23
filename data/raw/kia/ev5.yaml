@@ -32,7 +32,14 @@ images:
     retrieved: 2026-12-05
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "Probamos el Kia EV5: la versión eléctrica del Sportage tiene una habitabilidad de locos y autonomía para ir a la playa sin tener que parar"
+    url: "https://www.motorpasion.com/pruebas-de-coches/kia-ev5-2026-prueba-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "reviews (2026-12-22): sin prueba del EV5 en diariomotor-es; buscado «prueba Kia EV5» en diariomotor.com, solo noticias y ficha."
   - "Precio (PVP sin ayudas): no publicado en la ficha; configurador interactivo no legible. Mirado el 2026-10-23, el 2026-10-31 y el 2026-12-13 (el configurador solo da una nota legal con oferta válida hasta el 31/12/2026, sin importe por modelo ni versión): ficha /descubrelo/ sin precio, sin lista de tarifas ni PDF. Los 'Desde' de concesionario no se asocian a una versión ni son PVP: no se usan."
   - "launch: sin fecha de inicio de venta en España en fuente T1."
   - "segment: la ficha dice 'SUV EV' sin tamaño; queda vacío."

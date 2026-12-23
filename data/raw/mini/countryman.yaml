@@ -27,6 +27,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Reviews (2026-12-22): no se enlaza ninguna (el modelo tiene needs_review: true). Buscado en diariomotor.com y motorpasion.com pruebas del Countryman eléctrico: solo pruebas del Cooper S E Countryman All4 (híbrido enchufable, generación anterior) y del Countryman de gasolina de 2024, que no son este modelo; Diariomotor solo tiene fichas del eléctrico."
   - "mini.es no se pudo leer (timeouts): sin precios (price: null) ni confirmación T1 de versiones a la venta hoy."
   - "Se usa la homologación 03/2026 (la más reciente, regla de la PR #347) y no la de 03/2024; ninguna fuente T1 confirma cuál se entrega hoy."
   - "launch: motor.es (09/02/2024) no da fecha de inicio de venta como tal; null."

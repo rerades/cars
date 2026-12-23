@@ -28,6 +28,17 @@ images:
     retrieved: 2026-12-05
     license: CC-BY-SA-4.0
     attribution: "Ethan Llamas, CC BY-SA 4.0, via Wikimedia Commons (File:2023 BYD Seal U EV, 06-24-2024.jpg)"
+reviews:
+  - title: "Prueba del BYD Seal U 2024"
+    url: "https://www.diariomotor.com/noticia/prueba-byd-seal-u-2024/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-22
+    tier: T3
+  - title: "Probamos el BYD Seal U: un SUV eléctrico chino que no me haría plantearme comprar un Volkswagen ID.4"
+    url: "https://www.motorpasion.com/pruebas-de-coches/byd-seal-u-prueba-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
   - "segment: la web dice «El SUV familiar eléctrico», sin letra de segmento ni tamaño de la tabla; sin segmento."
   - "launch: ninguna fuente da la fecha de inicio de venta en España."
