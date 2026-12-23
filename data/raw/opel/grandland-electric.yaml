@@ -45,7 +45,8 @@ versions:
     drivetrain: {value: awd, note: "«AWD» en el nombre de la homologación IDAE id 607914", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-07, tier: T2}
     price: null
 images:
-  - file: data/images/opel/grandland-electric/frontal.jpg
+  - file: data/images/opel/grandland-electric/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Opel_Grandland_Electric_GS_%28B%29_%E2%80%93_f_19072025.jpg/1280px-Opel_Grandland_Electric_GS_%28B%29_%E2%80%93_f_19072025.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Opel_Grandland_Electric_GS_(B)_–_f_19072025.jpg"
     source_id: wikimedia-commons
