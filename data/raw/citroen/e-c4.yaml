@@ -46,7 +46,14 @@ images:
     retrieved: 2026-10-15
     license: "CC-BY-SA-3.0-DE"
     attribution: "M 93, CC BY-SA 3.0 de, via Wikimedia Commons"
+reviews:
+  - title: "Probamos el nuevo Citroën C4: un compacto tan amplio y cómodo como una berlina. El más barato tiene etiqueta ECO"
+    url: "https://www.motorpasion.com/pruebas-de-coches/citroen-c4-c4-x-2025-prueba-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-22): Diariomotor no tiene prueba de la generación actual del ë-C4 (2025: 100 kW/50 kWh y 115 kW/54 kWh); su «Citroën ë-C4, prueba en vídeo» (https://www.diariomotor.com/noticia/prueba-citroen-e-c4-video/) es del ë-C4 anterior (WLTP 352 km, 136 CV) y no se enlaza."
   - "Precio: citroen.es responde 403 a la lectura automática (2026-10-13) y no hay otra fuente T1 registrada en data/sources/ (citroen.es no está registrada, así que fetch-page.ts no la abre); todas las versiones con price null. Refresco 2026-11-01: sin cambios."
   - "ë-C4 X (berlina): el mismo medio la lista (You, Plus 100 y 115 kW, Max) pero no se ha escrito como modelo aparte en esta ejecución."
   - "La fila del IDAE id 552580 («Nuevo ë-C4 Eléctrico 100 KW», 338 km) no indica acabado y no se ha asignado a ninguna versión."

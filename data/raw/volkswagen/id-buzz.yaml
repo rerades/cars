@@ -40,6 +40,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Reviews (2026-12-22): sin enlace. Motorpasión: la prueba (volkswagen-id-buzz-prueba) es de la versión Pro de 204 CV y 77 kWh, distinta de las del fichero (286 y 340 CV, 86 kWh). Diariomotor: «prueba» de 2022 sobre un prototipo (volkswagen-id-buzz-prueba) y un artículo de la batalla larga de 286 CV y 86 kWh (precio-volkswagen-id-buzz-lwb-2024-pros-contras) que no es una prueba de conducción."
   - "Versiones: el IDAE (fetch-idae.ts «Volkswagen Vehículos Comerciales») no dice cuáles se venden hoy. Se guardan e-Motion (oferta de la ficha), Pro Batalla larga (467 km, cifra de la ficha) y GTX (la ficha lo lista); otras filas del IDAE (1st Edition, Pro 150 kW, Origin, e-Motion 86 kWh) no se añaden sin fuente que diga que se venden."
   - "e-Motion 210 kW: la oferta de la ficha dice 79 kWh, pero el IDAE solo tiene e-Motion 210 kW con 86 kWh (ids 611844 y 612026); no se guarda batería ni WLTP para esta versión. La ficha cita también «hasta 443 km» (e-Motion) y «hasta 469 km» (Pro 7 plazas), que no coinciden con ninguna fila del IDAE."
   - "Precio: solo la oferta financiada de e-Motion (válida hasta el 30.11.2026, leída con fetch-page.ts el 2026-11-12). Sin PVP limpio ni precio de las otras versiones; releer o poner null cuando venza."

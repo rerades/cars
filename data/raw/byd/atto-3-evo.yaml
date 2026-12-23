@@ -26,7 +26,14 @@ images:
     retrieved: 2026-12-05
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0"
+reviews:
+  - title: "Probamos el BYD Atto 3 EVO: por coches como este la industria europea tiene que tener miedo de las marcas chinas"
+    url: "https://www.motorpasion.com/pruebas-de-coches/prueba-byd-atto-3-evo-2026"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "reviews: diariomotor-es no tiene una prueba del Atto 3 EVO (2026-12-22: solo una oferta de marzo de 2026); solo hay review de motorpasion-es, que trata la generación EVO (74,8 kWh, 313 y 449 CV)."
   - "Precio: el «PVPR Financiando» de https://www.byd.com/es-es/promociones (2026-11-07) no se guarda. La nota (2) de la misma página incluye un adelanto de 2.250 € del Plan Auto+ en los descuentos, y no queda claro si ese PVPR lo resta; las ayudas públicas nunca se restan (researcher.md). Falta un PVP sin oferta o una nota que diga que el precio no incluye la ayuda."
   - "segment: la web lo llama «SUV mediano eléctrico», sin tamaño de la tabla; sin segmento."
   - "launch: ninguna fuente da la fecha de inicio de venta en España."

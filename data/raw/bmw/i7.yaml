@@ -54,6 +54,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Damian B Oh, CC BY-SA 4.0, vía Wikimedia Commons (https://commons.wikimedia.org/wiki/File:BMW_G70_i7_xDrive60_M_Sport_Individual_Two-tone_Velvet_Orchid_Edition_(3).jpg)"
 open_questions:
+  - "Reviews (2026-12-22): sin enlaces porque el modelo tiene needs_review: true (PRD-006, RF-4). Buscado en Diariomotor y Motorpasión: solo noticias, fichas y un primer contacto de Motorpasión (https://www.motorpasion.com/bmw/bmw-i7-primer-contacto) de la batería de 101,7 kWh, anterior a la de 112,5 kWh de la ficha; sin prueba de la generación actual."
   - "Precio: bmw.es y press.bmwgroup.com no se pueden leer (fetch failed / HTTP 403); sin PVP T1, price null en todas las versiones."
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3. Las homologaciones de 07/2026 (50, 60 y M70 xDrive) son las más recientes; el i7 eDrive50 (2023) no tiene fila posterior y no se ha incluido. Confirmar en bmw.es."
   - "Precio de prensa (km77-es, 2026-12-12): el i7 M70 xDrive no se escribe. km77 da 500 kW y 686 km WLTP (190.600 €, tarifa 08/2026, https://www.km77.com/coches/bmw/i7/2026/estandar/estandar/i7-m70-xdrive/datos) y el fichero 485 kW y 559 km (IDAE): no es la misma versión sin más. En 50 y 60 xDrive coinciden potencia y batería pero km77 da 727 km WLTP frente a 611 y 624 del IDAE; revisar cuál es vigente."

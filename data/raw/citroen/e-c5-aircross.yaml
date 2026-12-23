@@ -29,6 +29,17 @@ images:
     retrieved: 2026-12-05
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "Hemos probado el Citroën C5 Aircross: el SUV medio más refinado y cómodo de su segmento ahora tiene más personalidad y opciones mecánicas para todos los gustos"
+    url: "https://www.motorpasion.com/pruebas-de-coches/citroen-c5-aircross-2025-prueba"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
+  - title: "Primer contacto con el Citroën C5 Aircross 2026, en vídeo"
+    url: "https://www.diariomotor.com/noticia/contacto-citroen-c5-aircross-2026/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
   - "Precio: citroen.es responde 403 a la lectura automática (2026-10-13) y no hay otra fuente T1 registrada en data/sources/ (citroen.es no está registrada, así que fetch-page.ts no la abre); todas las versiones con price null. Refresco 2026-11-01: sin cambios."
   - "Launch: los medios leídos no dan fecha de inicio de venta en España (hibridosyelectricos, 20/08/2025: pedidos abiertos «unas semanas» antes); se omite."

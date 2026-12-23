@@ -34,6 +34,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Reviews (2026-12-22): sin enlaces porque el modelo tiene needs_review: true (PRD-006, RF-4). Buscado en Diariomotor y Motorpasión: Diariomotor tiene «Prueba Volvo EX90 [vídeo]» (https://www.diariomotor.com/noticia/prueba-volvo-ex90/), sin comprobar con fetch-page.ts ni contra la generación de la ficha (MY27); Motorpasión, sin prueba localizada."
   - "Web oficial volvocars.com/es devuelve 403 (reintentado el 2026-11-02): precios sin leer (price null) y versiones sin confirmar en T1."
   - "Versiones tomadas del IDAE (MY27, el año modelo más reciente). coches.com no detalla versiones del EX90; no se sabe cuáles se venden hoy."
   - "launch: ninguna fuente da la fecha desde la que se pide en España."

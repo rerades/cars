@@ -29,7 +29,14 @@ images:
     retrieved: 2026-10-15
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "Probamos el Peugeot e-308 y e-308 SW, el coche eléctrico que no quiere parecerlo (+vídeo)"
+    url: "https://www.diariomotor.com/noticia/prueba-peugeot-e-308-video/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-22): Diariomotor enlazada (prueba del e-308 y e-308 SW, 156 CV y 54 kWh, como la ficha). Motorpasión: su prueba (peugeot-e-308-prueba-contacto) es del e-308 de cinco puertas y solo cita el SW en maletero y precio; no se enlaza."
   - "Imagen (2026-11-18): rechazada, causa `cortado`: postes del stand delante del morro y otros coches pegados a ambos lados; además hay un cartel apoyado en el parabrisas. Buscado el 2026-12-06 en Wikimedia Commons («Peugeot 308 SW 2025», «Peugeot 308 SW 2026», «e-308 SW»): del e-308 SW solo están DSC 3023 (la actual) y DSC 3026 (trasera, `angulo`); los «2025 Peugeot 308 C SW» (IMG 5202, 6984, 8236) no dicen en su descripción que sean el eléctrico."
   - "segment: sale de una fuente T3 (motor16-es); www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fecha en fuente registrada."
   - "Imagen: no se buscó un fichero de e-308 SW en Commons con garantía de que sea el SW."

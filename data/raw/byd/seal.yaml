@@ -39,6 +39,17 @@ images:
     retrieved: 2026-12-05
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons (File:BYD Seal IAA 2023 1X7A0026.jpg)"
+reviews:
+  - title: "Prueba a fondo BYD Seal: el anti-Tesla Model 3 [vídeo]"
+    url: "https://www.diariomotor.com/noticia/prueba-review-a-fondo-byd-seal-video/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-22
+    tier: T3
+  - title: "Probamos el BYD Seal: el coche eléctrico que me compraría en vez de un Tesla Model 3. Es más barato y ofrece casi lo mismo"
+    url: "https://www.motorpasion.com/pruebas-de-coches/byd-seal-awd-530-cv-2025-prueba"
+    source_id: motorpasion-es
+    retrieved: 2026-12-22
+    tier: T3
 open_questions:
   - "launch: ninguna fuente da la fecha de inicio de venta en España."
   - "Precios: la promoción de Seal Comfort (color Indigo grey) solo da entrada, cuotas y última cuota, sin PVPR; no hay PVP. Sin precio en ninguna versión."
