@@ -103,6 +103,82 @@ for (const p of pairs) {
   });
 }
 
+// docs/design/tokens.md, Pendientes 4: text over a photo. Worst case = a white pixel of the photo, run through the
+// CSS filter of the photo components and covered by the scrim at its translucent stop. Filter, alpha and scrim color
+// are read from the source files, so changing any of them changes this result.
+const readSrc = (p: string) => readFileSync(join(WEB, "src", p), "utf8");
+const FILES = {
+  screen: readSrc("components/ScreenPhoto.astro"),
+  cutout: readSrc("components/CutoutPhoto.astro"),
+  card: readSrc("components/ModelCard.astro"),
+  page: readSrc("pages/marcas/[marca]/[modelo].astro"),
+};
+
+type RGB = [number, number, number];
+
+function filterOf(source: string): { saturate: number; contrast: number; brightness: number } {
+  const m = source.match(/filter:\s*saturate\(([\d.]+)\)\s*contrast\(([\d.]+)\)\s*brightness\(([\d.]+)\)/);
+  assert.ok(m, "photo filter (saturate, contrast, brightness) not found");
+  return { saturate: Number(m[1]), contrast: Number(m[2]), brightness: Number(m[3]) };
+}
+
+/** Applies saturate, contrast and brightness in that order (Filter Effects spec). */
+function applyFilter(px: RGB, f: { saturate: number; contrast: number; brightness: number }): RGB {
+  const [r, g, b] = px;
+  const s = f.saturate;
+  const sat: RGB = [
+    (0.213 + 0.787 * s) * r + (0.715 - 0.715 * s) * g + (0.072 - 0.072 * s) * b,
+    (0.213 - 0.213 * s) * r + (0.715 + 0.285 * s) * g + (0.072 - 0.072 * s) * b,
+    (0.213 - 0.213 * s) * r + (0.715 - 0.715 * s) * g + (0.072 + 0.928 * s) * b,
+  ];
+  const clamp = (c: number) => Math.min(255, Math.max(0, c));
+  return sat.map((c) => {
+    const contrasted = clamp((clamp(c) - 127.5) * f.contrast + 127.5);
+    return clamp(contrasted * f.brightness);
+  }) as RGB;
+}
+
+function scrimRgb(source: string): RGB {
+  const m = source.match(/--scrim-rgb:\s*(\d+) (\d+) (\d+)/);
+  assert.ok(m, "--scrim-rgb not found");
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+
+/** Lowest alpha of the scrim stops that sit next to `transparent` (where the photo shows through under the text). */
+function scrimAlpha(source: string): number {
+  const re = /transparent[^,)]*,\s*rgb\(var\(--scrim-rgb\) \/ ([\d.]+)\)|rgb\(var\(--scrim-rgb\) \/ ([\d.]+)\) [\d.]+%,\s*transparent/g;
+  const alphas = [...source.matchAll(re)].map((m) => Number(m[1] ?? m[2]));
+  assert.ok(alphas.length > 0, "scrim stops not found");
+  return Math.min(...alphas);
+}
+
+const hex = (c: RGB) => "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+
+/** The worst-case background behind the text for a given scrim alpha. */
+function worstBackground(alpha: number): string {
+  const rgb = scrimRgb(FILES.card);
+  assert.deepEqual(scrimRgb(FILES.page), rgb, "card and model page use different --scrim-rgb");
+  const filter = filterOf(FILES.screen);
+  assert.deepEqual(filterOf(FILES.cutout), filter, "ScreenPhoto and CutoutPhoto use different filters");
+  const photo = applyFilter([255, 255, 255], filter);
+  return hex(photo.map((c, i) => c * (1 - alpha) + rgb[i] * alpha) as RGB);
+}
+
+test("text over a photo: on-dark and on-dark-muted reach 4.5:1 on the worst case under the scrim", () => {
+  const alpha = Math.min(scrimAlpha(FILES.card), scrimAlpha(FILES.page));
+  const bg = worstBackground(alpha);
+  // Inside .band-dark, ink-900 is on-dark and ink-600 is on-dark-muted (the text colors of the band).
+  const onDark = ratio(d("ink-900"), bg);
+  const muted = ratio(d("ink-600"), bg);
+  assert.ok(onDark >= 4.5, `on-dark over photo: ${onDark.toFixed(2)} is below 4.5`);
+  assert.ok(muted >= 4.5, `on-dark-muted over photo: ${muted.toFixed(2)} is below 4.5`);
+});
+
+test("text over a photo: the check fails if the scrim alpha drops to 0.3", () => {
+  const bg = worstBackground(0.3);
+  assert.ok(ratio(d("ink-600"), bg) < 4.5);
+});
+
 test("a link next to text is not told apart by color alone (so links stay underlined)", () => {
   assert.ok(ratio(t("brand-600"), t("ink-900")) < 3);
   assert.ok(ratio(t("on-dark"), t("on-dark-muted")) < 3);
