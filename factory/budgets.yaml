@@ -39,7 +39,7 @@ agents:
   # suma asignada: 200 USD de los 200 del tope global (0 sin asignar): ningún agente puede agotarlo solo
   researcher:
     max_runs_per_day: 10   # 12 marcas en cola a ~0,24 USD cada una: el tope mensual no se mueve
-    max_usd_per_period: 41   # 33 -> 41 on 2026-12-21: 8 from the developer, which has no ready story; 13 review-link tasks (PRD-006) and a broken source queued with 4.33 left; 38 -> 33 on 2026-12-04: 5 to the retoucher, 22 brand passes queued; 53 -> 38 on 2026-11-17: 15 to the designer, 31.05 spent, UX first (2026-11-06); 50 -> 53 on 2026-10-28: six price and page_name tasks queued with 8.43 left, from the unassigned 15; 40 -> 50 on 2026-10-21: six tasks queued for one night (prices, images, reviews) at up to 1.50 each, with 8.06 left; from the unassigned 25. 7 -> 40 on 2026-10-08: brand data, per-brand image migration and the monthly refresh (ADR-0010); earlier: 2026-09-26: 1 USD al designer y 1 al architect; 2026-09-27: otro al designer, y 2 al reviewer; 5 -> 7 on 2026-09-29, taken from architect
+    max_usd_per_period: 46   # 41 -> 46 on 2026-12-23: 5 from the developer, which has no ready story and nothing queued; 8 pending tasks and 5 refresh tasks (ADR-0010) queued with 7.50 left; 33 -> 41 on 2026-12-21: 8 from the developer, which has no ready story; 13 review-link tasks (PRD-006) and a broken source queued with 4.33 left; 38 -> 33 on 2026-12-04: 5 to the retoucher, 22 brand passes queued; 53 -> 38 on 2026-11-17: 15 to the designer, 31.05 spent, UX first (2026-11-06); 50 -> 53 on 2026-10-28: six price and page_name tasks queued with 8.43 left, from the unassigned 15; 40 -> 50 on 2026-10-21: six tasks queued for one night (prices, images, reviews) at up to 1.50 each, with 8.06 left; from the unassigned 25. 7 -> 40 on 2026-10-08: brand data, per-brand image migration and the monthly refresh (ADR-0010); earlier: 2026-09-26: 1 USD al designer y 1 al architect; 2026-09-27: otro al designer, y 2 al reviewer; 5 -> 7 on 2026-09-29, taken from architect
     max_usd_per_run: 1.50   # 1.00 -> 1.50 on 2026-09-29: Mercedes-Benz (8 models) was cut at 1.02
     max_turns_per_run: 40   # 25 -> 40 on 2026-11-12: furgonetas-renault was cut at 26 turns and 0.81 USD
     api_key_env: RESEARCHER_API_KEY   # solo en fase 2 (workspace propio en Anthropic Console)
@@ -80,7 +80,7 @@ agents:
 
   developer:
     max_runs_per_day: 8   # 4 -> 8 on 2026-11-06: technical work first; the queue stops at the first capped agent
-    max_usd_per_period: 35   # 43 -> 35 on 2026-12-21: 8 to the researcher, 10.23 spent and no ready story; 50 -> 43 on 2026-11-14: 7 to the new retoucher (ADR-0025), 0.82 spent this month; 6 -> 50 on 2026-10-08: PRD-002 stories and what follows; earlier: 3 -> 6 on 2026-09-29: stories #34, #35 and #38 queued at up to 1.50 each
+    max_usd_per_period: 30   # 35 -> 30 on 2026-12-23: 5 to the researcher, 10.46 spent and no ready story; 43 -> 35 on 2026-12-21: 8 to the researcher, 10.23 spent and no ready story; 50 -> 43 on 2026-11-14: 7 to the new retoucher (ADR-0025), 0.82 spent this month; 6 -> 50 on 2026-10-08: PRD-002 stories and what follows; earlier: 3 -> 6 on 2026-09-29: stories #34, #35 and #38 queued at up to 1.50 each
     max_usd_per_run: 1.50   # la #33 levanta el proyecto entero; 1.00 se queda corto
     max_turns_per_run: 60   # 40 -> 60 on 2026-10-22: paired stories in one task (#321+#322, #373+#374, #595+#596) need more turns
     api_key_env: DEVELOPER_API_KEY
@@ -95,8 +95,9 @@ agents:
     max_turns_per_run: 40
     api_key_env: RETOUCHER_API_KEY
     write_paths: [data/images/, data/raw/, ops/retouch/, docs/bitacora/]
-    # No network (ADR-0025, point 1). The script writes the pixels; git checkout and rm undo a rejected retouch.
-    allowed_tools: [Read, Glob, Grep, Edit, "Bash(node factory/retouch-image.ts:*)", "Bash(git checkout -- data/images/:*)", "Bash(rm data/images/:*)", "Bash(node factory/bitacora.ts:*)"]
+    # No network (ADR-0025, point 1). The script writes the pixels and, with --accept and --reject, deletes or
+    # restores the photo files (2026-12-23): the deny rules of #1680 refuse rm and git checkout -- under data/.
+    allowed_tools: [Read, Glob, Grep, Edit, "Bash(node factory/retouch-image.ts:*)", "Bash(node factory/bitacora.ts:*)"]
     network: false
 
   devops:
