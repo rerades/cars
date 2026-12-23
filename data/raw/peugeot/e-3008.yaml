@@ -41,6 +41,7 @@ reviews:
     retrieved: 2026-10-31
     tier: T3
 open_questions:
+  - "Imagen (2026-12-23): rechazada, causa `recorte`: con otro coche (naranja) pegado al lateral izquierdo, la máscara deja un borde naranja en el capó y el paragolpes delantero y recorta el retrovisor izquierdo y la parte trasera del coche. Buscar una foto con el coche aislado."
   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (diariomotor-es)."
   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
   - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/particulares (caduca hoy) para el E-3008 Style Eléctrico 210 (157 kW), precio al contado 41.890 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (157 kW) solo en el nombre de la oferta, no se guarda como dato."
