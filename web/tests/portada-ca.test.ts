@@ -95,7 +95,7 @@ describe("PRD-004 extra coverage", () => {
   });
   after(() => rmSync(root, { recursive: true, force: true }));
 
-  test("CA-2: the counter equals the cards of /coches and counts every status, but no needs_review model", () => {
+  test("PRD-004 CA-2: the counter equals the cards of /coches and counts every status, but no needs_review model", () => {
     const cards = [...coches.slice(coches.indexOf('id="resultados"')).matchAll(/<h3\b/g)].length;
     const shown = /<p[^>]*data-count[^>]*>([\s\S]*?)<\/p>/.exec(home)?.[1];
     assert.ok(shown, "the home has no counter");
@@ -108,7 +108,7 @@ describe("PRD-004 extra coverage", () => {
     assert.doesNotMatch(coches, /ghost|\/hidden|>hidden/i);
   });
 
-  test("CA-4: following links from /, every published model's sheet is reachable in 2 clicks", () => {
+  test("PRD-004 CA-4: following links from /, every published model's sheet is reachable in 2 clicks", () => {
     const reach = (href: string) => (pageAt(out, href) ? hrefs(pageAt(out, href)!) : []);
     const sheetLinks = new Set<string>();
     const lower = (h: string) => h.toLowerCase();
@@ -129,7 +129,7 @@ describe("PRD-004 extra coverage", () => {
     }
   });
 
-  test("CA-7: no other page repeats the title or the intro of /, not even as plain text", () => {
+  test("PRD-004 CA-7: no other page repeats the title or the intro of /, not even as plain text", () => {
     const homeTitle = titleOf(home);
     const homeIntro = text(introOf(home)!);
     assert.ok(homeTitle && homeIntro);
@@ -147,7 +147,7 @@ describe("PRD-004 extra coverage", () => {
     assert.ok(!titles.has(t("pagina.portada.tituloDocumento")));
   });
 
-  test("CA-9: with no JavaScript the HTML has the intro, the counter and each Explorar link; nothing is hydrated", () => {
+  test("PRD-004 CA-9: with no JavaScript the HTML has the intro, the counter and each Explorar link; nothing is hydrated", () => {
     assert.doesNotMatch(home, /<script\b|<astro-island|<noscript|client:|type="module"|<link[^>]*modulepreload/i);
     assert.ok(text(home).includes(t("pagina.portada.entrada")));
     assert.match(text(home), /\b\d+ modelos en el catálogo/);

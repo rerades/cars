@@ -60,7 +60,7 @@ describe("photo credit as an icon (built HTML)", () => {
   });
   after(() => rmSync(root, { recursive: true, force: true }));
 
-  test("CA-23: /coches card (ModelCard): the credit link's text is the full credit, icon is hidden from AT", () => {
+  test("PRD-001 CA-23: /coches card (ModelCard): the credit link's text is the full credit, icon is hidden from AT", () => {
     const all = credits(read("coches"));
     const plain = all.find((c) => c.attrs.includes("commons.example/plain"));
     assert.ok(plain, "credit link of the plain card");
@@ -71,7 +71,7 @@ describe("photo credit as an icon (built HTML)", () => {
     assert.doesNotMatch(span, /\bhidden\b|aria-hidden|\bstyle=/, "the text is not removed from the accessibility tree");
   });
 
-  test("CA-23: /coches card of an edited photo says «(modificada)» in the link text", () => {
+  test("PRD-001 CA-23: /coches card of an edited photo says «(modificada)» in the link text", () => {
     const edited = credits(read("coches")).find((c) => c.attrs.includes("commons.example/edited"));
     assert.ok(edited, "credit link of the edited card");
     assert.equal(edited.text, "Foto: Bob Maker, CC BY 4.0 (modificada)");

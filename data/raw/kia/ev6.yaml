@@ -17,7 +17,8 @@ versions:
   - name: EV6 GT
     price: null
 images:
-  - file: "data/images/kia/ev6/frontal.jpg"
+  - file: "data/images/kia/ev6/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Kia_EV6_GT-line_%28Facelift%29_%E2%80%93_f_27072025.jpg/1280px-Kia_EV6_GT-line_%28Facelift%29_%E2%80%93_f_27072025.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Kia_EV6_GT-line_(Facelift)_%E2%80%93_f_27072025.jpg"
     source_id: wikimedia-commons

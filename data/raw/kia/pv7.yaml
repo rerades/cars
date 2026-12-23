@@ -8,7 +8,8 @@ segment: null
 needs_review: false
 versions: []
 images:
-  - file: "data/images/kia/pv7/frontal.jpg"
+  - file: "data/images/kia/pv7/frontal.png"
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Kia_PV7_Cargo_IAA_Transportation_2026_%28DSC8219%29.jpg/1280px-Kia_PV7_Cargo_IAA_Transportation_2026_%28DSC8219%29.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Kia_PV7_Cargo_IAA_Transportation_2026_(DSC8219).jpg"
     source_id: wikimedia-commons

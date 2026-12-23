@@ -20,12 +20,12 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm test
-      - run: pnpm run typecheck
-      # ADR-0010: validates all of data/raw/ and data/sources/. Errors -> ::error and exit 1 (red);
-      # warnings -> ::warning and the step summary, never red. Meets ADR-0011, point 7 (b).
-      - run: node factory/validate-data.ts
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            web/pnpm-lock.yaml
+      # The same checks the Stop hook runs: factory/ tests and types, the data/ validator (ADR-0010,
+      # errors red, warnings only in the summary; ADR-0011 point 7 b), web/ types and build.
+      - run: bash scripts/check.sh
       # ADR-0025, point 10: the before/after sheets of a Retoucher PR, for the Reviewer to read with
       # gh run download -n hojas. Only its own run's folder; informative, never red.
       - name: Retouch run id
@@ -54,9 +54,8 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # The full web/ suite, too slow for the Stop hook (~7 min). Types and build run in check.sh.
       - run: pnpm test
-      - run: pnpm run typecheck
-      - run: pnpm run build
 
   # ADR-0006: a job cannot have a `paths` filter, and a workflow-level one would also skip the
   # other jobs. So this one only answers "does the PR touch web/ or data/?".

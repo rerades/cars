@@ -33,6 +33,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons (File:Opel Astra L Electric Auto Zuerich 2023 1X7A1005.jpg)"
 open_questions:
+  - "Reviews (2026-12-22): no se enlaza ninguna (el modelo tiene needs_review: true). Buscado en diariomotor.com y motorpasion.com pruebas del Astra Electric: solo noticias de lanzamiento (2023), precios y la actualización de 2026 (58 kWh), ninguna prueba de conducción."
   - "Web de Opel (www.opel.es) devuelve 403 a la lectura automática: versiones, launch y segment sin fuente T1 legible. Versiones salidas del IDAE (nombres «Nuevo Astra»); el IDAE no dice cuáles se venden hoy."
   - "Batería: el IDAE da 58 kWh en el campo pero el nombre dice 54 kWh; contradicción dentro de la misma fuente, no se guarda battery_kwh."
   - "El IDAE también tiene filas «Astra 5P/ST» sin «Nuevo» con 54 kWh y 419/413 km (homologaciones anteriores, MY24); no se usan."

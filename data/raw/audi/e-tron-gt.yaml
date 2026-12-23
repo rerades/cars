@@ -40,6 +40,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Ethan Llamas, CC BY-SA 4.0"
 open_questions:
+  - "Reviews (2026-12-22): sin prueba válida de la generación de la ficha (batería de 105 kWh, 2025). Las pruebas de Motorpasión («Probamos el Audi RS e-tron GT…», 2022) y de Diariomotor («Análisis del Audi e-tron GT», 2021) son del modelo anterior (475 kW, 598 CV); no se enlazan. Diariomotor tiene ficha del modelo actual pero no una prueba."
   - "Precio: audi.es da HTTP 403 a la lectura automática (protección de acceso, no se evita) y no hay otra fuente T1; todas las versiones con price null."
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir la gama actual en España; null."
   - "segment: el medio lo llama «Gran turismo», que no es un término de RF-11 ni está en la tabla; null."
