@@ -14,7 +14,8 @@ versions:
     drivetrain: {value: awd, note: "el nombre del IDAE incluye «4MATIC»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     price: null
 images:
-  - file: "data/images/mercedes-benz/glc/frontal.jpg"
+  - file: "data/images/mercedes-benz/glc/frontal.png"
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Mercedes-Benz_GLC_with_EQ_Technology_IMG_7650.jpg/1280px-Mercedes-Benz_GLC_with_EQ_Technology_IMG_7650.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_GLC_with_EQ_Technology_IMG_7650.jpg"
     source_id: wikimedia-commons

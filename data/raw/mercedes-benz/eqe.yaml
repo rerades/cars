@@ -32,6 +32,7 @@ images:
     license: "CC-BY-SA-3.0-DE"
     attribution: "© M 93, CC BY-SA 3.0 de, via Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-22): rechazada, causa `recorte`: la máscara deja pegada la baca roja de otro coche aparcado detrás, sobre el techo. Buscar otra foto sin coches detrás."
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-07) y no hay otra fuente T1; sin precio."
   - "Versiones: el IDAE (T2) no dice cuáles se venden hoy y la web oficial no se puede leer; confirmar la gama vigente."
   - "launch: ninguna fuente da el inicio de venta en España."
