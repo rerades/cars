@@ -123,4 +123,5 @@ open_questions:
   - "wltp: la web oficial pone 609 km con asterisco («estimaciones del fabricante… se actualizarán con los resultados de las pruebas certificadas»); el IDAE no tiene datos de Range Rover (fetch-idae.ts falla). 601 km del EV550 solo en T3."
   - "dc_max_kw: la web solo da cargadores de 350 kW (10-80 % en 22 min), no la potencia máxima de carga del coche; no se guarda."
   - "Imágenes: descargadas 8656, 8927 y 8928 (Auto Zürich 2026, CC BY-SA 4.0); las dos primeras son vistas traseras, se usa la 8928 (3/4 delantera, en un salón con otros coches al fondo)."
+  - "Imagen (2026-12-23): rechazada, causa `recorte`: tras el retoque queda un trozo del coche blanco de al lado pegado a la esquina trasera izquierda (hoja en ops/retouch/20261223-011508-fc6d28/). Buscar otra foto de 3/4 delantero con el coche aislado."
   - "Otros modelos buscados y descartados: Omoda 4 EV (motor.es/testcoches: llegada a España en el primer semestre de 2027, sin pedidos); Mobilize Bento (cuadriciclo utilitario, sin fuente que confirme su venta en España); Jaecoo, KG Mobility y Mitsubishi: sus webs solo muestran los BEV que ya tienen fichero."
