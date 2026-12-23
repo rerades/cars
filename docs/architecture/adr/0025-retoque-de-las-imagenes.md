@@ -146,6 +146,11 @@ apoyo y tapa la matrícula, sin tocar ningún otro píxel del coche.**
    rechaza una ejecución del Retocador que cambie en `data/raw/` algo que no sea `file` y `edits` de una
    imagen, u `open_questions`.
    Los importes, en la PR de implementación, a partir del coste del piloto.
+   *Enmienda (2026-12-23): desde las reglas `deny` de `.claude/settings.json` (#1680), que niegan `rm` y
+   `git checkout --` en `data/` y pesan más que `allowed_tools`, el Retocador borra o restaura con el mismo
+   script: `--accept <original>` borra el original y `--reject <original>` borra el PNG o restaura de `HEAD`
+   un original PNG. Solo tocan los ficheros de esa foto en `data/images/`. `allowed_tools` queda con el script y
+   la bitácora.*
 8. **Orden.** (1) Script y prueba; (2) agente, presupuesto y eval; (3) piloto con los cinco modelos de la
    prueba; (4) el resto del catálogo, por marcas, empezando por el Researcher con el criterio nuevo.
 

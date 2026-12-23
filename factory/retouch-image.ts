@@ -13,6 +13,13 @@
  * On success it prints one JSON line (file, edits, width, height, bytes, check, sheet). On failure it prints
  * the cause, exits 1 and writes nothing. It writes no YAML: the agent adds `edits` to the image entry.
  * The mask can still be wrong where the check passes (it only compares pixels): the agent looks at the PNG.
+ *
+ * After judging the sheet, the agent settles the photo with the same script, passing the original file:
+ *   --accept <original>  deletes the original, since the YAML now points at the PNG (retoucher.md, step 4).
+ *   --reject <original>  deletes the PNG, or restores a PNG original from HEAD, which the retouch overwrote
+ *                        (step 5). The original is left as it was.
+ * Both only touch the photo's own files under data/images/: the project deny rules of #1680 refuse `rm` and
+ * `git checkout --` there, so the agent cannot do it by hand.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -267,10 +274,51 @@ export async function retouch(rel: string, runId: string): Promise<Record<string
   }
 }
 
+/** The original a retouch was run on, checked: under data/images/ and not the PNG of a JPEG original. */
+function original(rel: string, root: string): { file: string; png: string } {
+  if (!PATH.test(rel)) throw new Error(`not an image under data/images/<brand>/<slug>/: ${rel}`);
+  const png = rel.replace(/\.\w+$/, ".png");
+  if (rel === png && ["jpg", "jpeg"].some((ext) => existsSync(join(root, rel.replace(/png$/, ext))))) {
+    throw new Error(`${rel} is the retouched PNG: pass the original next to it`);
+  }
+  return { file: rel, png };
+}
+
+/** Accepts a retouched photo: deletes its original. A PNG original was overwritten in place, so it stays. */
+export function accept(rel: string, root = ROOT): { kept: string; removed: string | null } {
+  const { file, png } = original(rel, root);
+  if (!existsSync(join(root, png))) throw new Error(`no retouched PNG for ${rel}: run the retouch first`);
+  if (file === png) return { kept: png, removed: null };
+  if (!existsSync(join(root, file))) throw new Error(`no such file: ${rel}`);
+  rmSync(join(root, file));
+  return { kept: png, removed: file };
+}
+
+/** Rejects a retouched photo: the original stays as it was, and no PNG of the retouch is left. */
+export function reject(rel: string, root = ROOT): { kept: string; removed: string | null; restored: boolean } {
+  const { file, png } = original(rel, root);
+  if (file === png) {
+    const head = execFileSync("git", ["show", `HEAD:${file}`], { cwd: root, stdio: ["ignore", "pipe", "pipe"] });
+    writeFileSync(join(root, file), head);
+    return { kept: file, removed: null, restored: true };
+  }
+  if (!existsSync(join(root, file))) throw new Error(`no such file: ${rel}`);
+  const removed = existsSync(join(root, png)) ? png : null;
+  if (removed) rmSync(join(root, png));
+  return { kept: file, removed, restored: false };
+}
+
 if (import.meta.main) {
-  const [rel] = process.argv.slice(2);
+  const args = process.argv.slice(2);
   try {
-    if (!rel) throw new Error("usage: node factory/retouch-image.ts data/images/<brand>/<slug>/<name>.<jpg|png>");
+    const usage = "usage: node factory/retouch-image.ts [--accept | --reject] data/images/<brand>/<slug>/<name>.<jpg|png>";
+    if (args[0] === "--accept" || args[0] === "--reject") {
+      if (!args[1]) throw new Error(usage);
+      console.log(JSON.stringify(args[0] === "--accept" ? accept(args[1]) : reject(args[1])));
+      process.exit(0);
+    }
+    const [rel] = args;
+    if (!rel) throw new Error(usage);
     const runId = process.env.FACTORY_RUN_ID ?? new Date().toISOString().replace(/\D/g, "").slice(0, 14);
     console.log(JSON.stringify(await retouch(rel, runId)));
   } catch (err) {
