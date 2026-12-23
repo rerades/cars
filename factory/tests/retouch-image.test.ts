@@ -2,7 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import sharp from "sharp";
-import { carMismatches, compose, encode, inPlate, pickInstance, plateBoxes, type Box } from "../retouch-image.ts";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { accept, carMismatches, compose, encode, inPlate, pickInstance, plateBoxes, reject, type Box } from "../retouch-image.ts";
 
 const W = 100, H = 60;
 /** A mask with a filled rectangle (inclusive bounds). */
@@ -95,4 +99,49 @@ test("encode no pasa de 1280 px de ancho", async () => {
   const { png, width } = await encode(out);
   assert.equal(width, 1280);
   assert.equal((await sharp(png).metadata()).channels, 4);
+});
+
+/** A repo with one committed photo per original kind, as an agent worktree has them before the retouch. */
+function photoRepo(): string {
+  const root = mkdtempSync(join(tmpdir(), "retouch-settle-"));
+  mkdirSync(join(root, "data/images/b/m"), { recursive: true });
+  writeFileSync(join(root, "data/images/b/m/frontal.jpg"), "jpg original");
+  writeFileSync(join(root, "data/images/b/m/lateral.png"), "png original");
+  const git = (...a: string[]) => execFileSync("git", a, { cwd: root, stdio: "ignore" });
+  git("init", "-q");
+  git("add", "-A");
+  // No user hooks: a global pre-commit hook may refuse commits on the default branch.
+  git("-c", "core.hooksPath=/dev/null", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "photos");
+  // The retouch: a new PNG next to the JPEG, and the PNG original overwritten.
+  writeFileSync(join(root, "data/images/b/m/frontal.png"), "retouched");
+  writeFileSync(join(root, "data/images/b/m/lateral.png"), "retouched");
+  return root;
+}
+
+test("accept borra el original JPEG y deja el PNG; con un original PNG no borra nada", () => {
+  const root = photoRepo();
+  assert.deepEqual(accept("data/images/b/m/frontal.jpg", root), { kept: "data/images/b/m/frontal.png", removed: "data/images/b/m/frontal.jpg" });
+  assert.ok(!existsSync(join(root, "data/images/b/m/frontal.jpg")));
+  assert.ok(existsSync(join(root, "data/images/b/m/frontal.png")));
+  assert.deepEqual(accept("data/images/b/m/lateral.png", root), { kept: "data/images/b/m/lateral.png", removed: null });
+  assert.equal(readFileSync(join(root, "data/images/b/m/lateral.png"), "utf8"), "retouched");
+});
+
+test("reject borra el PNG del retoque y restaura de HEAD un original PNG", () => {
+  const root = photoRepo();
+  assert.deepEqual(reject("data/images/b/m/frontal.jpg", root), { kept: "data/images/b/m/frontal.jpg", removed: "data/images/b/m/frontal.png", restored: false });
+  assert.ok(!existsSync(join(root, "data/images/b/m/frontal.png")));
+  assert.equal(readFileSync(join(root, "data/images/b/m/frontal.jpg"), "utf8"), "jpg original");
+  assert.deepEqual(reject("data/images/b/m/lateral.png", root), { kept: "data/images/b/m/lateral.png", removed: null, restored: true });
+  assert.equal(readFileSync(join(root, "data/images/b/m/lateral.png"), "utf8"), "png original");
+});
+
+test("accept y reject solo aceptan el original de una foto de data/images/", () => {
+  const root = photoRepo();
+  assert.throws(() => reject("data/raw/b/m.yaml", root), /not an image under data\/images/);
+  assert.throws(() => accept("data/images/b/m/../../x.jpg", root), /not an image under data\/images/);
+  assert.throws(() => accept("data/images/b/m/frontal.png", root), /pass the original/);
+  assert.throws(() => reject("data/images/b/m/frontal.png", root), /pass the original/);
+  assert.throws(() => accept("data/images/b/m/otra.jpg", root), /no retouched PNG/);
+  assert.ok(existsSync(join(root, "data/images/b/m/frontal.jpg")), "a refused call deletes nothing");
 });
