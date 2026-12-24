@@ -24,10 +24,10 @@ versions:
     price: null
 images:
   - file: "data/images/mini/aceman/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mini_Aceman_DSC_7115.jpg/1280px-Mini_Aceman_DSC_7115.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Mini_Aceman_DSC_7115.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mini_Aceman_DSC_7114.jpg/1280px-Mini_Aceman_DSC_7114.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Mini_Aceman_DSC_7114.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-15
+    retrieved: 2026-12-24
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
@@ -36,5 +36,4 @@ open_questions:
   - "Versiones y datos del IDAE (ids 609151, 609152, 609153). Los medios dan otras cifras (Aceman E 42,5 kWh; SE 54,2 kWh, 405 km): no coinciden con el IDAE."
   - "launch: el artículo T3 es de 21/06/2024 y solo dice que se puede reservar; no da una fecha de inicio de venta; null."
   - "segment: hibridosyelectricos-es lo llama «SUV compacto» y Autopista «SUV urbano»/«SUV pequeño»; fuentes discrepantes, null."
-  - "Imagen (2026-12-13): rechazada sin retocar, causa `angulo`: la foto es trasera (tres cuartos trasero), no frontal."
   - "Imágenes: sin buscar ficheros de Commons para este modelo en esta ejecución."
