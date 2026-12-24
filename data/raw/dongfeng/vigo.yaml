@@ -24,12 +24,12 @@ versions:
       tier: T1
 images:
   - file: data/images/dongfeng/vigo/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Dongfeng_Vigo_front_Pozna%C5%84_Motor_Show_2026.jpg/1280px-Dongfeng_Vigo_front_Pozna%C5%84_Motor_Show_2026.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Dongfeng_Vigo_front_Poznań_Motor_Show_2026.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Dongfeng_Vigo_Auto_Zuerich_2026_IMG_8855.jpg/1280px-Dongfeng_Vigo_Auto_Zuerich_2026_IMG_8855.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Dongfeng_Vigo_Auto_Zuerich_2026_IMG_8855.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
+    retrieved: 2026-12-24
     license: CC-BY-SA-4.0
-    attribution: "Peżot, CC BY-SA 4.0, vía Wikimedia Commons"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
   - "status: la ficha de la marca invita a «lista de espera» y no da fecha de pedidos; solo un medio (T3) dice que los pedidos están abiertos (no releído en esta ejecución)."
@@ -38,4 +38,3 @@ open_questions:
   - "wltp_km: la web de la marca dejó de publicar «340 km WLTP» (ahora 521 km WLTC urbano); se usa la homologación del IDAE."
   - "Versiones IDAE: VIGO MY27 E2 (44,9 kWh) y E2+ (51,9 kWh) con 348 km; la marca solo ofrece una versión, que casa con la batería de 51,87 kWh (E2+). Sin fechas en las filas del IDAE."
   - "drivetrain, dc_max_kw: la web no publica potencia de carga ni tracción (solo 30-80 % en 18 min)."
-  - "Imagen (2026-12-06): rechazada, causa `cortado`: un cartel de feria sobre un poste tapa parte del lateral delantero y del retrovisor; además, causa `pegado`: la puerta trasera está abierta."
