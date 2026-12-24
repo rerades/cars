@@ -19,14 +19,13 @@ versions:
     price: null
 images:
   - file: data/images/abarth/600e/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Abarth_600e_Scorpionissima_Auto_Zuerich_2025_DSC_3357.jpg/1280px-Abarth_600e_Scorpionissima_Auto_Zuerich_2025_DSC_3357.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Abarth_600e_Scorpionissima_Auto_Zuerich_2025_DSC_3357.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Abarth_600e_Scorpionissima_Auto_Zuerich_2025_DSC_3339.jpg/1280px-Abarth_600e_Scorpionissima_Auto_Zuerich_2025_DSC_3339.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Abarth_600e_Scorpionissima_Auto_Zuerich_2025_DSC_3339.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
+    retrieved: 2026-12-24
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
-  - "Imagen (2026-12-07): rechazada, causa `angulo`: tres cuartos trasero, no delantero; además la matrícula trasera se sigue leyendo tras el retoque (el script no la detectó, plates: 0) y la foto solo tiene 1280 px de ancho. Buscar un tres cuartos delantero."
   - "abarth.es devuelve 403 (home y robots.txt): sin precios T1; price: null en todas las versiones."
   - "Versiones y estado salen de artículos de 2024 (motor.es, motorpasion.com); no se ha podido confirmar que se sigan vendiendo hoy: needs_review."
   - "launch: los artículos dicen que los pedidos están abiertos pero no dan la fecha de apertura."
