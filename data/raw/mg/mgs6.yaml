@@ -2,21 +2,21 @@
 brand: mg
 brand_name: MG
 model: MGS6 EV
-status: {value: on_sale, source_id: mg-es, url: "https://www.mgmotor.es/model/mgs6", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: mg-es, url: "https://www.mgmotor.es/model/mgs6", retrieved: 2026-12-24, tier: T1}
 needs_review: false
 versions:
   - name: MGS6 EV Luxury AWD 77kW
-    drivetrain: {value: awd, note: "por el nombre de la versión en la ficha", source_id: mg-es, url: "https://www.mgmotor.es/model/mgs6", retrieved: 2026-10-31, tier: T1}
+    drivetrain: {value: awd, note: "por el nombre de la versión en la ficha", source_id: mg-es, url: "https://www.mgmotor.es/model/mgs6", retrieved: 2026-12-24, tier: T1}
     price:
       value: 41980
       unit: EUR
       price_kind: financed
-      price_terms: "*PVP válido para particulares para Península y Baleares válido hasta el 31/10/2026 para la versión MGS6 EV Luxury 77kw con pintura Blue. Modelo visualizado MGS6 Luxury AWD 77kW con pintura Golden por 41.980€. Los precios incluyen impuestos, transporte, promociones de la marca, descuento ligado a financiación, sujeto a aprobación por Santander Consumer Finance (SCF). El precio incluye CAE estimado de 800€ de descuento y el Plan Auto+. No incluye gastos de matriculación, gastos de pre-entrega y cable de carga tipo 2 ni ningún otro tipo accesorio."
+      price_terms: "*PVP válido para particulares para Península y Baleares válido hasta el 31/12/2026 para la versión MGS6 EV Luxury 77kw con pintura Blue. Modelo visualizado MGS6 Luxury AWD 77kW con pintura Golden por 41.980€. Los precios incluyen impuestos, transporte, promociones de la marca, descuento ligado a financiación, sujeto a aprobación por Santander Consumer Finance (SCF). El precio incluye CAE estimado de 800€ de descuento y el Plan Auto+. No incluye gastos de matriculación, gastos de pre-entrega y cable de carga tipo 2 ni ningún otro tipo accesorio."
       price_terms_url: "https://www.mgmotor.es/model/mgs6"
       page_name: "MGS6 Luxury AWD 77kW"
       source_id: mg-es
       url: "https://www.mgmotor.es/model/mgs6"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-24
       tier: T1
 images:
   - file: data/images/mg/mgs6/frontal.jpg
