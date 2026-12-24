@@ -74,9 +74,19 @@ test("los agentes con dataset salen de los directorios de factory/datasets/ (ADR
 
 test("el retro solo deja su fichero de docs/bitacora/retro/ y su entrada (CA-13: nada en .claude/)", () => {
   const ok = ["docs/bitacora/retro/2026-11-23.md", "docs/bitacora/2026-11/2026-11-23T0250-ab12cd34.md"];
-  const failed = (files: string[]) => runEvals("retro", tmpdir(), files, ["docs/bitacora/"], "2026-11-23").failed;
-  assert.deepEqual(failed(ok), []);
-  assert.ok(failed([ok[1]]).some((f) => /exactly one/.test(f)));
-  assert.ok(failed([...ok, ".claude/agents/reviewer.md"]).length >= 2); // write_paths and retroOnly
-  assert.ok(failed([...ok, "docs/bitacora/retro/notas.md"]).some((f) => /only its retro file/.test(f)));
+  // The files the run left must exist: runEvals takes a listed file that does not as deleted (#1684).
+  const dir = mkdtempSync(join(tmpdir(), "retro-eval-"));
+  for (const f of [...ok, ".claude/agents/reviewer.md", "docs/bitacora/retro/notas.md"]) {
+    mkdirSync(join(dir, f, ".."), { recursive: true });
+    writeFileSync(join(dir, f), "");
+  }
+  const failed = (files: string[]) => runEvals("retro", dir, files, ["docs/bitacora/"], "2026-11-23").failed;
+  try {
+    assert.deepEqual(failed(ok), []);
+    assert.ok(failed([ok[1]]).some((f) => /exactly one/.test(f)));
+    assert.ok(failed([...ok, ".claude/agents/reviewer.md"]).length >= 2); // write_paths and retroOnly
+    assert.ok(failed([...ok, "docs/bitacora/retro/notas.md"]).some((f) => /only its retro file/.test(f)));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

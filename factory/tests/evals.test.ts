@@ -46,7 +46,7 @@ const value = (extra: object) => JSON.stringify({ battery_kwh: {
 describe("evals del researcher", () => {
   test("el registro y el ejemplo de data-model.md pasan", () => {
     const r = evalFiles({ ...SOURCES, [VOLTA]: EXAMPLE });
-    assert.deepEqual(r, { passed: 4, failed: [] });
+    assert.deepEqual(r, { passed: 5, failed: [] });
   });
   test("el registro actual del repo pasa", () => {
     const repo = join(import.meta.dirname, "..", "..");
@@ -356,6 +356,41 @@ test("changedFiles ve modificados y nuevos", () => {
   writeFileSync(join(dir, "data", "c.yaml"), "", "utf8");
   assert.deepEqual(changedFiles(dir).sort(), ["a.txt", "data/c.yaml"]);
   rmSync(dir, { recursive: true, force: true });
+});
+
+test("the run eval sees a deletion under data/ however the agent made it (#1684)", () => {
+  const PHOTO = "data/images/acme/volta/frontal.jpg";
+  type Git = (...args: string[]) => string;
+  const ways: [string, string, string, (git: Git, dir: string) => void][] = [
+    ["rm", "researcher", VOLTA, (_, dir) => rmSync(join(dir, VOLTA))],
+    ["git rm", "researcher", VOLTA, (git) => git("rm", "-q", VOLTA)],
+    ["git mv", "researcher", VOLTA, (git) => git("mv", VOLTA, "data/raw/acme/volta-2.yaml")],
+    ["committed", "researcher", VOLTA, (git) => { git("rm", "-q", VOLTA); git("commit", "-q", "-m", "delete"); }],
+    // ADR-0025, step 4: accepting a PNG removes its original; only the Retoucher may.
+    ["retoucher accept", "retoucher", PHOTO, (git) => git("rm", "-q", PHOTO)],
+  ];
+  for (const [how, agent, file, act] of ways) {
+    const dir = mkdtempSync(join(tmpdir(), "evals-deleted-"));
+    const git: Git = (...args) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@t",
+      "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", ...args], { cwd: dir, encoding: "utf8" });
+    try {
+      for (const f of [VOLTA, PHOTO]) {
+        mkdirSync(dirname(join(dir, f)), { recursive: true });
+        writeFileSync(join(dir, f), "model: Volta\n");
+      }
+      git("init", "-q", "-b", "base");
+      git("add", "-A");
+      git("commit", "-q", "-m", "base");
+      const base = git("rev-parse", "HEAD").trim();
+      act(git, dir);
+      const { failed } = runEvals(agent, dir, changedFiles(dir, base), ["data/"], TODAY, base);
+      const deleted = failed.filter((f) => f.startsWith("deleted "));
+      assert.deepEqual(deleted, agent === "retoucher" ? [] : [`deleted ${file}: deleting data needs a person`], how);
+      assert.ok(!failed.some((f) => /invalid YAML/.test(f)), `${how}: ${JSON.stringify(failed)}`);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
 });
 
 test("dos ramas que dan de alta fuentes distintas se rebasan sin conflicto (#164)", () => {
