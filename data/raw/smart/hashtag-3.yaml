@@ -55,7 +55,15 @@ images:
     retrieved: 2026-12-12
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "Probamos el smart #3: un SUV eléctrico que ya no es tan compacto y quiere ser más premium"
+    url: "https://www.motorpasion.com/pruebas-de-coches/smart-3-2024-toma-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
+    version: Premium
 open_questions:
+  - "Reviews (2026-12-24): diariomotor-es no tiene una prueba del #3 que se pueda enlazar; solo ficha, noticias y ofertas (búsqueda «diariomotor prueba smart #3»)."
   - "Precios (2026-10-24, con fetch-page.ts y palabras PVP, Precio, Oferta válida, €): leídas es.smart.com customizer, latest-offers, stock-search y campaign/mainland: sin ningún párrafo con precio ni letra pequeña (JavaScript), ni PDF de tarifas; price: null."
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir el #3 en España."
   - "segment: la web lo titula «coupé eléctrico», término que no está en la lista de RF-11; null."

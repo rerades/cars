@@ -54,6 +54,17 @@ images:
     retrieved: 2026-10-16
     license: CC-BY-SA-3.0-DE
     attribution: "© M 93 / Wikimedia Commons / CC BY-SA 3.0 (DE)"
+reviews:
+  - title: "Prueba del Alpine A290, un deportivo eléctrico que fundirá cualquier prejucio"
+    url: "https://www.diariomotor.com/noticia/prueba-alpine-a290-2024/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-24
+    tier: T3
+  - title: "Probamos el Alpine A290: un coche eléctrico tan divertido como un GTI que sólo tendría que pulir un par de cosas"
+    url: "https://www.motorpasion.com/pruebas-de-coches/prueba-alpine-a290-2025"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
 open_questions:
   - "launch: la web no da la fecha desde la que se puede pedir el A290 en España."
   - "segment: la web lo describe como 'deportivo urbano y eléctrico', que no es un término literal de RF-11; queda null."
