@@ -24,16 +24,15 @@ versions:
       tier: T1
 images:
   - file: data/images/dongfeng/box/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Dongfeng_Nammi_Box_Auto_Zuerich_2024_DSC_6407.jpg/1280px-Dongfeng_Nammi_Box_Auto_Zuerich_2024_DSC_6407.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Dongfeng_Nammi_Box_Auto_Zuerich_2024_DSC_6407.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/%28SGP-Singapore%29_Private_Dongfeng_Box_SKY4566N_2026-01-20.jpg/1280px-%28SGP-Singapore%29_Private_Dongfeng_Box_SKY4566N_2026-01-20.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Dongfeng_Box_SKY4566N_2026-01-20.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
-    license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
+    retrieved: 2026-12-24
+    license: CC-BY-4.0
+    attribution: "S5A-0043, CC BY 4.0, vía Wikimedia Commons"
 open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
   - "segment: la web la presenta como «utilitario urbano / compacto urbano» sin el término literal de RF-11; queda null."
   - "price: la marca no publica un PVP limpio; el único importe es el «precio al contado» del ejemplo de financiación (oferta válida hasta el 30/11/26, con Programa Auto+). La web del concesionario Caetano da «desde 27.266 €» (no leída en esta ejecución)."
   - "Versiones: en 2026 se prevén versiones con menos equipamiento y batería menor (prensa); hoy solo consta el acabado Plus."
   - "drivetrain, dc_max_kw: la web no publica potencia de carga ni tracción."
-  - "Imagen (2026-12-06): rechazada, causa `angulo`: vista de tres cuartos trasera; se busca tres cuartos delantero o, si no hay, lateral."

@@ -354,7 +354,9 @@ enlace del texto de alrededor → los enlaces del pie van subrayados siempre.
    «Silueta en la dirección visual». Es decorativa y no tiene requisito de contraste.
 4. **Parejas que dependen de la foto**, fuera de `web/tests/tokens-contraste.test.ts` porque su color final no está
    en `global.css`, sino que sale de mezclar el token con la imagen:
-   - **Velo del texto sobre foto**: `on-dark` / `on-dark-muted` sobre `ink-950` al 72 % encima del píxel más claro
-     tras `brightness(.86)` (9,1 / 5,1, el par más justo de la tabla). Sigue calculado a mano.
+   - ~~**Velo del texto sobre foto**: `on-dark` / `on-dark-muted` sobre `ink-950` al 72 % encima del píxel más claro
+     tras `brightness(.86)` (9,1 / 5,1, el par más justo de la tabla).~~ Resuelto el 2026-12-23: lo prueba
+     `web/tests/tokens-contraste.test.ts` (PR #1719) con dos pruebas, «text over a photo: on-dark and on-dark-muted
+     reach 4.5:1 on the worst case under the scrim» y otra que falla si el velo baja a 0.3.
    - **`cutout-floor`** (`rgb(255 255 255 / 0.07)` sobre `ink-950`, 1,18): solo decorativo, sin umbral; consta para
      que nadie le ponga texto encima.

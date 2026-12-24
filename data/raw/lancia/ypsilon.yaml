@@ -25,12 +25,12 @@ versions:
     price: null
 images:
   - file: data/images/lancia/ypsilon/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Lancia_Ypsilon_BEV.jpg/1280px-Lancia_Ypsilon_BEV.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Lancia_Ypsilon_BEV.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Lancia_Ypsilon_HF_2025_front_angle.jpg/1280px-Lancia_Ypsilon_HF_2025_front_angle.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Lancia_Ypsilon_HF_2025_front_angle.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
+    retrieved: 2026-12-24
     license: CC-BY-SA-4.0
-    attribution: "Erremm, CC BY-SA 4.0, via Wikimedia Commons"
+    attribution: "Kees Janssens, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "Web oficial de Lancia España (lancia.com/es-es) devuelve 403 el 2026-11-04 (y su robots.txt el 2026-10-18): no hay precios ni versiones T1; price: null en todas."
   - "wltp_km omitido en todas las versiones (regla 8): motor.es no da la cifra de la HF de 280 CV, y el IDAE (51 kWh, 397 km, 115 kW) corresponde a la batería anterior de 51 kWh, no a las versiones de 54 kWh actuales. Cifras T3 de otras versiones: 425, 419 y 403 km, sin confirmar con T1/T2."
@@ -38,4 +38,3 @@ open_questions:
   - "segment: motor.es lo clasifica como «Pequeño o compacto» y «segmento B», términos que no están en la lista de RF-11; se deja null."
   - "Confirmar con la web oficial qué versiones se venden hoy: motor.es habla de stock limitado hasta fin de existencias."
   - "Edición Cassina (IDAE, 2024) no aparece en motor.es hoy; no se incluye."
-  - "Imagen (2026-12-11): rechazada, causa `angulo`: frontal.jpg es una vista trasera tres cuartos (logo LANCIA y luces traseras), con peatones al fondo; hace falta un tres cuartos delantero o un lateral."
