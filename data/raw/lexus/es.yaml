@@ -84,5 +84,6 @@ open_questions:
   - "Precios: la web solo da «desde 61.500 €» para la gama ES (incluye híbrido 300h); los precios por versión van en JSON ilegible. La prensa cita 61.500 € (350e) y 65.500-66.100 € (500e), no válidos como fuente de precio. price: null."
   - "Precios de prensa (2026-12-12): ES 350e Signature Efficiency, Signature y ES 500e Signature llevan precio de km77 (km77-es, «Descuento oficial 0 €», tarifa de 09/2026). ES 350e Omotenashi sigue sin precio (no hay página de km77 en esta tarea). La URL de la Signature Efficiency de km77 lleva «es-300e» en su ruta; se casa con la versión por el título que da la tarea."
   - "Batería del ES 350e: 77 kWh del IDAE, sin saber si es útil o bruta."
+  - "Reviews (2026-12-24): sin enlaces; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se buscaron."
   - "Imagen: la foto de Commons es un ES de 8.ª generación (el eléctrico comparte carrocería); la página no dice que sea la variante eléctrica."
   - "Lexus UX 300e: no se crea fichero. El IDAE tiene homologaciones (MY21-MY24) pero la web actual del UX solo menciona el 300h y no se ha podido confirmar que se venda hoy el eléctrico."

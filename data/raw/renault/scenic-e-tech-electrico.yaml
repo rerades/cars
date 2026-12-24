@@ -28,7 +28,8 @@ versions:
       retrieved: 2026-11-01
       tier: T1
 images:
-  - file: data/images/renault/scenic-e-tech-electrico/frontal.jpg
+  - file: data/images/renault/scenic-e-tech-electrico/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Renault_Sc%C3%A9nic_E-Tech_Auto_Zuerich_2024_DSC_6436.jpg/1280px-Renault_Sc%C3%A9nic_E-Tech_Auto_Zuerich_2024_DSC_6436.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Renault_Sc%C3%A9nic_E-Tech_Auto_Zuerich_2024_DSC_6436.jpg"
     source_id: wikimedia-commons

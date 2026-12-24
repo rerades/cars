@@ -2,30 +2,42 @@
 brand: byd
 brand_name: BYD
 model: Atto 2
-status: {value: on_sale, source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
 launch: null
-segment: {value: suv_compacto, note: "«El SUV compacto eléctrico»; «el segmento de los SUV eléctricos compactos»", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-10-31, tier: T1}
+segment: {value: suv_compacto, note: "«este SUV eléctrico compacto»; «Este SUV compacto maximiza el espacio interior»", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
 needs_review: false
 versions:
   - name: Atto 2 Active
-    battery_kwh: {value: 45.1, basis: unknown, note: "Blade", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-10-31, tier: T1}
-    wltp_km: {value: 312, note: "ciclo combinado; la web destaca 403 km en ciclo urbano en la tarjeta del acabado y 463 km en las preguntas frecuentes", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-10-31, tier: T1}
-    power_kw: {value: 130, note: "publicado: 177 CV", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-10-31, tier: T1}
-    dc_max_kw: {value: 65, source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-10-31, tier: T1}
-    ac_max_kw: {value: 11, source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-10-05, tier: T1}
+    battery_kwh: {value: 45.1, basis: unknown, note: "Blade", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
+    wltp_km: {value: 312, note: "ciclo combinado; las preguntas frecuentes dan además 463 km en ciclo urbano", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
+    power_kw: {value: 130, note: "publicado: 177 CV", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-12-24, tier: T1}
+    dc_max_kw: {value: 65, source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
+    ac_max_kw: {value: 11, source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
     price: null   # la página de la oferta nombra solo la versión Comfort
   - name: Atto 2 Boost
-    battery_kwh: {value: 45.1, basis: unknown, note: "«Las versiones Active y Boost cuentan con una batería de 45,1 kWh»", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-10-31, tier: T1}
-    wltp_km: {value: 312, source_id: motor-es, url: "https://www.motor.es/byd/atto-2/", retrieved: 2026-10-31, tier: T3}
-    power_kw: {value: 130, note: "publicado: 177 CV", source_id: motor-es, url: "https://www.motor.es/byd/atto-2/", retrieved: 2026-10-31, tier: T3}
+    battery_kwh: {value: 45.1, basis: unknown, note: "«Las versiones Active y Boost cuentan con una batería de 45,1 kWh»", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
+    wltp_km: {value: 312, source_id: motor-es, url: "https://www.motor.es/byd/atto-2/", retrieved: 2026-12-24, tier: T3}
+    power_kw: {value: 130, note: "publicado: 177 CV", source_id: motor-es, url: "https://www.motor.es/byd/atto-2/", retrieved: 2026-12-24, tier: T3}
+    dc_max_kw: {value: 65, note: "«las versiones Active y Boost ofrecen una carga de 65 kW»", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
+    ac_max_kw: {value: 11, note: "«todas las versiones incluyen un cargador de 11 kW»", source_id: byd-es, url: "https://www.byd.com/es-es/coches-electricos/atto-2", retrieved: 2026-12-24, tier: T1}
     price: null   # sin precio propio leído en fuente T1
   - name: Atto 2 Comfort
-    battery_kwh: {value: 64.8, basis: unknown, note: "Blade", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-10-31, tier: T1}
-    wltp_km: {value: 430, source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-10-31, tier: T1}
-    power_kw: {value: 150, note: "publicado: 204 CV", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-10-31, tier: T1}
-    dc_max_kw: {value: 155, source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-10-31, tier: T1}
-    ac_max_kw: {value: 11, note: "«cargador trifásico de corriente alterna (CA) de 11 kW»", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-10-31, tier: T1}
-    price: null   # el «Precio Recomendado Contado» de 31.921 € no se puede confirmar sin la ayuda del Plan Auto+; ver open_questions
+    battery_kwh: {value: 64.8, basis: unknown, note: "Blade", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-12-24, tier: T1}
+    wltp_km: {value: 430, source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-12-24, tier: T1}
+    power_kw: {value: 150, note: "publicado: 204 CV", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-12-24, tier: T1}
+    dc_max_kw: {value: 155, source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-12-24, tier: T1}
+    ac_max_kw: {value: 11, note: "«cargador trifásico de corriente alterna (CA) de 11 kW»", source_id: byd-es, url: "https://www.byd.com/es-es/news-list/byd-amplia-gama-atto-2-con-version-comfort", retrieved: 2026-12-24, tier: T1}
+    price:
+      value: 31921
+      unit: EUR
+      price_kind: financed
+      price_terms: "Oferta válida para Financiación Lineal BYD ATTO2 COMFORT (Climbing Grey). Precio Recomendado Contado: 31.921,00€. Precio Recomendado Financiando: 28.171,00€. No incluye gastos de gestoría, ni matriculación ni transporte. Sistema de amortización francés. Sujeta a estudio y aprobación de la entidad financiera CA Auto Bank, SpA Sucursal en España. Oferta válida en Península y Baleares , solo para autónomos y particulares por un importe mínimo a financiar de 15.000€ y un plazo mínimo de 36 meses y permanencia de 36 meses, hasta el 31/12/2026 . La versión visionada puede no corresponder con el vehículo ofertado. Incluye impuestos calculados al tipo general, descuento promocional de concesionario y fabricante y el incentivo de 950,00€ por el Plan CAE (Certificado de Ahorro Energético) mediante cesión de este según normativa vigente."
+      price_terms_url: "https://www.byd.com/es-es/promociones/atto-2-promocion"
+      note: "importe al contado de la oferta; financiando: 28.171 €"
+      source_id: byd-es
+      url: "https://www.byd.com/es-es/promociones/atto-2-promocion"
+      retrieved: 2026-12-24
+      tier: T1
 images:
   - file: "data/images/byd/atto-2/frontal.png"
     edits: [background, plate]
@@ -43,9 +55,8 @@ reviews:
     tier: T3
 open_questions:
   - "reviews: diariomotor-es no tiene una prueba del Atto 2 eléctrico (solo ofertas y fichas); solo hay review de motorpasion-es."
-  - "Boost: autonomía y potencia solo de motor.es (T3); carga y precio sin fuente."
-  - "Precio Comfort (leído 2026-11-08 en https://www.byd.com/es-es/promociones/atto-2-promocion): la página da «Precio Recomendado Contado: 31.921,00€» y «Precio Recomendado Financiando: 24.796,00€ (Incluye adelanto Plan Auto +)», oferta hasta el 30/11/2026. Un párrafo aparte dice que el precio «Incluye impuestos calculados al tipo general, descuento promocional de concesionario y fabricante, aportación obligatoria al Plan Auto+ y el adelanto de 3.375,00€ correspondiente a la subvención estatal del Plan Auto+», sin decir a cuál de los dos importes se aplica. La nota (2) de https://www.byd.com/es-es/promociones (#977) cuenta en los descuentos un adelanto de 2.250 € del mismo plan. No se puede confirmar que el contado no reste la ayuda pública, y el financiando la incluye: no se guarda ninguno. Buscar un PVP limpio o una aclaración de BYD."
-  - "Active ac_max_kw (11 kW): la ficha ya no lo muestra en el texto; la nota de prensa da 11 kW trifásica en una celda única. Sin releer; retrieved sin cambiar."
+  - "Boost: autonomía y potencia solo de motor.es (T3); precio sin fuente."
+  - "Precio Comfort: solo hay el importe de una oferta con financiación (hasta el 31/12/2026), guardado como financed con el contado; falta un PVP limpio. El texto legal incluye un incentivo de 950 € del Plan CAE (cesión del certificado)."
   - "Tracción no publicada de forma explícita (monomotor); no se registra drivetrain."
   - "launch: la noticia de llegada a España (2025-02) no da una fecha de inicio de venta; sin dato."
   - "Batería: la web no indica si es útil o bruta."

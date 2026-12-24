@@ -2,7 +2,7 @@
 brand: mg
 brand_name: MG
 model: MG4
-status: {value: on_sale, source_id: mg-es, url: "https://www.mgmotor.es/model/mg4", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: mg-es, url: "https://www.mgmotor.es/model/mg4", retrieved: 2026-12-24, tier: T1}
 needs_review: false
 versions:
   - name: MG4 Urban 54kW Premium
@@ -10,22 +10,22 @@ versions:
       value: 18490
       unit: EUR
       price_kind: financed
-      price_terms: "PVP recomendado para particulares para Península y Baleares válido hasta el 31/10/2026. Modelo visualizado MG4 Urban 54kW Premium con Stone Green por 18.490€. Los precios incluyen impuestos, transporte, promociones de la marca y descuento ligado a financiación, sujeto a aprobación por Open Bank, S.A. El precio incluye CAE estimado de 750€ de descuento y el Plan Auto+. No incluye gastos de matriculación ni gastos de pre-entrega. Equipamiento y colores sujetos a disponibilidad."
+      price_terms: "PVP recomendado para particulares para Península y Baleares válido hasta el 31/12/2026. Modelo visualizado MG4 Urban 54kW Premium con Stone Green por 18.490€. Los precios incluyen impuestos, transporte, promociones de la marca y descuento ligado a financiación, sujeto a aprobación por Open Bank, S.A. El precio incluye CAE estimado de 750€ de descuento y el Plan Auto+. No incluye gastos de matriculación ni gastos de pre-entrega. Equipamiento y colores sujetos a disponibilidad."
       price_terms_url: "https://www.mgmotor.es/model/mg4-urban"
       source_id: mg-es
       url: "https://www.mgmotor.es/model/mg4-urban"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-24
       tier: T1
   - name: MG4 64kW Premium
     price:
       value: 27795
       unit: EUR
       price_kind: financed
-      price_terms: "PVP recomendado para particulares para Península y Baleares válido hasta el 31/10/2026. Modelo visualizado MG4 64kW Premium con pintura Ealing Green por 27.795€.Los precios incluyen impuestos, transporte, promociones de la marca y descuento ligado a financiación, sujeto a aprobación por Santander Consumer Finance (SCF). El precio incluye CAE estimado de 750€ de descuento y el Plan Auto+. No incluye gastos de matriculación ni gastos de pre-entrega. Equipamiento y colores sujetos a disponibilidad."
+      price_terms: "PVP recomendado para particulares para Península y Baleares válido hasta el 31/12/2026. Modelo visualizado MG4 64kW Premium con pintura Ealing Green por 27.795€.Los precios incluyen impuestos, transporte, promociones de la marca y descuento ligado a financiación, sujeto a aprobación por Santander Consumer Finance (SCF). El precio incluye CAE estimado de 750€ de descuento y el Plan Auto+. No incluye gastos de matriculación ni gastos de pre-entrega. Equipamiento y colores sujetos a disponibilidad."
       price_terms_url: "https://www.mgmotor.es/model/mg4"
       source_id: mg-es
       url: "https://www.mgmotor.es/model/mg4"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-24
       tier: T1
 images:
   - file: data/images/mg/mg4/frontal.png

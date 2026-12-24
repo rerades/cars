@@ -30,7 +30,14 @@ images:
     retrieved: 2026-12-11
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
+reviews:
+  - title: "Probamos el Jeep Avenger: el coche con el que Jeep se hace eléctrica para llegar a los millennial sin renunciar a su ADN"
+    url: "https://www.motorpasion.com/pruebas-de-coches/jeep-avenger-2023-prueba-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-24): Motorpasión enlazada (probó el eléctrico de 156 CV con batería de 54 kWh, como Longitude/Altitude/Summit de 115 kW y 54 kWh). Diariomotor: buscado «prueba Jeep Avenger eléctrico» en diariomotor.com; su «Probamos el SUV más esperado del año…» (jeep-avenger-2023-prueba-opinion-precio) no dice que probara el eléctrico (solo cita sus cifras), así que no se enlaza."
   - "Web oficial de Jeep España ilegible (jeep-official.es no existe; jeep.es devuelve 403): precios sin fuente T1, price: null en todas las versiones. Revisado el 2026-11-02 (y el 2026-10-26) con fetch-page.ts: https://www.jeep.es/, https://www.jeep.es/robots.txt y https://www.jeep.es/jeep-avenger-electrico dan HTTP 403; no se lee ni PVP ni oferta."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir el Avenger eléctrico en España."
   - "Versión 85th Anniversary (Diariomotor, 41.600 € antes de descuentos): sin fila en el IDAE, no se registra para no dejar wltp_km a medias. También hay filas IDAE para «Avenger» y «First Edition» (mismos valores) que Diariomotor no lista."

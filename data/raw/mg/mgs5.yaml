@@ -2,10 +2,10 @@
 brand: mg
 brand_name: MG
 model: MGS5 EV
-status: {value: on_sale, source_id: mg-es, url: "https://www.mgmotor.es/model/mgs5", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, source_id: mg-es, url: "https://www.mgmotor.es/model/mgs5", retrieved: 2026-12-24, tier: T1}
 needs_review: false
 specs:
-  wltp_max_km: {value: 682, note: "hasta 682 km", source_id: mg-es, url: "https://www.mgmotor.es/model/mgs5", retrieved: 2026-10-31, tier: T1}
+  wltp_max_km: {value: 682, note: "hasta 682 km", source_id: mg-es, url: "https://www.mgmotor.es/model/mgs5", retrieved: 2026-12-24, tier: T1}
 versions:
   - name: MGS5 EV Comfort 49kW
     price: null
@@ -14,11 +14,11 @@ versions:
       value: 28840
       unit: EUR
       price_kind: financed
-      price_terms: "PVP válido para particulares para Península y Baleares válido hasta el 31/10/2026 para la versión MGS5 EV Comfort 49kw con pintura Piccadilly Blue. Modelo visualizado MGS5 Luxury 64kW con pintura Andes Grey por 28.840€. Los precios incluyen impuestos, transporte, promociones de la marca, descuento ligado a financiación, sujeto a aprobación por Santander Consumer Finance (SCF). El precio incluye CAE estimado de 750€ de descuento. No incluye gastos de matriculación, gastos de pre-entrega y cable de carga tipo 2 ni ningún otro tipo accesorio. Equipamiento y colores sujetos a disponibilidad. Promoción válida para pedidos aprobados y matriculados durante el mes de octubre de 2026. Dos primeros mantenimientos hasta 48.000kms o 2 años. Primera cuota en enero de 2027. Promoción sujeta a financiación lineal y a la aprobación de la entidad financiera. Consulta condiciones en tu Concesionario Oficial MG."
+      price_terms: "PVP válido para particulares para Península y Baleares válido hasta el 31/12/2026 para la versión MGS5 EV Comfort 49kw con pintura Piccadilly Blue. Modelo visualizado MGS5 Luxury 64kW con pintura Andes Grey por 28.840€. Los precios incluyen impuestos, transporte, promociones de la marca, descuento ligado a financiación, sujeto a aprobación por Santander Consumer Finance (SCF). El precio incluye CAE estimado de 750€ de descuento. No incluye gastos de matriculación, gastos de pre-entrega y cable de carga tipo 2 ni ningún otro tipo accesorio. Equipamiento y colores sujetos a disponibilidad. Promoción válida para pedidos aprobados y matriculados durante el mes de diciembre de 2026. Dos primeros mantenimientos hasta 48.000kms o 2 años. Primera cuota en enero de 2027. Promoción sujeta a financiación lineal y a la aprobación de la entidad financiera. Consulta condiciones en tu Concesionario Oficial MG."
       price_terms_url: "https://www.mgmotor.es/model/mgs5"
       source_id: mg-es
       url: "https://www.mgmotor.es/model/mgs5"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-24
       tier: T1
 images:
   - file: data/images/mg/mgs5/frontal.jpg

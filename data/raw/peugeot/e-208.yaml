@@ -4,22 +4,22 @@ brand_name: Peugeot
 model: E-208
 status: {value: on_sale, source_id: peugeot-es, url: "https://ofertas.peugeot.es/coches-electricos-hibridos", retrieved: 2026-10-31, tier: T1}
 launch: null
-segment: {value: urbano, note: "Motorpasión: «su precio lo convierte en un coche urbano de gama alta»", source_id: motorpasion-es, url: "https://www.motorpasion.com/pruebas-de-coches/peugeot-e-208-2024-prueba-contacto", retrieved: 2026-10-31, tier: T3}
+segment: {value: urbano, note: "Motorpasión: «su precio lo convierte en un coche urbano de gama alta»", source_id: motorpasion-es, url: "https://www.motorpasion.com/pruebas-de-coches/peugeot-e-208-2024-prueba-contacto", retrieved: 2026-12-24, tier: T3}
 needs_review: false
 specs:
   wltp_max_km: {value: 433, note: "hasta 433 km WLTP", source_id: peugeot-es, url: "https://ofertas.peugeot.es/coches-electricos-hibridos", retrieved: 2026-10-31, tier: T1}
 versions:
   - name: E-208 5P Style Eléctrico 136
     price:
-      value: 29270
+      value: 29470
       unit: EUR
       price_kind: financed
-      price_terms: "En 36 mensualidades (con un kilometraje máximo contractual de 30.000 km -Última cuota calculada sobre dicho kilometraje máximo) para un E-208 5P Style Eléctrico 136 (100 Kw) válido en Península y Baleares para consumidores que financien mínimo a 36 meses a través de Stellantis Financial Services España EFC, S.A. Sujeto a aprobación financiera. Las mensualidades de 180€ se componen de una cuota financiera mensual de 163,76€ y de un seguro de crédito de 16,24€ al mes. Última cuota: 15.129,20€. Capital financiado con comisión de apertura: 18.002,57€. Comisión de apertura (0,00%): 0,00€. Intereses: 2.858,23€. Coste total del crédito: 2.858,23€. Importe total adeudado: 20.860,80€. Precio total a plazos: 29.128,23€. TIN: 5,75%. TAE: 5,91% . Sistema de amortización francés. Al final del contrato podrá elegir entre entregar su vehículo, o abonar o refinanciar la última cuota. Oferta válida hasta el 31/10/2026. Precio al contado: 29.270€ ."
+      price_terms: "En 36 mensualidades (con un kilometraje máximo contractual de 30.000 km -Última cuota calculada sobre dicho kilometraje máximo) para un E-208 5P Style Eléctrico 136 (100 Kw) válido en Península y Baleares para consumidores que financien mínimo a 36 meses a través de Stellantis Financial Services España EFC, S.A. Sujeto a aprobación financiera. Las mensualidades de 190€ se componen de una cuota financiera mensual de 174,46€ y de un seguro de crédito de 15,54€ al mes. Última cuota: 15.129,20€. Capital financiado con comisión de apertura: 17.232,59€. Comisión de apertura (0,00%): 0,00€. Intereses: 4.002,71€. Coste total del crédito: 4.002,71€. Importe total adeudado: 21.235,30€. Precio total a plazos: 30.472,71€. TIN: 8,25%. TAE: 8,57% . Sistema de amortización francés. Al final del contrato podrá elegir entre entregar su vehículo, o abonar o refinanciar la última cuota. Oferta válida hasta el 31/12/2026. Precio al contado: 29.470€ ."
       price_terms_url: "https://ofertas.peugeot.es/particulares"
       page_name: "E-208 5P Style Eléctrico 136 (100 Kw)"
       source_id: peugeot-es
       url: "https://ofertas.peugeot.es/particulares"
-      retrieved: 2026-10-31
+      retrieved: 2026-12-24
       tier: T1
 images:
   - file: "data/images/peugeot/e-208/frontal.png"
@@ -38,8 +38,8 @@ reviews:
     tier: T3
 open_questions:
   - "reviews: diariomotor-es no tiene una prueba del E-208 renovado (la que hay es de 2019, de la generación anterior); solo hay review de motorpasion-es."
-  - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (motorpasion-es)."
+  - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (motorpasion-es), releída el 2026-12-24."
   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
-  - "wltp_max_km (2026-10-31): ofertas.peugeot.es/coches-electricos-hibridos dice «Hasta 433 km de autonomía WLTP» (primera ficha de la página, que no nombra el modelo en el texto leído) y la letra pequeña de ofertas.peugeot.es/particulares dice «Gama E-208: Autonomía eléctrica: Hasta 410 km». Mismo nivel (T1) y misma fuente; se mantiene 433 sin confirmar a qué modelo pertenece la ficha. El flag needs_review no se toca en un refresco: lo decide una persona."
-  - "Precio (2026-10-31): oferta de ofertas.peugeot.es/particulares releída, sin cambios, para el E-208 5P Style Eléctrico 136 (100 Kw), precio al contado 29.270 €, válida hasta el 31/10/2026 (caduca hoy); sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (100 kW) solo en el nombre de la oferta, no se guarda como dato."
+  - "wltp_max_km (2026-12-24): ofertas.peugeot.es/coches-electricos-hibridos devuelve ahora 403 y no se ha podido releer el «hasta 433 km WLTP» (ni status); sus valores conservan retrieved 2026-10-31. La letra pequeña de ofertas.peugeot.es/particulares (releída hoy) dice «Gama E-208: Autonomía eléctrica: Hasta 410 km», distinta de los 433 guardados; mismo nivel (T1) y misma fuente. El flag needs_review no se toca en un refresco: lo decide una persona."
+  - "Precio (2026-12-24): ofertas.peugeot.es/particulares da para el E-208 5P Style Eléctrico 136 (100 Kw) precio al contado 29.470 €, oferta válida hasta el 31/12/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (100 kW) solo en el nombre de la oferta, no se guarda como dato."
   - "www.peugeot.es devuelve 403: fichas técnicas no leídas."
