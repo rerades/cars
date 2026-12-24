@@ -24,4 +24,5 @@ open_questions:
   - "Refresco 2026-11-08: dsautomobiles.es sigue dando HTTP 403 con fetch-page.ts; status y segment (T3) conservan su fecha. IDAE releído con fetch-idae.ts DS: valores sin cambios, fecha actualizada."
   - "Web oficial dsautomobiles.es devuelve 403: precio, versiones y acabados vigentes sin confirmar con T1. El medio (T3) da una versión «Standard» desde 39.975 €, que no se guarda como precio."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
+  - "Reviews (2026-12-24): sin enlaces; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se buscaron."
   - "Confirmar con T1 si la versión de 436 km (Bastille/Opera/Performance Line del IDAE) sigue a la venta."

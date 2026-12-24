@@ -29,6 +29,17 @@ versions:
     wltp_km: {value: 413, note: "IDAE id 606746; otra homologación, id 606747 («Tekna + Zen Interior»), también 413 km", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     power_kw: {value: 110, note: "IDAE id 606746; publicado: 150 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     price: null
+reviews:
+  - title: "Probamos el nuevo Nissan Micra, un coche que, ¿implica el nacimiento de un icono? (+vídeo)"
+    url: "https://www.diariomotor.com/noticia/nissan-micra-prueba-video/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-24
+    tier: T3
+  - title: "Probamos el nuevo Nissan Micra: el primo japonés del Renault 5 ahora es 100 % eléctrico y tan cool como divertido de conducir"
+    url: "https://www.motorpasion.com/pruebas-de-coches/prueba-nissan-micra-2025"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
 images:
   - file: "data/images/nissan/micra/frontal.jpg"
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Nissan_Micra_EV_Auto_Zuerich_2025_DSC_3187.jpg/1280px-Nissan_Micra_EV_Auto_Zuerich_2025_DSC_3187.jpg"

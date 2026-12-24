@@ -118,6 +118,12 @@ versions:
       url: "https://www.km77.com/coches/lexus/rz/2026/estandar/estandar/rz-550e/datos"
       retrieved: 2026-12-12
       tier: T3
+reviews:
+  - title: "Lexus RZ 2026: por sólo 2.000 euros más que el Tesla Model Y puede ser una compra muy superior"
+    url: "https://www.diariomotor.com/noticia/lexus-rz-2026-toma-de-contacto-espana/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-24
+    tier: T3
 images:
   - file: data/images/lexus/rz/frontal.png
     edits: [background, plate]
@@ -137,3 +143,4 @@ open_questions:
   - "Batería: el IDAE da 77 kWh sin decir si es útil o bruta."
   - "Imagen: la foto de Commons es un RZ 450e de 2023 (antes del lavado de cara), no la gama actual."
   - "Versiones anteriores del IDAE (RZ 300e, 450e; MY23-MY25) no se incluyen: la web actual solo ofrece 350e, 500e y 550e."
+  - "Reviews (2026-12-24): Diariomotor sí (toma de contacto del RZ 2026, batería 77 kWh y 165/280/300 kW, coincide con la ficha). Motorpasión: buscado «prueba Lexus RZ 2026» en motorpasion.com; solo hay noticias de precio (RZ 2026 y RZ 450e anterior), sin prueba de la generación actual; sin enlace."

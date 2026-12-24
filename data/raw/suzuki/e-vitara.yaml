@@ -34,6 +34,12 @@ versions:
     power_kw: {value: 135, note: "135 kW combinados (128 kW delante y 48 kW detrás); el IDAE da 175,6 kW", source_id: suzuki-es, url: "https://auto.suzuki.es/actualidad/potencia-electrica-4x4-nuevo-suzuki-e-vitara", retrieved: 2026-11-08, tier: T1}
     drivetrain: {value: awd, note: "ALLGRIP-e, dos eAxle", source_id: suzuki-es, url: "https://auto.suzuki.es/actualidad/potencia-electrica-4x4-nuevo-suzuki-e-vitara", retrieved: 2026-11-08, tier: T1}
     price: null
+reviews:
+  - title: "Probamos el Suzuki e Vitara: un pequeño SUV urbano que cumple como primera opción dentro del segmento del coche eléctrico"
+    url: "https://www.motorpasion.com/pruebas-de-coches/2026-suzuki-e-vitara-prueba"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
 images:
   - file: data/images/suzuki/e-vitara/frontal.png
     edits: [background]
@@ -49,3 +55,4 @@ open_questions:
   - "segment: las notas de Suzuki lo llaman 'SUV' sin tamaño ni letra de segmento; no se traduce por tamaño (longitud 4.275 mm según la nota de lanzamiento)."
   - "Potencia de las 4x4: Suzuki da 135 kW combinados y el IDAE 175,6 kW; se usa el valor T1. Las cifras de autonomía y batería salen del IDAE (T2) porque la web de Suzuki no publica WLTP ni kWh por versión en lo leído; la web no da potencia de carga DC (solo 10-80 % en 45 min)."
   - "Las versiones 4x2 no declaran tracción en la fuente; no se escribe drivetrain."
+  - "Reviews (2026-12-24): Motorpasión sí (prueba con baterías de 49 y 61 kWh, coincide con la ficha). Diariomotor: buscado «prueba Suzuki e Vitara» en diariomotor.com; solo hay pruebas del Vitara híbrido y la ficha del modelo, sin prueba del e Vitara; sin enlace."
