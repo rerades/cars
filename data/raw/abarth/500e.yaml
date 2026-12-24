@@ -41,3 +41,4 @@ open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir (el artículo no la indica)."
   - "segment: ninguna fuente consultada usa un término literal de la lista de RF-11."
   - "Las versiones Scorpionissima (hatchback y Cabrio, IDAE 578438 y 578439) no se incluyen: motor.es dice que dejó de venderse en 2023."
+  - "Reviews (2026-12-24): no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se ha buscado."

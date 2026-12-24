@@ -27,3 +27,4 @@ open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
   - "Batería: el IDAE da 58,3 kWh y el medio 61 kWh; sin fuente T1 no se resuelve."
   - "Imagen: sin ficheros de Nº4 localizados en Commons con licencia revisada."
+  - "Reviews (2026-12-24): no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se ha buscado."

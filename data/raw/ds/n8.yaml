@@ -39,3 +39,4 @@ open_questions:
   - "Web oficial dsautomobiles.es devuelve 403: precios y versiones vigentes sin confirmar con T1. El medio (T3) da precios desde 54.189 €, que no se guardan."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (electrive, 2025-02-06, habla de Reino Unido, Alemania, Bélgica y Países Bajos)."
   - "segment: el medio lo clasifica como «SUV coupé», que no está en la lista de RF-11: null."
+  - "Reviews (2026-12-24): no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se ha buscado."

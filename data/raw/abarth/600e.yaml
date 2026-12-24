@@ -33,3 +33,4 @@ open_questions:
   - "segment: los medios dicen «SUV» / «primer SUV 100% eléctrico», sin término literal de la lista de RF-11 (suv_pequeno, suv_compacto, suv_grande): null."
   - "Un medio T3 (italpassion.fr) cita 334 km WLTP; el IDAE da 409 y 406 km. Se usa el IDAE (T2, homologación); sin confirmar con la web de la marca."
   - "Imágenes: no se ha buscado ninguna imagen en Wikimedia Commons en esta ejecución."
+  - "Reviews (2026-12-24): no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se ha buscado."

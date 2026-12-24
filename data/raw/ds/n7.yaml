@@ -41,3 +41,4 @@ open_questions:
   - "segment: motor1 dice «segmento C» y el medio «SUV medio»; ninguno está en la lista de RF-11, queda null."
   - "Potencia de las versiones Long Range y AWD: el IDAE tiene filas con valores distintos sin fecha."
   - "Imagen: sin ficheros de Nº7 localizados en Commons con licencia revisada."
+  - "Reviews (2026-12-24): no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se ha buscado."
