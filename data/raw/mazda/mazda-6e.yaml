@@ -33,14 +33,13 @@ versions:
     price: null
 images:
   - file: data/images/mazda/mazda-6e/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Mazda_6e%2C_Auto_2025%2C_Zurich_%2820251029-P1073931%29.jpg/1280px-Mazda_6e%2C_Auto_2025%2C_Zurich_%2820251029-P1073931%29.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Mazda_6e,_Auto_2025,_Zurich_(20251029-P1073931).jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/2026_Mazda_6e_Exclusive.jpg/1280px-2026_Mazda_6e_Exclusive.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:2026_Mazda_6e_Exclusive.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-16
+    retrieved: 2026-12-24
     license: CC-BY-SA-4.0
-    attribution: "Matti Blume (MB-one), CC BY-SA 4.0"
+    attribution: "Chanokchon, CC BY-SA 4.0"
 open_questions:
-  - "Imagen (2026-12-13): rechazada, causa `recorte`: tras retocar faltan los retrovisores y un trozo del lateral del coche (hoja en ops/retouch/20261213-010009-235200/mazda-mazda-6e-frontal.jpg); además el script ha desenfocado la placa «MAZDA 6e» de exposición como si fuera una matrícula."
   - "mazda.es no se puede leer (inicio solo JavaScript, URL de gama 404, configurador bloqueado por robots.txt): precios null en todas las versiones."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir (un medio de abril de 2025 dice que el configurador ya estaba abierto, sin fecha)."
   - "IDAE no distingue Takumi de Takumi Plus (filas «Todas las versiones» 606425 y 606426): se asignan los mismos valores a ambos acabados. Las baterías de las versiones Long Range (80 kWh) y estándar (68,8 kWh según el medio; 69 en IDAE) se emparejan por potencia/autonomía con los acabados citados por el medio."
