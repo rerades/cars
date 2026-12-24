@@ -117,7 +117,7 @@ const registry: Check = (ctx) =>
     if (s.id !== name) out.push(`${file}: id must be "${name}", the file name`);
     // data-model.md 8.3, rule 3: E only in editorial.yaml, which must have it (ADR-0021, point 3).
     if (name === EDITORIAL) {
-      if (s.tier !== "E") out.push(`${file}: tier must be E, the editorial source's`);
+      if (s.tier !== "E") out.push(`${file}: tier must be E, the editorial source's (data-model.md 8.3, rule 3)`);
     } else if (!["T1", "T2", "T3"].includes(s.tier)) out.push(`${file}: tier must be T1, T2 or T3`);
     if (!s.urls || !Object.keys(s.urls).length) out.push(`${file}: missing urls`);
     if (!isDay(s.last_verified, ctx.today)) out.push(`${file}: last_verified must be a past date`);
@@ -153,9 +153,9 @@ const rawData: Check = (ctx) => {
         if (o.retrieved && !isDay(o.retrieved, ctx.today)) out.push(`${at}: retrieved must be a past date`);
         // data-model.md, section 2: tier E only in segment, with source_id editorial and a note (ADR-0021).
         if (o.tier === "E" || o.source_id === EDITORIAL) {
-          if (path !== "segment") out.push(`${at}: tier E is only valid in segment`);
-          else if (o.tier !== "E" || o.source_id !== EDITORIAL) out.push(`${at}: tier E and source_id ${EDITORIAL} go together`);
-          else if (typeof o.note !== "string" || !o.note.trim()) out.push(`${at}: tier E needs a note`);
+          if (path !== "segment") out.push(`${at}: tier E is only valid in segment (data-model.md, section 2)`);
+          else if (o.tier !== "E" || o.source_id !== EDITORIAL) out.push(`${at}: tier E and source_id ${EDITORIAL} go together (data-model.md, section 2)`);
+          else if (typeof o.note !== "string" || !o.note.trim()) out.push(`${at}: tier E needs a note (data-model.md, section 2)`);
         }
       }
       for (const [k, v] of Object.entries(o)) walk(v, path ? `${path}.${k}` : k);

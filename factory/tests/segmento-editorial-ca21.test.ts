@@ -100,6 +100,18 @@ describe("PRD-001 CA-21: the data validator and tier E", () => {
     const errors = validate(model({ segment: noDate }));
     assert.ok(errors.some((e) => e.startsWith(MODEL) && /segment/.test(e) && /retrieved/.test(e)), JSON.stringify(errors));
   });
+  test("data-model.md, section 2: tier E and source_id editorial go together", () => {
+    for (const segment of [EDITORIAL("suv_compacto", { tier: "T1" }), EDITORIAL("suv_compacto", { source_id: "acme-es" })]) {
+      const errors = validate(model({ segment }));
+      assert.ok(errors.some((e) => e.startsWith(MODEL) && /go together/.test(e)), JSON.stringify(errors));
+    }
+  });
+  test("data-model.md 8.3, rule 6: the editorial source never warns for its age; another source does", () => {
+    const acme = "data/sources/acme-es.yaml";
+    const old = { ...SOURCES, [acme]: SOURCES[acme].replace("2026-12-01", "2026-10-27") };
+    const { warnings } = validateData(write({ ...old, [MODEL]: model({ segment: EDITORIAL("suv_compacto") }) }), TODAY);
+    assert.deepEqual(warnings.filter((w) => /last_verified/.test(w.message)).map((w) => w.file), [acme]);
+  });
 });
 
 describe("PRD-001 CA-21: the eval of an agent run and tier E", () => {

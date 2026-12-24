@@ -66,7 +66,7 @@ describe("evals del researcher", () => {
   });
   test("tier E only in editorial.yaml, which must have it (data-model.md 8.3, rule 3)", () => {
     const editorial = "id: editorial\ntier: T1\nurls: { adr: https://example.org/adr }\nlast_verified: 2026-09-01\n";
-    assert.deepEqual(evalFiles({ "data/sources/editorial.yaml": editorial }).failed, ["data/sources/editorial.yaml: tier must be E, the editorial source's"]);
+    assert.deepEqual(evalFiles({ "data/sources/editorial.yaml": editorial }).failed, ["data/sources/editorial.yaml: tier must be E, the editorial source's (data-model.md 8.3, rule 3)"]);
     assert.deepEqual(evalFiles({ [CUPRA]: SOURCES[CUPRA].replace("T1", "E") }).failed, ["data/sources/cupra-es.yaml: tier must be T1, T2 or T3"]);
   });
   test("segmentsIn: the list term or the table of RF-11, nothing by size", () => {
