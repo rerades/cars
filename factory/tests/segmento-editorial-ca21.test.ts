@@ -15,7 +15,6 @@ import { changedFiles, runEvals, validateData } from "../evals.ts";
  *   - the eval of an agent run (orchestrator.ts -> runEvals over changedFiles of the run's worktree):
  *     adding, changing or deleting an E segment against main is rejected, unless the Researcher replaces
  *     it by a T1–T3 value that comes from its source by the rule and the table of RF-11.
- * The cases factory/ does not meet yet are marked todo with issue #1682.
  * Brand, URLs and figures are fictional.
  */
 const TODAY = "2026-12-20";
@@ -79,20 +78,19 @@ function run(before: string, after: string | null): string[] {
 /** A failure of the eval that is about the segment of the model, not about the fixture. */
 const rejectsSegment = (failed: string[]) => failed.some((f) => f.startsWith(MODEL) && /segment/.test(f));
 
-const TODO = { todo: "#1682: factory/ does not enforce tier E yet (ADR-0021)" };
 
 describe("PRD-001 CA-21: the data validator and tier E", () => {
   test("control: a model with a T1 segment has no errors", () => {
     assert.deepEqual(validate(model({ segment: T1("suv_compacto") }), T1_ONLY), []);
   });
-  test("PRD-001 CA-21: an E segment with source_id editorial, note and date is valid, and so is editorial.yaml", TODO, () => {
+  test("PRD-001 CA-21: an E segment with source_id editorial, note and date is valid, and so is editorial.yaml", () => {
     assert.deepEqual(validate(model({ segment: EDITORIAL("suv_compacto") })), []);
   });
-  test("PRD-001 CA-21: tier E in any field other than segment is an error", TODO, () => {
+  test("PRD-001 CA-21: tier E in any field other than segment is an error", () => {
     const errors = validate(model({ status: EDITORIAL("on_sale") }));
     assert.ok(errors.some((e) => e.startsWith(MODEL) && /status/.test(e)), JSON.stringify(errors));
   });
-  test("PRD-001 CA-21: an E segment without a note is an error", TODO, () => {
+  test("PRD-001 CA-21: an E segment without a note is an error", () => {
     const { note: _, ...noNote } = EDITORIAL("suv_compacto");
     const errors = validate(model({ segment: noNote }));
     assert.ok(errors.some((e) => e.startsWith(MODEL) && /segment/.test(e)), JSON.stringify(errors));
@@ -109,13 +107,13 @@ describe("PRD-001 CA-21: the eval of an agent run and tier E", () => {
   test("control: a run that adds a T1 segment where there was none passes", () => {
     assert.deepEqual(run(model(), model({ segment: T1("compacto") })), []);
   });
-  test("PRD-001 CA-21: a run that adds an E segment is rejected", TODO, () => {
+  test("PRD-001 CA-21: a run that adds an E segment is rejected", () => {
     assert.ok(rejectsSegment(run(model(), withE)));
   });
-  test("PRD-001 CA-21: a run that changes the value of an E segment, still E, is rejected", TODO, () => {
+  test("PRD-001 CA-21: a run that changes the value of an E segment, still E, is rejected", () => {
     assert.ok(rejectsSegment(run(withE, model({ segment: EDITORIAL("suv_grande") }))));
   });
-  test("PRD-001 CA-21: a run that deletes an E segment, or its whole file, without a T1–T3 value is rejected", TODO, () => {
+  test("PRD-001 CA-21: a run that deletes an E segment, or its whole file, without a T1–T3 value is rejected", () => {
     assert.ok(rejectsSegment(run(withE, model({ segment: null }))));
     assert.ok(rejectsSegment(run(withE, model())));
     assert.ok(rejectsSegment(run(withE, null)));
@@ -124,7 +122,7 @@ describe("PRD-001 CA-21: the eval of an agent run and tier E", () => {
     const fromSource = T1("suv_compacto", { note: "«SUV del segmento C» (tabla de data-model.md, sección 3)" });
     assert.deepEqual(run(withE, model({ segment: fromSource })), []);
   });
-  test("PRD-001 CA-21: a T1 value that does not come from its source by the rule and the table is rejected", TODO, () => {
+  test("PRD-001 CA-21: a T1 value that does not come from its source by the rule and the table is rejected", () => {
     const notFromSource = T1("suv_grande", { note: "«SUV del segmento C» (tabla de data-model.md, sección 3)" });
     assert.ok(rejectsSegment(run(withE, model({ segment: notFromSource }))));
   });

@@ -33,6 +33,8 @@ type Check = (ctx: Ctx) => string[];
 /** One file per source, data/sources/<id>.yaml (data-model.md, section 8). */
 const SOURCES = "data/sources";
 const isSource = (f: string) => /^data\/sources\/[^/]+\.ya?ml$/.test(f);
+/** ADR-0021, point 3: the one source with tier E, for a segment a person assigns. */
+const EDITORIAL = "editorial";
 
 /** Every source in the worktree by id, changed or not. A file that cannot be read adds none. */
 function sources(ctx: Ctx): Map<string, Record<string, any>> {
@@ -113,7 +115,10 @@ const registry: Check = (ctx) =>
     const out: string[] = [];
     const name = file.slice(SOURCES.length + 1).replace(/\.ya?ml$/, "");
     if (s.id !== name) out.push(`${file}: id must be "${name}", the file name`);
-    if (!["T1", "T2", "T3"].includes(s.tier)) out.push(`${file}: tier must be T1, T2 or T3`);
+    // data-model.md 8.3, rule 3: E only in editorial.yaml, which must have it (ADR-0021, point 3).
+    if (name === EDITORIAL) {
+      if (s.tier !== "E") out.push(`${file}: tier must be E, the editorial source's`);
+    } else if (!["T1", "T2", "T3"].includes(s.tier)) out.push(`${file}: tier must be T1, T2 or T3`);
     if (!s.urls || !Object.keys(s.urls).length) out.push(`${file}: missing urls`);
     if (!isDay(s.last_verified, ctx.today)) out.push(`${file}: last_verified must be a past date`);
     const kinds: unknown[] = Array.isArray(s.kind) ? s.kind : [];
@@ -146,6 +151,12 @@ const rawData: Check = (ctx) => {
         for (const k of ["source_id", "url", "retrieved", "tier"]) if (!o[k]) out.push(`${at}: missing ${k}`);
         if (o.source_id && !ids.has(String(o.source_id))) out.push(`${at}: source_id ${o.source_id} is not in the registry`);
         if (o.retrieved && !isDay(o.retrieved, ctx.today)) out.push(`${at}: retrieved must be a past date`);
+        // data-model.md, section 2: tier E only in segment, with source_id editorial and a note (ADR-0021).
+        if (o.tier === "E" || o.source_id === EDITORIAL) {
+          if (path !== "segment") out.push(`${at}: tier E is only valid in segment`);
+          else if (o.tier !== "E" || o.source_id !== EDITORIAL) out.push(`${at}: tier E and source_id ${EDITORIAL} go together`);
+          else if (typeof o.note !== "string" || !o.note.trim()) out.push(`${at}: tier E needs a note`);
+        }
       }
       for (const [k, v] of Object.entries(o)) walk(v, path ? `${path}.${k}` : k);
     };
@@ -407,6 +418,53 @@ export function retouchOnlyChange(before: unknown, after: unknown): boolean {
   return strip(before) === strip(after);
 }
 
+/** The YAML of `file` at the commit the run started from; undefined if it was not there. */
+function atBase(ctx: Ctx, file: string): { data: any } | undefined {
+  try {
+    return { data: parse(execFileSync("git", ["show", `${ctx.base}:${file}`], { cwd: ctx.dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })) };
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * RF-11: the segments a source's words give, by a term of the list or by the closed table of
+ * data-model.md, section 3 (SUV or crossover and the segment letter in the same text).
+ */
+export function segmentsIn(text: string): Set<string> {
+  const t = norm(text);
+  const suv = /\b(suv|crossover)\b/.test(t);
+  const out = new Set<string>();
+  if (/\bsuv pequeño\b|\bb suv\b/.test(t) || (suv && /\bsegmento b\b/.test(t))) out.add("suv_pequeno");
+  if (/\b(suv|crossover) compacto\b|\bc suv\b/.test(t) || (suv && /\bsegmento c\b/.test(t))) out.add("suv_compacto");
+  if (/\bsuv grande\b|\b[de] suv\b/.test(t) || (suv && /\bsegmento [de]\b/.test(t))) out.add("suv_grande");
+  // «SUV compacto» is not «compacto»: the list terms are looked for without the SUV ones.
+  const rest = t.replace(/\b(suv|crossover) (pequeño|compacto|grande)\b/g, " ");
+  for (const s of ["urbano", "compacto", "berlina", "familiar", "monovolumen", "furgoneta", "deportivo"]) {
+    if (new RegExp(`\\b${s}\\b`).test(rest)) out.add(s);
+  }
+  return out;
+}
+
+/**
+ * ADR-0021, point 4, and PRD-001 CA-21: a run does not add, change or delete a tier E segment
+ * (data-model.md, section 6, rule 3). It may only replace one by a T1–T3 value whose note quotes what
+ * its source says, by the list or the table of RF-11. Compared with the YAML at the run's base.
+ */
+const editorialSegment: Check = (ctx) =>
+  [...ctx.files, ...ctx.deleted].filter((f) => f.startsWith("data/raw/") && /\.ya?ml$/.test(f)).flatMap((file) => {
+    const before = atBase(ctx, file)?.data?.segment ?? null;
+    const now = ctx.deleted.includes(file) ? null : readYaml(ctx, file).data?.segment ?? null;
+    const at = `${file}: segment`;
+    if (now?.tier === "E") {
+      return JSON.stringify(now) === JSON.stringify(before) ? [] : [`${at}: a run cannot add or change a tier E value (ADR-0021, point 4)`];
+    }
+    if (before?.tier !== "E") return [];
+    if (!now) return [`${at}: a run cannot delete a tier E value; only a T1–T3 value from a source replaces it (ADR-0021, point 4)`];
+    return segmentsIn(String(now.note ?? "")).has(now.value) ? []
+      : [`${at}: ${now.value} replaces a tier E value, so its note must quote a source that gives it by the list or the table of RF-11 (PRD-001 CA-21)`];
+  });
+
 /**
  * ADR-0025, point 7: in data/raw/ the Retoucher changes only the file and edits of an image, and
  * open_questions. Compared with the YAML at the base the run started from.
@@ -415,13 +473,9 @@ const retouchOnly: Check = (ctx) =>
   ctx.files.filter((f) => f.startsWith("data/raw/") && /\.ya?ml$/.test(f)).flatMap((file) => {
     const now = readYaml(ctx, file);
     if (now.error) return [now.error];
-    let before: any;
-    try {
-      before = parse(execFileSync("git", ["show", `${ctx.base}:${file}`], { cwd: ctx.dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
-    } catch {
-      return [`${file}: the Retoucher does not create data/raw/ files`];
-    }
-    const out = retouchOnlyChange(before, now.data) ? [] : [`${file}: the Retoucher may change only images[].file, images[].edits and open_questions`];
+    const before = atBase(ctx, file);
+    if (!before) return [`${file}: the Retoucher does not create data/raw/ files`];
+    const out = retouchOnlyChange(before.data, now.data) ? [] : [`${file}: the Retoucher may change only images[].file, images[].edits and open_questions`];
     // The YAML must not name a missing file, e.g. a deleted original or a removed PNG (retoucher.md, steps 4 and 5).
     for (const img of Array.isArray(now.data?.images) ? now.data.images : []) {
       if (img?.file && !existsSync(join(ctx.dir, String(img.file)))) {
@@ -442,7 +496,7 @@ const retroOnly: Check = (ctx) => {
 };
 
 const CHECKS: Record<string, Check[]> = {
-  researcher: [registry, rawData, rawShape],
+  researcher: [registry, rawData, rawShape, editorialSegment],
   retoucher: [rawData, retouchOnly],
   retro: [retroOnly],
 };
@@ -495,7 +549,8 @@ function dataWarnings(ctx: Ctx): DataWarning[] {
     const s = readYaml(ctx, file).data;
     if (!s || typeof s !== "object") continue;
     if (s.status === "broken" || s.status === "deprecated") unusable.set(s.id, s.status);
-    if (days(s.last_verified) > STALE_DAYS) {
+    // data-model.md 8.3, rule 6: the editorial source is not re-read, so it never ages.
+    if (s.id !== EDITORIAL && days(s.last_verified) > STALE_DAYS) {
       out.push({ file, message: `${file}: last_verified ${s.last_verified} is older than ${STALE_DAYS} days`, stale: true });
     }
   }

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { changedFiles, runEvals, validateData } from "../evals.ts";
+import { changedFiles, runEvals, segmentsIn, validateData } from "../evals.ts";
 import { madridToday, summary } from "../validate-data.ts";
 import { clock } from "../orchestrator.ts";
 
@@ -46,7 +46,7 @@ const value = (extra: object) => JSON.stringify({ battery_kwh: {
 describe("evals del researcher", () => {
   test("el registro y el ejemplo de data-model.md pasan", () => {
     const r = evalFiles({ ...SOURCES, [VOLTA]: EXAMPLE });
-    assert.deepEqual(r, { passed: 5, failed: [] });
+    assert.deepEqual(r, { passed: 6, failed: [] });
   });
   test("el registro actual del repo pasa", () => {
     const repo = join(import.meta.dirname, "..", "..");
@@ -63,6 +63,22 @@ describe("evals del researcher", () => {
       "data/sources/cupra-es.yaml: tier must be T1, T2 or T3",
       "data/sources/cupra-es.yaml: last_verified must be a past date",
     ]);
+  });
+  test("tier E only in editorial.yaml, which must have it (data-model.md 8.3, rule 3)", () => {
+    const editorial = "id: editorial\ntier: T1\nurls: { adr: https://example.org/adr }\nlast_verified: 2026-09-01\n";
+    assert.deepEqual(evalFiles({ "data/sources/editorial.yaml": editorial }).failed, ["data/sources/editorial.yaml: tier must be E, the editorial source's"]);
+    assert.deepEqual(evalFiles({ [CUPRA]: SOURCES[CUPRA].replace("T1", "E") }).failed, ["data/sources/cupra-es.yaml: tier must be T1, T2 or T3"]);
+  });
+  test("segmentsIn: the list term or the table of RF-11, nothing by size", () => {
+    const cases: [string, string[]][] = [
+      ["la web lo presenta como «SUV compacto»", ["suv_compacto"]],
+      ["tabla del artículo: «SUV urbano, segmento B, 4,21 m»", ["suv_pequeno", "urbano"]],
+      ["«C-SUV»", ["suv_compacto"]],
+      ["«segmento D» sin carrocería", []],
+      ["«SUV mediano»", []],
+      ["la ficha dice «berlina»", ["berlina"]],
+    ];
+    for (const [text, want] of cases) assert.deepEqual([...segmentsIn(text)].sort(), want, text);
   });
   test("YAML roto", () => {
     assert.match(evalFiles({ [CUPRA]: "id: [" }).failed[0], /invalid YAML/);
