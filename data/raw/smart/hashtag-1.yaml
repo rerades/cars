@@ -63,7 +63,14 @@ images:
     retrieved: 2026-12-10
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
+reviews:
+  - title: "Probamos el smart #1: el utilitario minimalista ahora es un SUV eléctrico cómodo y ultraequipado"
+    url: "https://www.motorpasion.com/pruebas-de-coches/smart-1-2022-prueba-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-24): Motorpasión enlazada (200 kW, batería NCM de 66 kWh brutos y BRABUS de 315 kW, como la ficha). Diariomotor: buscado «prueba smart #1» en diariomotor.com; solo noticias y la ficha del modelo, ninguna prueba."
   - "Precios (2026-10-24, con fetch-page.ts y palabras PVP, Precio, Oferta válida, €, Pure): leídas es.smart.com customizer, latest-offers, stock-search, campaign/mainland y models/hashtag-one: sin ningún párrafo con precio ni letra pequeña (JavaScript), ni PDF de tarifas; price: null. Medios (T3) citan Pure 37.900 €, Pro 40.400 €, Pro+ 45.400 €, Premium 48.910 € del configurador, sin poder leerlo en la web oficial."
   - "Refresco 2026-11-02: las fichas /specifications/ se releen y no cambian. Las páginas de modelo, customizer y latest-offers siguen sin texto servido (fetch-page.ts: sin párrafos), así que status y segment conservan su fecha y no se pueden releer; price sigue null."
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir el #1 en España."

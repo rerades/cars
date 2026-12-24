@@ -91,6 +91,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0"
 open_questions:
+  - "Reviews (2026-12-24): sin enlace. Las pruebas de Motorpasión («Probamos el Jeep Compass: ahora es más SUV para familias y menos para aventuras») y de Diariomotor («Ya hemos probado el nuevo Jeep Compass…») conducen el MHEV de 145 CV, no un eléctrico; no se enlazan."
   - "Web oficial de Jeep España ilegible (jeep-official.es no existe; jeep.es devuelve 403): precios sin fuente T1, price: null en todas las versiones. Revisado el 2026-11-02 (y el 2026-10-26) con fetch-page.ts: https://www.jeep.es/ y https://www.jeep.es/robots.txt dan HTTP 403; no se lee ni PVP ni oferta."
   - "Precio de prensa (km77, 2026-12-12, «Descuento oficial 0 €», tarifa 08/2026) en Altitude Long Range, Summit Long Range, 4xe Upland y 4xe Overland. Altitude y Summit (74 kWh) no tienen versión en km77 en la lista de la tarea: price null."
   - "launch: las fuentes leídas no dan una fecha de apertura de pedidos coherente (Motor16 habla del 6 de mayo, otra de junio de 2026); no se registra."
