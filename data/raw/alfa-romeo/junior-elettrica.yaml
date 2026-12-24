@@ -43,3 +43,4 @@ open_questions:
   - "Veloce: la prensa (agosto 2025) dice que iniciaba comercialización en España en otoño de 2025; sin confirmar que se venda hoy."
   - "Autonomía: IDAE 410 km frente a 412 km de la prensa (T3); se usa el IDAE."
   - "Tracción, carga DC/AC sin fuente; no se rellenan."
+  - "Reviews (2026-12-24): no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se ha buscado."
