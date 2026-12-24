@@ -401,7 +401,7 @@ test("the run eval sees a deletion under data/ however the agent made it (#1684)
       act(git, dir);
       const { failed } = runEvals(agent, dir, changedFiles(dir, base), ["data/"], TODAY, base);
       const deleted = failed.filter((f) => f.startsWith("deleted "));
-      assert.deepEqual(deleted, agent === "retoucher" ? [] : [`deleted ${file}: deleting data needs a person`], how);
+      assert.deepEqual(deleted, agent === "retoucher" ? [] : [`deleted ${file}: deleting data needs a person (CLAUDE.md, ADR-0004)`], how);
       assert.ok(!failed.some((f) => /invalid YAML/.test(f)), `${how}: ${JSON.stringify(failed)}`);
     } finally {
       rmSync(dir, { recursive: true, force: true });
