@@ -102,7 +102,7 @@ const writePaths: Check = (ctx) =>
 const deletions: Check = (ctx) =>
   ctx.deleted
     .filter((f) => f.startsWith("data/") && !(ctx.agent === "retoucher" && f.startsWith("data/images/")))
-    .map((f) => `deleted ${f}: deleting data needs a person`);
+    .map((f) => `deleted ${f}: deleting data needs a person (CLAUDE.md, ADR-0004)`);
 
 /** ADR-0001: every changed source is one map whose id is its file name, with a tier, URLs and a real date. */
 const registry: Check = (ctx) =>
