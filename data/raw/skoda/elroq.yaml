@@ -26,7 +26,8 @@ versions:
     power_kw: {value: 250, note: "publicado: 250 kW (340 CV)", source_id: skoda-es, url: "https://www.skoda.es/modelos/elroq/elroq", retrieved: 2026-11-02, tier: T1}
     price: null
 images:
-  - file: data/images/skoda/elroq/frontal.jpg
+  - file: data/images/skoda/elroq/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/%C5%A0koda_Elroq_Auto_Zuerich_2024_DSC_6550.jpg/1280px-%C5%A0koda_Elroq_Auto_Zuerich_2024_DSC_6550.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Škoda_Elroq_Auto_Zuerich_2024_DSC_6550.jpg"
     source_id: wikimedia-commons
