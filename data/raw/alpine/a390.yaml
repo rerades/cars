@@ -45,6 +45,18 @@ images:
     retrieved: 2026-10-16
     license: CC-BY-SA-3.0-DE
     attribution: "© M 93 / Wikimedia Commons / CC BY-SA 3.0 (DE)"
+reviews:
+  - title: "Prueba del Alpine A390, un crossover verdaderamente deportivo que apunta al Porsche Macan"
+    url: "https://www.diariomotor.com/noticia/prueba-alpine-a390/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-24
+    tier: T3
+  - title: "Probamos el Alpine A390: un SUV eléctrico de 400 CV tan familiar como deportivo que no ha olvidado lo que es divertirse"
+    url: "https://www.motorpasion.com/pruebas-de-coches/prueba-alpine-a390-2026"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
+    version: A390 GT
 open_questions:
   - "launch: la web no da la fecha desde la que se puede pedir el A390 en España."
   - "segment: la web lo titula 'sport fastback 5 plazas 100% eléctrico', que no es un término literal de RF-11; queda null."

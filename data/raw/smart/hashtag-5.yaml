@@ -55,7 +55,15 @@ images:
     retrieved: 2026-12-10
     license: CC-BY-SA-4.0
     attribution: "Matti Blume, CC BY-SA 4.0, vía Wikimedia Commons"
+reviews:
+  - title: "Probamos el Smart más grande y potente jamás fabricado: un SUV eléctrico de más de 600 CV y 540 km de autonomía capaz de hacer el 0 a 100 km/h en 3,8 segundos"
+    url: "https://www.motorpasion.com/pruebas-de-coches/contacto-smart-5-brabus-2025"
+    source_id: motorpasion-es
+    retrieved: 2026-12-24
+    tier: T3
+    version: BRABUS
 open_questions:
+  - "Reviews (2026-12-24): diariomotor-es no tiene una prueba del #5; solo noticias y ofertas (p. ej. /noticia/smart-5-brabus/, leída con fetch-page.ts: es una nota de lanzamiento sin conducción)."
   - "Precios (2026-10-24, con fetch-page.ts y palabras PVP, Precio, Oferta válida, €): leídas es.smart.com customizer, latest-offers, stock-search y campaign/mainland: sin ningún párrafo con precio ni letra pequeña (JavaScript), ni PDF de tarifas; price: null."
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir el #5 en España."
   - "segment: la web lo titula «un robusto SUV eléctrico», que no es un término de la lista de RF-11 (suv_pequeno/compacto/grande); null."
