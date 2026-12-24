@@ -4,23 +4,13 @@ brand_name: Peugeot
 model: E-308 SW
 status: {value: on_sale, source_id: peugeot-es, url: "https://ofertas.peugeot.es/coches-electricos-hibridos", retrieved: 2026-10-31, tier: T1}
 launch: null
-segment: {value: familiar, note: "Motor16: «E-308 SW, el familiar eléctrico de Peugeot»", source_id: motor16-es, url: "https://www.motor16.com/electrico/e-308-sw-electrico-peugeot/", retrieved: 2026-10-31, tier: T3}
+segment: {value: familiar, note: "Motor16: «E-308 SW, el familiar eléctrico de Peugeot»", source_id: motor16-es, url: "https://www.motor16.com/electrico/e-308-sw-electrico-peugeot/", retrieved: 2026-12-24, tier: T3}
 needs_review: false
 specs:
   wltp_max_km: {value: 444, note: "hasta 444 km WLTP", source_id: peugeot-es, url: "https://ofertas.peugeot.es/coches-electricos-hibridos", retrieved: 2026-10-31, tier: T1}
 versions:
   - name: E-308 SW Style Eléctrico 156
-    price:
-      value: 38140
-      unit: EUR
-      price_kind: financed
-      price_terms: "En 36 mensualidades (con un kilometraje máximo contractual de 30.000 km -Última cuota calculada sobre dicho kilometraje máximo) para un E-308 SW Style Eléctrico 156 (115 kW) válido en Península y Baleares para consumidores que financien mínimo a 36 meses a través de Stellantis Financial Services España EFC, S.A. Sujeto a aprobación financiera. Las mensualidades de 290€ se componen de una cuota financiera mensual de 267,38€ y de un seguro de crédito de 22,62€ al mes. Última cuota: 19.578,02€. Capital financiado con comisión de apertura: 25.079,53€. Comisión de apertura (0,00%): 0,00€. Intereses: 3.856,79€. Coste total del crédito: 3.856,79€. Importe total adeudado: 28.936,32€. Precio total a plazos: 40.996,79€. TIN: 5,75%. TAE: 5,91% . Sistema de amortización francés. Al final del contrato podrá elegir entre entregar su vehículo, o abonar o refinanciar la última cuota. Oferta válida hasta el 31/10/2026. Precio al contado: 38.140€ ."
-      price_terms_url: "https://ofertas.peugeot.es/coches-electricos-hibridos"
-      page_name: "E-308 SW Style Eléctrico 156 (115 kW)"
-      source_id: peugeot-es
-      url: "https://ofertas.peugeot.es/coches-electricos-hibridos"
-      retrieved: 2026-10-31
-      tier: T1
+    price: null
 images:
   - file: "data/images/peugeot/e-308-sw/frontal.jpg"
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/2025_Peugeot_e-308_SW_Auto_Zuerich_2025_DSC_3023.jpg/1280px-2025_Peugeot_e-308_SW_Auto_Zuerich_2025_DSC_3023.jpg"
@@ -38,6 +28,6 @@ reviews:
 open_questions:
   - "Reviews (2026-12-22): Diariomotor enlazada (prueba del e-308 y e-308 SW, 156 CV y 54 kWh, como la ficha). Motorpasión: su prueba (peugeot-e-308-prueba-contacto) es del e-308 de cinco puertas y solo cita el SW en maletero y precio; no se enlaza."
   - "Imagen (2026-11-18): rechazada, causa `cortado`: postes del stand delante del morro y otros coches pegados a ambos lados; además hay un cartel apoyado en el parabrisas. Buscado el 2026-12-06 en Wikimedia Commons («Peugeot 308 SW 2025», «Peugeot 308 SW 2026», «e-308 SW»): del e-308 SW solo están DSC 3023 (la actual) y DSC 3026 (trasera, `angulo`); los «2025 Peugeot 308 C SW» (IMG 5202, 6984, 8236) no dicen en su descripción que sean el eléctrico."
-  - "segment: sale de una fuente T3 (motor16-es); www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fecha en fuente registrada."
+  - "segment: sale de una fuente T3 (motor16-es), releída el 2026-12-24; www.peugeot.es sigue devolviendo 403 (2026-10-27). launch: sin fecha en fuente registrada."
   - "Imagen: no se buscó un fichero de e-308 SW en Commons con garantía de que sea el SW."
-  - "Precio (2026-10-31): oferta releída, sin cambios, de ofertas.peugeot.es/coches-electricos-hibridos para el E-308 SW Style Eléctrico 156 (115 kW), precio al contado 38.140 €, válida hasta el 31/10/2026; sin PVP sin oferta. La oferta no da batería, potencia ni carga por versión; potencia (115 kW) solo en el nombre de la oferta, no se guarda como dato."
+  - "Precio (2026-12-24): la oferta anterior (precio al contado 38.140 €, válida hasta el 31/10/2026) está vencida y se ha quitado. ofertas.peugeot.es/coches-electricos-hibridos, que la mostraba, devuelve ahora 403 (dos intentos con fetch-page.ts) y ofertas.peugeot.es/particulares ya no incluye el E-308 SW; sin PVP en fuente T1. status y wltp_max_km (444 km), que salen de la misma URL, no se han podido releer y conservan retrieved 2026-10-31. Precio de prensa: la página de km77 del 308 SW 2026 (/coches/peugeot/308/2026/sw/datos) no trae precio legible con fetch-page.ts ni la versión eléctrica; no se guarda."
