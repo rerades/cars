@@ -22,12 +22,12 @@ versions:
     price: null
 images:
   - file: data/images/omoda/omoda-5-ev/frontal.jpg
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Omoda_E5_IAA_2025_DSC_2133.jpg/1280px-Omoda_E5_IAA_2025_DSC_2133.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Omoda_E5_IAA_2025_DSC_2133.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/OMODA_5_EV.jpg/1280px-OMODA_5_EV.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:OMODA_5_EV.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-17
+    retrieved: 2026-12-24
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0"
+    attribution: "Jaime Sainz de la Maza, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (motor.es solo dice que el E5 se renombró 5 EV tras unos meses y que llegó con el Omoda 5 de combustión)."
   - "Precio: la web oficial no publica PVP sin oferta del EV. Su promoción (1-30/11/2026, hasta 13.110 € de beneficios para el Premium, con financiación Open Bank y adelanto Auto+) no muestra ningún importe en el texto que lee fetch-page.ts, y no da un precio de contado; price: null. Prensa (T3, no válida como precio) cita PVP 34.295 € (Pure) y 37.295 € (Premium)."
@@ -36,4 +36,3 @@ open_questions:
   - "Homologaciones anteriores del Omoda E5 Comfort/Premium 150 kW (204 CV, 61,1 kWh, IDAE ids 598679/598680) son de la denominación anterior; no se incluyen como versiones."
   - "Tracción no publicada en la web ni en IDAE: drivetrain omitida. Potencia: motor.es cita 150 kW/204 CV en el texto y 155 kW/211 CV en tablas; se usa la cifra de la web oficial y del IDAE (155 kW)."
   - "Imágenes: la foto de Commons es de un Omoda E5 (IAA 2025), mismo modelo antes de rebautizarse 5 EV; no se ha releído su página en este refresco."
-  - "Imagen (2026-12-16): rechazada sin retocar, causa `pegado`: el lateral lleva rotulación de la marca legible («19 Assistenten an Board…», «OMODA 5EV») y un QR; además hay otro coche pegado al morro por la derecha. Buscar una foto sin rotulación ni coches al lado."
