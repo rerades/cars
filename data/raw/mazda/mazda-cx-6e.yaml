@@ -32,3 +32,4 @@ open_questions:
   - "mazda.es no se puede leer (inicio solo JavaScript, URL de gama 404, configurador bloqueado por robots.txt): precios null en todas las versiones."
   - "launch: la preventa se abrió el 10 de marzo de 2026 según un medio T3, pero ninguna fuente dice que sea la fecha desde la que se puede pedir; null."
   - "Que ambas versiones se vendan hoy se apoya solo en un medio T3 (2026-09-08); no hay confirmación de entregas en la web de la marca."
+  - "Reviews (2026-12-24): sin enlaces; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se buscaron."

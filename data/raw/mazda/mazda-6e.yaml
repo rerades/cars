@@ -45,3 +45,4 @@ open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir (un medio de abril de 2025 dice que el configurador ya estaba abierto, sin fecha)."
   - "IDAE no distingue Takumi de Takumi Plus (filas «Todas las versiones» 606425 y 606426): se asignan los mismos valores a ambos acabados. Las baterías de las versiones Long Range (80 kWh) y estándar (68,8 kWh según el medio; 69 en IDAE) se emparejan por potencia/autonomía con los acabados citados por el medio."
   - "Que se sigan vendiendo hoy las cuatro versiones se apoya solo en un medio T3 (2026-09-08)."
+  - "Reviews (2026-12-24): sin enlaces; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se buscaron."
