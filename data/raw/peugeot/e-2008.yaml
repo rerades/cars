@@ -24,10 +24,10 @@ versions:
       tier: T1
 images:
   - file: "data/images/peugeot/e-2008/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9302.jpg/1280px-Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9302.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Autofr%C3%BChling_Ulm_IMG_9302.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Peugeot_e-2008_Facelift_Auto_Zuerich_2023_1X7A1206.jpg/1280px-Peugeot_e-2008_Facelift_Auto_Zuerich_2023_1X7A1206.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Peugeot_e-2008_Facelift_Auto_Zuerich_2023_1X7A1206.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-12-05
+    retrieved: 2026-12-25
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 reviews:
@@ -37,7 +37,6 @@ reviews:
     retrieved: 2026-10-31
     tier: T3
 open_questions:
-  - "Imagen (2026-12-23): rechazada, causa `pegado`: el marco de la placa delantera lleva el rótulo del concesionario «SAYLER Ulm», que se lee a la vista normal de la foto (mismo criterio que la e-Expert de esta marca). El script tapó el texto de la placa («2008») pero no el del marco. Buscar una foto sin rótulo de concesionario."
   - "reviews: la toma de contacto de diariomotor-es (peugeot-e-2008-prueba-video) es del e-2008 de 50 kWh y 136 CV, anterior a los 115 kW de la ficha; no se enlaza."
   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (hibridosyelectricos-es, B-SUV). El título de buscador de la web de la marca ('SUV Compacto') no se ha leído y no se usa."
   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
