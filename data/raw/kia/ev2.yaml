@@ -20,15 +20,14 @@ versions:
     price: null
 images:
   - file: "data/images/kia/ev2/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kia_EV2_IMG_8443.jpg/1280px-Kia_EV2_IMG_8443.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Kia_EV2_IMG_8443.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Kia_EV2_front_Pozna%C5%84_Motor_Show_2026.jpg/1280px-Kia_EV2_front_Pozna%C5%84_Motor_Show_2026.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Kia_EV2_front_Pozna%C5%84_Motor_Show_2026.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-12-05
+    retrieved: 2026-12-25
     license: CC-BY-SA-4.0
-    attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+    attribution: "Peżot, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "reviews (2026-12-22): sin prueba del EV2 en diariomotor-es (solo noticias y ficha) ni en motorpasion-es (solo artículo previo y test de autonomía noruego)."
-  - "Imagen (2026-12-21): rechazada, causa `cortado`: el morro toca el borde derecho de la foto y el coche de al lado se solapa con él; el script de retoque falla. Hace falta otra foto con el coche entero."
   - "Precio (PVP sin ayudas): no publicado en la ficha; configurador interactivo no legible. Mirado el 2026-10-23: ficha /descubrelo/ sin precio, sin lista de tarifas ni PDF. Los 'Desde' de concesionario (19.360 €) no se asocian a una versión ni son PVP: no se usan."
   - "Refresco 2026-12-13: la ficha aún avisa de que 'Todos los datos técnicos y especificaciones son objetivos previstos, pendientes de desarrollo y homologación', aunque dice que el EV2 'ya esta disponible oficialmente en los canales de Kia España'. Cifras sin confirmar por homologación. Configurador: solo una nota legal con oferta válida hasta el 31/12/2026, sin importe por modelo ni versión; sin precio utilizable."
   - "launch: sin fecha de inicio de venta en una fuente T1."

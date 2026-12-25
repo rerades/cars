@@ -40,10 +40,10 @@ versions:
     price: null
 images:
   - file: "data/images/cupra/raval/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Cupra_Raval_VZ_IMG_6967.jpg/1280px-Cupra_Raval_VZ_IMG_6967.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:Cupra_Raval_VZ_IMG_6967.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Cupra_Raval_VZ_IMG_8811.jpg/1280px-Cupra_Raval_VZ_IMG_8811.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Cupra_Raval_VZ_IMG_8811.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-12-05
+    retrieved: 2026-12-25
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 reviews:
@@ -61,7 +61,6 @@ reviews:
     version: Raval Endurance
 open_questions:
   - "Reviews (2026-12-22): Diariomotor y Motorpasión, una por medio, ambas del Raval Endurance (211 CV / 155 kW, 52 kWh, tracción delantera, como la versión del fichero)."
-  - "Imagen (2026-12-20): rechazada, causa `cortado`: el coche toca el borde derecho de la foto (el script falla) y un coche blanco aparcado a su lado le tapa el morro; hay que buscar otra foto, con el coche entero y sin otro coche pegado."
   - "Batería de Plus resuelta el 2026-11-08 con el IDAE (37 kWh, T2). La web publica 37 kWh para la versión base 85 kW ('Próximamente', 2026-10-02) y no da la de Plus ni la de VZ; el IDAE da 51,5 kWh para VZ (ids 611669, 611061), que coincide con los 52 de la web. Hay filas MY26 del IDAE de Plus y VZ con WLTP menor (305 y 379 km) que la web (328 y 440): prevalece la web."
   - "Versiones: la lectura del 2026-11-08 sigue mostrando Plus, Endurance y VZ con su autonomía y potencia, y la versión de 26.000 € como 'Nueva versión próximamente'. El IDAE no dice qué se vende; no hay cambios. Tracción y carga AC no publicadas por la web ni por el IDAE."
   - "Precio: Endurance con la oferta financiada vigente hasta el 30/11/2026 (leída el 2026-11-05); sin PVP limpio. Releer en el refresco de diciembre. Plus y VZ sin precio propio."
