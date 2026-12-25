@@ -23,12 +23,12 @@ versions:
     price: null   # sin precio de esta versión en fuente T1
 images:
   - file: "data/images/byd/dolphin/frontal.jpg"
-    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/BYD_Dolphin_IAA_2023_1X7A0040.jpg/1280px-BYD_Dolphin_IAA_2023_1X7A0040.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_IAA_2023_1X7A0040.jpg"
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/BYD_Dolphin_facelift_003.jpg/1280px-BYD_Dolphin_facelift_003.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:BYD_Dolphin_facelift_003.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-12-05
-    license: CC-BY-SA-4.0
-    attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons (File:BYD Dolphin IAA 2023 1X7A0040.jpg)"
+    retrieved: 2026-12-25
+    license: CC0-1.0
+    attribution: "JustAnotherCarDesigner, CC0, via Wikimedia Commons"
 reviews:
   - title: "23.000 €, buena calidad y a la conquista de Europa: así es el BYD Dolphin 2024, ¡y ya lo hemos probado! (+vídeo)"
     url: "https://www.diariomotor.com/noticia/byd-dolphin-2024-prueba-video/"
@@ -47,4 +47,3 @@ open_questions:
   - "Tracción no publicada de forma explícita; no se registra drivetrain."
   - "Batería: la web no indica si es útil o bruta."
   - "Dolphin G DM-i (híbrido enchufable) aparece en la misma familia pero no es BEV; no se incluye."
-  - "Imagen (2026-12-19): rechazada, causa `recorte`: tras quitar el fondo queda pegado un trozo del soporte del cartel de la feria sobre el techo, a la izquierda. Hoja en ops/retouch/20261219-010009-8db391/byd-dolphin-frontal.jpg."
