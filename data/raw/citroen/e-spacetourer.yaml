@@ -44,7 +44,14 @@ images:
     retrieved: 2026-11-07
     license: CC0
     attribution: null
+reviews:
+  - title: "Probamos la Citroën ë-SpaceTourer: la sucesora eléctrica de los monovolúmenes y con hasta 330 km de autonomía"
+    url: "https://www.motorpasion.com/pruebas-de-coches/citroen-e-spacetourer-2021-prueba-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-25
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-25): Diariomotor no tiene prueba de la ë-SpaceTourer (su ficha dice que no la han probado; solo la noticia de la actualización de 2024). La de Motorpasión es de 2021, con baterías de 50 y 75 kWh y 100 kW, las mismas de la ficha."
   - "Imagen (2026-11-19): rechazada, causa `angulo`: es una vista trasera en marcha, con un poste delante y otro coche al lado; buscar un tres cuartos delantero. Búsqueda del 2026-12-05 sin foto válida, en Wikimedia Commons (búsquedas «ë-Spacetourer», «Citroën e-SpaceTourer» y «SpaceTourer facelift»; categoría «Citroën Jumpy (third generation)»): Classic-Gala 2021 1X7A0113, tres cuartos delantero pero con el frontal anterior al restyling de 2024 (`modelo`) y marco de concesionario; 1X7A0109, del mismo coche, trasera (`angulo`); «ë-Spacetourer Ejército español», licencia «Attribution», que no está en la lista de RF-8. No hay sala de prensa de Citroën en data/sources/."
   - "Precio: citroen.es no está registrada como fuente; todas las versiones con price null. motor.es publica precios con descuento, que no valen."
   - "Segmento: ninguna fuente leída lo clasifica; sin segment."

@@ -17,6 +17,7 @@ versions:
     price: null
 images: []
 open_questions:
+  - "Reviews (2026-12-25): sin enlace. Buscado «prueba Ligier JS50» en Diariomotor y Motorpasión: ninguna de las dos tiene una prueba."
   - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
   - "launch: la web no da la fecha de inicio de venta en España."
   - "segment: la web no clasifica el modelo (cuadriciclo «coche sin carnet»)."

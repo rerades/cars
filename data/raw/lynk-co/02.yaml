@@ -37,7 +37,14 @@ images:
     retrieved: 2026-10-18
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, via Wikimedia Commons"
+reviews:
+  - title: "Probamos el Lynk & Co 02, un SUV eléctrico vanguardista y cómodo con una autonomía de hasta 445 km y un precio competitivo"
+    url: "https://www.motorpasion.com/pruebas-de-coches/prueba-lynk-and-co-02-2024"
+    source_id: motorpasion-es
+    retrieved: 2026-12-25
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-25): Diariomotor no tiene prueba escrita del 02 (solo ficha y noticias de precio; su prueba está en vídeo en YouTube, fuera de la fuente); buscado «prueba Lynk & Co 02» en diariomotor.com. La de Motorpasión coincide en batería (66 kWh) y potencia (272 CV)."
   - "Imagen (2026-12-12): rechazada, causa `angulo`: es una vista trasera tres cuartos (el archivo se llama frontal.jpg), y además otro 02 queda pegado al lado derecho del coche. Hoja: ops/retouch/20261212-011510-4d231f/lynk-co-02-frontal.jpg. Hace falta un tres cuartos delantero o un lateral. Búsqueda 2026-12-24 sin éxito en Commons (Category:Lynk & Co 02 y subcategorías): las fotos del 02 actual son IAA 2025 (DSC 2308, 2309: otro 02 pegado al lado izquierdo; 2313: trasera), las Heico son un coche tuneado con rotulación, y las demás (2018-2020) son del modelo chino anterior. Faltan fotos libres válidas."
   - "launch: la web no da la fecha desde la que se puede pedir el 02 en España."
   - "segment: la web lo llama «crossover coupé urbano», que no está en la lista de RF-11."
