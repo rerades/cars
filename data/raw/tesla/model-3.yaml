@@ -32,7 +32,8 @@ versions:
     drivetrain: {value: awd, note: "el nombre del IDAE dice «Tracción a las cuatro ruedas»", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-05, tier: T2}
     price: null
 images:
-  - file: data/images/tesla/model-3/frontal.jpg
+  - file: data/images/tesla/model-3/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Tesla_Model_3_%28Highland%2C_facelift%29_%28front_three-quarter_view%29_at_Tesla_Osaka_Ibaraki.jpg/1280px-Tesla_Model_3_%28Highland%2C_facelift%29_%28front_three-quarter_view%29_at_Tesla_Osaka_Ibaraki.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(Highland,_facelift)_(front_three-quarter_view)_at_Tesla_Osaka_Ibaraki.jpg"
     source_id: wikimedia-commons
