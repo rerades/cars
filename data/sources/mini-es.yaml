@@ -14,5 +14,6 @@ notes: >
   ninguna protección). No se han podido leer versiones, precios ni robots.txt. Por eso ningún precio de data/raw/mini/ sale
   de esta fuente. Pendiente de reintentar. Reintento 2026-11-01: fetch-page.ts sigue dando timeout en la home y en la
   página de gama; se mantiene broken y last_verified.
+  Reintento 2026-12-25: fetch-page.ts da «fetch failed» en la home y en la página de gama; sigue broken.
 last_verified: 2026-10-14
 status: broken

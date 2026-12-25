@@ -1,14 +1,14 @@
-# Researcher — Opel Mokka Electric. Fuentes: opel-es (T1), wikimedia-commons. Consultado 2026-10-31.
+# Researcher — Opel Mokka Electric. Fuentes: opel-es (T1), wikimedia-commons. Consultado 2026-12-25.
 brand: opel
 brand_name: Opel
 model: Mokka Electric
-status: {value: on_sale, note: "ofertas.opel.es: Mokka 'Disponible en Gasolina, Híbrido o Eléctrico'", source_id: opel-es, url: "https://ofertas.opel.es/particulares?model=mokka", retrieved: 2026-10-31, tier: T1}
+status: {value: on_sale, note: "ofertas.opel.es: Mokka 'Disponible en Gasolina, Híbrido o Eléctrico'", source_id: opel-es, url: "https://ofertas.opel.es/particulares?model=mokka", retrieved: 2026-12-25, tier: T1}
 launch: null
 segment: null
 needs_review: false
 versions:
   - name: Mokka Electric
-    price: null   # el precio al contado de ofertas.opel.es (23.700 €) es de la versión térmica
+    price: null   # el precio al contado de ofertas.opel.es (24.500 €, Mokka GS Turbo) es de la versión térmica
 images:
   - file: data/images/opel/mokka-electric/frontal.png
     edits: [background]
@@ -21,5 +21,5 @@ images:
 open_questions:
   - "Reviews (2026-12-24): sin enlace. Diariomotor: «prueba-mokka-hybrid-2025» es del híbrido; Motorpasión: «prueba-opel-mokka-gse-2025» es del GSE, versión que no está en la ficha. Ninguna prueba del Mokka Electric."
   - "launch y segment: sin fuente leída."
-  - "price: sin precio de la versión eléctrica en página T1 legible. Releídas el 2026-10-31: ofertas.opel.es/particulares y ?model=mokka (redirigen a /ofertas; solo 'Disponible en Gasolina, Híbrido o Eléctrico' y ofertas de entrada/cuota sin indicar versión) y www.opel.es (403)."
-  - "Versiones, batería, autonomía WLTP, potencia y carga: fichas de www.opel.es no accesibles (403); la versión se llama solo 'Mokka Electric' por falta de dato."
+  - "price: sin precio de la versión eléctrica en página T1 legible. Releídas el 2026-12-25 con fetch-page.ts: ofertas.opel.es/particulares?model=mokka (redirige a /ofertas; solo 'Disponible en Gasolina, Híbrido o Eléctrico'; las condiciones del Mokka, válidas hasta el 31/12/2026, son de un Mokka GS Turbo DI 100kW, térmico, con precio al contado 24.500 €) y www.opel.es/coches/mokka-electric.html (403)."
+  - "Versiones, batería, autonomía WLTP, potencia y carga: fichas de www.opel.es no accesibles (403 el 2026-12-25); la versión se llama solo 'Mokka Electric' por falta de dato."
