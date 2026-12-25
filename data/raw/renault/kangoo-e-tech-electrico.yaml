@@ -26,7 +26,14 @@ versions:
     power_kw: {value: 90, note: "IDAE, misma fila", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-13, tier: T2}
     price: null
 images: []
+reviews:
+  - title: "El perfecto anti-SUV para los que necesitan un SUV, pero no quieren un SUV"
+    url: "https://www.diariomotor.com/noticia/prueba-renault-kangoo-e-tech-2023-furgoneta-electrica-anti-suv/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-25
+    tier: T3
 open_questions:
+  - "reviews: motorpasion-es no tiene una prueba del Kangoo E-Tech combi eléctrico (búsqueda 2026-12-25: solo la del Kangoo Z.E. de motorpasion.com.mx, generación anterior y otro país). La de diariomotor-es (2023) es de la misma generación: 45 kWh y 120 CV, como la ficha (45 kWh, 90 kW)."
   - "launch no obtenido: ninguna fuente registrada da la fecha de inicio de venta en España."
   - "segment sin fuente: ninguna fuente registrada lo clasifica con un término de RF-11 ni con la tabla (la web solo dice «eléctrico», 5 plazas, 4,49 m); queda null."
   - "Imagen: Commons «Renault Kangoo III E-Tech DSC 7209» (Kangoo III E-Tech combi, tres cuartos delantero, sin puertas abiertas). Tiene matrícula alemana legible: debe pasar por el Retocador (plate, background). Retirada en la revisión humana (2026-11-14): una foto con matrícula legible no entra sin retocar; images []. Candidata para el retoque de ADR-0025."
