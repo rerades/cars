@@ -2,7 +2,7 @@
 brand: smart
 brand_name: smart
 model: "#3"
-status: {value: on_sale, note: "la web oficial ofrece ficha técnica con versiones y carga; medios del motor (motor.es) listan precios vigentes", source_id: smart-es, url: "https://es.smart.com/es/models/hashtag-three/", retrieved: 2026-12-25, tier: T1}
+status: {value: on_sale, note: "la web oficial ofrece ficha y configurador; medios del motor (motor.es) listan precios vigentes", source_id: smart-es, url: "https://es.smart.com/es/models/hashtag-three/", retrieved: 2026-10-15, tier: T1}
 launch: null
 segment: null
 needs_review: false
