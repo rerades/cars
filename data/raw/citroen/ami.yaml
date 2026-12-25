@@ -39,7 +39,19 @@ images:
     retrieved: 2026-11-07
     license: CC-BY-SA-4.0
     attribution: "Diego Delso, CC BY-SA 4.0"
+reviews:
+  - title: "Hacer el Camino de Santiago a bordo de un Citroën AMI: ¿sus límites están más allá de la ciudad?"
+    url: "https://www.diariomotor.com/noticia/prueba-citroen-ami-camino-santiago/"
+    source_id: diariomotor-es
+    retrieved: 2026-12-25
+    tier: T3
+  - title: "Probamos el Citroën Ami: un 'objeto de movilidad' eléctrico que la marca se niega a llamar coche y que supone un reto cuando llueve"
+    url: "https://www.motorpasion.com/pruebas-de-coches/citroen-ami-2020-prueba-contacto"
+    source_id: motorpasion-es
+    retrieved: 2026-12-25
+    tier: T3
 open_questions:
+  - "Reviews (2026-12-25): las dos pruebas son del Ami original (batería de 5,5 kWh y 6 kW, 75 km; la ficha lleva 5,4 kWh y 6 kW); no se ha encontrado una prueba de Diariomotor ni de Motorpasión del Ami rediseñado de 2025."
   - "Precio: citroen.es no está registrada como fuente; todas las versiones con price null. motor.es publica precios con descuento, que no valen."
   - "El Ami es un cuadriciclo ligero, no un turismo; las cifras del IDAE (75 km, 6 kW) son las mismas para todas sus filas. Decidir si entra en el catálogo."
   - "Segmento: ninguna fuente leída lo clasifica; sin segment."
