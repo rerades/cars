@@ -32,7 +32,8 @@ versions:
     power_kw: {value: 250, note: "IDAE id 611847", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-12, tier: T2}
     price: null
 images:
-  - file: "data/images/volkswagen/id-buzz/lateral.jpg"
+  - file: "data/images/volkswagen/id-buzz/lateral.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Volkswagen_ID._Buzz_1X7A7003.jpg/1280px-Volkswagen_ID._Buzz_1X7A7003.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Buzz_1X7A7003.jpg"
     source_id: wikimedia-commons
