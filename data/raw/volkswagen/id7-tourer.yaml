@@ -23,7 +23,8 @@ versions:
     power_kw: {value: 250, note: "IDAE id 607355 (340 CV)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-23, tier: T2}
     price: null
 images:
-  - file: "data/images/volkswagen/id7-tourer/frontal.jpg"
+  - file: "data/images/volkswagen/id7-tourer/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Volkswagen_ID.7_Tourer_IMG_0386.jpg/1280px-Volkswagen_ID.7_Tourer_IMG_0386.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.7_Tourer_IMG_0386.jpg"
     source_id: wikimedia-commons
