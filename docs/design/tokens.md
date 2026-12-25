@@ -352,8 +352,9 @@ enlace del texto de alrededor → los enlaces del pie van subrayados siempre.
    un contorno interior de 1 px `CanvasText`, aceptado por el responsable (PR #1510).
 3. **Silueta de segmento**: dibujada en `siluetas-segmento.md`; en la dirección visual, su tamaño y color van en
    «Silueta en la dirección visual». Es decorativa y no tiene requisito de contraste.
-4. **Parejas que dependen de la foto**, fuera de `web/tests/tokens-contraste.test.ts` porque su color final no está
-   en `global.css`, sino que sale de mezclar el token con la imagen:
+4. **Parejas que dependen de la foto**: su color final no está en `global.css`, sino que sale de mezclar el token
+   con la imagen. El velo del texto sobre foto ya lo prueba `web/tests/tokens-contraste.test.ts` con el peor caso
+   calculado; `cutout-floor` sigue sin umbral porque es decorativo:
    - ~~**Velo del texto sobre foto**: `on-dark` / `on-dark-muted` sobre `ink-950` al 72 % encima del píxel más claro
      tras `brightness(.86)` (9,1 / 5,1, el par más justo de la tabla).~~ Resuelto el 2026-12-23: lo prueba
      `web/tests/tokens-contraste.test.ts` (PR #1719) con dos pruebas, «text over a photo: on-dark and on-dark-muted
