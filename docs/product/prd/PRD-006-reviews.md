@@ -103,10 +103,15 @@ Decididas por el responsable del producto:
 4. **Ubicación (OPEN-4):** A, un bloque al final de la ficha. Obliga a una enmienda de PRD-002. Descartadas: B (páginas casi vacías) y C (dos superficies sin contenido que las justifique).
 5. **Prioridad (OPEN-5):** P2, dependiente de PRD-001 y PRD-002.
 
+### Resueltas (2026-12-26, responsable; issue #1757)
+6. **Máximo de enlaces (OPEN-6):** como mucho **dos enlaces por modelo y uno por medio**, que es lo que ya piden las tareas del Researcher desde la primera tanda de enlaces. Las dos pruebas tienen que ser de la generación del modelo que describe la ficha.
+7. **Fecha de publicación, idioma o vídeo (OPEN-7):** **no se añaden.** El esquema y los RF se quedan como están, para no ampliar el alcance.
+8. **Euro NCAP como dato (RF-9, CA-8):** sus puntuaciones **valen como dato** de `test_results`, con fuente `euroncap-eu`. Sus términos (leídos el 2026-10-21 y releídos el 2026-12-26) dicen que no se autoriza la reproducción con fines comerciales y que reproducir texto o contenido multimedia exige permiso; no hablan de reutilizar cifras. La web es personal y sin ánimo de lucro, y guarda solo cifras con su enlace, sin copiar textos, tablas ni imágenes. Falta confirmar en una ficha real los nombres y rangos de las métricas propuestas en `data/sources/euroncap-eu.yaml` (tarea `euroncap-metricas` del Researcher). Después una persona las añade a `data-model.md`, sección 3.1, y a `METRICS` de `factory/evals.ts`, como pide esa sección.
+
 ### Abiertas
-Las deja la ADR-0017 (sección «Preguntas abiertas») y tocan al producto; no cambian ningún RF ni CA vigente. Ninguna bloquea el esquema.
-- **OPEN-6:** ¿Hay un máximo de enlaces por modelo o por medio en el bloque? La ADR-0017 dice que lo decide el diseño o Producto.
-- **OPEN-7:** ¿Se muestra la fecha de publicación de la review (no la de consulta), el idioma del enlace o si es un vídeo? Hoy el esquema no los guarda y ningún RF los pide; añadirlos sería ampliar alcance y esquema.
+Ninguna.
+- ~~**OPEN-6:** ¿Hay un máximo de enlaces por modelo o por medio en el bloque? La ADR-0017 dice que lo decide el diseño o Producto.~~ Resuelta el 2026-12-26 (decisión 6).
+- ~~**OPEN-7:** ¿Se muestra la fecha de publicación de la review (no la de consulta), el idioma del enlace o si es un vídeo? Hoy el esquema no los guarda y ningún RF los pide; añadirlos sería ampliar alcance y esquema.~~ Resuelta el 2026-12-26 (decisión 7).
 
 ### Opciones que se consideraron
 Se conservan como registro. En la ejecución que escribió el borrador no había red, así que no se comprobó ningún término de uso de terceros: lo que se dice de las fuentes es hipótesis que debe verificar el Researcher.
@@ -163,6 +168,7 @@ Se ha puesto P2 por analogía con PRD-005, y depende de PRD-001 y PRD-002 porque
 ## 9. Historial de cambios
 | Fecha | Cambio | Autor |
 |---|---|---|
+| 2026-12-26 | OPEN-6 y OPEN-7 resueltas, y Euro NCAP admitido como dato de RF-9 (sección 8, «Resueltas (2026-12-26)»; #1757). Sin cambios en RF ni CA | responsable + Claude |
 | 2026-10-21 | Enmienda por la ADR-0017 (aceptada el 2026-10-20): la sección 6 remite a la ADR y a `data-model.md` (sección 3.1) en lugar de pedirlas; comprobada la cobertura de sus tres peticiones y anotado lo no cubierto (métricas de RF-9 aún sin definir). Añadidas OPEN-6 y OPEN-7. Sin cambios en RF ni CA | Claude |
 | 2026-10-18 | OPEN-1 a OPEN-5 resueltas; RF-6 a RF-10 y CA-6 a CA-9; pasa a ready | Claude |
 | 2026-10-18 | Borrador inicial: RF-1 a RF-5, RNF-1 a RNF-5, CA-1 a CA-5; 5 preguntas abiertas (OPEN-1 a OPEN-5), cada una con opciones y recomendación | Claude |

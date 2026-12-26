@@ -61,7 +61,7 @@ test("plateBoxes descarta un emblema diminuto y un texto más alto que ancho (#1
   assert.equal(plateBoxes([plate], box(1280, 852, fiat500), 1280, 852, fiat500).length, 1);
 });
 
-test("compose copia el coche tal cual, tapa la matrícula y deja el fondo transparente", () => {
+test("PRD-001 CA-22: compose copia el coche tal cual, tapa la matrícula y deja el fondo transparente", () => {
   const rgb = photo(), mask = rect(CAR), plates = [{ x0: 40, y0: 40, x1: 59, y1: 44 }];
   const out = compose(rgb, mask, W, H, CAR, plates);
   assert.deepEqual(carMismatches(out, rgb, mask, W, plates), { checked: 60 * 40 - 20 * 5, mismatched: 0 });
