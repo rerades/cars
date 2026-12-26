@@ -26,7 +26,8 @@ versions:
     drivetrain: {value: awd, note: "el nombre homologado dice eAWD", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-06, tier: T2}
     price: null
 images:
-  - file: data/images/volvo/ex90/frontal.jpg
+  - file: data/images/volvo/ex90/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Volvo_EX90_IAA_2025_DSC_1520.jpg/1280px-Volvo_EX90_IAA_2025_DSC_1520.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Volvo_EX90_IAA_2025_DSC_1520.jpg"
     source_id: wikimedia-commons

@@ -26,7 +26,8 @@ versions:
     drivetrain: {value: awd, note: "el nombre homologado dice AWD", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-06, tier: T2}
     price: null
 images:
-  - file: data/images/volvo/es90/frontal.jpg
+  - file: data/images/volvo/es90/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Volvo_ES90_%40_World_of_Volvo_%282025-03-08%29_01.jpg/1280px-Volvo_ES90_%40_World_of_Volvo_%282025-03-08%29_01.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Volvo_ES90_@_World_of_Volvo_(2025-03-08)_01.jpg"
     source_id: wikimedia-commons
