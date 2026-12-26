@@ -210,10 +210,28 @@ con tres claves más:
 
 Su `tier` es `T2` y su `source_id` es una fuente con `kind: [tests]`.
 
-**Lista de `metric`: vacía.** Ningún documento sabe todavía qué publica cada organismo. La primera PR
-del Researcher que registre un organismo propone sus métricas en `notes` de la fuente, y una persona las
-añade aquí, con su tipo, unidad y rango, y en `METRICS` de `factory/evals.ts`, antes o en la misma PR.
-Hasta entonces, cualquier `test_results` no vacío falla.
+**Lista de `metric`** (cerrada; una métrica nueva la añade una persona aquí y en `METRICS` de
+`factory/evals.ts`, en la misma PR, a partir de lo que el Researcher anote en `notes` de la fuente):
+
+| `metric` | Organismo | Qué es | Tipo y rango |
+|---|---|---|---|
+| `adult_occupant_pct` | Euro NCAP (`euroncap-eu`) | «Adult Occupant», protección de los ocupantes adultos | entero, 0 a 100 (%) |
+| `child_occupant_pct` | Euro NCAP | «Child Occupant», protección de los niños | entero, 0 a 100 (%) |
+| `vulnerable_road_users_pct` | Euro NCAP | «Vulnerable Road Users», protección de peatones y ciclistas | entero, 0 a 100 (%) |
+| `safety_assist_pct` | Euro NCAP | «Safety Assist», sistemas de ayuda a la seguridad | entero, 0 a 100 (%) |
+
+Añadidas el 2026-12-26 (PRD-006, sección 8, «Resueltas (2026-12-26)», decisión 8), tras leer las fichas
+de Euro NCAP del Kia EV3 y del Kia K4, que las publican como texto literal («Adult Occupant 83%»). Reglas:
+- Son las cuatro áreas del protocolo de 2023 a 2025. Las valoraciones con el protocolo de 2026 usan otras
+  áreas y no tienen métrica todavía.
+- `test` lleva el año de la valoración tal como lo publica la ficha (p. ej. «Euro NCAP 2025»). Si el
+  organismo valora el coche dos veces, con el equipamiento de serie y con un paquete de seguridad opcional, cada
+  valoración es una entrada distinta y su `test` lo dice (p. ej. «Euro NCAP 2025, con Safety Pack»); la
+  `url` es la de la ficha de esa valoración.
+- **Las estrellas no son métrica.** La ficha las da como iconos y `fetch-page.ts` no las lee, así que el
+  verificador de ADR-0020 no las puede comprobar; además el resumen de la ficha da una sola cifra cuando hay
+  dos valoraciones (el Kia EV3 dice «rated 5 stars» y tiene 4 de serie). Queda como pregunta abierta de
+  PRD-006.
 
 Ejemplo (ficticio, como el de la sección 7). Se añade al fichero de `acme/volta.yaml`, y la fuente
 `motorejemplo-es` es un medio inventado:
