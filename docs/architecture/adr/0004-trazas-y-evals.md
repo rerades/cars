@@ -40,7 +40,11 @@ La condición es empezar por algo sencillo y **sin coste**.
 
 ### Autoevaluaciones (evals)
 - `factory/evals.ts` define comprobaciones **deterministas** por agente. Se ejecutan sobre los
-  ficheros que el agente creó o modificó, antes de hacer el commit de su rama.
+  ficheros que el agente creó, modificó o borró respecto al commit del que partió su worktree, antes
+  de hacer el commit de su rama (desde el 2026-12-24, #1684: antes no veía los borrados ni lo que el
+  agente commiteaba él mismo).
+- Para todos los agentes, borrar algo en `data/` hace fallar la ejecución: lo decide una persona. La
+  única excepción es el Retocador, que borra el original de una foto al aceptar su PNG (ADR-0025).
 - Para todos los agentes se comprueba que solo escribió dentro de sus `write_paths`.
 - Para el Researcher se comprueba ADR-0001:
   - El registro de fuentes tiene `id`, `tier` T1/T2/T3, `urls` y un `last_verified` con una fecha

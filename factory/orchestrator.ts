@@ -675,8 +675,8 @@ export function execute(cfg: Config, agent: string, task: string, now: Clock, dr
     record.outcome = classify(proc.status, payload, proc.stderr);
     record.result = String(payload.result || "").slice(-500); // el final: conclusión y RESULTADO
     if (proc.stderr) record.stderr = proc.stderr.slice(-500);
-    // Evals run on what the agent left in the worktree, before it is committed and removed.
-    const evals = runEvals(agent, ws.dir, changedFiles(ws.dir), a.write_paths ?? [], now.day);
+    // Evals run on what the agent changed since the base, before it is committed and removed.
+    const evals = runEvals(agent, ws.dir, changedFiles(ws.dir, ws.base), a.write_paths ?? [], now.day, ws.base);
     record.evals = evals;
     if (record.outcome === "success" && evals.failed.length) record.outcome = "eval_failed";
     if (record.outcome === "auth_failed") notify(`${agent} no pudo autenticarse en Claude: ejecuta claude /login`);

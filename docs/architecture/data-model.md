@@ -693,11 +693,13 @@ decisión de confianza.
   así que un alta no lo toca.
 - El esquema del registro deja de verse al abrir el fichero; cada fichero puede llevar un comentario
   en la primera línea que remita aquí (como en el ejemplo), pero no se valida.
-- **Borrar una fuente no lo detecta el eval.** `changedFiles` ignora los borrados, y la regla 4 de 8.3
+- ~~**Borrar una fuente no lo detecta el eval.** `changedFiles` ignora los borrados, y la regla 4 de 8.3
   solo se comprueba en los ficheros de `data/raw/` que cambian. Una PR que borra
   `data/sources/x.yaml` mientras un dato sin tocar sigue citando `x` pasa el eval. Lo cubrirá la
   validación completa de `data/raw/` en la CI (ADR-0010, pendiente); hasta entonces, un borrado en
-  `data/sources/` lo revisa una persona (ya lo hace: está fuera de la lista de ADR-0011).
+  `data/sources/` lo revisa una persona (ya lo hace: está fuera de la lista de ADR-0011).~~ Resuelto:
+  la CI valida todo `data/` (#228), y desde el 2026-12-24 (#1684) el eval de una ejecución falla si
+  borra cualquier fichero de `data/`, sea como sea el borrado; borrar una fuente queda para una persona.
 
 ### 8.7 Preguntas abiertas
 

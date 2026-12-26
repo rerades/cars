@@ -17,7 +17,13 @@ export interface EvalResult {
 
 interface Ctx {
   dir: string;
+  agent: string;
+  /** The commit the run's worktree started from. */
+  base: string;
+  /** Changed files that still exist. */
   files: string[];
+  /** Changed files that the run deleted. */
+  deleted: string[];
   writePaths: string[];
   today: string; // YYYY-MM-DD
 }
@@ -57,10 +63,18 @@ const hostOf = (v: unknown) => {
   }
 };
 
-/** Modified and new files in the worktree (deletions need no eval). */
-export function changedFiles(dir: string): string[] {
-  return execFileSync("git", ["ls-files", "-mo", "--exclude-standard"], { cwd: dir, encoding: "utf8" })
-    .split("\n").filter(Boolean);
+/**
+ * Every file the run changed against `base`, the commit its worktree started from: modified, new and
+ * deleted, whether the agent left the change in the worktree, staged it or committed it. A rename is
+ * its old path, deleted, and its new one (#1684, ADR-0019).
+ */
+export function changedFiles(dir: string, base = "HEAD"): string[] {
+  const git = (...args: string[]) =>
+    execFileSync("git", args, { cwd: dir, encoding: "utf8" }).split("\0").filter(Boolean);
+  return [...new Set([
+    ...git("diff", "-z", "--name-only", "--no-renames", base),
+    ...git("ls-files", "-z", "-o", "--exclude-standard"),
+  ])];
 }
 
 const isDay = (v: unknown, today: string) =>
@@ -76,9 +90,19 @@ function readYaml(ctx: Ctx, file: string): { data?: any; error?: string } {
 
 /** The guard hook should already block this; the eval catches it if the hook ever fails. */
 const writePaths: Check = (ctx) =>
-  ctx.files
+  [...ctx.files, ...ctx.deleted]
     .filter((f) => !ctx.writePaths.some((p) => f.startsWith(p)))
     .map((f) => `write_paths: ${f} is outside ${JSON.stringify(ctx.writePaths)}`);
+
+/**
+ * Deleting data or sources needs a person (CLAUDE.md). The deny rules only match how a command is
+ * spelled; this sees the result. The Retoucher removes an original photo when it accepts its PNG
+ * (ADR-0025, step 4); retouchOnly then checks that no YAML still names it.
+ */
+const deletions: Check = (ctx) =>
+  ctx.deleted
+    .filter((f) => f.startsWith("data/") && !(ctx.agent === "retoucher" && f.startsWith("data/images/")))
+    .map((f) => `deleted ${f}: deleting data needs a person (CLAUDE.md, ADR-0004)`);
 
 /** ADR-0001: every changed source is one map whose id is its file name, with a tier, URLs and a real date. */
 const registry: Check = (ctx) =>
@@ -385,7 +409,7 @@ export function retouchOnlyChange(before: unknown, after: unknown): boolean {
 
 /**
  * ADR-0025, point 7: in data/raw/ the Retoucher changes only the file and edits of an image, and
- * open_questions. Compared with the YAML at HEAD, the base the run started from.
+ * open_questions. Compared with the YAML at the base the run started from.
  */
 const retouchOnly: Check = (ctx) =>
   ctx.files.filter((f) => f.startsWith("data/raw/") && /\.ya?ml$/.test(f)).flatMap((file) => {
@@ -393,7 +417,7 @@ const retouchOnly: Check = (ctx) =>
     if (now.error) return [now.error];
     let before: any;
     try {
-      before = parse(execFileSync("git", ["show", `HEAD:${file}`], { cwd: ctx.dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+      before = parse(execFileSync("git", ["show", `${ctx.base}:${file}`], { cwd: ctx.dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
     } catch {
       return [`${file}: the Retoucher does not create data/raw/ files`];
     }
@@ -423,9 +447,12 @@ const CHECKS: Record<string, Check[]> = {
   retro: [retroOnly],
 };
 
-export function runEvals(agent: string, dir: string, files: string[], paths: string[], today: string): EvalResult {
-  const ctx = { dir, files, writePaths: paths, today };
-  const results = [writePaths, ...(CHECKS[agent] ?? [])].map((check) => check(ctx));
+/** `changed` is what changedFiles lists; the paths that no longer exist are the run's deletions. */
+export function runEvals(agent: string, dir: string, changed: string[], paths: string[], today: string, base = "HEAD"): EvalResult {
+  const deleted = changed.filter((f) => !existsSync(join(dir, f)));
+  const files = changed.filter((f) => !deleted.includes(f));
+  const ctx: Ctx = { dir, agent, base, files, deleted, writePaths: paths, today };
+  const results = [writePaths, deletions, ...(CHECKS[agent] ?? [])].map((check) => check(ctx));
   return { passed: results.filter((r) => !r.length).length, failed: results.flat() };
 }
 
@@ -526,7 +553,7 @@ function dataWarnings(ctx: Ctx): DataWarning[] {
  */
 export function validateData(dir: string, today: string): DataReport {
   const files = [...yamlFiles(dir, "data/raw"), ...yamlFiles(dir, SOURCES)];
-  const ctx: Ctx = { dir, files, writePaths: [], today };
+  const ctx: Ctx = { dir, agent: "", base: "HEAD", files, deleted: [], writePaths: [], today };
   const errors: string[] = [];
   const warnings: DataWarning[] = [];
   for (const f of [registry, rawData, rawShape].flatMap((check) => check(ctx))) {
