@@ -28,7 +28,8 @@ versions:
     power_kw: {value: 113, note: "IDAE id 603324; publicado: 154 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-02, tier: T2}
     price: null
 images:
-  - file: data/images/abarth/500e/frontal.jpg
+  - file: data/images/abarth/500e/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Abarth_500e_IMG_7996_without_dealer-stickers_2023.jpg/1280px-Abarth_500e_IMG_7996_without_dealer-stickers_2023.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Abarth_500e_IMG_7996_without_dealer-stickers_2023.jpg"
     source_id: wikimedia-commons

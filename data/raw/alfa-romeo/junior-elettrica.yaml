@@ -27,7 +27,8 @@ versions:
     wltp_km: {value: 322, note: "IDAE id 606500", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-03, tier: T2}
     price: null
 images:
-  - file: data/images/alfa-romeo/junior-elettrica/frontal.jpg
+  - file: data/images/alfa-romeo/junior-elettrica/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2025_Alfa_Romeo_Junior_Electtrica.jpg/1280px-2025_Alfa_Romeo_Junior_Electtrica.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2025_Alfa_Romeo_Junior_Electtrica.jpg"
     source_id: wikimedia-commons
