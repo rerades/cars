@@ -19,7 +19,8 @@ versions:
     drivetrain: {value: awd, note: "el nombre homologado dice AWD", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-06, tier: T2}
     price: null
 images:
-  - file: data/images/volvo/ex60/frontal.jpg
+  - file: data/images/volvo/ex60/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Volvo_EX60_Auto_Zuerich_2026_IMG_9058.jpg/1280px-Volvo_EX60_Auto_Zuerich_2026_IMG_9058.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Volvo_EX60_Auto_Zuerich_2026_IMG_9058.jpg"
     source_id: wikimedia-commons
