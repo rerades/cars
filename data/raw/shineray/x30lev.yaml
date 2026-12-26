@@ -15,7 +15,8 @@ versions:
 images: []
 open_questions:
   - "Foto: no hay ninguna. La de Commons (https://commons.wikimedia.org/wiki/File:Shineray_Haixing_X30L_EV_Shishi_01_2022-05-25.jpg) es un Shineray Haixing X30L EV en China; ninguna fuente leída confirma que sea el mismo vehículo que el X30LEV, así que la web muestra la silueta."
-  - "Versión N1 (furgón, IDAE id 606208: 42 kWh, 60 kW, 251 km WLTP): no se registra porque ninguna fuente legible confirma que se venda hoy en España. La página de matriculaciones solo cuenta turismos BEV (M1). Un artículo de Autonoción de enero de 2024 (https://www.autonocion.com/shineray-x30-lev-precio-espana/, solo leído con WebFetch: no verificado) diría que furgón y combi estaban a la venta."
+  - "Imagen (2026-12-26): categorías Commons «Shineray» y «Shineray vehicles» (sin X30LEV ni Haise EV; solo 2018 Jinbei New Haise / Shineray Haise X30L, combustión según su nombre, sin prueba de que sea el eléctrico) y el fichero Shineray Haixing X30L EV ya anotado arriba; sin foto válida, images: []."
+  - "Versión N1(furgón, IDAE id 606208: 42 kWh, 60 kW, 251 km WLTP): no se registra porque ninguna fuente legible confirma que se venda hoy en España. La página de matriculaciones solo cuenta turismos BEV (M1). Un artículo de Autonoción de enero de 2024 (https://www.autonocion.com/shineray-x30-lev-precio-espana/, solo leído con WebFetch: no verificado) diría que furgón y combi estaban a la venta."
   - "Fuente T1: la web del importador (gruposhineray.es) no se puede leer: su robots.txt lo impide con fetch-page.ts (2026-12-18), así que no se da de alta fuente shineray-es. Sin precio PVP ni launch ni segmento."
   - "Batería, WLTP y potencia: IDAE, una sola fila para M1. La web de la marca no se ha podido contrastar."
   - "Segmento: ninguna fuente leída lo clasifica; null."

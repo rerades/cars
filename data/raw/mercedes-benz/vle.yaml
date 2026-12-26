@@ -13,9 +13,16 @@ versions:
     power_kw: {value: 203, note: "motor.es: «un motor de 203 kW (276 CV)»", source_id: motor-es, url: "https://www.motor.es/noticias/precio-mercedes-vle-electrico-2026113881.html", retrieved: 2026-11-23, tier: T3}
     drivetrain: {value: fwd, note: "motor.es: la potencia «se envía al eje delantero»", source_id: motor-es, url: "https://www.motor.es/noticias/precio-mercedes-vle-electrico-2026113881.html", retrieved: 2026-11-23, tier: T3}
     price: null
-images: []
+images:
+  - file: data/images/mercedes-benz/vle/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Mercedes-Benz_VLE-Class_Auto_Zuerich_2026_IMG_8533.jpg/1280px-Mercedes-Benz_VLE-Class_Auto_Zuerich_2026_IMG_8533.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_VLE-Class_Auto_Zuerich_2026_IMG_8533.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-26
+    license: CC-BY-SA-4.0
+    attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons (File:Mercedes-Benz VLE-Class Auto Zuerich 2026 IMG 8533.jpg)"
 open_questions:
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-23); motor.es (T3) cita 83.768 € (VLE 300), 97.192 € y 109.963 € (ediciones Lanzamiento), que no se guardan."
   - "launch: motor.es no da la fecha de apertura de pedidos; precios «vigentes desde abril de 2026» y primeras unidades previstas en octubre."
   - "Versiones: otra fuente T3 (motor.es, sin leer) cita una VLE 400 4MATIC de 422 CV; confirmar la gama vigente con la web oficial."
-  - "Imágenes: sin página File: de Commons conocida; sin imagen."
+  - "Imagen (2026-12-26): foto de la categoría Commons «Mercedes-Benz VLE-Class» (VLE 2026, generación actual; el VLE es el sucesor eléctrico del Clase V según motor.es). Descartadas Mercedes-Benz VLE 300 Standard IAA 2026 (P1086821, maletero abierto y personas dentro), IMG 8532 (trasera) e IMG 9103 (interior)."
