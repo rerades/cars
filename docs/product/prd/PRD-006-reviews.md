@@ -76,7 +76,7 @@ El esquema de las reviews lo fija la [ADR-0017](../../architecture/adr/0017-esqu
 | Distinguir el origen (propio o de tercero) | Cubierta por construcción | No hay campo: todo lo de estas listas es de un tercero y el contenido propio no existe (RF-6). El medio que ve el visitante es el `name` del registro |
 
 Lo que **no** queda cubierto todavía:
-- **RF-9 y CA-8 no se pueden construir aún.** La lista de métricas de los resultados de prueba empieza vacía, y mientras lo esté un `test_results` no vacío no valida. Hasta que el Researcher registre un organismo y se añadan sus métricas a `data-model.md`, solo es posible RF-7 (enlaces).
+- ~~**RF-9 y CA-8 no se pueden construir aún.** La lista de métricas de los resultados de prueba empieza vacía, y mientras lo esté un `test_results` no vacío no valida. Hasta que el Researcher registre un organismo y se añadan sus métricas a `data-model.md`, solo es posible RF-7 (enlaces).~~ Desde el 2026-12-26 la lista tiene las cuatro áreas de Euro NCAP (sección 8, decisión 8). La web aún no las pinta: faltan sus rótulos en `docs/design/ficha-modelo.md` y añadirlas a `web/src/lib/data.ts`.
 - **«Término comprobado» solo deja rastro, no lo verifica la máquina.** Que el título sea literal, que la página trate de ese modelo y que la fuente no sea un agregador de opiniones de propietarios (CA-7) los comprueban el Revisor y una persona, no el validador.
 
 `open_questions` y `needs_review` no se muestran (PRD-002, sección 6). Hoy solo el Researcher obtiene datos del producto de fuera (ADR-0001).
@@ -106,10 +106,10 @@ Decididas por el responsable del producto:
 ### Resueltas (2026-12-26, responsable; issue #1757)
 6. **Máximo de enlaces (OPEN-6):** como mucho **dos enlaces por modelo y uno por medio**, que es lo que ya piden las tareas del Researcher desde la primera tanda de enlaces. Las dos pruebas tienen que ser de la generación del modelo que describe la ficha.
 7. **Fecha de publicación, idioma o vídeo (OPEN-7):** **no se añaden.** El esquema y los RF se quedan como están, para no ampliar el alcance.
-8. **Euro NCAP como dato (RF-9, CA-8):** sus puntuaciones **valen como dato** de `test_results`, con fuente `euroncap-eu`. Sus términos (leídos el 2026-10-21 y releídos el 2026-12-26) dicen que no se autoriza la reproducción con fines comerciales y que reproducir texto o contenido multimedia exige permiso; no hablan de reutilizar cifras. La web es personal y sin ánimo de lucro, y guarda solo cifras con su enlace, sin copiar textos, tablas ni imágenes. Falta confirmar en una ficha real los nombres y rangos de las métricas propuestas en `data/sources/euroncap-eu.yaml` (tarea `euroncap-metricas` del Researcher). Después una persona las añade a `data-model.md`, sección 3.1, y a `METRICS` de `factory/evals.ts`, como pide esa sección.
+8. **Euro NCAP como dato (RF-9, CA-8):** sus puntuaciones **valen como dato** de `test_results`, con fuente `euroncap-eu`. Sus términos (leídos el 2026-10-21 y releídos el 2026-12-26) dicen que no se autoriza la reproducción con fines comerciales y que reproducir texto o contenido multimedia exige permiso; no hablan de reutilizar cifras. La web es personal y sin ánimo de lucro, y guarda solo cifras con su enlace, sin copiar textos, tablas ni imágenes. Las métricas se confirmaron el mismo día en las fichas del Kia EV3 y del Kia K4, y se añadieron a `data-model.md` (sección 3.1) y a `METRICS` de `factory/evals.ts`: las cuatro áreas en porcentaje (`adult_occupant_pct`, `child_occupant_pct`, `vulnerable_road_users_pct`, `safety_assist_pct`). Las estrellas no entran: ver OPEN-8.
 
 ### Abiertas
-Ninguna.
+- **OPEN-8:** ¿Se guardan las estrellas de Euro NCAP? La ficha solo las da como iconos y en su resumen, que `fetch-page.ts` no lee, así que el verificador de ADR-0020 no las puede comprobar. Además, cuando hay dos valoraciones (de serie y con paquete de seguridad), el resumen da una sola: el Kia EV3 dice «rated 5 stars» y tiene 4 de serie. Para guardarlas habría que leer los iconos o el resumen de la página, que es un cambio en `factory/`, y decidir qué valoración se muestra. Mientras tanto solo se guardan los cuatro porcentajes.
 - ~~**OPEN-6:** ¿Hay un máximo de enlaces por modelo o por medio en el bloque? La ADR-0017 dice que lo decide el diseño o Producto.~~ Resuelta el 2026-12-26 (decisión 6).
 - ~~**OPEN-7:** ¿Se muestra la fecha de publicación de la review (no la de consulta), el idioma del enlace o si es un vídeo? Hoy el esquema no los guarda y ningún RF los pide; añadirlos sería ampliar alcance y esquema.~~ Resuelta el 2026-12-26 (decisión 7).
 
@@ -168,6 +168,7 @@ Se ha puesto P2 por analogía con PRD-005, y depende de PRD-001 y PRD-002 porque
 ## 9. Historial de cambios
 | Fecha | Cambio | Autor |
 |---|---|---|
+| 2026-12-26 | Métricas de Euro NCAP confirmadas y añadidas a `data-model.md` (decisión 8); OPEN-8 nueva (estrellas). Sin cambios en RF ni CA | responsable + Claude |
 | 2026-12-26 | OPEN-6 y OPEN-7 resueltas, y Euro NCAP admitido como dato de RF-9 (sección 8, «Resueltas (2026-12-26)»; #1757). Sin cambios en RF ni CA | responsable + Claude |
 | 2026-10-21 | Enmienda por la ADR-0017 (aceptada el 2026-10-20): la sección 6 remite a la ADR y a `data-model.md` (sección 3.1) en lugar de pedirlas; comprobada la cobertura de sus tres peticiones y anotado lo no cubierto (métricas de RF-9 aún sin definir). Añadidas OPEN-6 y OPEN-7. Sin cambios en RF ni CA | Claude |
 | 2026-10-18 | OPEN-1 a OPEN-5 resueltas; RF-6 a RF-10 y CA-6 a CA-9; pasa a ready | Claude |

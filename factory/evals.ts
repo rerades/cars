@@ -187,13 +187,20 @@ const OLD_SHAPE = "old shape (url)";
 const REVIEW = ["title", "url", "source_id", "retrieved", "tier", "version"];
 /** ADR-0017: what a test result adds to a Sourced. */
 const TEST_RESULT = ["test", "metric", "version"];
-/**
- * ADR-0017: the closed list of test metrics of data-model.md, name -> check of `value`. Empty until
- * a person adds the first one, so any test result fails until then.
- */
-const METRICS: Record<string, (v: unknown) => boolean> = {};
-
 const positive = (v: unknown) => typeof v === "number" && v > 0;
+/** A whole percentage, as Euro NCAP publishes its four areas («Adult Occupant 83%»). */
+const pct = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100;
+/**
+ * ADR-0017: the closed list of test metrics of data-model.md, section 3.1, name -> check of `value`.
+ * The Euro NCAP areas of its 2023–2025 protocol, read on its rating pages on 2026-12-26 (PRD-006 RF-9).
+ */
+const METRICS: Record<string, (v: unknown) => boolean> = {
+  adult_occupant_pct: pct,
+  child_occupant_pct: pct,
+  vulnerable_road_users_pct: pct,
+  safety_assist_pct: pct,
+};
+
 const positiveInt = (v: unknown) => Number.isInteger(v) && (v as number) > 0;
 const oneOf = (list: string[]) => (v: unknown) => list.includes(v as string);
 const listOf = (ok: (v: unknown) => boolean) => (v: unknown) => Array.isArray(v) && v.length > 0 && v.every(ok);

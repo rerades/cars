@@ -233,7 +233,7 @@ describe("reviews y resultados de pruebas (ADR-0017)", () => {
     assert.match(medium("kind: [reviews]", "kind: [announcements]"), /reviews\[0\]: source motorejemplo-es needs kind reviews/);
     assert.match(medium("tier: T3", "tier: T2"), /reviews\[0\]\.tier: must be the source's \(T2\)/);
   });
-  test("un resultado de prueba falla mientras la lista de métricas esté vacía", () => {
+  test("un resultado de prueba con una métrica fuera de la lista falla", () => {
     const result = (extra = "") => EXAMPLE + "test_results:\n  - {value: 5, test: \"Protocolo 2026\", metric: estrellas, "
       + `source_id: pruebas-eu, url: "https://www.pruebas.example/acme-volta", retrieved: 2026-09-20, tier: T2${extra}}\n`;
     // Everything else about it is right: the metric is the only failure.
@@ -241,6 +241,14 @@ describe("reviews y resultados de pruebas (ADR-0017)", () => {
     assert.match(run(result().replace("tier: T2", "tier: T3")).join(), /test_results\[0\]\.tier: must be T2/);
     assert.match(run(result().replace(', url: "https://www.pruebas.example/acme-volta"', "")).join(), /test_results\[0\]: missing url/);
     assert.match(run(result(", summary: x")).join(), /test_results\[0\]\.summary: unknown key/);
+  });
+  test("PRD-006 RF-9: the Euro NCAP areas are whole percentages from 0 to 100", () => {
+    const result = (metric: string, value: unknown) => EXAMPLE + `test_results:\n  - {value: ${value}, test: "Euro NCAP 2025", metric: ${metric}, `
+      + `source_id: pruebas-eu, url: "https://www.pruebas.example/acme-volta", retrieved: 2026-09-20, tier: T2}\n`;
+    for (const m of ["adult_occupant_pct", "child_occupant_pct", "vulnerable_road_users_pct", "safety_assist_pct"]) {
+      assert.deepEqual(run(result(m, 83)), [], m);
+      for (const bad of [101, -1, 83.5, '"83%"']) assert.ok(run(result(m, bad)).length > 0, `${m} ${bad}`);
+    }
   });
 });
 
