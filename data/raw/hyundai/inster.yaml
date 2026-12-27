@@ -37,6 +37,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-12-13
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 70, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/inster/1200/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 81, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/inster/1200/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 70, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/inster/1200/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 67, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/inster/1200/", retrieved: 2026-12-27, tier: T2}
 open_questions:
   - "reviews: sin prueba del Inster en diariomotor-es (solo noticias, ofertas y fichas)."
   - "launch: la ficha no da fecha de inicio de venta en España."
