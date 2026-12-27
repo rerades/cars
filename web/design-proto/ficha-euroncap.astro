@@ -1,0 +1,93 @@
+---
+/**
+ * Euro NCAP results in the "Reviews" block of the model page (PRD-006 RF-9, CA-8; docs/design/ficha-modelo.md,
+ * "Cada resultado de prueba"). Brand and model come from data/raw/kia/ev3.yaml. The four figures of the first
+ * assessment are the ones given in the task (Euro NCAP page /assessments/kia/ev3/1111sp/); data/raw has no
+ * test_results yet. The second assessment and both `test` strings are placeholders to show two assessments.
+ */
+import Pagina from "./prensa/Pagina.astro";
+import { loadModels } from "../src/lib/data.ts";
+import { t } from "../src/lib/i18n.ts";
+
+const model = loadModels().models.find((m) => m.brand === "kia" && m.model === "EV3")!;
+const marca = model.brand_name;
+const modelo = model.model;
+
+// New keys proposed in ficha-modelo.md ("Textos"); not in i18n.ts yet.
+const METRICA: Record<string, string> = {
+  adult_occupant_pct: "Protección de adultos",
+  child_occupant_pct: "Protección de niños",
+  vulnerable_road_users_pct: "Protección de peatones y ciclistas",
+  safety_assist_pct: "Ayudas a la seguridad",
+};
+const ORDEN = ["adult_occupant_pct", "child_occupant_pct", "vulnerable_road_users_pct", "safety_assist_pct"];
+const pct = (n: number) => `${new Intl.NumberFormat("es-ES").format(n)} %`; // ficha.unidad.pct «{n} %»
+const fecha = (iso: string) =>
+  new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso)).replace(".", "");
+
+const URL = "https://www.euroncap.com/assessments/kia/ev3/1111sp/";
+const valoraciones = [
+  {
+    test: "Euro NCAP 2024",
+    url: URL,
+    retrieved: "2026-12-26",
+    values: { adult_occupant_pct: 83, child_occupant_pct: 84, vulnerable_road_users_pct: 78, safety_assist_pct: 78 },
+  },
+  {
+    test: "Euro NCAP 2024, con Safety Pack",
+    url: URL,
+    retrieved: "2026-12-26",
+    values: { adult_occupant_pct: 83, child_occupant_pct: 84, vulnerable_road_users_pct: 78, safety_assist_pct: 88 },
+  },
+];
+---
+
+<Pagina
+  titulo="Resultados de Euro NCAP en la ficha"
+  aviso="Marca y modelo, de data/raw/kia/ev3.yaml. Las cifras de la primera valoración son las de la ficha 1111sp de Euro NCAP dadas en la tarea; la segunda valoración y los dos nombres de prueba son de relleno, para enseñar cómo se ven dos valoraciones."
+>
+  <section class="marco py-8" aria-labelledby="reviews">
+    <h2 id="reviews" class="text-section text-ink-900">{t("ficha.reviews.titulo")}</h2>
+    <p class="mt-2 max-w-prose text-small text-ink-600">{t("ficha.reviews.pruebasEntrada")}</p>
+    <ul role="list" class="mt-4 max-w-prose">
+      {
+        valoraciones.map((v) => (
+          <li class="border-t border-line-soft py-6 first:border-t-0 first:pt-0">
+            <p class="text-body font-semibold text-ink-900 [overflow-wrap:anywhere]">{v.test}</p>
+            <dl class="mt-2">
+              {ORDEN.map((k) => (
+                <div class="flex items-baseline justify-between gap-4 border-t border-line-soft py-1.5 first:border-t-0">
+                  <dt class="text-body text-ink-900">{METRICA[k]}</dt>
+                  <dd class="text-body font-semibold tabular-nums text-ink-900 whitespace-nowrap">{pct((v.values as Record<string, number>)[k])}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="mt-2 text-small text-ink-600">
+              Fuente:{" "}
+              <a href={v.url} class="text-brand-600 underline hover:text-brand-800">
+                Euro NCAP
+                <span class="sr-only">{t("ficha.pruebas.fuenteSr", { test: v.test, marca, modelo })}</span>
+              </a>
+              , <time datetime={v.retrieved}>{fecha(v.retrieved)}</time>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <p class="rotulo solo-movil">El mismo bloque en una pantalla de 320 px (WCAG 1.4.10)</p>
+  <div class="w320 solo-movil">
+    <section class="px-3 py-4">
+      <p class="text-body font-semibold text-ink-900 [overflow-wrap:anywhere]">{valoraciones[1].test}</p>
+      <dl class="mt-2">
+        {ORDEN.map((k) => (
+          <div class="flex items-baseline justify-between gap-4 border-t border-line-soft py-1.5 first:border-t-0">
+            <dt class="text-body text-ink-900">{METRICA[k]}</dt>
+            <dd class="text-body font-semibold tabular-nums text-ink-900 whitespace-nowrap">{pct(valoraciones[1].values[k as keyof typeof valoraciones[1]["values"]])}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Pagina>

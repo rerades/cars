@@ -658,8 +658,7 @@ Cómo llegan los datos al build no es de este documento.
   - **Resultados de pruebas** (`test_results`, PRD-006 RF-9), primero: es dato con fuente (T2) y la ficha
     pone lo concreto antes que lo demás (como «Versiones» antes que «Datos del modelo»).
   - **Reviews de medios** (`reviews`, PRD-006 RF-7), después.
-- **Si solo hay una de las dos** (hoy siempre: la lista de `metric` está vacía y cualquier `test_results` falla
-  la validación), no hay `h3`: la línea de entrada de esa sublista va directamente bajo el `h2`.
+- **Si solo hay una de las dos**, no hay `h3`: la línea de entrada de esa sublista va directamente bajo el `h2`.
 - **Si hay las dos**, cada una lleva su `h3` (`ficha.reviews.pruebasTitulo` «Resultados de pruebas»,
   `ficha.reviews.mediosTitulo` «Reviews de medios»), `--text-card-title`, `ink-900`, y su entrada debajo.
 - Líneas de entrada, `text-small`, `ink-600`, ancho `--width-prose`:
@@ -731,32 +730,86 @@ toda su caja; el contenedor no lleva `overflow: hidden`, que lo recortaría.
 
 ### Cada resultado de prueba (PRD-006 RF-1, RF-9, CA-1, CA-2, CA-8)
 
-La lista de `metric` de `data-model.md` está vacía: aquí solo se fija la forma general. No se inventa ninguna
-métrica ni su rótulo.
+Las métricas son las de `data-model.md`, sección 3.1 (hoy, las cuatro áreas de Euro NCAP; PRD-006, sección 8,
+decisión 8). Prototipo: `web/design-proto/ficha-euroncap.astro`, capturas `docs/design/refs/ficha-euroncap-{390,1280}.png`
+(Kia EV3, ficha de Euro NCAP `/assessments/kia/ev3/1111sp/`: 83, 84, 78 y 78).
+
+**Una valoración, una entrada.** Euro NCAP publica las cuatro cifras juntas, en una misma ficha y con un mismo
+`test`, y en el dato son cuatro entradas de `test_results`. Repetir «Euro NCAP 2024 · Fuente…» bajo cada cifra
+cuadruplicaría el texto y las paradas de foco sin dar información nueva. Por eso, al pintar, **se agrupan en una
+sola entrada de la sublista** las de `test_results` que comparten `source_id`, `test`, `url`, `retrieved` y
+`version` (o la ausencia de `version`). Si alguna de esas claves difiere, son entradas distintas. Una métrica sin
+compañeras (un organismo que publique una sola cifra) es una entrada de una fila: la forma es la misma.
 
 ```
-{Rótulo de la métrica}: {valor} {unidad}                    ← text-body, ink-900
-{test}                                                       ← text-small, ink-600, literal
-Fuente: {organismo}, {fecha}                                 ← text-small, ink-600; {organismo} enlaza a url
-Sobre la versión {version}                                   ← solo si hay version
-{note}                                                       ← solo si la trae, literal
+Euro NCAP 2024                                   ← {test}, literal; text-body, peso 600, ink-900
+Protección de adultos ················· 83 %     ← una fila por métrica: dt text-body ink-900,
+Protección de niños ··················· 84 %        dd text-body peso 600 ink-900, alineado a la derecha,
+Protección de peatones y ciclistas ···· 78 %        cifras tabulares; filas separadas por line-soft
+Ayudas a la seguridad ················· 78 %
+Fuente: Euro NCAP, 26 dic 2026                   ← text-small, ink-600; {organismo} enlaza a url
+Sobre la versión {version}                       ← solo si hay version
+{note}                                           ← una por métrica que la traiga, literal
 ```
+(Los «·» son solo del dibujo: entre rótulo y valor hay espacio en blanco, no puntos.)
 
-- **Dato y unidad:** `{Rótulo de la métrica}` sale de una clave `ficha.pruebas.metrica.{metric}`, que se crea
-  cuando la métrica entre en `data-model.md` (no antes). `{valor}` con formato `es-ES` y la unidad que fija el
-  sufijo del nombre de la métrica con las claves `ficha.unidad.*` existentes (o una nueva junto a la métrica).
-  Una métrica sin rótulo definido no se pinta (no se muestra el identificador `snake_case`).
-- **`test`:** el nombre literal de la prueba o protocolo, sin traducir (RF-6, RNF-4).
-- **Origen junto al dato**, como el precio: `ficha.pruebas.fuente` «Fuente: {organismo}, {fecha}»; `{organismo}`
-  es el `name` del registro y es el enlace a `url`, con texto oculto `ficha.pruebas.fuenteSr` «(resultado de
-  {test} para {marca} {modelo}, en otra web)». El enlace va en línea con el texto (excepción «en línea» del
-  tamaño táctil) con la zona de pulsación ampliada a 24 × 24 px, como las marcas de nota.
-- **`version`** como en las reviews; **`note`** debajo, literal, `text-small`, `ink-600` (como RF-8 de PRD-002).
-- Un `dl` por resultado: `dt` el rótulo de la métrica, `dd` el valor; las líneas siguientes en el `dd`.
-  Cada `dl` va dentro de un `<li>` de la `<ul role="list">` de la sublista (#601).
+- **`test` primero, como título de la entrada:** es lo que distingue una valoración de otra (de serie o con
+  paquete de seguridad), así que va arriba y destacado. Literal, sin traducir (RF-6, RNF-4), sin recorte;
+  parte la línea con `overflow-wrap: anywhere`. Es un `<p>`, no un encabezado: con una sola sublista colgaría
+  de un `h2` y un `h4` saltaría un nivel.
+- **Rótulo de cada métrica** (`ficha.pruebas.metrica.{metric}`), en español llano para quien no sabe qué es
+  Euro NCAP: dice **a quién protege o qué mide**, sin siglas ni términos del protocolo.
+
+  | `metric` | Clave | Rótulo |
+  |---|---|---|
+  | `adult_occupant_pct` | `ficha.pruebas.metrica.adult_occupant_pct` | Protección de adultos |
+  | `child_occupant_pct` | `ficha.pruebas.metrica.child_occupant_pct` | Protección de niños |
+  | `vulnerable_road_users_pct` | `ficha.pruebas.metrica.vulnerable_road_users_pct` | Protección de peatones y ciclistas |
+  | `safety_assist_pct` | `ficha.pruebas.metrica.safety_assist_pct` | Ayudas a la seguridad |
+
+  «De adultos» y «de niños» se refieren a quien va dentro: la línea de entrada y el `test` ya sitúan la
+  prueba, y «ocupantes» es más difícil de leer. «Peatones y ciclistas» es lo que `data-model.md` dice que mide
+  el área, y «Ayudas a la seguridad», los sistemas de ayuda (frenada de emergencia, mantenimiento de carril).
+  Los nombres literales de Euro NCAP («Adult Occupant», «Child Occupant», «Vulnerable Road Users», «Safety
+  Assist») **no son rótulo** ni se añaden por diseño: si el dato los trae en `test` o en `note`, salen ahí, tal cual.
+  Una métrica sin clave definida no se pinta (no se muestra el identificador `snake_case`).
+- **Orden de las filas**: el de la tabla, que es el de la lista de `data-model.md` y el de la ficha de Euro
+  NCAP, para que quien siga el enlace encuentre las cifras en el mismo orden. Es fijo, no depende del valor
+  (no es un ranking: PRD-006 RF-5). Las que falten (sin entrada, sin `value`) no dejan hueco ni «por confirmar».
+- **Unidad**: el sufijo `_pct` se pinta con la clave nueva `ficha.unidad.pct` «{n} %», con **espacio duro**
+  (U+00A0) entre número y signo, como pide la norma del español y da `Intl.NumberFormat('es-ES', { style:
+  'percent' })`; nunca se parte «83» de «%». El valor ya está en tanto por cien (83, no 0,83): se formatea el
+  entero con `es-ES` y se le pone la unidad, sin multiplicar.
+- **Sin barras, colores, estrellas ni marcas de «bueno/malo»**: las cifras son de un tercero y la web no las
+  juzga (PRD-006 RF-5, RNF-3). Las estrellas no se guardan (OPEN-8).
+- **Origen junto al dato**, como el precio: `ficha.pruebas.fuente` «Fuente: {organismo}, {fecha}», una vez por
+  entrada; `{organismo}` es el `name` del registro («Euro NCAP») y es el enlace a `url`, con texto oculto
+  `ficha.pruebas.fuenteSr` «(resultado de {test} para {marca} {modelo}, en otra web)» (nombre accesible: «Euro
+  NCAP (resultado de Euro NCAP 2024 para Kia EV3, en otra web)»). El enlace va en línea con el texto (excepción
+  «en línea» del tamaño táctil) con la zona de pulsación ampliada a 24 × 24 px, como las marcas de nota. Es la
+  **única parada de foco** de la entrada.
+- **`version`** como en las reviews, una vez por entrada (la comparten todas sus métricas). **`note`**: las de
+  las métricas de la entrada, debajo del origen, literales, `text-small`, `ink-600` (como RF-8 de PRD-002), en el
+  orden de las filas; dos notas idénticas se pintan una vez.
+- **Marcado**: cada entrada es un `<li>` de la `<ul role="list">` de la sublista (#601) con, en orden, el `<p>`
+  del `test`, un `<dl>` con una pareja `dt`/`dd` por métrica (envueltas en un `<div>` cada una, que HTML
+  permite dentro de `dl`), y los `<p>` del origen, la versión y las notas. El lector lee «Euro NCAP 2024.
+  Lista de descripciones, 4 elementos. Protección de adultos, 83 %…». Dentro de cada fila, rótulo y valor
+  en una línea (`flex`, `justify-between`, `items-baseline`, separación mínima `4`); si el rótulo no cabe,
+  parte él y el valor (`white-space: nowrap`) se queda a la derecha. A 320 px cabe «Protección de peatones y
+  ciclistas · 78 %» en una línea (captura de 390, recuadro de 320).
+- **Espaciado**: filas con `1.5` arriba y abajo y una línea `line-soft` entre ellas (decorativa); entre
+  entradas, `6` arriba y abajo y una línea `line-soft`, para que el blanco separe las valoraciones más que las
+  filas. Ancho máximo `--width-prose`, una columna en todas las anchuras, como el resto del bloque.
+- **Dos valoraciones del mismo coche** (de serie y con paquete de seguridad; `data-model.md`, 3.1): son dos
+  entradas, porque su `test` difiere («Euro NCAP 2024» y «Euro NCAP 2024, con Safety Pack», tal como los
+  escriba el dato) y su `url` también. Cada una lleva sus cuatro filas completas y su propio «Fuente: …»;
+  no se funden en una tabla de dos columnas ni se marca cuál es «la buena»: el `test` es lo único que las
+  distingue, por eso va arriba. Su orden es el general de «Orden de las entradas» (sin `version` antes, después
+  por organismo y, a igual organismo, el orden del fichero).
 - **Valor sin redondear** (PRD-006 RF-2): `{valor}` con el número de decimales que trae el dato, con coma
   decimal y punto de miles de `es-ES`; no se redondea ni se completa con ceros.
-- **Sin `value`** (`null` o ausente): ese resultado no se pinta. No hay «por confirmar» aquí: a diferencia de
+- **Sin `value`** (`null` o ausente): esa fila no se pinta, y una entrada que se queda sin filas tampoco. No hay «por confirmar» aquí: a diferencia de
   un campo de versión, un resultado sin valor no dice nada del coche (RF-2: sin fuente verificable no se
   muestra).
 - `{fecha}` en `<time datetime="{retrieved}">`, como en las reviews. El enlace del organismo es la única parada
@@ -941,6 +994,7 @@ oferta», «Descatalogado»); nada depende del color.
 | `ficha.menu.cifras` / `.versiones` / `.datos` / `.imagenes` / `.relacionados` / `.fuentes` / `.reviews` | Cifras / Versiones / Datos / Fotos / Similares / Fuentes / Reviews |
 | `ficha.bateria.usable` / `.gross` / `.unknown` | {kwh} kWh, útil / {kwh} kWh, bruta / {kwh} kWh, sin especificar si es útil o bruta |
 | `ficha.unidad.km` / `.kw` / `.kwh` / `.eur` | {n} km / {n} kW / {n} kWh / {n} € |
+| `ficha.unidad.pct` | {n} % (espacio duro U+00A0 antes de «%»; métricas `_pct`) |
 | `ficha.precio.oferta` | Precio con oferta |
 | `ficha.precio.ultimo` | Último precio publicado |
 | `ficha.precio.porConfirmar` | Precio por confirmar |
@@ -971,7 +1025,10 @@ oferta», «Descatalogado»); nada depende del color.
 | `ficha.reviews.enlaceSr` | (review de {medio} sobre {marca} {modelo}, en otra web) |
 | `ficha.pruebas.fuente` | Fuente: {organismo}, {fecha} |
 | `ficha.pruebas.fuenteSr` | (resultado de {test} para {marca} {modelo}, en otra web) |
-| `ficha.pruebas.metrica.{metric}` | Se define con cada métrica de `data-model.md`; hoy ninguna |
+| `ficha.pruebas.metrica.adult_occupant_pct` | Protección de adultos |
+| `ficha.pruebas.metrica.child_occupant_pct` | Protección de niños |
+| `ficha.pruebas.metrica.vulnerable_road_users_pct` | Protección de peatones y ciclistas |
+| `ficha.pruebas.metrica.safety_assist_pct` | Ayudas a la seguridad |
 | `fecha.mes.1` … `fecha.mes.12` | ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic |
 | `fecha.mesAno` / `fecha.diaMesAno` | {mes} {ano} / {dia} {mes} {ano} |
 
