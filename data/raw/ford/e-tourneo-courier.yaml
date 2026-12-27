@@ -24,7 +24,8 @@ versions:
     ac_max_kw: {value: 11, note: "ficha del modelo en ford.es: cargador de 11 kW", source_id: ford-es, url: "https://www.ford.es/turismos/e-tourneo-courier", retrieved: 2026-11-06, tier: T1}
     price: null
 images:
-  - file: data/images/ford/e-tourneo-courier/frontal.jpg
+  - file: data/images/ford/e-tourneo-courier/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Ford_E-Tourneo_Courier_DSC_0743.jpg/1280px-Ford_E-Tourneo_Courier_DSC_0743.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Ford_E-Tourneo_Courier_DSC_0743.jpg"
     source_id: wikimedia-commons
