@@ -40,6 +40,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-12-13
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2023", metric: adult_occupant_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/kona/1051/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2023", metric: child_occupant_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/kona/1051/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2023", metric: vulnerable_road_users_pct, value: 64, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/kona/1051/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2023", metric: safety_assist_pct, value: 60, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/kona/1051/", retrieved: 2026-12-27, tier: T2}
 open_questions:
   - "reviews: diariomotor-es no tiene una prueba del Kona Eléctrico de la generación actual (la que hay es de la primera generación); solo hay review de motorpasion-es."
   - "launch: la ficha no da fecha de inicio de venta en España (solo menciona 2024)."

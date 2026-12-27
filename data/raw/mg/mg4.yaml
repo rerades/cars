@@ -42,7 +42,13 @@ reviews:
     source_id: diariomotor-es
     retrieved: 2026-10-22
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mg4+ev+urban/1156/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mg4+ev+urban/1156/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mg4+ev+urban/1156/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mg4+ev+urban/1156/", retrieved: 2026-12-27, tier: T2}
 open_questions:
+  - "Euro NCAP (2026-12-27): la ficha 1156 es del «MG MG4 EV URBAN, LHD» (2025); no nombra una versión del fichero, así que va sin version. Existe además una ficha de 2022 (mg/4+electric/1001) con el protocolo anterior; no se guarda."
   - "reviews: sin prueba de conducción del MG4 en motorpasion-es (el «Primer contacto» de septiembre de 2022 admite que no lo habían conducido)."
   - "launch: la web no publica fecha de inicio de venta en España (MG4 Urban figura como NUEVO)."
   - "segment: la web no lo clasifica de forma explícita; sin fuente, queda vacío."

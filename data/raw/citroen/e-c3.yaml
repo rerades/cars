@@ -77,6 +77,7 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 open_questions:
+  - "Euro NCAP (2026-12-27): busqué en euroncap.com la ficha de /assessments/ del ë-C3; la única valoración que aparece es la de la campaña «Small affordable cars» de 2026 (news.euroncap.com, «Satisfactory»), con otras áreas que las del protocolo de 2023 a 2025, y la ruta /assessments/citroen/c3/1254/ da 404. No se guarda nada."
   - "Precio: citroen.es responde 403 a la lectura automática (2026-10-13) y no hay otra fuente T1 registrada en data/sources/ (citroen.es no está registrada, así que fetch-page.ts no la abre); todas las versiones con price null. Refresco 2026-11-01: sin cambios."
   - "Segmento: ninguna fuente leída lo clasifica; se deja sin segment."
   - "launch: el medio T3 no da la fecha de inicio de venta (el artículo de precios oficiales es del 18/10/2023); sin dato."

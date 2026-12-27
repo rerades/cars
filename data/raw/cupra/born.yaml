@@ -47,7 +47,13 @@ reviews:
     retrieved: 2026-10-22
     tier: T3
     version: Born VZ
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 89, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/born/1119/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/born/1119/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/born/1119/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/born/1119/", retrieved: 2026-12-27, tier: T2}
 open_questions:
+  - "Euro NCAP (2026-12-27): la ficha 1119 (2025) prueba el «Cupra Born 170kW 59kWh e-Boost Pack, LHD», que no es una versión del fichero (Born+ 190 CV = 140 kW, Born VZ), así que va sin version. Hay una ficha anterior de 2022 (cupra/born/0824) que no se guarda."
   - "reviews: sin prueba del Born actual en diariomotor-es (solo un análisis en vídeo de 2021, de la generación anterior)."
   - "Precio: Born+ con la oferta financiada vigente hasta el 30/11/2026 (leída el 2026-11-05); sin PVP limpio. Releer en el refresco de diciembre."
   - "Sin PVP limpio: el 'Precio al contado' de las condiciones pertenece a la misma oferta (incluye descuento de marca y concesionario), así que no es PVP oficial y no se guarda como pvp."
