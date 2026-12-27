@@ -101,6 +101,11 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
     version: iconic cinq 150 CV autonomía confort
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/5/1080/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/5/1080/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/5/1080/", retrieved: 2026-12-27, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 68, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/5/1080/", retrieved: 2026-12-27, tier: T2}
 open_questions:
   - "launch no obtenido: prensa.renault.es no se puede usar: sus términos excluyen el uso con fines de información (ver data/sources/renault-press.yaml)."
   - "Sin PVP sin promociones en la lista: la web muestra «desde 20.164 €» (evolution 120 CV) con «este importe incluye promociones», pero el configurador da «PVP contado, sin promos, sin Auto+, con impuestos» 28.085 €. La versión five (37 kWh/95-110 CV) no figura en la lista de acabados de la web (la batería de 37 kWh sale «a finales de 2026»), por eso no se incluye. Los precios de las demás versiones son solo precios con promociones."
