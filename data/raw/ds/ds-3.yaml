@@ -21,6 +21,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-27): rechazada, causa `recorte`: tras quitar el fondo queda un trozo oscuro del suelo pegado bajo el parachoques, a la derecha (revisión de la PR #1796)."
   - "Refresco 2026-12-25: dsautomobiles.es sigue dando HTTP 403 con fetch-page.ts. IDAE releído con fetch-idae.ts DS y autonomiacocheselectricos.es con fetch-page.ts (status y segment confirmados): valores sin cambios, fechas actualizadas."
   - "Web oficial dsautomobiles.es devuelve 403: precio, versiones y acabados vigentes sin confirmar con T1. El medio (T3) da una versión «Standard» desde 39.975 €, que no se guarda como precio."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."

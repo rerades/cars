@@ -34,6 +34,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Matti Blume, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-27): rechazada, causa `recorte`: lateral en una tarima de feria; tras quitar el fondo quedan los calzos de las ruedas colgando bajo ambas ruedas, y el borde trasero sale irregular."
   - "Precio: se usa el PVPR del configurador (36.990 / 39.990 / 42.990 €, 2026-11-06). Las páginas de promociones (changaneurope.com/es/promociones/gama-deepal-s05) dan otras cifras «al contado» y «financiando» con ayudas Plan Auto+ y CAE, que no se usan; las ofertas BEV allí publicadas vencieron el 30/09/2026 y el 31/10/2026."
   - "Lanzamiento: ninguna fuente da la fecha desde la que se pueden pedir (el comunicado del 2026-01-29 solo dice que la red arranca con 32 puntos de venta a finales de enero). launch: null."
   - "Segmento: el comunicado de prensa lo describe como «SUV eléctrico compacto», que no es el término literal de RF-11. segment: null."
