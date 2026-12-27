@@ -22,6 +22,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-27): rechazada, causa `recorte`: tres cuartos delantero correcto (no es trasera), pero tras quitar el fondo queda pegado el calzo negro bajo la rueda trasera."
   - "Precio: se usa el PVPR del configurador (46.990 €, acabado «Standard», 2026-11-06). La promoción (changaneurope.com/es/promociones/changan-deepal-s07) da 43.215 € al contado y 36.490 € financiando con Plan Auto+ y CAE, oferta vencida el 31/10/2026; no se usa. El configurador no dice RWD/MY26: se asocia a la única versión BEV de la ficha."
   - "Versión: el comunicado de enero 2026 y medios daban 160 kW / ~80 kWh / 475 km (versión anterior); la web actual muestra MY26 de 190 kW. Se asume que solo se vende la MY26 (la promoción habla de «MY’26 BEV»); confirmar. La web da 728 km de «autonomía urbana», no WLTP."
   - "Lanzamiento: ninguna fuente da la fecha desde la que se pueden pedir. launch: null."
