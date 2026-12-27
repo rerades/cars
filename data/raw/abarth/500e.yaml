@@ -36,6 +36,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-26): rechazada, causa `modelo`: el techo es de lona, es un 500e Cabrio, y la primera versión del fichero es el Abarth 500e cerrado (docs/design/fotos-modelos.md, punto 1; revisión de la PR #1787). Hace falta una foto del hatchback."
   - "abarth.es devuelve 403 (home y robots.txt): sin precios T1; price: null en todas las versiones."
   - "Versiones y estado salen de un artículo de motor.es de 2023-05-19; no se ha podido confirmar que se sigan vendiendo hoy en España: needs_review."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir (el artículo no la indica)."
