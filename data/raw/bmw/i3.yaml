@@ -29,8 +29,8 @@ images:
     page_url: "https://commons.wikimedia.org/wiki/File:BMW_i3_50_xDrive_First_Edition_(NA0)_–_f_20082026.jpg"
     source_id: wikimedia-commons
     retrieved: 2026-12-27
-    license: CC-BY-SA-3.0
-    attribution: "© M 93"
+    license: CC-BY-SA-3.0-DE
+    attribution: "© M 93, CC BY-SA 3.0 de, via Wikimedia Commons"
 open_questions:
   - "Precio: bmw.es y el PressClub dieron error (fetch failed / HTTP 403 con fetch-page.ts, 2026-11-23); solo hay precios T3 (motor.es: First Edition 75.340 €; otras fuentes citan 74.650 €), que no se guardan."
   - "launch: motor.es solo dice «precios vigentes desde junio de 2026»; ninguna fuente leída da la fecha de apertura de pedidos en España."
