@@ -17,7 +17,14 @@ versions:
     wltp_km: {value: 329, note: "IDAE id 599442: «Scudo Scudo Combi L2 BEV 100 kW 75 kWh». Las filas no traen fecha; se toma la de menor wltp_km (otras filas de 75 kWh: 329-352 km)", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-12, tier: T2}
     power_kw: {value: 100, source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-12, tier: T2}
     price: null
-images: []
+images:
+  - file: data/images/fiat/scudo-electrico/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Fiat_E-Scudo_080620044.jpg/1280px-Fiat_E-Scudo_080620044.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:Fiat_E-Scudo_080620044.jpg"
+    source_id: wikimedia-commons
+    retrieved: 2026-12-27
+    license: CC0-1.0
+    attribution: Trop86
 open_questions:
   - "price: fiat.es devuelve 403 a fetch-page.ts; sin PVP ni precio financiado en fuente T1. El T3 cita 41.500 € (50 kWh) y 46.500 € (75 kWh), que no valen como precio."
   - "status: solo un artículo T3 de 2026-02-17; no se confirma que se venda hoy ni qué versiones (el IDAE no lo dice)."
