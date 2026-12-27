@@ -25,6 +25,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-27): rechazada, causa `recorte`: tras quitar el fondo queda una franja roja del panel del stand sobre el techo, justo en el borde superior."
   - "launch: ninguna fuente registrada da la fecha desde la que se puede pedir el Spring actual (un medio T3 habla de comercialización en marzo de 2026, sin fecha de pedidos)."
   - "price: la web (2026-11-01) solo muestra «precio desde 16.245 €» para el Expression 70 sin aclarar si es PVP ni condiciones; la oferta del Extreme 100 (pedidos hasta 31/10/2026, con financiación y ayudas) ha caducado y ya no aparece. No hay lista de precios. Se deja null."
   - "wltp_km: la web da 315 km WLTP urbano en spring-urbano.html y «hasta 250 km» en spring.html, sin cifra por versión; el IDAE da 238 km para ambos (id 609277 y 609281, sin fecha). Discrepancia T1/T2, no se guarda en ninguna versión (regla 8)."
