@@ -25,5 +25,5 @@ open_questions:
   - "Precio: motor.es da 'Desde 45.133 €' para NPE rueda sencilla 265 chassis, pero no es T1 y su página no dice que sea sin descuentos con fecha de tarifa; km77-es no se ha consultado. price: null."
   - "Versiones: de las 6 filas del IDAE (Chasis DEE 2650/3070, Deck 220/280, Tipper 220/280, mismos valores) solo se recogen dos; motor.es las nombra distinto (NPE rueda sencilla 265/307 chasis, caja fija, volquete). Ninguna fuente confirma la equivalencia, de ahí needs_review."
   - "Motor.es da 200 km y 204 CV; el IDAE 255 km WLTP y 150 kW (= 204 CV). Se usa el IDAE (T2)."
-  - "Imágenes: Commons tiene una subcategoría Piaggio Porter NPe (2 ficheros) cuyos nombres no pude ver; las otras fotos del Porter son NP6 u otras generaciones. No se descarga ninguna."
+  - "Imagen (2026-12-26): categoría Commons «Piaggio Porter NPe»; la única foto del NPe (Nufam 2025, P1051139) es el volquete con la caja levantada y el rótulo «The City e-Truck», no el chasis de la primera versión (docs/design/fotos-modelos.md, puntos 1 y 3; revisión de la PR #1790). La otra foto de la categoría (P1051140) es «Volvo at Nufam 2025». Sin foto válida, images: []."
   - "Goupil (G2, G6) no se da de alta: sin web de Goupil para España ni distribuidor español; ver bitácora."
