@@ -23,7 +23,8 @@ versions:
     power_kw: {value: 7.4, note: "IDAE id 606327", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-04, tier: T2}
     price: null
 images:
-  - file: data/images/mobilize/duo/frontal.jpg
+  - file: data/images/mobilize/duo/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Mobilize_Duo_%2855046509970%29.jpg/1280px-Mobilize_Duo_%2855046509970%29.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Mobilize_Duo_(55046509970).jpg"
     source_id: wikimedia-commons
