@@ -1,7 +1,7 @@
 ---
 id: VISION
 status: draft
-updated: 2026-11-06
+updated: 2026-12-28
 ---
 
 # Visión del producto
@@ -46,7 +46,8 @@ Descartado: dejar el Researcher solo en mantenimiento (se perderían modelos nue
 | Comparador | PRD-003 |
 | Rankings | PRD-005 |
 | Reviews | PRD-006 |
+| Ayudas y coste total | PRD-009 (borrador, 2026-12-28) |
 
 ## Preguntas abiertas
-- ¿Idiomas? (¿solo español al inicio? ¿inglés después?)
+- ~~¿Idiomas? (¿solo español al inicio? ¿inglés después?)~~ Resuelta (2026-12-28): la web es **solo en español**. Decisión del responsable; no se prepara la traducción.
 - ~~¿Las reviews son propias (generadas o redactadas) o agregadas de terceros?~~ Resuelta (2026-10-18): enlaces a reviews de terceros y datos objetivos con fuente, sin contenido generado (PRD-006, sección 8).
