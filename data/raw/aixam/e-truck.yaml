@@ -40,3 +40,4 @@ open_questions:
   - "segment: la web lo presenta como «utilitario 100% eléctrico» sin carnet; no es un término de RF-11 y no se traduce, sin segmento."
   - "Batería y wltp_km: el IDAE homologa «e-TRUCK 2F11» y «5F11» con 113 km y 7,4 kWh, pero la web de Aixam PRO dice batería LiFePO4 (Mavel) sin capacidad, «Autonomía máxima 165 km» y «100 km de autonomía» en otra ficha; las dos fuentes no cuadran y no se sabe a qué versión se aplica cada homologación, así que no se guarda ninguna. Los precios de las dos fichas también se contradicen en el pie (19 399 / 19 999 €); se usa la lista de la gama."
   - "Los precios son «Desde» de la web, sin rótulo PVP; la página no dice si incluyen IVA ni gastos de matriculación (aixam-es, notes)."
+  - "Imagen (2026-12-28): rechazada, causa `recorte`: tras el script quedan restos del logo del fondo sobre el techo y falta la antena."
