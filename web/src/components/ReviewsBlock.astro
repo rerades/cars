@@ -2,13 +2,13 @@
 import { t } from "../lib/i18n.ts";
 import { formatDate, sourceName } from "../lib/format.ts";
 import type { Review, TestResult } from "../lib/data.ts";
-import { publishableResults } from "../lib/test-results.ts";
+import { groupResults, publishableResults } from "../lib/test-results.ts";
 import { sortReviews } from "../lib/reviews.ts";
 
 /**
  * «Reviews» block (PRD-002 RF-16, PRD-006 RF-9, RF-10; docs/design/ficha-modelo.md). Last block of the model page.
- * It only renders when there is something to show. «Resultados de pruebas» (#601) comes first, one `dl` per
- * result; «Reviews de medios» follows, each entry a link with title, outlet, domain, retrieval date and
+ * It only renders when there is something to show. «Resultados de pruebas» (#601) comes first, one entry
+ * per assessment (results sharing source, test, url, date and version) with one `dl` row per metric; «Reviews de medios» follows, each entry a link with title, outlet, domain, retrieval date and
  * optional version (#599), ordered by sortReviews (#600). With both sublists each gets an h3.
  * A result with no metric label, no numeric value or no source name is not shown.
  */
@@ -28,6 +28,7 @@ const media = sortReviews(
   (r) => r.outlet!,
 );
 const results = publishableResults(testResults);
+const entries = groupResults(results);
 const both = results.length > 0 && media.length > 0;
 
 // «Fuente: {organismo}, {fecha}»: the template is split so the organism can be a link.
@@ -46,33 +47,35 @@ const link = "inline-block min-h-6 min-w-6 text-brand-600 underline hover:text-b
           {both && <h3 class="text-card-title text-ink-900">{t("ficha.reviews.pruebasTitulo")}</h3>}
           <p class="mt-1 text-small text-ink-600">{t("ficha.reviews.pruebasEntrada")}</p>
           <ul role="list" class="mt-4 flex flex-col gap-4">
-            {results.map(({ result: r, label, value, organism }) => (
-              <li class="border-t border-line-soft pt-4 first:border-t-0 first:pt-0">
-                <dl class="grid grid-cols-[auto_1fr] gap-x-1 text-body text-ink-900">
-                  <dt>{label}:</dt>
-                  <dd class="m-0">
-                    {value}
-                    <span class="block text-small text-ink-600 [overflow-wrap:anywhere]">{r.test}</span>
-                    <span class="block text-small text-ink-600 [overflow-wrap:anywhere]">
-                      {SOURCE_PARTS.map((part) =>
-                        part === "\u0000O" ? (
-                          <a href={r.url} rel="noopener" class={link}>
-                            {organism}
-                            <span class="sr-only"> {t("ficha.pruebas.fuenteSr", { test: r.test, marca: brand, modelo: model })}</span>
-                          </a>
-                        ) : part === "\u0000F" ? (
-                          <time datetime={r.retrieved}>{formatDate(r.retrieved) ?? r.retrieved}</time>
-                        ) : (
-                          part
-                        ),
-                      )}
-                    </span>
-                    {r.version && (
-                      <span class="block text-small text-ink-600 [overflow-wrap:anywhere]">{t("ficha.reviews.version", { version: r.version })}</span>
-                    )}
-                    {r.note && <span class="block text-small text-ink-600 [overflow-wrap:anywhere]">{r.note}</span>}
-                  </dd>
+            {entries.map((e) => (
+              <li class="border-t border-line-soft py-6 first:border-t-0 first:pt-0">
+                <p class="text-body font-semibold text-ink-900 [overflow-wrap:anywhere]">{e.test}</p>
+                <dl class="mt-2">
+                  {e.rows.map(({ label, value }) => (
+                    <div class="flex items-baseline justify-between gap-4 border-t border-line-soft py-1.5 first:border-t-0">
+                      <dt class="text-body text-ink-900">{label}</dt>
+                      <dd class="whitespace-nowrap text-body font-semibold tabular-nums text-ink-900">{value}</dd>
+                    </div>
+                  ))}
                 </dl>
+                <p class="mt-2 text-small text-ink-600 [overflow-wrap:anywhere]">
+                  {SOURCE_PARTS.map((part) =>
+                    part === "\u0000O" ? (
+                      <a href={e.url} rel="noopener" class={link}>
+                        {e.organism}
+                        <span class="sr-only"> {t("ficha.pruebas.fuenteSr", { test: e.test, marca: brand, modelo: model })}</span>
+                      </a>
+                    ) : part === "\u0000F" ? (
+                      <time datetime={e.retrieved}>{formatDate(e.retrieved) ?? e.retrieved}</time>
+                    ) : (
+                      part
+                    ),
+                  )}
+                </p>
+                {e.version && <p class="text-small text-ink-600 [overflow-wrap:anywhere]">{t("ficha.reviews.version", { version: e.version })}</p>}
+                {e.notes.map((n) => (
+                  <p class="text-small text-ink-600 [overflow-wrap:anywhere]">{n}</p>
+                ))}
               </li>
             ))}
           </ul>

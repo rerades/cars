@@ -112,8 +112,12 @@ test("#597: a repeated (source, test, metric, version) is dropped", () => {
   assert.match(m.warnings[0], /repeated/);
 });
 
-test("#597: the metric list is empty today, so any real test_results is dropped (no metric invented)", () => {
-  assert.deepEqual(Object.keys(TEST_METRICS), []);
+test("#597: the metric list is the four Euro NCAP areas (integer 0 to 100); anything else is dropped", () => {
+  assert.deepEqual(Object.keys(TEST_METRICS).sort(), ["adult_occupant_pct", "child_occupant_pct", "safety_assist_pct", "vulnerable_road_users_pct"]);
+  for (const check of Object.values(TEST_METRICS)) {
+    for (const ok of [0, 83, 100]) assert.equal(check(ok), true);
+    for (const bad of [-1, 101, 83.5, "83", null]) assert.equal(check(bad), false);
+  }
   const m = normalize(model([result()]), "acme/volta.yaml", undefined, null);
   assert.deepEqual(m.test_results, []);
   assert.match(m.warnings[0], /metric fake_range_km is not in the list/);
@@ -150,8 +154,13 @@ test("#597 CA-8 (data): every kept result carries source_id, url, retrieved and 
   }
 });
 
-test("#597: the real data/ loads with an empty test_results everywhere", () => {
+test("#597: the real data/ loads with no error and Euro NCAP results for kia/ev3 only in the four metrics", () => {
   const { models, errors } = loadModels();
   assert.deepEqual(errors, []);
-  for (const m of models) assert.deepEqual(m.test_results, [], m.file);
+  const ev3 = models.find((m) => m.brand === "kia" && m.model === "EV3")!;
+  assert.deepEqual(
+    ev3.test_results.map((r) => [r.metric, r.value]),
+    [["adult_occupant_pct", 83], ["child_occupant_pct", 84], ["vulnerable_road_users_pct", 77], ["safety_assist_pct", 67]],
+  );
+  for (const m of models) for (const r of m.test_results) assert.ok(Object.hasOwn(TEST_METRICS, r.metric), m.file);
 });

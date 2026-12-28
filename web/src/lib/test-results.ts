@@ -7,7 +7,11 @@ const UNIT_BY_SUFFIX: Record<string, MessageKey> = {
   _kw: "ficha.unidad.kw",
   _kwh: "ficha.unidad.kwh",
   _eur: "ficha.unidad.eur",
+  _pct: "ficha.unidad.pct",
 };
+
+/** Fixed row order of the metrics (data-model.md, section 3.1); others follow in file order. */
+const METRIC_ORDER = ["adult_occupant_pct", "child_occupant_pct", "vulnerable_road_users_pct", "safety_assist_pct"];
 
 /** The label of a metric, or null: a metric without a label is not shown (never its `snake_case` id). */
 export function metricLabel(metric: string): string | null {
@@ -36,6 +40,40 @@ export interface TestResultView {
   label: string;
   value: string;
   organism: string;
+}
+
+/** One assessment: the results sharing source, test, url, retrieved and version, rows in the fixed metric order. */
+export interface TestResultEntry {
+  test: string;
+  url: string;
+  retrieved: string;
+  version?: string;
+  organism: string;
+  rows: TestResultView[];
+  notes: string[];
+}
+
+export function groupResults(views: TestResultView[]): TestResultEntry[] {
+  const entries = new Map<string, TestResultEntry>();
+  for (const v of views) {
+    const r = v.result;
+    const key = JSON.stringify([r.source_id, r.test, r.url, r.retrieved, r.version ?? null]);
+    let e = entries.get(key);
+    if (!e) {
+      e = { test: r.test, url: r.url, retrieved: r.retrieved, version: r.version, organism: v.organism, rows: [], notes: [] };
+      entries.set(key, e);
+    }
+    e.rows.push(v);
+  }
+  const rank = (m: string) => {
+    const i = METRIC_ORDER.indexOf(m);
+    return i === -1 ? METRIC_ORDER.length : i;
+  };
+  for (const e of entries.values()) {
+    e.rows = e.rows.map((row, i) => ({ row, i })).sort((a, b) => rank(a.row.result.metric) - rank(b.row.result.metric) || a.i - b.i).map((x) => x.row);
+    e.notes = [...new Set(e.rows.flatMap((row) => (row.result.note ? [row.result.note] : [])))];
+  }
+  return [...entries.values()];
 }
 
 /** Results that can be shown: with a label, a numeric value and an organism name. Order of the file. */
