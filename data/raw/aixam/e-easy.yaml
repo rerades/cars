@@ -60,3 +60,4 @@ open_questions:
   - "launch: la web de Aixam España no da fecha de inicio de venta; motor.es (2026-04-14) dice que «ya se encuentra oficialmente a la venta», pero no es la fecha de apertura de pedidos. Sin valor."
   - "segment: es un cuadriciclo ligero («coche sin carnet») y la web no lo clasifica con ningún término de la lista de RF-11; sin segmento."
   - "Easy GT: el IDAE no lista una homologación «e-EASY GT» (solo ACCESS y CHIC), así que no hay wltp_km; la web da «hasta 113 km (ciclo WMTC)» y no se copia aquí como WLTP."
+  - "Imagen (2026-12-28): rechazada sin retocar, causa `angulo`: es una vista trasera. Además, personas del público junto al coche en una feria."
