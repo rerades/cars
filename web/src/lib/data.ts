@@ -141,13 +141,22 @@ function readFixtureLabels(): Record<string, string> {
 /** Labels of the metrics defined only by the test fixture; real labels are `ficha.pruebas.metrica.*` keys. */
 export const FIXTURE_METRIC_LABELS: Readonly<Record<string, string>> = readFixtureLabels();
 
+/** Same rule as `pct` in factory/evals.ts: an integer from 0 to 100. */
+const pct = (v: unknown) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 100;
+
 /**
- * The closed list of `metric` of data-model.md, section 3.1, read from this one place. Empty until a
- * person adds the first one (with `METRICS` in factory/evals.ts), so any test result is dropped.
+ * The closed list of `metric` of data-model.md, section 3.1, read from this one place (keep it equal to
+ * `METRICS` in factory/evals.ts). The test fixture may add fictional ones.
  */
-export const TEST_METRICS: TestMetrics = Object.fromEntries(
-  Object.keys(FIXTURE_METRIC_LABELS).map((m) => [m, (v: unknown) => typeof v === "number" && Number.isFinite(v) && v > 0]),
-);
+export const TEST_METRICS: TestMetrics = {
+  ...Object.fromEntries(
+    Object.keys(FIXTURE_METRIC_LABELS).map((m) => [m, (v: unknown) => typeof v === "number" && Number.isFinite(v) && v > 0]),
+  ),
+  adult_occupant_pct: pct,
+  child_occupant_pct: pct,
+  vulnerable_road_users_pct: pct,
+  safety_assist_pct: pct,
+};
 
 const TEST_RESULT_KEYS = ["value", "note", "source_id", "url", "retrieved", "tier", "test", "metric", "version"];
 

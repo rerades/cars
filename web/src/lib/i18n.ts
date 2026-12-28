@@ -141,6 +141,11 @@ export const es = {
   "ficha.unidad.km": "{n} km",
   "ficha.unidad.kw": "{n} kW",
   "ficha.unidad.kwh": "{n} kWh",
+  "ficha.unidad.pct": "{n} %", // no-break space: «83» is never split from «%»
+  "ficha.pruebas.metrica.adult_occupant_pct": "Protección de adultos",
+  "ficha.pruebas.metrica.child_occupant_pct": "Protección de niños",
+  "ficha.pruebas.metrica.vulnerable_road_users_pct": "Protección de peatones y ciclistas",
+  "ficha.pruebas.metrica.safety_assist_pct": "Ayudas a la seguridad",
   "ficha.relacionados.titulo": "Otros modelos del segmento {segmento}",
   "ficha.unidad.eur": "{n} €",
   "ficha.campo.precio": "Precio",

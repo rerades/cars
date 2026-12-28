@@ -110,7 +110,7 @@ describe("«Resultados de pruebas» in the Reviews block (#601)", () => {
 
   test("CA-1, CA-8: each result has dl with label and value, test literal, organism link to the exact url, date", () => {
     const [first, second] = [...section("Solo").matchAll(/<li[\s\S]*?<\/li>/g)].map((m) => m[0]);
-    assert.match(first, /<dl[^>]*><dt>Autonomía ficticia:<\/dt><dd[^>]*>\s*412,5 km/);
+    assert.match(first, /<dl[^>]*>\s*<div[^>]*><dt[^>]*>Autonomía ficticia<\/dt><dd[^>]*>412,5 km<\/dd>/);
     assert.match(first, /Prueba ficticia de autonomía \(protocolo X\)/);
     assert.match(first, new RegExp(`Fuente: <a href="${URL_A.replace(/[.]/g, "\\.")}"[^>]*>\\s*Organismo Ejemplo`));
     assert.match(first, /<time datetime="2026-09-20">20 sep 2026<\/time>/);
@@ -168,8 +168,13 @@ describe("test-results helpers (#601)", () => {
     assert.equal(formatMetricValue("a_score", 7), "7");
   });
 
-  test("no label is defined today and none is invented", () => {
+  test("only the four Euro NCAP labels exist and no other is invented", () => {
     assert.equal(metricLabel("anything_km"), null);
+    assert.equal(metricLabel("safety_assist_pct"), "Ayudas a la seguridad");
+  });
+
+  test("percent values use a no-break space before «%»", () => {
+    assert.equal(formatMetricValue("adult_occupant_pct", 83), "83 %");
   });
 
   test("results with unknown label, non-numeric value or no organism name are dropped", () => {
