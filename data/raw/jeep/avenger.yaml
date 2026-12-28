@@ -23,7 +23,8 @@ versions:
     power_kw: {value: 115, note: "IDAE id 577526", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-02, tier: T2}
     price: null
 images:
-  - file: data/images/jeep/avenger/frontal.jpg
+  - file: data/images/jeep/avenger/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Jeep_Avenger_Auto_Zuerich_2023_1X7A1154.jpg/1280px-Jeep_Avenger_Auto_Zuerich_2023_1X7A1154.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Jeep_Avenger_Auto_Zuerich_2023_1X7A1154.jpg"
     source_id: wikimedia-commons

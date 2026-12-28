@@ -16,7 +16,8 @@ versions:
     power_kw: {value: 152, note: "IDAE id 607258", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-04, tier: T2}
     price: null
 images:
-  - file: data/images/kg-mobility/torres-evx/frontal.jpg
+  - file: data/images/kg-mobility/torres-evx/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/KGM_Torres_EVX_U100_Latte_Greige_%289%29.jpg/1280px-KGM_Torres_EVX_U100_Latte_Greige_%289%29.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:KGM_Torres_EVX_U100_Latte_Greige_(9).jpg"
     source_id: wikimedia-commons
