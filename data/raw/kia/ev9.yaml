@@ -32,10 +32,10 @@ reviews:
     retrieved: 2026-10-27
     tier: T3
 test_results:
-  - {test: "Euro NCAP 2023", metric: adult_occupant_pct, value: 84, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2, note: "«Adult Occupant 84%»; modelo probado: Kia EV9 4x4, LHD"}
-  - {test: "Euro NCAP 2023", metric: child_occupant_pct, value: 88, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2, note: "«Child Occupant 88%»"}
-  - {test: "Euro NCAP 2023", metric: vulnerable_road_users_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2, note: "«Vulnerable Road Users 76%»"}
-  - {test: "Euro NCAP 2023", metric: safety_assist_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2, note: "«Safety Assist 83%»"}
+  - {test: "Euro NCAP 2023", metric: adult_occupant_pct, value: 84, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Kia EV9 4x4, LHD"}
+  - {test: "Euro NCAP 2023", metric: child_occupant_pct, value: 88, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2023", metric: vulnerable_road_users_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2023", metric: safety_assist_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev9/1052/", retrieved: 2026-12-29, tier: T2}
 open_questions:
   - "reviews: diariomotor-es no tiene una prueba del EV9 (solo noticias y ficha); solo hay review de motorpasion-es."
   - "Precio (PVP sin ayudas): no publicado en la ficha; configurador interactivo no legible. Mirado el 2026-10-23, el 2026-10-31 y el 2026-12-13 (el configurador solo da una nota legal con oferta válida hasta el 31/12/2026, sin importe por modelo ni versión): ficha /descubrelo/ sin precio, sin lista de tarifas ni PDF. Los 'Desde' de concesionario (63.340 €) no se asocian a una versión ni son PVP: no se usan."

@@ -47,12 +47,8 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-11-01
     tier: T3
-test_results:
-  - {test: "Euro NCAP 2022", metric: adult_occupant_pct, value: 88, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/scenic-e-tech/1067/", retrieved: 2026-12-29, tier: T2, note: "«Adult Occupant 88%»; modelo probado: E-TECH EV87kwh 220ch - 4 x 2 Techno"}
-  - {test: "Euro NCAP 2022", metric: child_occupant_pct, value: 89, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/scenic-e-tech/1067/", retrieved: 2026-12-29, tier: T2, note: "«Child Occupant 89%»"}
-  - {test: "Euro NCAP 2022", metric: vulnerable_road_users_pct, value: 77, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/scenic-e-tech/1067/", retrieved: 2026-12-29, tier: T2, note: "«Vulnerable Road Users 77%»"}
-  - {test: "Euro NCAP 2022", metric: safety_assist_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/scenic-e-tech/1067/", retrieved: 2026-12-29, tier: T2, note: "«Safety Assist 85%»"}
 open_questions:
+  - "Euro NCAP (2026-12-29): la ficha https://www.euroncap.com/assessments/renault/scenic-e-tech/1067/ es una valoración de 2022, anterior al protocolo de 2023 a 2025; no se guarda."
   - "Versión techno renombrada de «techno 220 CV gran autonomía» a «techno 220 CV autonomía confort» porque scenic.html (2026-11-06) la titula así; su precio sigue null. La versión de 67 kWh que la web anunciaba para el otoño de 2026 ya se publica en motores.html (2026-11-06) como batería de autonomía confort, con 467 km WLTP: por eso entra como versión a la venta."
   - "launch no obtenido: prensa.renault.es no se puede usar: sus términos excluyen el uso con fines de información (ver data/sources/renault-press.yaml)."
   - "Sin PVP sin promociones: la web muestra «desde 37.666 €» (esprit Alpine) con «este importe incluye promociones». No se ha encontrado un PVP vigente sin promociones."
