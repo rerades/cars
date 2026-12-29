@@ -50,6 +50,7 @@ reviews:
     retrieved: 2026-12-13
     tier: T3
 open_questions:
+  - "Euro NCAP (2026-12-29): la ficha https://www.euroncap.com/assessments/hyundai/ioniq-5/0893/ es de 2021 (protocolo anterior al de 2023 a 2025); no se guarda ningún resultado. Sin valoración posterior localizada."
   - "reviews: diariomotor-es no tiene una prueba del Ioniq 5 (solo presentación, ofertas y la prueba de autonomía a 130 km/h); solo hay review de motorpasion-es."
   - "segment: la ficha no clasifica el modelo; sin fuente, queda vacío."
   - "launch: la ficha no da fecha de inicio de venta en España."
