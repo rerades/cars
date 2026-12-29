@@ -45,6 +45,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-12-22
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 82, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/dolphin+surf/1209/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 86, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/dolphin+surf/1209/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/dolphin+surf/1209/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 77, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/dolphin+surf/1209/", retrieved: 2026-12-29, tier: T2}
 open_questions:
   - "reviews: diariomotor-es no tiene una prueba del Dolphin Surf (2026-12-22: solo artículos de oferta y de precio); solo hay review de motorpasion-es."
   - "Precio: el «PVPR Financiando» de https://www.byd.com/es-es/promociones (2026-11-07) no se guarda. La nota (2) de la misma página incluye un adelanto de 2.250 € del Plan Auto+ en los descuentos, y no queda claro si ese PVPR lo resta; las ayudas públicas nunca se restan (researcher.md). Falta un PVP sin oferta o una nota que diga que el precio no incluye la ayuda."

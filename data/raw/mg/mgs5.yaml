@@ -28,6 +28,11 @@ images:
     retrieved: 2026-10-12
     license: CC-BY-SA-4.0
     attribution: "Chanokchon, CC BY-SA 4.0"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 90, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mgs5+ev/1109/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 82, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mgs5+ev/1109/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 82, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mgs5+ev/1109/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 78, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mg/mgs5+ev/1109/", retrieved: 2026-12-29, tier: T2}
 open_questions:
   - "reviews: sin enlace (2026-12-22). Búsqueda de «prueba MG S5 EV / MGS5» en diariomotor-es (solo un artículo de precios, no es una prueba) y en motorpasion-es (nada); no hay review de ninguno de los dos medios."
   - "launch: la web no publica fecha de inicio de venta en España (figura como NUEVO)."
