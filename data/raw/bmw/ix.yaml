@@ -38,3 +38,4 @@ open_questions:
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída (las notas de prensa halladas son de 2021)."
   - "Segmento: ninguna fuente leída lo clasifica con el término de RF-11."
   - "Tracción, carga DC/AC: no publicadas en las fuentes leídas."
+  - "Euro NCAP (2026-12-29): ficha https://www.euroncap.com/assessments/bmw/ix/0883/ leída con fetch-page.ts: valoración de 2021, fuera del protocolo de 2023 a 2025; no se guarda ninguna métrica."

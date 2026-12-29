@@ -29,3 +29,4 @@ open_questions:
   - "segment: la web lo llama «pick-up» y «primer pick-up 100% eléctrico»; «pick-up» no está en la lista de RF-11 ni en la tabla de equivalencias. segment: null."
   - "WLTP: el IDAE da 27 km (id 614109), claramente erróneo frente a los 430 km de la web; se usa la web."
   - "Batería: la web da 102,2 kWh y el IDAE 102; no se sabe si es útil o bruta."
+  - "Imagen (2026-12-29): rechazada, causa `cortado`: el script falla porque el coche toca el borde de la foto (la trasera de la caja y el suelo del estand llegan al borde derecho/inferior). Sin retocar; el original no se ha tocado."

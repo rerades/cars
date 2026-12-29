@@ -25,3 +25,4 @@ open_questions:
   - "price: fiat.es devuelve 403; sin PVP ni precio financiado en fuente T1. Un T3 cita 30.077 €, que no vale como precio."
   - "status y versiones: solo un artículo T3 de 2026-02-17 (sin detalle de acabados); hay que confirmar qué acabados se venden hoy (el IDAE lista Pop, Icon, Business, La Prima, Sport y Red)."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
+  - "Euro NCAP (2026-12-29): buscado «Fiat 600e» y «Fiat 600» en euroncap.com y en su listado de últimas valoraciones; no hay ficha de valoración de seguridad (solo la de Green NCAP, que es de sostenibilidad y no cuenta). Además el modelo tiene needs_review: true. No se guarda nada."

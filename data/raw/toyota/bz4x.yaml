@@ -34,3 +34,4 @@ open_questions:
   - "Versiones: la web cita los acabados Advance y Spirit (468-569 km, 224-343 CV) sin ficha por versión; los datos salen del IDAE. Discrepan las homologaciones MC26 (478 y 436 km) y MY27 (569 y 468 km); el IDAE no da su fecha y se usa MY27, que es la que coincide con la web (T1) y no se escribe specs.wltp_max_km."
   - "IDAE homologa también un bZ4X 4x2 Advance de 58 kWh (id 614148, 385 km, MC26) que la web no muestra: no incluido."
   - "Tracción: la web dice 4x2 y AWD-i 4x4; sin drivetrain por versión."
+  - "Euro NCAP (2026-12-29): no se añade test_results porque el modelo tiene needs_review: true. Ficha leída: https://www.euroncap.com/assessments/toyota/bz4x/1163/ (Euro NCAP 2025, bZ4X 165kW FWD LHD: Adult Occupant 88%, Child Occupant 85%, Vulnerable Road Users 80%, Safety Assist 79%). Hay otras fichas anteriores (…/bz4x/0993/ y …/bz4x/a030/) sin leer."

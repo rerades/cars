@@ -25,6 +25,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2026-12-29): la ficha https://www.euroncap.com/assessments/dacia/spring/0910/ es de 2021 (publicada 2021-12-08; 49/56/39/32 %), anterior al protocolo de 2023 a 2025; no se guarda."
   - "Imagen (2026-12-27): rechazada, causa `recorte`: tras quitar el fondo queda una franja roja del panel del stand sobre el techo, justo en el borde superior."
   - "launch: ninguna fuente registrada da la fecha desde la que se puede pedir el Spring actual (un medio T3 habla de comercialización en marzo de 2026, sin fecha de pedidos)."
   - "price: la web (2026-11-01) solo muestra «precio desde 16.245 €» para el Expression 70 sin aclarar si es PVP ni condiciones; la oferta del Extreme 100 (pedidos hasta 31/10/2026, con financiación y ayudas) ha caducado y ya no aparece. No hay lista de precios. Se deja null."

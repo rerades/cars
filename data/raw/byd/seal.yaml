@@ -50,6 +50,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-12-22
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2023", metric: adult_occupant_pct, value: 89, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/seal/1044/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: BYD SEAL 'Design' 4x2, LHD"}
+  - {test: "Euro NCAP 2023", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/seal/1044/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2023", metric: vulnerable_road_users_pct, value: 82, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/seal/1044/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2023", metric: safety_assist_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/byd/seal/1044/", retrieved: 2026-12-29, tier: T2}
 open_questions:
   - "launch: ninguna fuente da la fecha de inicio de venta en España."
   - "Precios: la promoción de Seal Comfort (color Indigo grey) solo da entrada, cuotas y última cuota, sin PVPR; no hay PVP. Sin precio en ninguna versión."

@@ -154,12 +154,13 @@ test("#597 CA-8 (data): every kept result carries source_id, url, retrieved and 
   }
 });
 
-test("#597: the real data/ loads with no error and Euro NCAP results for kia/ev3 only in the four metrics", () => {
+test("#597: the real data/ loads with no error and Euro NCAP results only in the four metrics", () => {
   const { models, errors } = loadModels();
   assert.deepEqual(errors, []);
   const ev3 = models.find((m) => m.brand === "kia" && m.model === "EV3")!;
   assert.deepEqual(
-    ev3.test_results.map((r) => [r.metric, r.value]),
+    // The standard-equipment assessment; the EV3 also has a safety pack one.
+    ev3.test_results.filter((r) => r.test === "Euro NCAP 2025, standard equipment").map((r) => [r.metric, r.value]),
     [["adult_occupant_pct", 83], ["child_occupant_pct", 84], ["vulnerable_road_users_pct", 77], ["safety_assist_pct", 67]],
   );
   for (const m of models) for (const r of m.test_results) assert.ok(Object.hasOwn(TEST_METRICS, r.metric), m.file);
