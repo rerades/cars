@@ -85,6 +85,14 @@ claves propias: `basis` en `battery_kwh`; `unit`, `price_kind`, `price_terms`,
   Si solo anuncia una fecha futura de venta o de entregas, sin pedidos abiertos, es `announced`. Si no se
   puede confirmar que se sigue vendiendo hoy (por ejemplo, la única fuente es un artículo de hace años) o
   qué versiones se venden hoy, el modelo lleva `needs_review: true`.
+- **Qué confirma que una versión se vende hoy (ADR-0028).** Una fuente T1, o la página de esa versión en
+  `km77-es` (`/coches/…/<versión>/datos`) con «Tarifa de MM/AAAA» de 6 meses como mucho antes de su
+  `retrieved`; con ella, `status: on_sale` puede llevar `source_id: km77-es`, `tier: T3`, la `url` de esa
+  página y la tarifa en la `note`. No lo confirman una tarifa más antigua, una página de modelo sin
+  versiones, un artículo de noticias, la ausencia de una versión en km77 ni ninguna fila del IDAE. En un
+  modelo con `needs_review: true`, una versión sin esa confirmación no se publica y se anota en
+  `open_questions`; sus specs pueden venir del IDAE si el nombre casa. `needs_review` lo quita una
+  persona (PRD-001, RF-13) cuando todas las versiones que quedan están confirmadas.
 - **`segment` es opcional: un modelo sin él se publica con "por confirmar" (RF-12)**. Casi ninguna
   fuente de marca lo da de forma explícita. El Researcher lo rellena con la fuente que lo
   clasifique (puede ser T3, que ADR-0001 admite para confirmar datos) y, si no la hay, lo deja
