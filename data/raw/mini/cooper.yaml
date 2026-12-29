@@ -30,7 +30,13 @@ images:
     retrieved: 2026-12-24
     license: CC-BY-SA-4.0
     attribution: "Ethan Llamas, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 89, version: "MINI Cooper E", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/cooper+e/1066/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Cooper E"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, version: "MINI Cooper E", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/cooper+e/1066/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Cooper E"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 77, version: "MINI Cooper E", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/cooper+e/1066/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Cooper E"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 79, version: "MINI Cooper E", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/cooper+e/1066/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Cooper E"}
 open_questions:
+  - "Euro NCAP (2026-12-29): usada la ficha /assessments/mini/cooper+e/1066/ (MINI Cooper E, 2025). Descartada /assessments/mini/cooper/1124/ (modelo probado «MINI Cooper C», de combustión, no eléctrico)."
   - "mini.es no se pudo leer (fetch-page.ts, 2026-12-25: «fetch failed» en la home y en la página de gama): sin precios (price: null) ni confirmación T1 de versiones a la venta hoy; la fuente mini-es sigue broken."
   - "Versiones y datos del IDAE (ids 609148, 609149, 609150, generación J01), releídos el 2026-12-25 sin cambios. Las webs de medios (Motor16, Motor1) dan otras cifras de batería (40,7 kWh en la E; 54,2 kWh en la SE) y 305/402 km: no coinciden con el IDAE; prevalece la fuente registrada T2 leída."
   - "launch: motor.es habla de configurador abierto en octubre de 2023, pero no se ha leído una fecha de inicio de venta fiable; null."
