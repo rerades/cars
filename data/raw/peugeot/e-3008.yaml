@@ -41,10 +41,10 @@ reviews:
     retrieved: 2026-10-31
     tier: T3
 test_results:
-  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "ficha «Peugeot 3008», modelo probado «Peugeot e3008, 73kWh, LHD»; Rating Published 2025"}
-  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "ficha «Peugeot 3008», modelo probado «Peugeot e3008, 73kWh, LHD»; Rating Published 2025"}
-  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "ficha «Peugeot 3008», modelo probado «Peugeot e3008, 73kWh, LHD»; Rating Published 2025"}
-  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 62, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "ficha «Peugeot 3008», modelo probado «Peugeot e3008, 73kWh, LHD»; Rating Published 2025"}
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 62, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/peugeot/3008/1141/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
 open_questions:
   - "Euro NCAP (2026-12-29): ficha /assessments/peugeot/3008/1141/ (valoración 2025, e3008 73 kWh). fetch-page.ts muestra un solo juego de porcentajes (80/85/79/62); no se ve si hay una segunda valoración con paquete de seguridad."
   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (diariomotor-es)."
