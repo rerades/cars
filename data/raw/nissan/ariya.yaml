@@ -40,6 +40,7 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 open_questions:
+  - "Euro NCAP (2026-12-29): ficha https://www.euroncap.com/assessments/nissan/ariya/0928/ leída con fetch-page.ts; valoración «Rating Published 2022» (2022-11-16), con el protocolo de 2022, fuera del de 2023 a 2025: no se guarda (Adult Occupant 86%, Child Occupant 89%, Vulnerable Road Users 74%, Safety Assist 93%, para quien decida si se admiten)."
   - "launch y segment: sin fuente registrada."
   - "Precio (revisado 2026-11-01): ninguna versión tiene precio. nissan.es/cf/.../ariya solo da la cuota 'Por 455€ /mes' del Evolve 4x2 (oferta válida hasta el 30/11/2026), y el ejemplo de la nota 3 (46.275 € al contado, 45.275 € financiando) incluye la ayuda Plan Auto+ de 2.925 € y 900 € CAE: es un precio con ayudas públicas restadas y no se guarda (se quitó el que había). No hay tarifa PDF (solo ficha técnica y catálogo); la búsqueda en nissan.es solo devolvió páginas de ofertas y una tarifa de mantenimiento de 2022. Sin PVP limpio ni oferta sin ayudas."
   - "wltp: la ficha dice 'hasta 536 km' (Engage, según IDAE) y 525 km para Evolve 4x2; la gama de hoy solo lista Evolve. Las versiones 63 kWh, Engage, Advance, Nismo y e-4ORCE Evolve+ del IDAE no aparecen en la ficha; no se incluyen."
