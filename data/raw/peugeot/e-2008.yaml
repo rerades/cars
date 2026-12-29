@@ -42,3 +42,4 @@ open_questions:
   - "launch: no se ha encontrado fecha de inicio de venta en España en una fuente registrada."
   - "Precio (2026-10-31): oferta de ofertas.peugeot.es/particulares, versión E-2008 Style Eléctrico 156 (115 kW), precio al contado 33.545 €, válida hasta el 31/10/2026 (caduca hoy); sin PVP sin oferta; sin batería ni carga."
   - "www.peugeot.es devuelve 403: fichas técnicas no leídas."
+  - "Euro NCAP (2026-12-29): buscado «Peugeot e-2008» en euroncap.com y en la web de resultados. Solo hay la ficha del 2008 de 2019 (/assessments/peugeot/2008/0799/ y 0799sp, protocolo anterior a 2023, caducada el 2026-01-01, probada con motor de gasolina) y la del 3008/5008 de 2025; ninguna es del e-2008. No se guarda nada."
