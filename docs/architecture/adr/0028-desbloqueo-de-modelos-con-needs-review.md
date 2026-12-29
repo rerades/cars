@@ -1,6 +1,6 @@
 # ADR-0028 — Qué confirma que un modelo y sus versiones se venden hoy (desbloqueo de `needs_review`)
 
-- **Estado:** propuesta
+- **Estado:** aceptada (2026-12-29), con el piloto de la pregunta 4. Una persona sigue quitando `needs_review` (PRD-001, RF-13); los términos de los 4 medios de la pregunta 1 los estudia el Researcher y los decide el responsable.
 - **Fecha:** 2026-12-29
 
 ## Contexto
@@ -173,18 +173,27 @@ Detalles:
   `factory/evals.ts` no cambia salvo que se quiera la regla opcional del punto 2 de la opción 2.
 
 **Preguntas abiertas:**
-1. Los 50 `status` de `quecochemecompro-es`, `coches-es`, `motor-es` y `motor1-es`: ¿los excluye la
+1. ~~Los 50 `status` de `quecochemecompro-es`, `coches-es`, `motor-es` y `motor1-es`: ¿los excluye la
    regla 6, como al precio de prensa? Si sí, hay que quitar o resustituir esos valores, y algunos
    modelos que hoy no tienen `needs_review` podrían pasar a tenerlo. Lo decide una persona leyendo sus
-   términos; no es de esta ADR.
-2. ¿Puede el Researcher quitar `needs_review` él mismo cuando la confirmación es mecánica (todas las
+   términos; no es de esta ADR.~~ → 2026-12-29: el Researcher relee los términos de los cuatro medios y
+   cita el texto que importa en el registro de cada uno (`data/sources/`, tarea `terminos-medios-status`);
+   con esa PR decide el responsable. Hasta entonces no se toca ningún valor.
+2. ~~¿Puede el Researcher quitar `needs_review` él mismo cuando la confirmación es mecánica (todas las
    versiones con página de km77 vigente), o sigue haciéndolo una persona? Es un cambio de RF-13 en
-   PRD-001.
-3. ¿Hace falta un valor nuevo de `kind` en el registro para que un medio confirme estado y versiones,
-   o basta con que esté admitido para precios?
-4. El piloto: ¿qué marcas y cuántos modelos? Propuesta: una marca de A (BMW, 7) y una de B
-   (Volkswagen, 7). Lo decide quien llena la cola.
-5. La diferencia entre los 129 `on_sale` de la tarea y los 130 que cuento.
+   PRD-001.~~ → 2026-12-29: sigue haciéndolo una persona; RF-13 no cambia. Se puede volver a plantear
+   con los números del piloto.
+3. ~~¿Hace falta un valor nuevo de `kind` en el registro para que un medio confirme estado y versiones,
+   o basta con que esté admitido para precios?~~ → 2026-12-29: basta. El aviso legal de km77 se leyó
+   entero el 2026-12-11 y no distingue usos; «Descuento oficial 0 €» solo condiciona el precio. Sin
+   `kind` nuevo; lo dice `data/sources/km77-es.yaml`.
+4. ~~El piloto: ¿qué marcas y cuántos modelos? Propuesta: una marca de A (BMW, 7) y una de B
+   (Volkswagen, 7). Lo decide quien llena la cola.~~ → 2026-12-29: BMW y Volkswagen, los 7 modelos
+   con `needs_review: true` de cada una (tareas `needs-review-piloto-bmw` y `needs-review-piloto-volkswagen`). El piloto mide y no borra:
+   anota qué versiones confirma km77 y cuáles no, y no quita versiones ni `needs_review`.
+5. ~~La diferencia entre los 129 `on_sale` de la tarea y los 130 que cuento.~~ → 2026-12-29: recontado
+   con un script sobre `main`: 136 con `needs_review: true`, 130 `on_sale` y 6 `announced`. Los 130
+   son correctos.
 
 **Fuentes de esta ADR:** solo ficheros del repositorio, leídos el 2026-12-29: `data/raw/**/*.yaml`
 (los 136 con `needs_review: true`), `data/sources/idae-es.yaml`, `data/sources/km77-es.yaml`,
