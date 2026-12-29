@@ -34,3 +34,4 @@ open_questions:
   - "launch: ninguna fuente leída da la fecha desde la que se pide en España; Motor16 (artículo del 12 julio 2026) dice que «acaba de aterrizar en España» pero no fija fecha de inicio de pedidos."
   - "WLTP: la web da solo «hasta 335 km» y el IDAE da 339, 324 y 332 km por versión (ids 614106, 614107 y 614108), más que la web en el L1H1. Las fuentes no cuadran: sin wltp_km, como en Kia (#1573). La fila del IDAE «L2H1 DC» tampoco se asocia a la doble cabina sin una fuente que lo diga."
   - "Potencia: la web dice 120 kW y Motor16 121 kW; se guarda la de la marca."
+  - "Imagen (2026-12-29): rechazada, causa `recorte`: tras el retoque queda pegado el poste metálico del soporte de exposición junto al morro y parte de su base. La placa «eDELIVER 5» del sitio de la matrícula es de exposición y el script la desenfocó; no es motivo de rechazo."
