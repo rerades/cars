@@ -42,3 +42,4 @@ open_questions:
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3; las filas sin fecha (códigos HD) parecen del modelo actual, pero ni el IDAE ni otra fuente lo dicen; confirmar en bmw.es versiones y cifras vigentes (eDrive35, eDrive40, M50, M60 xDrive)."
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída."
   - "Tracción, carga DC/AC: no publicadas en las fuentes leídas."
+  - "Euro NCAP (2026-12-29): ficha https://www.euroncap.com/assessments/bmw/i4/0958/ leída con fetch-page.ts: valoración de 2022 (publicada 2022-07-07), fuera del protocolo de 2023 a 2025; no se guarda ninguna métrica."

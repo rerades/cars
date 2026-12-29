@@ -45,6 +45,11 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
     version: CLA 250+
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 94, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/cla/1108/", retrieved: 2026-12-29, tier: T2, note: "ficha con una sola valoración (Standard); modelo probado: CLA 250+ AMG Line"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 89, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/cla/1108/", retrieved: 2026-12-29, tier: T2, note: "ficha con una sola valoración (Standard); modelo probado: CLA 250+ AMG Line"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 93, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/cla/1108/", retrieved: 2026-12-29, tier: T2, note: "ficha con una sola valoración (Standard); modelo probado: CLA 250+ AMG Line"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/cla/1108/", retrieved: 2026-12-29, tier: T2, note: "ficha con una sola valoración (Standard); modelo probado: CLA 250+ AMG Line"}
 open_questions:
   - "Precio: mercedes-benz.es dio timeout el 2026-10-13 y el 2026-10-26, y el 2026-11-01 fetch-page.ts recibió HTTP 403 en la ficha del GLB, la del Clase G y la home, sin poder leer ninguna página de precios u ofertas, y no hay otra fuente T1; todas las versiones con price null."
   - "Las baterías del IDAE (58 y 85 kWh) no indican si son útiles o brutas (basis unknown)."
