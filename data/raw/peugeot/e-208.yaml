@@ -37,6 +37,7 @@ reviews:
     retrieved: 2026-10-31
     tier: T3
 open_questions:
+  - "Euro NCAP (2026-12-29): ficha /assessments/peugeot/208/0777/ leída con fetch-page.ts; es una valoración de 2019 (Expired, Adult Occupant 91%, Child Occupant 86%), protocolo anterior al de 2023 a 2025: no se guarda. Sin test_results."
   - "Euro NCAP (2026-12-27): la ficha euroncap.com/assessments/peugeot/208/0777/ (que lista el e-208) es de 2019 y está «Expired»; no es del protocolo de 2023 a 2025, así que no se guarda. No hay ficha posterior del e-208."
   - "reviews: diariomotor-es no tiene una prueba del E-208 renovado (la que hay es de 2019, de la generación anterior); solo hay review de motorpasion-es."
   - "segment: www.peugeot.es sigue devolviendo 403 (2026-10-27); el segmento sale de una fuente T3 (motorpasion-es), releída el 2026-12-24."
