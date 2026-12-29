@@ -30,6 +30,11 @@ images:
     retrieved: 2026-12-24
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/aceman/1127/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Aceman SE 'Classic', LHD; pestaña Standard"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/aceman/1127/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Aceman SE 'Classic', LHD; pestaña Standard"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 77, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/aceman/1127/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Aceman SE 'Classic', LHD; pestaña Standard"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/aceman/1127/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Aceman SE 'Classic', LHD; pestaña Standard"}
 open_questions:
   - "status (2026-12-22): la URL anterior de hibridosyelectricos-es da HTTP 404 (fetch-page.ts). mini.es (https://www.mini.es/es_ES/home/range/all-electric-mini-aceman.html) sigue sin leerse (fetch failed); status pasa a diariomotor-es (T3)."
   - "mini.es no se pudo leer (timeouts): sin precios (price: null) ni confirmación T1 de versiones a la venta hoy."
