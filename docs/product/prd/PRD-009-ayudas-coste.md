@@ -45,6 +45,10 @@ perjudican al visitante más que no decir nada. Por eso este PRD pide solo lo qu
   estatales y autonómicas (RF-1 a RF-5).
 - En la **ficha de modelo** (PRD-002): un enlace de texto a esa página (RF-6), la etiqueta ambiental de
   la DGT (RF-8) y el bloque de coste de uso (RF-10 a RF-13).
+- **Fases (2026-12-29, el responsable).** La **fase 1** es la página de ayudas, el enlace desde la ficha y
+  la etiqueta DGT: RF-1 a RF-9 y RF-14, con sus CA (CA-1 a CA-9, CA-14 y CA-15 en lo que toca a
+  `/ayudas` y a la etiqueta). El **coste de uso** (RF-10 a RF-13, CA-10 a CA-13) es la **fase 2**: no se
+  trocea ni se construye hasta que se decidan OPEN-1, OPEN-2, OPEN-6 y OPEN-8.
 - La garantía de que el precio de PRD-001 sigue siendo sin ayudas en todas partes (RF-7).
 
 ### Fuera de alcance
@@ -67,7 +71,9 @@ perjudican al visitante más que no decir nada. Por eso este PRD pide solo lo qu
 - **RF-1:** La página de ayudas lista todas las ayudas a la compra de un vehículo eléctrico **vigentes**
   que constan en los datos, agrupadas por administración: primero las estatales y después las autonómicas,
   cada comunidad en su sección con ancla. Es una lista única, la misma para todos los visitantes, sin
-  elegir comunidad.
+  elegir comunidad. La página dice qué comunidades aún no se han revisado, con la fecha de la última
+  revisión de las que sí, para que una comunidad sin revisar no parezca una comunidad sin ayuda (OPEN-3,
+  2026-12-29).
 - **RF-2:** Cada ayuda muestra: su nombre oficial, la administración que la convoca, su **importe** (la
   cuantía o los tramos tal como los publica la fuente, sin reescribirlos), sus **condiciones** (el texto
   de la fuente, con el mismo criterio que `price_terms`, PRD-001 RF-9), su **vigencia** (fecha de inicio y
@@ -98,19 +104,19 @@ perjudican al visitante más que no decir nada. Por eso este PRD pide solo lo qu
 - **RF-9:** La etiqueta se muestra con su nombre oficial y como texto, sin depender solo del color o de un
   icono (PRD-002, RNF-3). El texto de la etiqueta y el de las ventajas que da son los de la fuente; la web
   no redacta qué ventajas da. Las ventajas locales quedan fuera de alcance.
-- **RF-10:** *Condicionado a OPEN-1, OPEN-2 y OPEN-6.* Para cada versión con consumo homologado, la ficha
+- **RF-10:** *Fase 2. Condicionado a OPEN-1, OPEN-2 y OPEN-6.* Para cada versión con consumo homologado, la ficha
   muestra el **coste de energía cada 100 km** de esa versión: su consumo homologado (kWh/100 km, de la
   ficha, WLTP) multiplicado por un único precio de la electricidad (€/kWh) con fuente. Muestra el resultado
   en euros con las dos cifras de entrada visibles, cada una con su fuente y su fecha.
-- **RF-11:** *Condicionado a OPEN-1, OPEN-2, OPEN-6 y OPEN-8.* Junto al coste de RF-10, la ficha muestra el
+- **RF-11:** *Fase 2. Condicionado a OPEN-1, OPEN-2, OPEN-6 y OPEN-8.* Junto al coste de RF-10, la ficha muestra el
   coste cada 100 km de un **coche de combustión equivalente**: su consumo homologado (l/100 km) por un
   precio del combustible (€/l), con cada cifra con su fuente y su fecha, y con el nombre del coche
   tomado como referencia. La comparación nunca dice «ahorras X €»; muestra las dos cifras juntas.
-- **RF-12:** Si **alguna** de las cifras de un cálculo (consumo, precio de la electricidad, consumo del
+- **RF-12:** *Fase 2.* Si **alguna** de las cifras de un cálculo (consumo, precio de la electricidad, consumo del
   equivalente, precio del combustible) falta, tiene la fecha caducada según OPEN-4 o no tiene fuente, ese
   cálculo no se muestra: la ficha dice «Coste de uso por confirmar» y no enseña cifras parciales ni
   estimadas. Si falta solo lo del combustible, puede mostrarse el coste eléctrico sin la comparación.
-- **RF-13:** El coste se calcula siempre sobre **100 km** y con las cifras fijas de la ficha; no hay
+- **RF-13:** *Fase 2.* El coste se calcula siempre sobre **100 km** y con las cifras fijas de la ficha; no hay
   campos para kilómetros anuales, tarifa, potencia contratada ni tipo de recarga (RF-14). El texto aclara
   que es el consumo homologado, no el consumo real.
 - **RF-14:** Ninguna de las páginas nuevas ni de los bloques nuevos pide, guarda o envía datos del
@@ -214,12 +220,14 @@ red) y no he supuesto ninguna respuesta.
   dato de ninguna fuente, y PRD-003 (CA-15) y PRD-005 (sección 3) evitan las cifras calculadas. Lo
   decide el responsable, con la ADR: o se admite este cálculo (con las entradas a la vista, RF-10), o se
   descarta y solo se muestran el consumo homologado y el precio de la electricidad por separado.
-- **OPEN-3: ¿Qué comunidades se cubren primero?** Sin datos de interés ni de ventas en el repositorio, no
+- ~~**OPEN-3: ¿Qué comunidades se cubren primero?** Sin datos de interés ni de ventas en el repositorio, no
   elijo. Opciones: las de mayor población; las que ya tienen una convocatoria abierta; o todas desde el
   principio. Y, si la cobertura es parcial, cómo se dice en la página qué comunidades faltan (RF-1 las
   lista; una comunidad sin ayuda conocida no debe parecer una comunidad sin ayuda). Y si, sin guardar nada,
   se permite un selector de comunidad en el navegador (la elección no se guarda ni se envía); este PRD lo
-  deja fuera (sección 3).
+  deja fuera (sección 3).~~ → 2026-12-29, el responsable: primero la ayuda estatal vigente y las de las
+  comunidades con una convocatoria abierta; la página dice qué comunidades aún no se han revisado, para que
+  ninguna parezca sin ayuda (RF-1). El selector de comunidad sigue fuera.
 - **OPEN-4: ¿Cada cuánto se revisan las ayudas y los precios de energía?** Hay que fijar la antigüedad
   máxima de la fecha de consulta (como los 6 meses del precio de prensa, PRD-001, RF-16) por tipo de dato.
   Una ayuda puede cambiar o agotarse en semanas, y el precio de la electricidad varía a diario. Con la web
@@ -256,3 +264,4 @@ red) y no he supuesto ninguna respuesta.
 | Fecha | Cambio | Autor |
 |---|---|---|
 | 2026-12-29 | Borrador inicial: RF-1 a RF-14, RNF-1 a RNF-5, CA-1 a CA-15 y OPEN-1 a OPEN-11, a partir de la decisión del responsable del 2026-12-28 (siguiente área, web solo en español). Sin tocar otros PRD ni ADR | Claude |
+| 2026-12-29 | El responsable fija dos fases (sección 3): fase 1, ayudas y etiqueta (RF-1 a RF-9, RF-14); fase 2, coste de uso (RF-10 a RF-13). Resuelta OPEN-3: estatal y comunidades con convocatoria abierta. Sigue en draft | Claude |
