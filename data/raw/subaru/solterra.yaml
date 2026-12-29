@@ -8,7 +8,8 @@ segment: null
 needs_review: true
 versions: []
 images:
-  - file: data/images/subaru/solterra/frontal.jpg
+  - file: data/images/subaru/solterra/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/2026_Subaru_Solterra_Auto_Zuerich_2025_DSC_3434.jpg/1280px-2026_Subaru_Solterra_Auto_Zuerich_2025_DSC_3434.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2026_Subaru_Solterra_Auto_Zuerich_2025_DSC_3434.jpg"
     source_id: wikimedia-commons

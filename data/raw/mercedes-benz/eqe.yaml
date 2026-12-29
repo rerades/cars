@@ -36,3 +36,4 @@ open_questions:
   - "Versiones: el IDAE (T2) no dice cuáles se venden hoy y la web oficial no se puede leer; confirmar la gama vigente."
   - "launch: ninguna fuente da el inicio de venta en España."
   - "Estado: solo una fuente T3 (diariomotor-es) da precios vigentes; confirmar en la web oficial."
+  - "Euro NCAP (2026-12-29): ficha https://www.euroncap.com/assessments/mercedes-benz/eqe/0936/ leída con fetch-page.ts: valoración de 2022 (berlina EQE 350+), fuera del protocolo de 2023 a 2025; no se guarda ninguna métrica. La del EQE SUV (/assessments/mercedes-benz/eqe+suv/1045/) es de otro modelo."

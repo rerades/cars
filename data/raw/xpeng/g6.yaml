@@ -39,3 +39,4 @@ open_questions:
   - "Versiones a la venta hoy: motor.es (precios desde septiembre de 2025 y aviso de la Standard Range a principios de 2026) es T3; ninguna fuente T1/T2 confirma la gama vigente."
   - "Los IDAE ids 607272-607274 (G6 MY24) son homologaciones anteriores con otras baterías; no se usan."
   - "Versión Black Edition de AWD Performance (motor.es, 2025-09): sin fila propia en el IDAE; no se incluye."
+  - "Euro NCAP (2026-12-29): no se añade test_results porque el modelo tiene needs_review: true. Ficha leída: https://www.euroncap.com/assessments/xpeng/g6/1086/ (Euro NCAP 2024, G6 Long Range LHD: Adult Occupant 88%, Child Occupant 85%, Vulnerable Road Users 81%, Safety Assist 75%)."

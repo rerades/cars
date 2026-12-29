@@ -32,6 +32,11 @@ images:
     retrieved: 2026-10-14
     license: CC-BY-SA-4.0
     attribution: "Vauxford, CC BY-SA 4.0, vía Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 88, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volvo/ex30/1098/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volvo/ex30/1098/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volvo/ex30/1098/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volvo/ex30/1098/", retrieved: 2026-12-29, tier: T2}
 open_questions:
   - "Web oficial volvocars.com/es devuelve 403 (reintentado el 2026-11-02): precios sin leer (price null) y versiones sin confirmar en T1."
   - "Versiones tomadas del IDAE (MY27, el año modelo más reciente). Ningún medio consultado confirma qué versiones se venden hoy en España ni con qué nombre comercial (coches.com cita 'Single Motor Extended Range' y 'Twin Motor Performance', nombres del MY24-26)."

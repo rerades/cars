@@ -21,6 +21,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2026-12-29): ficha https://www.euroncap.com/assessments/polestar/2/0855/ leída con fetch-page.ts; valoración «Rating Published 2021» (2021-03-03), con el protocolo de 2021, fuera del de 2023 a 2025: no se guarda (Adult Occupant 93%, Child Occupant 89%, Vulnerable Road Users 80%, Safety Assist 83%, para quien decida si se admiten)."
   - "reviews: las pruebas de diariomotor-es y motorpasion-es son del Polestar 2 de 2023-2024 (baterías anteriores, p. ej. 69 kWh de LG); la ficha es la del MY2026 (659 km). No se enlazan."
   - "precio: la ficha (leída 2026-11-05) sigue mostrando 41.900 € con 'Oferta válida hasta el 30/09/2026 o hasta fin de existencias', ya vencida; no hay PVP sin oferta ni oferta vigente (ADR-0010, punto 8). Precio a null."
   - "Batería útil, potencia y WLTP por versión, y carga AC/DC no figuran en la ficha; buscar en configurador/ficha técnica."

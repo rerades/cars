@@ -70,6 +70,7 @@ reviews:
     retrieved: 2026-12-24
     tier: T3
 open_questions:
+  - "Euro NCAP (2026-12-29): la ficha /assessments/smart/1/0923/ (smart #1, 2022; 96/89/71/88 % en la salida de fetch-page.ts) es de una valoración de 2022, anterior al protocolo de 2023 a 2025: no se guarda. No hay otra ficha del #1."
   - "Reviews (2026-12-24): Motorpasión enlazada (200 kW, batería NCM de 66 kWh brutos y BRABUS de 315 kW, como la ficha). Diariomotor: buscado «prueba smart #1» en diariomotor.com; solo noticias y la ficha del modelo, ninguna prueba."
   - "Precios (2026-10-24, con fetch-page.ts y palabras PVP, Precio, Oferta válida, €, Pure): leídas es.smart.com customizer, latest-offers, stock-search, campaign/mainland y models/hashtag-one: sin ningún párrafo con precio ni letra pequeña (JavaScript), ni PDF de tarifas; price: null. Medios (T3) citan Pure 37.900 €, Pro 40.400 €, Pro+ 45.400 €, Premium 48.910 € del configurador, sin poder leerlo en la web oficial."
   - "Refresco 2026-12-25: la ficha /specifications/ se relee y no cambia; no trae precios. La página de modelo y latest-offers siguen sin texto servido (fetch-page.ts: sin párrafos con Precio, PVP ni €), así que status y segment conservan su fecha (2026-10-15) y no se pueden releer; price sigue null."

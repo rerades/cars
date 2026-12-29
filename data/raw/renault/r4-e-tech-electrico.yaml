@@ -101,6 +101,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-11-01
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/4/1142/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/4/1142/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 73, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/4/1142/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 68, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/renault/4/1142/", retrieved: 2026-12-29, tier: T2}
 open_questions:
   - "launch no obtenido: prensa.renault.es no se puede usar: sus términos excluyen el uso con fines de información (ver data/sources/renault-press.yaml)."
   - "Autonomía WLTP por versión no asignada: la página del modelo da «hasta 409 km» (specs.wltp_max_km) y motores.html (2026-11-06) da «hasta 415 km» (52 kWh) y «hasta 310 km» (40 kWh), versión evolution. Dos páginas de renault-es discrepan (409 vs 415) y no se resuelve; el IDAE (fetch-idae.ts RENAULT, 2026-11-06) lista R4 EV40 y EV52 pero esas filas no se han volcado."
