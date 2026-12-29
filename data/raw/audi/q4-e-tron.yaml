@@ -52,10 +52,10 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 test_results:
-  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 91, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "ficha de la valoración de 2025 (publicada 2025-09-08); modelo probado: Q4 e-tron 45, LHD"}
-  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "ficha de la valoración de 2025 (publicada 2025-09-08); modelo probado: Q4 e-tron 45, LHD"}
-  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "ficha de la valoración de 2025 (publicada 2025-09-08); modelo probado: Q4 e-tron 45, LHD"}
-  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 73, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "ficha de la valoración de 2025 (publicada 2025-09-08); modelo probado: Q4 e-tron 45, LHD"}
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 91, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Q4 e-tron 45, LHD"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Q4 e-tron 45, LHD"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Q4 e-tron 45, LHD"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 73, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/audi/q4+e-tron/1182/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Q4 e-tron 45, LHD"}
 open_questions:
   - "Euro NCAP (2026-12-29): hay otra ficha, /assessments/audi/q4+e-tron/0871/, de la valoración de 2021 (protocolo anterior), que no se guarda; se guarda la de 2025 (/assessments/audi/q4+e-tron/1182/). El año y la fecha de publicación salen de la página, no de la salida de fetch-page.ts, que no los incluye. No se asigna version: la ficha prueba un «Q4 e-tron 45» que no es ninguna versión del fichero."
   - "reviews: diariomotor-es solo tiene la prueba de 2021 del Q4 e-tron (batería y potencia anteriores a la renovación), que no cuadra con la ficha; no se enlaza."
