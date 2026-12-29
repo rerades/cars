@@ -27,6 +27,7 @@ images:
     license: CC-BY-SA-3.0-DE
     attribution: "© M 93, CC BY-SA 3.0 de"
 open_questions:
+  - "Euro NCAP (2026-12-29): el modelo tiene needs_review: true y no se añade test_results (researcher.md). Además, la única ficha, https://www.euroncap.com/assessments/bmw/x1/0997/ (BMW X1, modelo probado X1 2.0 diesel X-Line; el iX1 solo se cita en el texto por un ensayo adicional), es una valoración de 2022 (según búsqueda; el año no sale en fetch-page.ts), anterior al protocolo de 2023 a 2025."
   - "Reviews (2026-12-22): sin enlaces porque el modelo tiene needs_review: true (PRD-006, RF-4). Buscado en Diariomotor y Motorpasión: Diariomotor solo tiene una toma de contacto con el iX1 y X1 PHEV; Motorpasión tiene la prueba del iX1 eDrive20 (https://www.motorpasion.com/pruebas-de-coches/bmw-ix1-edrive20-2026-prueba), sin comprobar con fetch-page.ts."
   - "Precio: bmw.es y press.bmwgroup.com no se pueden leer (fetch failed / HTTP 403); sin PVP T1, price null en todas las versiones."
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3; confirmar en bmw.es qué versiones se venden y desde cuándo."
