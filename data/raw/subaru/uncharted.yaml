@@ -18,7 +18,8 @@ versions:
   - name: Touring
     price: null
 images:
-  - file: data/images/subaru/uncharted/frontal.jpg
+  - file: data/images/subaru/uncharted/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Subaru_Uncharted_Auto_Zuerich_2025_DSC_3435.jpg/1280px-Subaru_Uncharted_Auto_Zuerich_2025_DSC_3435.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Subaru_Uncharted_Auto_Zuerich_2025_DSC_3435.jpg"
     source_id: wikimedia-commons
