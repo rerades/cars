@@ -57,10 +57,10 @@ reviews:
     tier: T3
     version: Tavascan VZ
 test_results:
-  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 89, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW; valoración para coches desde el VIN VSSZZZKR0RA002463"}
-  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 86, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW; valoración para coches desde el VIN VSSZZZKR0RA002463"}
-  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW; valoración para coches desde el VIN VSSZZZKR0RA002463"}
-  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW; valoración para coches desde el VIN VSSZZZKR0RA002463"}
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 89, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW"}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 86, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW"}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW"}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/cupra/tavascan/1099/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: Tavascan 250 kW"}
 open_questions:
   - "Sin PVP limpio: la web solo muestra precio con oferta (válida hasta el 30/11/2026, leída el 2026-11-05), y solo para la versión de acceso."
   - "Batería de Endurance y VZ: la web no la publica. El IDAE (T2, filas MY27, ids 610109 y 610111) da 77 kWh en el nombre y 82 en el campo de batería; al no saber cuál es la comercial ni la base, no se guarda. La WLTP (557 y 533 km) y la potencia de la web coinciden con el IDAE. Carga AC no publicada en la web ni en el IDAE."

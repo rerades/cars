@@ -39,10 +39,10 @@ reviews:
     retrieved: 2026-12-22
     tier: T3
 test_results:
-  - {test: "Euro NCAP 2025, standard equipment", metric: adult_occupant_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2, note: "primer juego de cifras de la ficha (pestaña Standard)"}
-  - {test: "Euro NCAP 2025, standard equipment", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2, note: "primer juego de cifras de la ficha (pestaña Standard)"}
-  - {test: "Euro NCAP 2025, standard equipment", metric: vulnerable_road_users_pct, value: 74, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2, note: "primer juego de cifras de la ficha (pestaña Standard)"}
-  - {test: "Euro NCAP 2025, standard equipment", metric: safety_assist_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2, note: "primer juego de cifras de la ficha (pestaña Standard)"}
+  - {test: "Euro NCAP 2025, standard equipment", metric: adult_occupant_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025, standard equipment", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025, standard equipment", metric: vulnerable_road_users_pct, value: 74, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2}
+  - {test: "Euro NCAP 2025, standard equipment", metric: safety_assist_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/kia/ev5/1158/", retrieved: 2026-12-29, tier: T2}
 open_questions:
   - "Euro NCAP (2026-12-29): la ficha /assessments/kia/ev5/1158/ ofrece dos valoraciones de 2025 (equipamiento de serie y «safety pack»), pero fetch-page.ts solo muestra un juego de porcentajes (83/85/74/80), el primero (Standard); los del safety pack no se pueden leer, así que no se guardan."
   - "reviews (2026-12-22): sin prueba del EV5 en diariomotor-es; buscado «prueba Kia EV5» en diariomotor.com, solo noticias y ficha."
