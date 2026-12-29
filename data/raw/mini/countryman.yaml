@@ -27,10 +27,10 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 test_results:
-  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD; pestaña Standard"}
-  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD; pestaña Standard"}
-  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 81, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD; pestaña Standard"}
-  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD; pestaña Standard"}
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD"}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD"}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 81, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD"}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mini/countryman/1069/", retrieved: 2026-12-29, tier: T2, note: "modelo probado: MINI Countryman SE 'Classic', LHD"}
 open_questions:
   - "Reviews (2026-12-22): no se enlaza ninguna (el modelo tiene needs_review: true). Buscado en diariomotor.com y motorpasion.com pruebas del Countryman eléctrico: solo pruebas del Cooper S E Countryman All4 (híbrido enchufable, generación anterior) y del Countryman de gasolina de 2024, que no son este modelo; Diariomotor solo tiene fichas del eléctrico."
   - "Refresco 2026-12-25: IDAE (fetch-idae.ts MINI) y motor.es releídos; sin cambios en los valores. mini.es sigue sin poder leerse (fetch failed): fuente broken ya registrada."
