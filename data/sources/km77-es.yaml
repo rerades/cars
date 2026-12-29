@@ -21,6 +21,9 @@ notes: >
   (bloquea /comparador/, /buscador/ y /coches/mediciones-propias/). Cada versión tiene su página
   /coches/<marca>/<modelo>/<año>/.../<versión>/datos con «Precio», «Descuento oficial», «Precio sin impuestos» y
   «Tarifa de MM/AAAA». La cifra de «Precio» ya lleva restado el descuento oficial: solo vale si el descuento es 0 €
-  (press_terms). Cómo se escribe: data-model.md, sección 4, «Precio de prensa», «km77».
+  (press_terms). Cómo se escribe: data-model.md, sección 4, «Precio de prensa», «km77». Desde el 2026-12-29
+  (ADR-0028) la página de una versión con «Tarifa de MM/AAAA» de 6 meses como mucho también confirma que esa versión
+  se vende hoy (data-model.md, sección 3): los mismos términos valen para ese uso, sin kind nuevo. Esa confirmación
+  no pide «Descuento oficial 0 €», que solo condiciona el precio.
 last_verified: 2026-12-11
 status: active
