@@ -31,7 +31,13 @@ images:
     retrieved: 2026-12-10
     license: "CC-BY-SA-4.0"
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2023", metric: adult_occupant_pct, value: 95, note: "modelo probado: VW ID.7 'Pro', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volkswagen/id.7/1025/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2023", metric: child_occupant_pct, value: 88, note: "modelo probado: VW ID.7 'Pro', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volkswagen/id.7/1025/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2023", metric: vulnerable_road_users_pct, value: 83, note: "modelo probado: VW ID.7 'Pro', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volkswagen/id.7/1025/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2023", metric: safety_assist_pct, value: 80, note: "modelo probado: VW ID.7 'Pro', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/volkswagen/id.7/1025/", retrieved: 2026-12-30, tier: T2}
 open_questions:
+  - "Euro NCAP (2026-12-30): la ficha https://www.euroncap.com/assessments/volkswagen/id.7/1025/ (publicada 2023-12-06) lista como cubiertas las versiones Stationwagon (Pro, Pro S y GTX Tourer); se guarda como test_results del modelo."
   - "Reviews (2026-12-22): no buscadas; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4)."
   - "needs_review: true: volkswagen.es no dice qué versiones se pueden pedir hoy; los acabados Pro, Pro S y GTX salen de la ficha, y las cifras del IDAE (filas MY26, sin fecha) no están ligadas a una versión por la web."
   - "Precio: no se guarda. Releída la ficha el 2026-11-23 con fetch-page.ts: «Desde 40.400€ sujeto a financiación…» y la nota legal liga 40.400 € (precio financiando, con 1.000 € de Plan Auto+ y la ayuda de 4.050 € incluidas, oferta hasta el 30/11/2026) a «ID.7 Tourer Business 210 kW (286CV)», un acabado que no es ninguna versión del fichero; el precio al contado de esa nota es 45.853,25 €. Sin PVP limpio ni precio ligado a Pro, Pro S o GTX."
