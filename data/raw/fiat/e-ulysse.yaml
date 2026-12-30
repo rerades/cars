@@ -26,6 +26,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons (File:Fiat E-Ulysse Automesse Ludwigsburg 2022 1X7A5994.jpg)"
 open_questions:
+  - "Euro NCAP (2026-12-30): buscado «Fiat Ulysse», «E-Ulysse» y «Scudo» en euroncap.com y en sus noticias; no hay ficha de valoración de turismo del E-Ulysse (solo las de la furgoneta Scudo, que es otro vehículo). Sin test_results."
   - "price: fiat.es devuelve 403 a fetch-page.ts; sin PVP ni precio financiado en fuente T1."
   - "status: solo un artículo T3 de 2026-02-17; no se confirma que se venda hoy ni qué versiones (el IDAE solo tiene filas MY23 y no lo dice)."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."

@@ -40,7 +40,13 @@ reviews:
     source_id: diariomotor-es
     retrieved: 2026-12-22
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/citroen/c5+aircross/1195/", retrieved: 2026-12-30, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/citroen/c5+aircross/1195/", retrieved: 2026-12-30, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/citroen/c5+aircross/1195/", retrieved: 2026-12-30, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 62, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/citroen/c5+aircross/1195/", retrieved: 2026-12-30, tier: T2, note: "modelo probado: Peugeot e3008, 73kWh, LHD"}
 open_questions:
+  - "Euro NCAP (2026-12-30): ficha /assessments/citroen/c5+aircross/1195/ leída con fetch-page.ts; la ficha dice que el C5 Aircross es gemelo del Peugeot 3008 y que la valoración se basa en el Peugeot. El año 2025 sale de una búsqueda, no de la salida del script, que no trae «Published». La ficha /0747sp/ (2019, caducada) no se guarda. No se asigna version: la ficha no nombra ninguna del fichero."
   - "Precio: citroen.es responde 403 a la lectura automática (2026-10-13) y no hay otra fuente T1 registrada en data/sources/ (citroen.es no está registrada, así que fetch-page.ts no la abre); todas las versiones con price null. Refresco 2026-11-01: sin cambios."
   - "Launch: los medios leídos no dan fecha de inicio de venta en España (hibridosyelectricos, 20/08/2025: pedidos abiertos «unas semanas» antes); se omite."
   - "Extended Range (97 kWh, 677 km en el IDAE, ids 614443, 610644, 614442): el medio (25/05/2026) dice que aún no está en la gama española; no se ha escrito."

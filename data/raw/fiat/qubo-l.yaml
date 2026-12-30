@@ -24,6 +24,7 @@ versions:
     price: null
 images: []
 open_questions:
+  - "Euro NCAP (2026-12-30): buscado «Fiat Qubo» y «Fiorino» en euroncap.com y en sus noticias; no hay ficha de valoración del Qubo. Sin test_results."
   - "price: fiat.es devuelve 403 a fetch-page.ts; sin PVP ni precio financiado en fuente T1. Los medios citan cifras distintas (36.811 €, 37.550-41.550 €), que no valen como precio."
   - "status: solo artículos T3 (motor.es) sin fecha de apertura de pedidos legible; no se confirma que se venda hoy."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
