@@ -4,9 +4,9 @@
  * clean or unclean event per PR and area, and the up and down that follow, in
  * ops/trust/YYYY-MM.jsonl of the state branch (ADR-0013). Code without a model.
  *
- * ponytail: the merge with a rung (ADR-0022, enmienda de ADR-0011, punto 2) is not here: it needs the
- * gate of ADR-0019, which does not exist yet, so a level 1 merges nothing for now (decision of
- * 2026-11-21). The events feed --status and the retro's escaped defects. Also missing: the down for a
+ * ponytail: the merge with a rung (ADR-0022, enmienda de ADR-0011, punto 2) is not here: it waited for the
+ * gate of ADR-0019, which runs since 2026-12-30 (factory/gate.ts); until the rung is wired into
+ * run.ts --merge, a level 1 merges nothing (decision of 2026-11-21). The events feed --status and the retro's escaped defects. Also missing: the down for a
  * revert merged more than 7 days after its PR (ADR-0022, "Bajada"); one within 7 days is an escaped
  * defect and does write its down.
  */

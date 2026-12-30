@@ -110,7 +110,7 @@ hooks se cambian para que pasen; si uno está mal, se explica en la PR.
   y el agente Retocador (`retoucher`, sin red; sus PR se fusionan solas desde el 2026-12-11, interruptor `retoucher_auto_merge`). El piloto (paso 3) se hizo en #1106.
 - Hecho también: el agente retro de ADR-0022 (`node factory/run.ts --retro`, LaunchAgent la noche del
   domingo al lunes), y los eventos de la escalera de confianza (`factory/trust.ts`, en `run.ts --merge`).
-  La escalera aún no fusiona nada: falta la puerta de ADR-0019. Dataset del Researcher (ADR-0026): capturados
+  La puerta de ADR-0019 ya corre antes de cada PR (`factory/gate.ts`, PRD-007 RF-3), pero la escalera aún no fusiona nada: falta el peldaño en `run.ts --merge` (RF-9). Dataset del Researcher (ADR-0026): capturados
   los 4 casos (`factory/dataset-capture.ts`) y hecho `eval-run.ts researcher`; confirmados 806, 808 y 814
   (2026-11-21); el 824 queda fuera (13 de sus 14 lecturas no se pueden reproducir). Línea base hecha el 2026-11-21
   (`ops/evals/researcher__*`).

@@ -11,6 +11,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSyn
 import { basename, dirname, join } from "node:path";
 import { parse } from "yaml";
 import { changedFiles, runEvals } from "./evals.ts";
+import { applyGate, type GateConfig, type GateResult } from "./gate.ts";
 
 export const REPO = join(import.meta.dirname, "..");
 export const BUDGETS = join(REPO, "factory", "budgets.yaml");
@@ -67,6 +68,8 @@ export interface Config {
     [key: string]: unknown;
   };
   agents?: Record<string, AgentConfig | null>;
+  /** PRD-007 RF-3, ADR-0019: time limits of the gate before the PR. */
+  gate?: GateConfig;
 }
 
 export type Row = Record<string, unknown> & {
@@ -679,6 +682,8 @@ export function execute(cfg: Config, agent: string, task: string, now: Clock, dr
     const evals = runEvals(agent, ws.dir, changedFiles(ws.dir, ws.base), a.write_paths ?? [], now.day, ws.base);
     record.evals = evals;
     if (record.outcome === "success" && evals.failed.length) record.outcome = "eval_failed";
+    // The gate (PRD-007 RF-3, ADR-0019) runs after the evals, only on a run still in success, with the worktree alive.
+    applyGate(record, evals, ws.dir, ws.base, cfg.gate, join(TRACE_DIR, `${runId}.gate.log`));
     if (record.outcome === "auth_failed") notify(`${agent} no pudo autenticarse en Claude: ejecuta claude /login`);
   } finally {
     rmSync(LOCK, { force: true });
@@ -696,6 +701,7 @@ export function execute(cfg: Config, agent: string, task: string, now: Clock, dr
         `- Ejecución: \`${runId}\` · ${record.cost_usd} USD (${record.cost_kind}) · ${record.turns} turnos`,
         `- Agente: \`${agent}\` · modelo \`${record.model}\` · solo puede escribir en ${JSON.stringify(a.write_paths ?? [])}`,
         `- Evals: ${(record.evals as { passed?: number } | undefined)?.passed ?? 0} comprobaciones superadas`,
+        `- Puerta (ADR-0019): ${(record.gate as GateResult | undefined)?.checks.map((c) => c.name).join(", ") || "nada que comprobar"}`,
         ``,
         `Lo que dice el agente:`,
         ``,
