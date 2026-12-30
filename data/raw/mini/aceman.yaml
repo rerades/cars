@@ -23,7 +23,8 @@ versions:
     power_kw: {value: 190, source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-01, tier: T2}
     price: null
 images:
-  - file: "data/images/mini/aceman/frontal.jpg"
+  - file: "data/images/mini/aceman/frontal.png"
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mini_Aceman_DSC_7114.jpg/1280px-Mini_Aceman_DSC_7114.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Mini_Aceman_DSC_7114.jpg"
     source_id: wikimedia-commons
