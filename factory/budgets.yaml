@@ -34,12 +34,12 @@ gate:
   # PRD-007 RF-3, ADR-0019: after the evals the orchestrator runs what the CI would for the paths of
   # the diff, stopping at the first failure (factory/gate.ts). Limits from the ADR table; adjust with
   # the measured gate.checks[].ms of the ledger.
-  total_s: 900
+  total_s: 1200   # ADR-0019 says 900; raised for web:test
   timeouts_s:
     data:validate: 60
     web:install: 120
     web:typecheck: 120
-    web:test: 300
+    web:test: 600   # ADR-0019 says 300, but the web suite takes ~7 min (CLAUDE.md, job web of the CI)
     web:build: 300
     root:install: 120
     root:typecheck: 120
