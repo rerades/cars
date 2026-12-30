@@ -60,6 +60,7 @@ reviews:
     tier: T3
     version: Raval Endurance
 open_questions:
+  - "Euro NCAP (2026-12-30): existen fichas del Raval (euroncap.com/assessments/cupra/raval/1242/ y 1242sp/), publicadas en 2026 con otras áreas de valoración (Safe Driving…); no se guardan porque no tienen métrica."
   - "Reviews (2026-12-22): Diariomotor y Motorpasión, una por medio, ambas del Raval Endurance (211 CV / 155 kW, 52 kWh, tracción delantera, como la versión del fichero)."
   - "Batería de Plus resuelta el 2026-11-08 con el IDAE (37 kWh, T2). La web publica 37 kWh para la versión base 85 kW ('Próximamente', 2026-10-02) y no da la de Plus ni la de VZ; el IDAE da 51,5 kWh para VZ (ids 611669, 611061), que coincide con los 52 de la web. Hay filas MY26 del IDAE de Plus y VZ con WLTP menor (305 y 379 km) que la web (328 y 440): prevalece la web."
   - "Versiones: la lectura del 2026-11-08 sigue mostrando Plus, Endurance y VZ con su autonomía y potencia, y la versión de 26.000 € como 'Nueva versión próximamente'. El IDAE no dice qué se vende; no hay cambios. Tracción y carga AC no publicadas por la web ni por el IDAE."
