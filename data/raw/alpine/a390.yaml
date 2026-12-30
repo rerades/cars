@@ -57,6 +57,11 @@ reviews:
     retrieved: 2026-12-24
     tier: T3
     version: A390 GT
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 74, note: "modelo probado: Alpine A390 GT 400ch, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a390/1130/", retrieved: 2026-12-30, tier: T2, version: A390 GT}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, note: "modelo probado: Alpine A390 GT 400ch, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a390/1130/", retrieved: 2026-12-30, tier: T2, version: A390 GT}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 80, note: "modelo probado: Alpine A390 GT 400ch, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a390/1130/", retrieved: 2026-12-30, tier: T2, version: A390 GT}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 77, note: "modelo probado: Alpine A390 GT 400ch, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a390/1130/", retrieved: 2026-12-30, tier: T2, version: A390 GT}
 open_questions:
   - "launch: la web no da la fecha desde la que se puede pedir el A390 en España."
   - "segment: la web lo titula 'sport fastback 5 plazas 100% eléctrico', que no es un término literal de RF-11; queda null."

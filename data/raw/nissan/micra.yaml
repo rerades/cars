@@ -48,6 +48,11 @@ images:
     retrieved: 2026-12-12
     license: "CC-BY-SA-4.0"
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 80, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/nissan/micra/1188/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 80, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/nissan/micra/1188/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 77, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/nissan/micra/1188/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 68, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/nissan/micra/1188/", retrieved: 2026-12-30, tier: T2}
 open_questions:
   - "launch y segment: sin fuente registrada."
   - "Precio (revisado 2026-11-01): micra.nissan.es solo da cuota mensual (Acenta 99 €/mes, N-Connecta 119 €/mes) con entrada y última cuota, sin precio de contado ni PVP; sin tarifa PDF. Los precios de nissan.es/comprar/venta-de-coches/micra son de la tienda online (unidades de concesionario/stock) y no se usan; no se pudo leer su letra pequeña. Sin precio."

@@ -51,6 +51,7 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 open_questions:
+  - "Euro NCAP (2026-12-30): la ficha existe (euroncap.com/assessments/renault/twingo/1263/, Renault Twingo E-Tech) pero se publicó el 2026-12-16 (otras áreas, sin métrica); no se guarda."
   - "reviews: motorpasion-es no tiene una prueba del Twingo E-Tech de 2026 (solo noticias de precio y la prueba del Twingo Electric de 2020, otra generación); solo hay review de diariomotor-es."
   - "launch no obtenido: prensa.renault.es no se puede usar: sus términos excluyen el uso con fines de información (ver data/sources/renault-press.yaml)."
   - "Autonomía WLTP de techno no publicada por la web (solo 263 km para evolution). El IDAE (fetch-idae.ts RENAULT, 2026-11-06, id 608631) da 323 km para la fila de ambos acabados, que contradice los 263 km de la marca (T1 prevalece): no se usa."

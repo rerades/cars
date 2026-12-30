@@ -129,6 +129,7 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 open_questions:
+  - "Euro NCAP (2026-12-30): la ficha existe (euroncap.com/assessments/nissan/leaf/1280/, Nissan Leaf Engage+ 75 kWh) pero es una valoración de 2026 (otras áreas, sin métrica); no se guarda."
   - "reviews: motorpasion-es no tiene una prueba del Leaf de tercera generación (solo la noticia de presentación); solo hay review de diariomotor-es."
   - "launch: nissan.es no publica la fecha de inicio de venta en España; sin fuente T1/T2."
   - "segment: ninguna fuente registrada lo clasifica; no se asigna."
