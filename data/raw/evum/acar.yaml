@@ -34,6 +34,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Matti Blume"
 open_questions:
+  - "Imagen (2026-12-30): rechazada, causa `angulo`: la foto es trasera (tres cuartos trasero con la caja de carga) y además se lee la matrícula; buscar un tres cuartos delantero."
   - "Versiones: la ficha de Invicta ofrece «Acar» y «Acar XL», pero no dice qué batería (16 o 23 kWh) tiene cada XL ni cuáles se entregan hoy. Las tres filas del IDAE (ACAR, ACAR XL 1, ACAR XL 2) no traen fecha de homologación. Confirmar qué versiones se venden."
   - "Precio: la ficha da «desde 42.757 €» para el producto, sin decir a qué versión corresponde ni si incluye IVA; no se asigna a ninguna versión."
   - "launch: ninguna fuente leída da la fecha de inicio de venta en España."
