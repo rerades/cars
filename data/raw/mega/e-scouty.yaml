@@ -28,6 +28,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Matti Blume, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Imagen (2026-12-30): rechazada, causa `recorte`: tras retocar, el coche queda unido a la rampa metálica de la exposición y quedan restos del coche azul de detrás sobre el techo."
   - "Autonomía: el IDAE y la web dan la cifra de los cuadriciclos en ciclo WMTC, no WLTP; wltp_km queda sin valor (decisión del 2026-12-13, data-model.md)."
   - "launch: la web no da la fecha de inicio de venta en España."
   - "segment: la web no clasifica el modelo (cuadriciclo ligero «coche sin carnet», sin segmento de la lista de RF-11)."

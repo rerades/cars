@@ -81,7 +81,8 @@ versions:
     power_kw: {value: 170, note: "«66 kW de potencia nominal y 170 kW de máxima» con baterías de 82,9 y 106,4 kWh; coincide con IDAE id 607009", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
     price: {value: 68910, unit: EUR, price_kind: pvp, page_name: "Farizon SV L3H3 13 m³ · 106,4 kWh NCM · 398 km", source_id: farizon-es, url: "https://caetano.es/farizon/furgonetas/sv/", retrieved: 2026-12-13, tier: T1}
 images:
-  - file: "data/images/farizon/supervan/frontal.jpg"
+  - file: "data/images/farizon/supervan/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Farizon_Super_Van_%28GIICOMVEC_2026%29.jpg/1280px-Farizon_Super_Van_%28GIICOMVEC_2026%29.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Farizon_Super_Van_(GIICOMVEC_2026).jpg"
     source_id: wikimedia-commons
