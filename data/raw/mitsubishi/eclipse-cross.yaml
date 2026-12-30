@@ -18,7 +18,8 @@ versions:
     power_kw: {value: 160, note: "IDAE, fila ECLIPSE CROSS 87kWh (id 608726); no se indica por acabado", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-04, tier: T2}
     price: null
 images:
-  - file: data/images/mitsubishi/eclipse-cross/frontal.jpg
+  - file: data/images/mitsubishi/eclipse-cross/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Mitsubishi_Eclipse_Cross_%28second_generation%29_Auto_Zuerich_2025_DSC_3303.jpg/1280px-Mitsubishi_Eclipse_Cross_%28second_generation%29_Auto_Zuerich_2025_DSC_3303.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Mitsubishi_Eclipse_Cross_(second_generation)_Auto_Zuerich_2025_DSC_3303.jpg"
     source_id: wikimedia-commons

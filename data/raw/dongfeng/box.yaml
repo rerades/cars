@@ -23,7 +23,8 @@ versions:
       retrieved: 2026-11-06
       tier: T1
 images:
-  - file: data/images/dongfeng/box/frontal.jpg
+  - file: data/images/dongfeng/box/frontal.png
+    edits: [background, plate]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/%28SGP-Singapore%29_Private_Dongfeng_Box_SKY4566N_2026-01-20.jpg/1280px-%28SGP-Singapore%29_Private_Dongfeng_Box_SKY4566N_2026-01-20.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Private_Dongfeng_Box_SKY4566N_2026-01-20.jpg"
     source_id: wikimedia-commons
