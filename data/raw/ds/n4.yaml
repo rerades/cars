@@ -13,14 +13,13 @@ versions:
     power_kw: {value: 157, note: "IDAE id 610016; el medio (T3) publica 215 CV", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-12-25, tier: T2}
     price: null
 images:
-  - file: data/images/ds/n4/frontal.png
-    edits: [background]
-    source_url: "https://upload.wikimedia.org/wikipedia/commons/b/b6/DS_N%CB%9A4.jpg"
-    page_url: "https://commons.wikimedia.org/wiki/File:DS_N%CB%9A4.jpg"
+  - file: data/images/ds/n4/frontal.jpg
+    source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/DS_N%C2%B04_Auto_Zuerich_2025_DSC_3290.jpg/1280px-DS_N%C2%B04_Auto_Zuerich_2025_DSC_3290.jpg"
+    page_url: "https://commons.wikimedia.org/wiki/File:DS_N°4_Auto_Zuerich_2025_DSC_3290.jpg"
     source_id: wikimedia-commons
-    retrieved: 2026-10-18
+    retrieved: 2026-12-30
     license: CC-BY-SA-4.0
-    attribution: "DS Automobiles SK, CC BY-SA 4.0, vía Wikimedia Commons"
+    attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
   - "Refresco 2026-12-25: fetch-page.ts sigue dando HTTP 403 en dsautomobiles.es (gama/ds-n4). IDAE releído con fetch-idae.ts DS y autonomiacocheselectricos.es con fetch-page.ts (status y segment confirmados): valores sin cambios, fechas actualizadas."
   - "Web oficial dsautomobiles.es devuelve 403: precio y versiones vigentes sin confirmar con T1. El medio (T3) da 45.400 €, que no se guarda como precio."
