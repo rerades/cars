@@ -25,3 +25,4 @@ open_questions:
   - "price: fiat.es devuelve 403; sin PVP ni precio financiado en fuente T1. Un T3 cita 24.450 €, que no vale como precio."
   - "status y versiones: solo un artículo T3 de 2026-02-17; hay que confirmar qué acabados eléctricos se venden hoy (el IDAE lista Pop, Icon, Business, La Prima y Red)."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (un artículo T3 de 2024-10 decía que los precios españoles aún no se conocían)."
+  - "Euro NCAP (2026-12-30): valoración publicada el 3 de diciembre de 2026 (campaña de coches pequeños y asequibles 2026, en news.euroncap.com), con protocolo de 2026 y otras áreas; no se guarda en test_results. No se ha encontrado su ficha en /assessments/."

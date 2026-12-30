@@ -54,3 +54,4 @@ open_questions:
   - "segment: ninguna fuente leída usa un término literal de la lista de RF-11 (el medio lo describe como «pequeño urbano»); queda vacío."
   - "Imagen: es el 500e de 2020 (mismo modelo que el actual)."
   - "Imagen (2026-12-27): rechazada, causa `recorte`: tras quitar el fondo quedan trozos del Hyundai de detrás (retrovisor y borde de la puerta) pegados al lateral derecho del coche."
+  - "Euro NCAP (2026-12-30): la ficha existe (https://www.euroncap.com/assessments/fiat/500e/0911/, modelo probado «FIAT 500e 'ICON', LHD») pero es una valoración de 2021, con otro protocolo; no se guarda en test_results."
