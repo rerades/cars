@@ -19,6 +19,7 @@ images:
     license: CC-BY-SA-3.0-de
     attribution: "M 93, CC BY-SA 3.0 de, via Wikimedia Commons (File:Opel Mokka Electric Edition (B, Facelift) – f 12102025.jpg)"
 open_questions:
+  - "Euro NCAP (2026-12-30): la ficha /assessments/opel/mokka/0859/ existe pero es de 2021 (otro protocolo): no se guarda. Sin test_results."
   - "Reviews (2026-12-24): sin enlace. Diariomotor: «prueba-mokka-hybrid-2025» es del híbrido; Motorpasión: «prueba-opel-mokka-gse-2025» es del GSE, versión que no está en la ficha. Ninguna prueba del Mokka Electric."
   - "launch y segment: sin fuente leída."
   - "price: sin precio de la versión eléctrica en página T1 legible. Releídas el 2026-12-25 con fetch-page.ts: ofertas.opel.es/particulares?model=mokka (redirige a /ofertas; solo 'Disponible en Gasolina, Híbrido o Eléctrico'; las condiciones del Mokka, válidas hasta el 31/12/2026, son de un Mokka GS Turbo DI 100kW, térmico, con precio al contado 24.500 €) y www.opel.es/coches/mokka-electric.html (403)."

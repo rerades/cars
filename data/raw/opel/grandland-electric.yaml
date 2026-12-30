@@ -53,6 +53,11 @@ images:
     retrieved: 2026-12-10
     license: CC-BY-SA-3.0-DE
     attribution: "© M 93, CC BY-SA 3.0 DE, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 80, note: "modelo probado: Peugeot e3008, 73kWh, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/opel/grandland/1196/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, note: "modelo probado: Peugeot e3008, 73kWh, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/opel/grandland/1196/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, note: "modelo probado: Peugeot e3008, 73kWh, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/opel/grandland/1196/", retrieved: 2026-12-30, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 62, note: "modelo probado: Peugeot e3008, 73kWh, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/opel/grandland/1196/", retrieved: 2026-12-30, tier: T2}
 open_questions:
   - "Reviews (2026-12-24): sin enlace. Diariomotor solo tiene «prueba-opel-grandland-phev-2025» (híbrido enchufable) y el Grandland X; Motorpasión, ninguna prueba del eléctrico."
   - "Web de Opel (www.opel.es) devuelve 403 a la lectura automática: versiones, launch y segment sin fuente T1 legible. Versiones salidas del IDAE (MY25.0); el IDAE no dice cuáles se venden hoy ni los nombres comerciales exactos."

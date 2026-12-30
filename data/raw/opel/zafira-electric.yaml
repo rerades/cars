@@ -39,6 +39,7 @@ versions:
     price: null
 images: []
 open_questions:
+  - "Euro NCAP (2026-12-30): sin ficha. La nota de prensa de 18-12-2019 (euroncap.com/press-media/golf-puma-and-juke-join-the-ranks-of-top-performers-mg-surges-while-opel-zafira-life-tanks/) dice que Euro NCAP interrumpió el test del Zafira Life, que es la furgoneta PSA también vendida como Peugeot Traveller (valorada en 2015). Sin test_results."
   - "Estado: ninguna fuente T1 legible (www.opel.es devuelve 403 a fetch-page.ts; ofertas.opel.es/ofertas y /particulares no muestran texto con «Zafira»). Solo un artículo T3 sin fecha legible dice que se vende; hay que confirmar con T1 que se vende hoy y qué versiones."
   - "Versiones: las del IDAE sin fecha de homologación; los nombres de versión («50 kWh», «XL», «GS») salen de las filas del IDAE y no de la web de Opel."
   - "Precio: ninguna página T1 legible; price null."
