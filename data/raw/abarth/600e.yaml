@@ -33,3 +33,4 @@ open_questions:
   - "Un medio T3 (italpassion.fr) cita 334 km WLTP; el IDAE da 409 y 406 km. Se usa el IDAE (T2, homologación); sin confirmar con la web de la marca."
   - "Imágenes: no se ha buscado ninguna imagen en Wikimedia Commons en esta ejecución."
   - "Reviews (2026-12-24): no se enlaza ninguna de diariomotor-es ni motorpasion-es porque el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se ha buscado."
+  - "Euro NCAP (2026-12-30): no hay ficha de valoración de crash test del Abarth 600e ni del Fiat 600e en euroncap.com (búsqueda por marca y modelo); solo hay un resultado de Green NCAP del Fiat 600e, que no es una de las cuatro áreas. No se añade test_results."
