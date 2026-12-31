@@ -27,6 +27,7 @@ test_results:
   - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/polestar/3/1118/", retrieved: 2026-12-29, tier: T2}
   - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/polestar/3/1118/", retrieved: 2026-12-29, tier: T2}
 open_questions:
+  - "Imagen (2026-12-31): rechazada, causa `recorte`: tras el retoque queda pegado sobre el techo un resto oscuro (la cabeza de una persona o una cámara del fondo). Se queda la foto original sin retocar."
   - "Reviews (2026-12-24): sin enlace. Buscado «prueba Polestar 3» en diariomotor.com y motorpasion.com: solo noticias, precios y fichas, ninguna prueba."
   - "precio: las condiciones que lee fetch-page.ts (2026-11-05) son las del km0 MY2025, 'Oferta válida hasta el 30/09/2026', vencidas (ADR-0010, punto 8). La cabecera muestra ahora 'Precio al contado 69 900€⁶', pero el texto de la nota 6 no sale en la lectura (no se sabe versión, año modelo ni condiciones), así que no se guarda. Precio a null."
   - "Batería útil y carga AC no figuran en la ficha."

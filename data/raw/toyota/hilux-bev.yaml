@@ -20,7 +20,8 @@ versions:
     drivetrain: {value: awd, note: "IDAE: «4x4»; motor.es: un motor por eje", source_id: idae-es, url: "https://coches.idae.es/base-datos/marca-y-modelo", retrieved: 2026-11-29, tier: T2}
     price: null
 images:
-  - file: data/images/toyota/hilux-bev/frontal.jpg
+  - file: data/images/toyota/hilux-bev/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_9215.jpg/1280px-Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_9215.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Toyota_HiLux_BEV_Auto_Zuerich_2026_IMG_9215.jpg"
     source_id: wikimedia-commons
