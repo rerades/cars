@@ -1,0 +1,177 @@
+---
+/**
+ * Shared Select (docs/design/select-comun.md; PRD-001 RF-17 (c), CA-29; RNF-3). Each of the five selects of the
+ * site, today (native arrow, each with its own padding) and with the shared component. Real data (data/raw/),
+ * real texts (i18n.ts). The longest real option is the selected one, to test the end margin.
+ */
+import "../src/styles/global.css";
+import Select from "./select/Select.astro";
+import { loadModels } from "../src/lib/data.ts";
+import { filterPanelView } from "../src/lib/filter-view.ts";
+import { filterOptions } from "../src/lib/ranking-view.ts";
+import { t } from "../src/lib/i18n.ts";
+
+const models = loadModels().models.filter((m) => !m.needs_review);
+const view = filterPanelView(models);
+const L = view.labels;
+const { segments, prices } = filterOptions(models, "autonomia");
+const longest = <T extends { label: string }>(xs: T[]) => xs.reduce((a, b) => (b.label.length > a.label.length ? b : a));
+
+// Comparator: the model whose version name is the longest, and its versions.
+const withVersion = models
+  .flatMap((m) => m.versions.map((v) => ({ m, name: v.name })))
+  .reduce((a, b) => (b.name.length > a.name.length ? b : a));
+const versionOpts = withVersion.m.versions.map((v) => ({ value: v.name, label: v.name }));
+const addOpts = [
+  { value: "", label: t("comparador.anadir.elige") },
+  ...models.map((m) => ({ value: `${m.brand}/${m.model}`, label: `${m.brand_name} ${m.model}` })),
+];
+const longAdd = longest(addOpts.slice(1));
+
+const sortOpts = view.sorts;
+const rangeOpts = [{ value: "", label: L.anyRange }, ...view.ranges];
+const segOpts = [{ value: "", label: t("ranking.filtros.todos") }, ...segments];
+const priceOpts = [{ value: "", label: t("ranking.filtros.cualquiera") }, ...prices];
+
+const todayField = "min-h-touch min-w-0 w-full rounded-pill border border-line bg-surface px-4 text-body font-normal text-ink-900";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Select común: chevron y márgenes</title>
+  </head>
+  <body class="sc">
+    <p class="sc-aviso">
+      <strong>Prototipo.</strong> Los cinco desplegables de la web. Izquierda (arriba en móvil): hoy. Derecha (abajo):
+      con el componente común. Seleccionada, la opción real más larga. La línea discontinua marca
+      <code>--spacing-pill-end</code> desde el borde: el chevron tiene que tocarla en todos.
+    </p>
+
+    <section class="band-light sc-bar">
+      <h2 class="sc-h">1 · Barra de <code>/coches</code>: píldora «Filtros» y «Ordenar por» (variante en línea)</h2>
+      <div class="sc-pair">
+        <div class="sc-col">
+          <p class="sc-tag">Hoy</p>
+          <div class="sc-row">
+            <button type="button" class="inline-flex min-h-touch items-center gap-2 whitespace-nowrap rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] pr-[var(--spacing-pill-end)] text-small font-semibold text-ink-900 sc-mark">
+              <span>{view.title}</span>
+              <svg class="disclosure-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+            <div class="relative inline-flex min-h-touch items-center gap-1 rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] text-small font-semibold text-ink-900 sc-mark">
+              <label for="hoy-orden">{L.sort}</label>
+              <select id="hoy-orden" class="min-h-[calc(var(--spacing-touch)-2px)] appearance-none border-0 bg-transparent pl-0 pr-[calc(var(--spacing-pill-end)+var(--size-icon-disclosure)+0.5rem)] font-[inherit] text-[length:inherit] text-inherit outline-none [field-sizing:content]">
+                {sortOpts.map((o, i) => <option value={o.value} selected={i === sortOpts.length - 1}>{o.label}</option>)}
+              </select>
+              <span class="pointer-events-none absolute right-[var(--spacing-pill-end)] top-1/2 flex -translate-y-1/2">
+                <svg class="disclosure-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="sc-col">
+          <p class="sc-tag">Componente común</p>
+          <div class="sc-row">
+            <button type="button" class="inline-flex min-h-touch items-center gap-2 whitespace-nowrap rounded-pill border border-line bg-surface pl-[var(--spacing-pill-start)] pr-[var(--spacing-pill-end)] text-small font-semibold text-ink-900 sc-mark">
+              <span>{view.title}</span>
+              <svg class="disclosure-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+            <Select variant="inline" id="orden" label={L.sort} options={sortOpts} selected={sortOpts[sortOpts.length - 1]?.value} class="sc-mark" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white sc-bar">
+      <h2 class="sc-h">2 · Panel de filtros: «{L.range}» (variante campo)</h2>
+      <div class="sc-pair">
+        <div class="sc-col">
+          <p class="sc-tag">Hoy</p>
+          <select aria-label={L.range} class="min-h-11 w-full rounded-card border border-line bg-surface px-3 text-body text-ink-900 lg:max-w-xs sc-mark">
+            {rangeOpts.map((o, i) => <option selected={i === rangeOpts.length - 1}>{o.label}</option>)}
+          </select>
+        </div>
+        <div class="sc-col">
+          <p class="sc-tag">Componente común</p>
+          <Select ariaLabel={L.range} options={rangeOpts} selected={rangeOpts[rangeOpts.length - 1]?.value} class="sc-mark lg:max-w-xs" />
+        </div>
+      </div>
+    </section>
+
+    <section class="band-white sc-bar">
+      <h2 class="sc-h">3 · Rankings: «{t("filtros.segmento")}» y «{t("filtros.precio")}» (variante campo)</h2>
+      <div class="sc-pair">
+        <div class="sc-col">
+          <p class="sc-tag">Hoy</p>
+          <div class="sc-stack">
+            <label class="sc-lab"><span>{t("filtros.segmento")}</span>
+              <select class={`${todayField} sc-mark`}>{segOpts.map((o) => <option selected={o.value === longest(segments).value}>{o.label}</option>)}</select>
+            </label>
+            <label class="sc-lab"><span>{t("filtros.precio")}</span>
+              <select class={`${todayField} sc-mark`}>{priceOpts.map((o) => <option selected={o.value === longest(prices).value}>{o.label}</option>)}</select>
+            </label>
+          </div>
+        </div>
+        <div class="sc-col">
+          <p class="sc-tag">Componente común</p>
+          <div class="sc-stack">
+            <label class="sc-lab"><span>{t("filtros.segmento")}</span>
+              <Select options={segOpts} selected={longest(segments).value} class="sc-mark sc-grow" />
+            </label>
+            <label class="sc-lab"><span>{t("filtros.precio")}</span>
+              <Select options={priceOpts} selected={longest(prices).value} class="sc-mark sc-grow" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-light sc-bar">
+      <h2 class="sc-h">4 · Comparador: «{t("comparador.version.rotulo")}» y «{t("comparador.anadir.rotulo")}» (variante campo)</h2>
+      <p class="sc-note">{withVersion.m.brand_name} {withVersion.m.model}: la versión con el nombre más largo de <code>data/raw/</code>. «Añadir»: {longAdd.label}.</p>
+      <div class="sc-pair">
+        <div class="sc-col">
+          <p class="sc-tag">Hoy</p>
+          <div class="sc-stack">
+            <select class={`${todayField} max-w-[var(--width-version-col-max)] sc-mark`}>{versionOpts.map((o) => <option selected={o.value === withVersion.name}>{o.label}</option>)}</select>
+            <select class={`${todayField} sc-mark`}>{addOpts.map((o) => <option selected={o.value === longAdd.value}>{o.label}</option>)}</select>
+          </div>
+        </div>
+        <div class="sc-col">
+          <p class="sc-tag">Componente común</p>
+          <div class="sc-stack">
+            <Select options={versionOpts} selected={withVersion.name} class="sc-mark max-w-[var(--width-version-col-max)]" />
+            <Select options={addOpts} selected={longAdd.value} class="sc-mark" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+
+<style is:global>
+  .sc { background: var(--color-surface); color: var(--color-ink-900); font-family: var(--font-sans); margin: 0; }
+  .sc-aviso { font-size: var(--text-small); margin: 0; max-width: 60rem; padding: 1rem; }
+  .sc-bar { padding: 1.5rem 1rem; }
+  .band-light { background: var(--color-surface-muted); }
+  .band-white { background: var(--color-surface); border-top: 1px solid var(--color-line-soft); }
+  .sc-h { font-size: var(--text-body); font-weight: 700; margin: 0 0 1rem; }
+  .sc-note { font-size: var(--text-small); color: var(--color-ink-600); margin: -0.5rem 0 1rem; }
+  .sc-pair { display: grid; gap: 1.5rem; }
+  @media (min-width: 1024px) { .sc-pair { grid-template-columns: 1fr 1fr; gap: 3rem; } .sc-bar { padding-inline: 2rem; } }
+  .sc-col { min-width: 0; }
+  .sc-tag { color: var(--color-ink-600); font-size: var(--text-small); font-weight: 600; margin: 0 0 0.5rem; text-transform: uppercase; }
+  .sc-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .sc-stack { display: grid; gap: 0.75rem; }
+  .sc-lab { align-items: center; display: flex; font-size: var(--text-small); font-weight: 600; gap: 0.75rem; }
+  .sc-lab > span:first-child { min-width: 5.5rem; }
+  .sc-grow { flex: 1; }
+  /* Guide: a dashed line --spacing-pill-end inside the right border. Prototype only. */
+  .sc-mark { position: relative; }
+  .sc-mark::after { content: none; }
+  span.sc-mark::after, button.sc-mark::after, div.sc-mark::after {
+    border-right: 1px dashed #c2185b; bottom: -6px; content: ""; pointer-events: none; position: absolute;
+    right: var(--spacing-pill-end); top: -6px;
+  }
+</style>

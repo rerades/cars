@@ -1,0 +1,119 @@
+---
+/**
+ * Prototype of the shared Select (docs/design/select-comun.md). The developer writes the real one in
+ * web/src/components/Select.astro; this copy only exists to be captured. Two variants:
+ * - "field": the select carries its own pill border; the label goes outside (rankings, comparator, autonomy).
+ * - "inline": the label and the select share one pill (catalog order); the border is the wrapper's.
+ * Same chevron (Chevron.astro) and same end margin in both: --spacing-pill-end from the border.
+ */
+import Chevron from "../../src/components/Chevron.astro";
+
+interface Props {
+  variant?: "field" | "inline";
+  id?: string;
+  name?: string;
+  /** Inline variant only: the visible label inside the pill. */
+  label?: string;
+  ariaLabel?: string;
+  options: { value: string; label: string; disabled?: boolean }[];
+  selected?: string;
+  class?: string;
+}
+const { variant = "field", id, name, label, ariaLabel, options, selected, class: extra } = Astro.props;
+---
+
+{
+  variant === "inline" ? (
+    <span class:list={["sel sel--inline", extra]}>
+      <label for={id}>{label}</label>
+      <span class="sel__box">
+        <select id={id} name={name} class="sel__control">
+          {options.map((o) => <option value={o.value} selected={o.value === selected} disabled={o.disabled}>{o.label}</option>)}
+        </select>
+        <span class="sel__icon"><Chevron /></span>
+      </span>
+    </span>
+  ) : (
+    <span class:list={["sel sel--field", extra]}>
+      <select id={id} name={name} aria-label={ariaLabel} class="sel__control">
+        {options.map((o) => <option value={o.value} selected={o.value === selected} disabled={o.disabled}>{o.label}</option>)}
+      </select>
+      <span class="sel__icon"><Chevron /></span>
+    </span>
+  )
+}
+
+<style is:global>
+  :root {
+    /* Proposed token: room for the chevron at the end of every select (tokens.md). */
+    --spacing-select-end: calc(var(--spacing-pill-end) + var(--size-icon-disclosure) + 0.5rem);
+  }
+  .sel { position: relative; }
+  .sel__control {
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sel__icon {
+    display: flex;
+    pointer-events: none;
+    position: absolute;
+    right: var(--spacing-pill-end);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .sel--field { display: flex; min-width: 0; color: var(--color-ink-900); }
+  .sel--field .sel__control {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-body);
+    font-weight: 400;
+    min-height: var(--spacing-touch);
+    padding-inline: var(--spacing-pill-start) var(--spacing-select-end);
+    width: 100%;
+  }
+  .sel--field .sel__control:hover { border-color: var(--color-ink-900); }
+  .sel--field .sel__control:focus-visible {
+    outline: var(--size-focus-ring, 3px) solid var(--color-brand-600);
+    outline-offset: var(--size-focus-offset, 2px);
+  }
+  .sel--inline {
+    align-items: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-pill);
+    color: var(--color-ink-900);
+    display: inline-flex;
+    font-size: var(--text-small);
+    font-weight: 600;
+    gap: 0.25rem;
+    max-width: 100%;
+    min-height: var(--spacing-touch);
+    padding-left: var(--spacing-pill-start);
+  }
+  .sel--inline:hover { border-color: var(--color-ink-900); }
+  .sel--inline:focus-within {
+    outline: var(--size-focus-ring, 3px) solid var(--color-brand-600);
+    outline-offset: var(--size-focus-offset, 2px);
+  }
+  .sel--inline label { white-space: nowrap; }
+  .sel--inline .sel__box { display: flex; min-width: 0; position: static; }
+  .sel--inline .sel__control {
+    border: 0;
+    field-sizing: content;
+    max-width: 100%;
+    min-height: calc(var(--spacing-touch) - 2px);
+    outline: none;
+    padding-inline: 0 var(--spacing-select-end);
+  }
+  @media (forced-colors: active) {
+    .sel--field .sel__control, .sel--inline { border-color: ButtonBorder; }
+  }
+</style>

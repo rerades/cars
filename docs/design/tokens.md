@@ -242,7 +242,11 @@ De la propuesta A (`paginas-catalogo.md`, «Franja «Explorar»»). Implementado
 |---|---|---|
 | `--size-icon-disclosure` | `1rem` | Caja del icono de despliegue (chevron dibujado, `web/src/components/Chevron.astro`) en todos los desplegables |
 | `--spacing-pill-start` | `1rem` | Relleno izquierdo de toda píldora desplegable (= `4`) |
-| `--spacing-pill-end` | `0.75rem` | Del icono al borde derecho, igual en botones, `<summary>` y el `<select>` de orden (= `3`) |
+| `--spacing-pill-end` | `0.75rem` | Del icono al borde derecho, igual en botones, `<summary>` y en todos los `<select>` (= `3`) |
+| `--spacing-select-end` | `calc(var(--spacing-pill-end) + var(--size-icon-disclosure) + 0.5rem)` (2,25 rem) | Relleno derecho de todo `<select>` (`select-comun.md`, historia #1887): el chevron más su margen y un hueco de `2`, para que el texto no pase por debajo del icono. Sustituye al `calc()` que hoy repite «Ordenar por» |
+
+Desde la historia #1887 todos los `<select>` (orden, autonomía, filtros de rankings, versión y «Añadir» del comparador)
+usan el mismo componente, con estos tokens y sin la flecha nativa: [`select-comun.md`](select-comun.md).
 
 Pares de color nuevos: ninguno. Se usan `ink-900` sobre `surface` (18,86) y `surface-muted` (16,57), `on-dark` sobre
 `ink-900` (18,86, desplegable abierto), `brand-600` sobre `surface` (7,59), `ink-600` sobre `surface` (7,53, etiquetas
