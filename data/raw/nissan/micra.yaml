@@ -41,7 +41,8 @@ reviews:
     retrieved: 2026-12-24
     tier: T3
 images:
-  - file: "data/images/nissan/micra/frontal.jpg"
+  - file: "data/images/nissan/micra/frontal.png"
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Nissan_Micra_EV_Auto_Zuerich_2025_DSC_3187.jpg/1280px-Nissan_Micra_EV_Auto_Zuerich_2025_DSC_3187.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:Nissan_Micra_EV_Auto_Zuerich_2025_DSC_3187.jpg"
     source_id: wikimedia-commons
