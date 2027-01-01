@@ -60,4 +60,5 @@ open_questions:
   - "Precio de prensa (km77-es, 2026-12-12): el i7 M70 xDrive no se escribe. km77 da 500 kW y 686 km WLTP (190.600 €, tarifa 08/2026, https://www.km77.com/coches/bmw/i7/2026/estandar/estandar/i7-m70-xdrive/datos) y el fichero 485 kW y 559 km (IDAE): no es la misma versión sin más. En 50 y 60 xDrive coinciden potencia y batería pero km77 da 727 km WLTP frente a 611 y 624 del IDAE; revisar cuál es vigente."
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída."
   - "Segmento: ninguna fuente leída lo clasifica con el término de RF-11."
+  - "Euro NCAP (2027-01-01): sin ficha de valoración del i7 en euroncap.com (búsqueda «BMW i7» en /assessments/ y en la lista de últimas valoraciones de BMW); sin test_results."
   - "Tracción, carga DC/AC: no publicadas en las fuentes leídas."

@@ -20,5 +20,6 @@ open_questions:
   - "launch: motor.es no da la fecha de apertura de pedidos; dice que las primeras unidades llegan a concesionarios desde septiembre de 2026."
   - "segment: motor.es lo llama «sedán eléctrico», que no es un término de la lista de RF-11; null."
   - "Datos técnicos solo de una fuente T3 (el IDAE no trae el modelo); confirmar con la web oficial."
+  - "Euro NCAP (2027-01-01): sin ficha de valoración del Clase C eléctrico en euroncap.com; las fichas del Clase C (https://www.euroncap.com/assessments/mercedes-benz/c-class/0920/ y /a022/) son de la generación con motor de combustión (la segunda, de conducción asistida de 2024, no es una valoración de seguridad pasiva). Sin test_results."
   - "Imágenes: sin página File: de Commons conocida; sin imagen."
   - "Imagen (2026-12-27): búsqueda en Commons (espacio File:) de «Mercedes C 400 4MATIC electric» sin resultados; «Mercedes C-Class electric 2026» solo devolvió ficheros ajenos; la categoría Category:Mercedes-Benz C-Class electric no existe (404). Sin foto del C-Class eléctrico (presentado en abril de 2026); images []."

@@ -37,4 +37,5 @@ open_questions:
   - "Refresco 2026-12-25: fetch-page.ts dio HTTP 403 en la ficha del Clase G; los valores T1 (estado, autonomía, potencia) conservan su fecha del 2026-10-13 y la fuente no se marca broken (ADR-0010, punto 7). La batería del IDAE (117 kWh, id 609705) se releyó sin cambios."
   - "Segmento: el medio lo describe como «4x4 de lujo», sin categoría de RF-11; segment null."
   - "Tracción: no confirmada por una fuente leída (el IDAE no la incluye en el nombre); sin drivetrain."
+  - "Euro NCAP (2027-01-01): la ficha https://www.euroncap.com/assessments/mercedes-benz/g-class/0749/ (modelo probado: Mercedes-Benz G350d, LHD, de combustión) es de 2019 (otro protocolo) y no es el eléctrico; no se guarda ningún test_result."
   - "launch: el artículo de 08/06/2024 lo da ya a la venta, pero no dice desde cuándo; sin dato."
