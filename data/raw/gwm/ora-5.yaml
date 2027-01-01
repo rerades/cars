@@ -40,6 +40,7 @@ images:
     license: CC0-1.0
     attribution: null
 open_questions:
+  - "Euro NCAP (2027-01-01): la ficha https://www.euroncap.com/assessments/gwm/ora+5/1245/ (GWM ORA 5 BEV) se publicó en 2026, con otras áreas que no tienen métrica, y no se guarda."
   - "Precio: la web oficial (gwm-eu.com/es) no publica PVP del EV; su único precio es el ejemplo de financiación del gasolina Explore. Los medios (motor.es: Explore 34.320 €, Advance 36.870 €; motor16: 34.950 € sin campaña) son T3 y no se guardan. price: null."
   - "launch: motor.es habla de estreno en junio de 2026 pero ninguna fuente da la fecha desde la que se puede pedir el EV. launch: null."
   - "status/needs_review: la web de la marca no confirma que el EV se pueda pedir hoy; solo medios T3. Confirmar con la marca o concesionarios."

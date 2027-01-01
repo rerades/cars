@@ -24,6 +24,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2027-01-01): la ficha https://www.euroncap.com/assessments/jaecoo/5/1279/ (JAECOO 5 BEV 58.9 kWh) se publicó en 2026, con otras áreas que no tienen métrica, y no se guarda."
   - "launch: la web no da la fecha desde la que se puede pedir el Jaecoo 5 EV; los medios de 2025 hablan de entregas en octubre de 2025 (T3, sin confirmar)."
   - "segment: la ficha no usa ningún término de la lista de RF-11 (solo 'todoterreno')."
   - "wltp_km: la ficha oficial da 'Hasta 402 km de Autonomía Combinada' (releída 2026-11-03); la tabla de datos técnicos que daba 602 km no aparece en lo leído con fetch-page.ts, así que no se re-comprueba la contradicción y se deja vacío. El IDAE homologa 402 km."

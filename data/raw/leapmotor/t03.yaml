@@ -33,6 +33,7 @@ reviews:
     retrieved: 2026-12-22
     tier: T3
 open_questions:
+  - "Euro NCAP (2027-01-01): no hay ficha de valoración del T03 en euroncap.com/assessments/; solo el resultado de la campaña de coches pequeños y asequibles de 2026 (news.euroncap.com, 3/12/2026), que usa otro protocolo y no tiene métrica. No se guarda."
   - "Reviews (2026-12-22): las dos pruebas tratan del T03 de 95 CV (Motorpasión: 37,3 kWh; Diariomotor da 37,7 kWh, la ficha 37,3 kWh); no se guarda ninguna cifra de ellas."
   - "Precio: la ficha solo da 'desde 13.300 €' con 3.375 € del Plan Auto+ y 900 € del CAE descontados (oferta para unidades Año Modelo 26 en stock, 'válida hasta el 31/10/2026', que la página aún muestra el 2026-11-01); sin PVP sin ayudas, price: null. Releída el 2026-11-01 (leapmotor.net/es-es/modelos/t03): sin cambios."
   - "Lanzamiento en España: ninguna fuente consultada lo da."

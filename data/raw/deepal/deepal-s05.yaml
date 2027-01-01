@@ -33,6 +33,11 @@ images:
     retrieved: 2026-12-11
     license: CC-BY-SA-4.0
     attribution: "Matti Blume, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 94, note: "modelo probado: Deepal S05, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s05/1162/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, note: "modelo probado: Deepal S05, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s05/1162/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 78, note: "modelo probado: Deepal S05, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s05/1162/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 76, note: "modelo probado: Deepal S05, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s05/1162/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Imagen (2026-12-27): rechazada, causa `recorte`: lateral en una tarima de feria; tras quitar el fondo quedan los calzos de las ruedas colgando bajo ambas ruedas, y el borde trasero sale irregular."
   - "Precio: se usa el PVPR del configurador (36.990 / 39.990 / 42.990 €, 2026-11-06). Las páginas de promociones (changaneurope.com/es/promociones/gama-deepal-s05) dan otras cifras «al contado» y «financiando» con ayudas Plan Auto+ y CAE, que no se usan; las ofertas BEV allí publicadas vencieron el 30/09/2026 y el 31/10/2026."

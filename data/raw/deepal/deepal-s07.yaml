@@ -21,6 +21,11 @@ images:
     retrieved: 2026-12-11
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 95, note: "modelo probado: Deepal S07, Base level, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s07/1079/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 87, note: "modelo probado: Deepal S07, Base level, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s07/1079/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 74, note: "modelo probado: Deepal S07, Base level, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s07/1079/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 77, note: "modelo probado: Deepal S07, Base level, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/deepal/s07/1079/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Imagen (2026-12-27): rechazada, causa `recorte`: tres cuartos delantero correcto (no es trasera), pero tras quitar el fondo queda pegado el calzo negro bajo la rueda trasera."
   - "Precio: se usa el PVPR del configurador (46.990 €, acabado «Standard», 2026-11-06). La promoción (changaneurope.com/es/promociones/changan-deepal-s07) da 43.215 € al contado y 36.490 € financiando con Plan Auto+ y CAE, oferta vencida el 31/10/2026; no se usa. El configurador no dice RWD/MY26: se asocia a la única versión BEV de la ficha."
