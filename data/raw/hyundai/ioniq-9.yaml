@@ -37,6 +37,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-12-22
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 84, note: "modelo probado: Hyundai IONIQ 9, 4 x 4, GLS, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/ioniq+9/1157/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, note: "modelo probado: Hyundai IONIQ 9, 4 x 4, GLS, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/ioniq+9/1157/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 77, note: "modelo probado: Hyundai IONIQ 9, 4 x 4, GLS, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/ioniq+9/1157/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 83, note: "modelo probado: Hyundai IONIQ 9, 4 x 4, GLS, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/hyundai/ioniq+9/1157/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Reviews (2026-12-22): Motorpasión enlazada (batería 110,3 kWh, igual que la ficha; probó la versión eCalligraphy AWD de 435 CV, que no está entre las versiones del fichero, así que sin `version`). Diariomotor: buscado «prueba Hyundai Ioniq 9» en diariomotor.com; solo hay noticias, fichas y precios, ninguna prueba."
   - "launch: la ficha no da fecha de inicio de venta en España."

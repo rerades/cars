@@ -45,6 +45,7 @@ images:
     license: CC-BY-3.0
     attribution: "AutoGids, CC BY 3.0, via Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2027-01-01): la ficha existe (https://www.euroncap.com/assessments/hyundai/ioniq-3/1276/, modelo probado IONIQ 3 Long Range) pero es de 2026 (protocolo de 2026, otras áreas, sin métrica en el esquema): no se guarda."
   - "reviews (2026-12-22): sin prueba del Ioniq 3 en diariomotor-es (solo noticias y ficha) ni en motorpasion-es (buscado «prueba Hyundai Ioniq 3»: solo salen pruebas del Ioniq de primera generación)."
   - "Estado: needs_review lo quitó una persona el 2026-10-07 tras leer la página de condiciones (reserva abierta y PVP del N Line 61 kWh)."
   - "launch: sin fecha en la ficha."

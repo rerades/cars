@@ -27,6 +27,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Peżot, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2027-01-01): la ficha existe (https://www.euroncap.com/assessments/kia/ev2/1265/, modelo probado Kia EV2 Long Range 'Earth') pero es de 2026 (protocolo de 2026, otras áreas, sin métrica en el esquema): no se guarda."
   - "reviews (2026-12-22): sin prueba del EV2 en diariomotor-es (solo noticias y ficha) ni en motorpasion-es (solo artículo previo y test de autonomía noruego)."
   - "Precio (PVP sin ayudas): no publicado en la ficha; configurador interactivo no legible. Mirado el 2026-10-23: ficha /descubrelo/ sin precio, sin lista de tarifas ni PDF. Los 'Desde' de concesionario (19.360 €) no se asocian a una versión ni son PVP: no se usan."
   - "Refresco 2026-12-13: la ficha aún avisa de que 'Todos los datos técnicos y especificaciones son objetivos previstos, pendientes de desarrollo y homologación', aunque dice que el EV2 'ya esta disponible oficialmente en los canales de Kia España'. Cifras sin confirmar por homologación. Configurador: solo una nota legal con oferta válida hasta el 31/12/2026, sin importe por modelo ni versión; sin precio utilizable."
