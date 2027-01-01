@@ -38,4 +38,5 @@ open_questions:
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-07) y no hay otra fuente T1; sin precio."
   - "Versiones: el IDAE (T2) no dice cuáles se venden hoy y la web oficial no se puede leer; confirmar la gama vigente."
   - "launch: ninguna fuente da el inicio de venta en España."
+  - "Euro NCAP (2027-01-01): sin ficha del EQS SUV; las búsquedas en euroncap.com («Mercedes-Benz EQS SUV») solo devuelven las fichas del EQS berlina y del EQE SUV. No se añade test_results."
   - "Segmento: diariomotor-es lo llama «SUV 100% eléctrico, del segmento F»; la tabla de data-model.md solo traduce SUV + segmento B, C, D o E, así que queda null."

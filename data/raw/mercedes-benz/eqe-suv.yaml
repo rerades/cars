@@ -44,6 +44,11 @@ images:
     retrieved: 2026-11-07
     license: "CC-BY-SA-4.0"
     attribution: "Jan Sommer (Textures & Patterns), CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2023", metric: adult_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/eqe+suv/1045/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: EQE SUV 350 4MATIC from Mercedes-EQ"}
+  - {test: "Euro NCAP 2023", metric: child_occupant_pct, value: 90, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/eqe+suv/1045/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: EQE SUV 350 4MATIC from Mercedes-EQ"}
+  - {test: "Euro NCAP 2023", metric: vulnerable_road_users_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/eqe+suv/1045/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: EQE SUV 350 4MATIC from Mercedes-EQ"}
+  - {test: "Euro NCAP 2023", metric: safety_assist_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/mercedes-benz/eqe+suv/1045/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: EQE SUV 350 4MATIC from Mercedes-EQ"}
 open_questions:
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-07) y no hay otra fuente T1; sin precio."
   - "Versiones: el IDAE (T2) no dice cuáles se venden hoy y la web oficial no se puede leer; confirmar la gama vigente. Los nombres de versión son los del IDAE adaptados (sin el código de serie); no los confirma la marca."
