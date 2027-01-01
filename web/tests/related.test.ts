@@ -19,7 +19,7 @@ function make(brand: string, model: string, opts: { price?: number; segment?: st
 }
 const names = (list: { file: string }[]) => list.map((m) => m.file.replace(/\.yaml$/, ""));
 
-test("RF-15: same segment, other brand, 3 closest by price_from", () => {
+test("RF-15: same segment, other brand, closest by price_from first", () => {
   const me = make("acme", "Me", { price: 40000 });
   const all = [
     me,
@@ -30,7 +30,13 @@ test("RF-15: same segment, other brand, 3 closest by price_from", () => {
     make("e", "Mid", { price: 45000 }),
     make("f", "OtherSegment", { price: 40000, segment: "berlina" }),
   ];
-  assert.deepEqual(names(relatedModels(me, all)), ["c/Near", "d/Below", "e/Mid"]);
+  assert.deepEqual(names(relatedModels(me, all)), ["c/Near", "d/Below", "e/Mid", "b/Far"]);
+});
+
+test("RF-15: at most 12, the closest ones", () => {
+  const me = make("acme", "Me", { price: 40000 });
+  const all = Array.from({ length: 14 }, (_, i) => make(`b${i}`, "M", { price: 40000 + i * 1000 }));
+  assert.deepEqual(names(relatedModels(me, all)), Array.from({ length: 12 }, (_, i) => `b${i}/M`));
 });
 
 test("models without price go last; ties follow the Novedad order", () => {

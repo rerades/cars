@@ -12,8 +12,8 @@ import { acme, sourced } from "./fixtures.ts";
  * CA-14 (RNF-1), CA-15 (RNF-5) and CA-18 (section 6), plus the "only pregenerated pages" check of #40.
  */
 const WEB = join(import.meta.dirname, "..");
-/** The key figures' count-up script (#1041): the only script a model page may carry. */
-const COUNT_UP_SCRIPT = /<script\b[^>]*>(?=(?:(?!<\/script>)[\s\S])*data-cifras)[\s\S]*?<\/script>/g;
+/** The only scripts a model page may carry: the key figures' count-up (#1041) and the related-models slider buttons (decision 17). */
+const COUNT_UP_SCRIPT = /<script\b[^>]*>(?=(?:(?!<\/script>)[\s\S])*data-(?:cifras|slider))[\s\S]*?<\/script>/g;
 const text = (s: string) => s.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
 const QUESTION_VOLTA = "Volta GT: potencia y batería no publicadas en la ficha."; // from the Acme example
@@ -131,6 +131,8 @@ describe("model pages: served HTML (PRD-002 CA-14, CA-15, CA-18)", () => {
       const src = readFileSync(join(WEB, f), "utf8");
       assert.doesNotMatch(src, /<script\b|localStorage|sessionStorage|document\.cookie|indexedDB/, f);
     }
+    // The slider carries a script, for its buttons only.
+    assert.doesNotMatch(readFileSync(join(WEB, "src/components/Slider.astro"), "utf8"), /localStorage|sessionStorage|document\.cookie|indexedDB/);
   });
 
   test("CA-18: no open_questions text appears on any page (whole text or its distinctive part)", () => {
