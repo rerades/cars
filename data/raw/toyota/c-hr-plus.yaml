@@ -40,6 +40,11 @@ images:
     retrieved: 2026-10-14
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, Toyota C-HR+ Auto Zuerich 2025 DSC 3056, vía Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 88, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/toyota/c-hr/1206/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Toyota C-HR+ Long Range, LHD"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/toyota/c-hr/1206/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Toyota C-HR+ Long Range, LHD"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/toyota/c-hr/1206/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Toyota C-HR+ Long Range, LHD"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/toyota/c-hr/1206/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Toyota C-HR+ Long Range, LHD"}
 open_questions:
   - "Precio (2026-11-02, ADR-0010 punto 8): la oferta del Advance vencía el 31-10-2026; leída de nuevo la ficha con fetch-page.ts, Toyota publica la misma oferta (PVP al contado 36.375,00 €) «válida hasta 30-11-2026», así que se actualiza price_terms con el texto vigente."
   - "Precio (revisado 2026-10-24): Advance guardado como financed con el PVP al contado de 36.375 € (coincide con la lista de https://www.toyota.es/coches/precios); no hay PVP limpio sin promoción en la web (el «PVP recomendado» de 34.375 € también incluye promoción y aportaciones según el texto). Spirit: leídas /coches/precios y la ficha /coches/toyota-c-hr-plus; la lista da otro «Desde 44.250,00 €» sin versión asociada con certeza y la ficha no trae texto legal de Spirit; price: null."

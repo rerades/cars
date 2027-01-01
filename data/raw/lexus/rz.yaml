@@ -133,6 +133,11 @@ images:
     retrieved: 2026-10-16
     license: CC-BY-SA-4.0
     attribution: "Chanokchon, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2023", metric: adult_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/lexus/rz/1043/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Lexus RZ, 71kWh electric 'Executive', LHD"}
+  - {test: "Euro NCAP 2023", metric: child_occupant_pct, value: 87, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/lexus/rz/1043/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Lexus RZ, 71kWh electric 'Executive', LHD"}
+  - {test: "Euro NCAP 2023", metric: vulnerable_road_users_pct, value: 84, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/lexus/rz/1043/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Lexus RZ, 71kWh electric 'Executive', LHD"}
+  - {test: "Euro NCAP 2023", metric: safety_assist_pct, value: 81, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/lexus/rz/1043/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: Lexus RZ, 71kWh electric 'Executive', LHD"}
 open_questions:
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir el RZ actual en España (la prensa de oct-nov 2025 habla de configurador y primeras unidades en febrero de 2026, sin confirmar)."
   - "segment: la web lo presenta como «SUV eléctrico / crossover», que no es un término literal de RF-11; queda null."

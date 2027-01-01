@@ -86,4 +86,5 @@ open_questions:
   - "Batería del ES 350e: 77 kWh del IDAE, sin saber si es útil o bruta."
   - "Reviews (2026-12-24): sin enlaces; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4). No se buscaron."
   - "Imagen: la foto de Commons es un ES de 8.ª generación (el eléctrico comparte carrocería); la página no dice que sea la variante eléctrica."
+  - "Euro NCAP (2027-01-01): la ficha https://www.euroncap.com/assessments/lexus/es/1259/ existe (Lexus ES 300e 'Core' 4x2, LHD), publicada el 2026-12-09 con el protocolo de 2026, que usa otras áreas; no se guarda ningún test_result."
   - "Lexus UX 300e: no se crea fichero. El IDAE tiene homologaciones (MY21-MY24) pero la web actual del UX solo menciona el 300h y no se ha podido confirmar que se venda hoy el eléctrico."

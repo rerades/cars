@@ -30,4 +30,5 @@ open_questions:
   - "Precio: el 'desde 28.325 €*' (leído 2026-11-04) incluye campaña comercial y 1.000 € de fidelización sujetos a entregar un KGM; el pie de https://kgm.com.es/ no da fecha de fin ni PVP sin oferta. Sin PVP limpio ni condiciones con vigencia, se deja vacío. Configurador incoherente (muestra ficha de un diésel 4WD y 'Pro' PVP 34.425 €)."
   - "Batería: la web dice 80,6 kWh LFP, el IDAE 73 kWh y la prensa 73,4 kWh brutos; discrepancia sin resolver, se deja vacía."
   - "Acabados (Life, Trend, Pro) citados por concesionarios y configurador: la web no los lista en la ficha; no se sabe qué versiones se venden hoy ni si el Van entra en el catálogo de turismos."
+  - "Euro NCAP (2027-01-01): sin ficha del Torres EVX. Buscado en euroncap.com (búsqueda web y listado de KGM con fetch-page.ts): no hay ninguna valoración de KGM ni de SsangYong Torres. No se añade ningún test_result."
   - "Autonomía: la web da 'hasta 664 km en circulación urbana' (sin WLTP); se usa la homologación del IDAE. Ficha técnica PDF no legible (binario)."
