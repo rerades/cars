@@ -62,6 +62,11 @@ reviews:
     retrieved: 2026-12-24
     tier: T3
     version: BRABUS
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 88, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/smart/5/1135/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: smart #5 Pro"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 93, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/smart/5/1135/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: smart #5 Pro"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 84, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/smart/5/1135/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: smart #5 Pro"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 92, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/smart/5/1135/", retrieved: 2027-01-01, tier: T2, note: "modelo probado: smart #5 Pro"}
 open_questions:
   - "Reviews (2026-12-24): diariomotor-es no tiene una prueba del #5; solo noticias y ofertas (p. ej. /noticia/smart-5-brabus/, leída con fetch-page.ts: es una nota de lanzamiento sin conducción)."
   - "Precios (2026-12-25, con fetch-page.ts y palabras Oferta, PVP, Precio, €): la ficha es.smart.com/es/models/hashtag-five/ solo devuelve el texto de la newsletter, sin ningún precio (JavaScript); las páginas customizer, latest-offers, stock-search y campaign/mainland tampoco dieron precio el 2026-10-24; price: null."

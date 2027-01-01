@@ -38,3 +38,4 @@ open_questions:
   - "Web oficial volvocars.com/es devuelve 403 (reintentado el 2026-11-02): precios sin leer (price null) y versiones sin confirmar en T1."
   - "Versiones tomadas del IDAE (MY27). La única confirmación de venta es un comparador (T3) que pide confirmarlo con un concesionario; coches.com no trata el ES90."
   - "launch: ninguna fuente da la fecha desde la que se pide en España."
+  - "Euro NCAP (2027-01-01): buscado en euroncap.com (búsqueda de «Volvo ES90»); no hay ficha de valoración del ES90 (solo la del EX90, otro modelo). Sin test_results."
