@@ -47,4 +47,5 @@ open_questions:
   - "segment: la ficha lo llama «gran turismo 100 % eléctrico», término que no está en la lista de RF-11."
   - "Precios de Long Range RWD Launch Edition y Privilege AWD Launch Edition: la ficha no los publica (la prensa da 52.890 € y 59.325 €, T3, no se usa)."
   - "La ficha no da potencia de carga en kW, solo tiempo 10-80 % (13-16 min); dc_max_kw sin dato."
+  - "Euro NCAP (2027-01-01): la ficha https://www.euroncap.com/assessments/zeekr/7gt/1229/ existe (modelo probado ZEEKR 7GT Privilege AWD, LHD) y se publicó en 2026 con el protocolo de 2026, que usa otras áreas sin métrica en el esquema; no se guarda."
   - "Los datos IDAE (idae-es) de 7GT MY27 coinciden en autonomía, potencia y batería, pero la batería de la web es bruta."

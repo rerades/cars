@@ -41,6 +41,11 @@ images:
     retrieved: 2026-10-17
     license: CC-BY-4.0
     attribution: "\"Zeekr 001 2025.jpg\" by Johnny Vesterlund, licensed under CC BY 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 89, version: Long Range RWD, note: "modelo probado: ZEEKR 001, Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/001/1037/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 88, version: Long Range RWD, note: "modelo probado: ZEEKR 001, Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/001/1037/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 84, version: Long Range RWD, note: "modelo probado: ZEEKR 001, Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/001/1037/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 83, version: Long Range RWD, note: "modelo probado: ZEEKR 001, Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/001/1037/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Reviews (2026-12-24): sin enlace. Búsquedas «diariomotor/motorpasion prueba Zeekr 001»: diariomotor-es solo tiene noticias; motorpasion-es solo un artículo de lanzamiento de la marca en España (/coches-electricos/zeekr-espana-2026) con una toma de contacto breve de varios modelos, no una review del 001."
   - "launch: la web no da la fecha desde la que se puede pedir; sin fecha fiable."

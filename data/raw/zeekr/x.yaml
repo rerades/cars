@@ -45,6 +45,11 @@ images:
     retrieved: 2026-10-18
     license: CC-BY-SA-4.0
     attribution: "Ethan Llamas, CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 91, version: Long Range RWD, note: "modelo probado: ZEEKR X Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/x/1038/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 90, version: Long Range RWD, note: "modelo probado: ZEEKR X Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/x/1038/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 84, version: Long Range RWD, note: "modelo probado: ZEEKR X Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/x/1038/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 83, version: Long Range RWD, note: "modelo probado: ZEEKR X Long Range RWD, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/x/1038/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Reviews (2026-12-24): sin enlace. Búsquedas «diariomotor/motorpasion prueba Zeekr X»: ninguna prueba en diariomotor-es ni en motorpasion-es; solo noticias y presentaciones."
   - "launch: la web no da la fecha desde la que se puede pedir; sin fecha fiable."

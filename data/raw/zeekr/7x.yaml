@@ -42,6 +42,11 @@ images:
     retrieved: 2026-10-17
     license: CC-BY-SA-4.0
     attribution: "\"2025 Zeekr 7X front.jpg\" by LuvsMG481, licensed under CC BY-SA 4.0, via Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 91, note: "modelo probado: Performance AWD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/7x/1123/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 90, note: "modelo probado: Performance AWD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/7x/1123/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 78, note: "modelo probado: Performance AWD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/7x/1123/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 83, note: "modelo probado: Performance AWD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/zeekr/7x/1123/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Reviews (2026-12-24): sin enlace. Búsquedas «diariomotor/motorpasion prueba Zeekr 7X»: diariomotor-es solo tiene noticias y precios; motorpasion-es solo un artículo de lanzamiento de la marca en España (/coches-electricos/zeekr-espana-2026) con una toma de contacto breve de varios modelos, no una review del 7X."
   - "launch: la web no da la fecha desde la que se puede pedir; sin fecha fiable."
