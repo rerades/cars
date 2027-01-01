@@ -21,6 +21,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2027-01-01): sin ficha de valoración del Maserati Grecale. Buscado en euroncap.com (el listado de últimas valoraciones no se puede leer con fetch-page.ts) y con búsquedas web; solo aparece el Ghibli (2013, otro modelo). No se añade test_results."
   - "Imagen (2026-12-28): rechazada, causa `cortado`: el coche toca un borde de la foto (el script no retoca) y otros coches y banderolas de la feria lo rodean. Buscar una foto con el coche entero y sin otros coches pegados."
   - "La web oficial maserati.com/es devuelve 403: sin precio T1. price: null."
   - "Confirmar qué versión se vende hoy: modelo 2026 con 580 km (prensa de octubre de 2025) frente a la de 502 km; los precios 2026 no estaban publicados en octubre de 2025."

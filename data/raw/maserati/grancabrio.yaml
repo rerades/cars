@@ -21,6 +21,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Oleg Yunakov, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2027-01-01): sin ficha de valoración del Maserati GranCabrio. Buscado en euroncap.com (el listado de últimas valoraciones no se puede leer con fetch-page.ts) y con búsquedas web; sin resultados. No se añade test_results."
   - "La web oficial maserati.com/es devuelve 403: sin precio T1. price: null."
   - "Confirmar con fuente actual que se vende hoy en España; la única fuente de estado es de abril de 2024."
   - "launch: sin fecha de apertura de pedidos dada como tal."

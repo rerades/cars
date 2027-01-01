@@ -22,6 +22,7 @@ images:
     license: CC0
     attribution: null
 open_questions:
+  - "Euro NCAP (2027-01-01): sin ficha de valoración del Lotus Evija. Buscado en euroncap.com (el listado de últimas valoraciones no se puede leer con fetch-page.ts) y con búsquedas web; sin resultados, así que no se añade test_results."
   - "needs_review: la venta en España solo la dice un medio (motor16-es, febrero de 2026). La serie está limitada a 130 unidades y ninguna fuente leída dice si quedan unidades para pedir hoy."
   - "Precio: sin PVP de una fuente T1. La portada https://www.lotuscars.com/es-ES/ (leída el 2026-12-06) lista el Evija sin precio; https://www.lotuscars.com/es-ES/evija dio timeout dos veces con fetch-page.ts. El precio de autonomiacocheselectricos-es es T3 y no se guarda. El IDAE no tiene la marca Lotus (fetch-idae.ts LOTUS)."
   - "launch: ninguna fuente leída da la fecha desde la que se puede pedir en España."
