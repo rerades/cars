@@ -8,7 +8,11 @@ node_modules/
 ops/*.log
 ops/worktrees/
 
-# Local Claude Code state (autoharness), never committed
+# Local Claude Code state (autoharness, uninstalled 2027-01-01), never committed
 **/.claude/autoharness/
+.claude/skills/.archive/
+.claude/skills/**/.ledger.jsonl
+.claude/skills/**/.sidecar.json
+.claude/skills/**/references/evidence-*
 factory/retouch-vision
 ops/idae/
