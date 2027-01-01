@@ -33,6 +33,11 @@ images:
     retrieved: 2026-12-06
     license: CC-BY-SA-4.0
     attribution: "Chanokchon, CC BY-SA 4.0, vía Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 89, note: "modelo probado: Leapmotor C10 Style, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/c10/1070/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 85, note: "modelo probado: Leapmotor C10 Style, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/c10/1070/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 77, note: "modelo probado: Leapmotor C10 Style, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/c10/1070/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 76, note: "modelo probado: Leapmotor C10 Style, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/c10/1070/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Reviews (2026-12-22): sin prueba válida de diariomotor-es ni motorpasion-es. Buscado «Prueba del Leapmotor C10» en diariomotor.com y pruebas del C10 en motorpasion.com: solo noticias de precio y ofertas (la de Motorpasión, leapmotor-c10-2025-precios, y las de Diariomotor, sobre el REEV) y fichas, no una prueba de conducción."
   - "Precio: la ficha da 'desde 29.600 €' y 'desde 32.700 €' (81,9 kWh Design) con 3.375 € del Plan Auto+ y 900 € del CAE descontados ('Oferta válida hasta el 31/10/2026', que la página aún muestra el 2026-11-01); sin PVP sin ayudas, price: null. Releída el 2026-11-01 (leapmotor.net/es-es/modelos/c10): sin cambios."

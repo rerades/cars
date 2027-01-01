@@ -31,7 +31,13 @@ images:
     retrieved: 2026-10-18
     license: CC0-1.0
     attribution: "JustAnotherCarDesigner"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 86, note: "modelo probado: GEELY EX5 Pro, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/geely/ex5/1136/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 87, note: "modelo probado: GEELY EX5 Pro, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/geely/ex5/1136/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 83, note: "modelo probado: GEELY EX5 Pro, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/geely/ex5/1136/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 83, note: "modelo probado: GEELY EX5 Pro, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/geely/ex5/1136/", retrieved: 2027-01-01, tier: T2}
 open_questions:
+  - "Euro NCAP (2027-01-01): la ficha es del «GEELY EX5» (nombre con el que se probó en Europa); la prensa española (T3) lo presenta como el mismo coche que se vende aquí como E5. Ninguna fuente T1 lo confirma."
   - "Web oficial de Geely España no legible (geely.com/es devolvió HTTP 500 el 2026-10-18 y de nuevo el 2026-11-04): precios a null, sin tracción, carga DC/AC ni launch."
   - "launch: ninguna fuente consultada da la fecha desde la que se puede pedir el E5 en España (los medios hablan de lanzamiento comercial 25-26/03/2026 y ventas en el primer semestre, sin apertura de pedidos)."
   - "Los medios dan precios de lista de 37.490 (PRO), 39.990 (PRO+) y 41.990 € (MAX+) «antes de descuentos», pero no son T1 y no se guardan."

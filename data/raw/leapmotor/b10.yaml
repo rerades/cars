@@ -33,6 +33,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-12-22
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 93, note: "modelo probado: Leapmotor B10 Design, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/b10/1217/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 93, note: "modelo probado: Leapmotor B10 Design, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/b10/1217/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 84, note: "modelo probado: Leapmotor B10 Design, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/b10/1217/", retrieved: 2027-01-01, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 85, note: "modelo probado: Leapmotor B10 Design, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/leapmotor/b10/1217/", retrieved: 2027-01-01, tier: T2}
 open_questions:
   - "Reviews (2026-12-22): Motorpasión enlazada (baterías de 56,2 y 67,1 kWh y 434 km, como la ficha). Diariomotor: sin prueba del B10 (búsqueda en diariomotor.com: solo noticias de Euro NCAP, precios, fabricación en España, Irmscher y REEV, no una prueba de conducción)."
   - "Precio: la ficha da 'desde 23.900 €' (B10 56,2 kWh Life Pro) con 3.375 € del Plan Auto+ y 900 € del CAE descontados; sin PVP sin ayudas, price: null. Releída el 2026-11-01 (leapmotor.net/es-es/modelos/b10): sin cambios."
