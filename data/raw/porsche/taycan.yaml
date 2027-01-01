@@ -118,7 +118,8 @@ versions:
     drivetrain: {value: awd, source_id: porsche-es, url: "https://www.porsche.com/spain/models/taycan/configure/", retrieved: 2026-11-02, tier: T1}
     price: {value: 219441, unit: EUR, price_kind: pvp, note: "PVP recomendado península y Baleares, con transporte, IVA e IEDMT; precio desde", source_id: porsche-es, url: "https://www.porsche.com/spain/models/taycan/configure/", retrieved: 2026-11-02, tier: T1}
 images:
-  - file: data/images/porsche/taycan/frontal.jpg
+  - file: data/images/porsche/taycan/frontal.png
+    edits: [background]
     source_url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/2024_Porsche_Taycan_GTS_IAA_2025_DSC_1988.jpg/1280px-2024_Porsche_Taycan_GTS_IAA_2025_DSC_1988.jpg"
     page_url: "https://commons.wikimedia.org/wiki/File:2024_Porsche_Taycan_GTS_IAA_2025_DSC_1988.jpg"
     source_id: wikimedia-commons

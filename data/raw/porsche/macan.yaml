@@ -48,6 +48,7 @@ reviews:
     tier: T3
     version: Macan GTS
 open_questions:
+  - "Imagen (2026-12-31): rechazada, causa `matricula`: el script tapó la placa del morro, pero la pegatina amarilla del parabrisas lleva el mismo número de matrícula y se lee. Se queda la foto original sin retocar."
   - "segment: autonomiacocheselectricos.es respondió HTTP 403 a fetch-page.ts el 2026-11-02; el valor y su fecha (2026-10-15) se quedan como estaban hasta el siguiente refresco."
   - "reviews: diariomotor-es no tiene una prueba del Macan eléctrico (solo noticias y la ficha del modelo); no se enlaza."
   - "launch: la web de Porsche España y el medio no dan la fecha desde la que se puede pedir el Macan eléctrico; queda null."

@@ -44,6 +44,7 @@ test_results:
   - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 81, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/polestar/4/1145/", retrieved: 2026-12-29, tier: T2}
   - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/polestar/4/1145/", retrieved: 2026-12-29, tier: T2}
 open_questions:
+  - "Imagen (2026-12-31): rechazada, causa `cortado`: el coche toca el borde de la foto y está pegado a otro coche aparcado (el script falla: «the car touches an edge»). Se queda la foto original sin retocar."
   - "reviews: diariomotor-es no tiene una prueba del Polestar 4 (solo noticias y la ficha); motorpasion-es, un primer contacto de la carrocería coupé con batería de 100 kWh y 544 CV, como la ficha (da 610 km de autonomía, la ficha 620 km)."
   - "49.900 € incluye descuento exclusivo de marca (financed); oferta válida hasta el 30/12/2026 (leída 2026-11-05). El SUV 'desde 54.390 €' anotado en el registro (2026-09-22) no se ha reverificado ni guardado."
   - "Batería útil, WLTP de Dual Motor y carga AC no figuran en la ficha."
