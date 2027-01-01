@@ -1,10 +1,11 @@
 ---
 import ModelCard from "./ModelCard.astro";
+import Slider from "./Slider.astro";
 import { t } from "../lib/i18n.ts";
 import type { CardView } from "../lib/card.ts";
 
 /**
- * «Otros modelos del segmento» band (PRD-002 RF-15, docs/design/ficha-modelo.md): up to 3 catalog cards.
+ * «Otros modelos del segmento» band (PRD-002 RF-15, docs/design/ficha-modelo.md): up to 12 catalog cards in a slider.
  * Renders nothing without a segment or without candidates.
  */
 interface Props {
@@ -23,11 +24,13 @@ const { related, hasSegment, segmentLabel, band } = Astro.props;
       <h2 id="relacionados" class="text-section text-ink-900 [overflow-wrap:anywhere]">
         {t("ficha.relacionados.titulo", { segmento: segmentLabel })}
       </h2>
-      <ul class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-        {related.map((r) => (
-          <ModelCard card={r} href={`/marcas/${r.key}/`} />
-        ))}
-      </ul>
+      <div class="mt-4">
+        <Slider>
+          {related.map((r) => (
+            <ModelCard card={r} href={`/marcas/${r.key}/`} />
+          ))}
+        </Slider>
+      </div>
     </section>
   )
 }

@@ -147,6 +147,8 @@ export const es = {
   "ficha.pruebas.metrica.vulnerable_road_users_pct": "Protección de peatones y ciclistas",
   "ficha.pruebas.metrica.safety_assist_pct": "Ayudas a la seguridad",
   "ficha.relacionados.titulo": "Otros modelos del segmento {segmento}",
+  "slider.anterior": "Anterior",
+  "slider.siguiente": "Siguiente",
   "ficha.unidad.eur": "{n} €",
   "ficha.campo.precio": "Precio",
   "ficha.campo.autonomia": "Autonomía WLTP",

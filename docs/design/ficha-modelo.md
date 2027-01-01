@@ -556,12 +556,33 @@ Sin copy nuevo: `ficha.imagen.atribucionModificada` ya existe.
 - Solo si el modelo tiene `segment` **y** hay al menos un modelo publicado del mismo segmento y de otra marca.
   Sin segmento, o sin candidatos, la sección no existe (ni su `h2`).
 - `h2` `ficha.relacionados.titulo`: «Otros modelos del segmento {segmento}» («… SUV compacto»).
-- Hasta 3, ordenados por la distancia entre su «precio desde» y el del modelo de la ficha; los que no tienen
+- Hasta 12 (antes 3; PRD-002, decisión 17), ordenados por la distancia entre su «precio desde» y el del modelo de la ficha; los que no tienen
   precio, al final. Si el modelo de la ficha no tiene precio, todos los candidatos están a la misma distancia:
   orden del catálogo por defecto («Novedad», `filtros-catalogo.md`). Empate: el mismo orden por defecto.
 - **La tarjeta es la de `tarjeta-modelo.md`, sin cambios** (`h3`, un enlace por tarjeta, etiquetas, silueta).
-  Rejilla: 1 / 2 / 3 columnas. La lista toma su nombre del `h2` (`aria-labelledby`). Imagen de la tarjeta con
+  Carrusel (abajo), no rejilla. La lista toma su nombre del `h2` (`aria-labelledby`). Imagen de la tarjeta con
   `loading="lazy"` siempre (aquí no son LCP).
+
+### Carrusel (PRD-002, RF-15, decisión 17)
+
+Componente `web/src/components/Slider.astro`, genérico: recibe los `li` y no sabe qué son.
+
+- **Sin JavaScript** es ya el carrusel: una `ul` en fila (`flex`) con `overflow-x: auto` y `scroll-snap-type: x mandatory`;
+  cada `li` encaja por su borde izquierdo (`scroll-snap-align: start`). Se desplaza con el dedo, la rueda o la barra,
+  que se deja visible (`scrollbar-width: thin`) porque es la única pista de que hay más. La página no se desplaza: solo
+  la lista (RNF-3).
+- **Ancho de cada tarjeta**: 85 % de la lista en móvil, para que asome la siguiente; 2 por pantalla desde `md` y 3
+  desde `lg`, con el mismo hueco que la rejilla de antes (`gap-4` / `md:gap-6`). La tarjeta es la misma; su `li` es
+  el contenedor de tamaño, así que se adapta sola.
+- **Botones** «Anterior» / «Siguiente» (`slider.anterior` / `slider.siguiente`, nombre accesible; se ven como
+  chevrones): debajo de la lista, a la derecha, 44 × 44 px, borde `ink-600` y chevron `ink-900` (en franja oscura, los
+  tokens de `band-dark`). Solo existen con JavaScript y solo si la lista no cabe entera: si caben todas, no hay botones.
+  Cada pulsación desplaza un ancho de lista y el encaje deja la primera tarjeta alineada. En un extremo, el botón de ese
+  lado queda `aria-disabled="true"` y atenuado, pero sigue enfocable, para que el foco no salte al `body`.
+- **Movimiento**: desplazamiento suave, salvo con `prefers-reduced-motion: reduce`, que salta.
+- **Teclado**: cada tarjeta es una parada, como antes; al llegar a una que está fuera, el navegador desplaza la lista
+  hasta ella. Los botones van detrás de la lista en el DOM y en pantalla.
+- Nada se guarda (RNF-5).
 
 ## Fuente y fecha (RF-9, CA-9)
 
@@ -924,7 +945,7 @@ sublista de pruebas usa `data-reviews-pruebas` (#601). Son para las pruebas, no 
    fuente del precio y «Ver condiciones de la oferta» → marcas de nota de la tabla de dos columnas, fila a fila.
    Después, los enlaces «Ver las condiciones en la web de la marca».
 5. «Datos del modelo»: marcas de nota.
-6. «Otros modelos del segmento»: una parada por tarjeta.
+6. «Otros modelos del segmento»: una parada por tarjeta; después, si hay, «Anterior» y «Siguiente» del carrusel.
 7. «Fuentes»: el enlace de cada nota.
 8. «Reviews»: en los resultados de pruebas, el enlace del organismo de cada uno; en las reviews de medios,
    el enlace del título de cada una. Una parada por entrada, en el orden de «Orden de las entradas».
@@ -1008,6 +1029,7 @@ oferta», «Descatalogado»); nada depende del color.
 | `ficha.lista.separador` | · |
 | `ficha.imagenes.titulo` | Más imágenes |
 | `ficha.relacionados.titulo` | Otros modelos del segmento {segmento} |
+| `slider.anterior` / `slider.siguiente` | Anterior / Siguiente |
 | `ficha.nota.marca` | [{n}] |
 | `ficha.nota.sr` | Fuente {n} |
 | `ficha.nota.noOficial` | fuente no oficial |

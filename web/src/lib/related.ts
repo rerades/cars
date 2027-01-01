@@ -2,7 +2,7 @@ import { sortByNovelty } from "./catalog.ts";
 import type { ModelRecord } from "./data.ts";
 
 /** Most related models shown on a model page (RF-15). */
-export const MAX_RELATED = 3;
+export const MAX_RELATED = 12;
 
 /**
  * RF-15: published models of the same segment and another brand, closest "price from" first.

@@ -1,0 +1,95 @@
+---
+import Chevron from "./Chevron.astro";
+import { t } from "../lib/i18n.ts";
+
+/**
+ * Horizontal slider (docs/design/ficha-modelo.md, "Carrusel"). The slot takes the `li` items.
+ * Without JavaScript it is already a slider: a scroll-snap row that scrolls by touch, wheel or scrollbar, with every
+ * item in the HTML (RNF-1). The script only shows "Anterior" / "Siguiente" when the row overflows. Nothing is stored.
+ */
+---
+
+<div class="slider" data-slider>
+  <ul class="slider-track">
+    <slot />
+  </ul>
+  <div class="slider-controls mt-3 flex justify-end gap-2" hidden>
+    <button type="button" class="slider-button" data-slider-step="-1" aria-label={t("slider.anterior")}>
+      <span class="rotate-90"><Chevron /></span>
+    </button>
+    <button type="button" class="slider-button" data-slider-step="1" aria-label={t("slider.siguiente")}>
+      <span class="-rotate-90"><Chevron /></span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .slider-track {
+    --slider-gap: 1rem;
+    display: flex;
+    gap: var(--slider-gap);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slider-track {
+      scroll-behavior: auto;
+    }
+  }
+  .slider-track > :global(li) {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 48rem) {
+    .slider-track {
+      --slider-gap: 1.5rem;
+    }
+    .slider-track > :global(li) {
+      flex-basis: calc((100% - var(--slider-gap)) / 2);
+    }
+  }
+  @media (min-width: 64rem) {
+    .slider-track > :global(li) {
+      flex-basis: calc((100% - 2 * var(--slider-gap)) / 3);
+    }
+  }
+  .slider-button {
+    align-items: center;
+    border: 1px solid var(--color-ink-600);
+    border-radius: var(--radius-card);
+    color: var(--color-ink-900);
+    display: inline-flex;
+    justify-content: center;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+  .slider-button[aria-disabled="true"] {
+    opacity: 0.4;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-slider]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>(".slider-track")!;
+    const controls = root.querySelector<HTMLElement>(".slider-controls")!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-slider-step]")];
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max <= 1;
+      for (const b of buttons) {
+        const atEnd = b.dataset.sliderStep === "-1" ? track.scrollLeft <= 1 : track.scrollLeft >= max - 1;
+        b.setAttribute("aria-disabled", String(atEnd));
+      }
+    };
+    for (const b of buttons) {
+      // aria-disabled, not disabled: a disabled button would drop the focus to the body at the end of the row.
+      b.addEventListener("click", () => {
+        if (b.getAttribute("aria-disabled") !== "true") track.scrollBy({ left: Number(b.dataset.sliderStep) * track.clientWidth });
+      });
+    }
+    track.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  });
+</script>

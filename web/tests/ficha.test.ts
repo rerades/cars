@@ -213,8 +213,8 @@ describe("/marcas/{marca}/{modelo} model page (fixtures)", () => {
 
   test("RNF-1/RNF-5: no JavaScript, no cookies or storage", () => {
     const html = page("acme", "Volta");
-    // Only the key figures' count-up script (#1041) is allowed.
-    assert.doesNotMatch(html.replace(/<script\b[^>]*>(?=(?:(?!<\/script>)[\s\S])*data-cifras)[\s\S]*?<\/script>/g, ""), /<script\b|localStorage|document\.cookie/i);
+    // Only the key figures' count-up (#1041) and the slider buttons (decision 17) are allowed.
+    assert.doesNotMatch(html.replace(/<script\b[^>]*>(?=(?:(?!<\/script>)[\s\S])*data-(?:cifras|slider))[\s\S]*?<\/script>/g, ""), /<script\b|localStorage|document\.cookie/i);
   });
 });
 
@@ -244,14 +244,17 @@ describe("related models block (RF-15, CA-17)", () => {
   });
   after(() => rmSync(root, { recursive: true, force: true }));
 
-  test("CA-17: a compact SUV and four of other brands: the 3 closest in price, none of its brand", () => {
+  test("CA-17: a compact SUV and four of other brands: all 4 in the slider, closest price first, none of its brand", () => {
     const block = related(page("acme", "Main"))!;
     assert.ok(block);
     assert.match(block, /aria-labelledby="relacionados"/);
     assert.match(text(/<h2[^>]*>[\s\S]*?<\/h2>/.exec(block)![0]), /^Otros modelos del segmento SUV compacto$/);
     const hrefs = [...block.matchAll(/<h3[\s\S]*?<a[^>]*href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(hrefs, ["/marcas/beta/Near/", "/marcas/gamma/Close/", "/marcas/delta/Mid/"]);
-    assert.doesNotMatch(block, /Sibling|Far/);
+    assert.deepEqual(hrefs, ["/marcas/beta/Near/", "/marcas/gamma/Close/", "/marcas/delta/Mid/", "/marcas/eps/Far/"]);
+    assert.doesNotMatch(block, /Sibling/);
+    // Every card is in the served HTML (RNF-1); the buttons only appear with JavaScript.
+    assert.match(block, /data-slider/);
+    assert.match(block, /<div class="slider-controls[^"]*"[^>]*hidden/);
     assert.doesNotMatch(block, /loading="eager"/);
   });
 
