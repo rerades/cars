@@ -42,4 +42,5 @@ open_questions:
   - "drivetrain: ninguna fuente registrada lo da (el IDAE no lo incluye); se omite en las tres versiones."
   - "dc_max_kw / ac_max_kw: ninguna fuente registrada los da."
   - "Versiones a la venta hoy: Motor1 no se pudo releer (403); sin T1/T2 que confirme qué versiones se venden."
+  - "Euro NCAP (2027-01-01): sin ficha del P7+. La ficha https://www.euroncap.com/assessments/xpeng/p7/1034/ es del «XPENG P7 80kW electric» (2023), otro coche; no se puede confirmar que sea el P7+, así que no se guarda."
   - "El P7 anterior (IDAE ids 607278-607280, MY24) no se incluye: no hay fuente de que siga a la venta."
