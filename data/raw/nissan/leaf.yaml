@@ -129,6 +129,7 @@ reviews:
     retrieved: 2026-11-01
     tier: T3
 open_questions:
+  - "Imagen (2026-12-31): rechazada, causa `cortado`: el script falla porque el coche toca un borde de la foto (está en una exposición y la plataforma llega al borde)."
   - "reviews: motorpasion-es no tiene una prueba del Leaf de tercera generación (solo la noticia de presentación); solo hay review de diariomotor-es."
   - "launch: nissan.es no publica la fecha de inicio de venta en España; sin fuente T1/T2."
   - "segment: ninguna fuente registrada lo clasifica; no se asigna."
