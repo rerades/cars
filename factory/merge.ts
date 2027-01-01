@@ -96,8 +96,8 @@ export function agentMergeBlocker(
   return null;
 }
 
-const git = (args: string[], repo: string) => execFileSync("git", args, { cwd: repo, encoding: "utf8" });
-const gh = (args: string[], repo: string) => execFileSync("gh", args, { cwd: repo, encoding: "utf8" }).trim();
+const git = (args: string[], repo: string) => execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+const gh = (args: string[], repo: string) => execFileSync("gh", args, { cwd: repo, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }).trim();
 
 /** Every data/raw/ YAML at that commit, parsed, with its path. An unreadable one is skipped; the CI reports it. */
 function rawYamls(sha: string, repo: string): { path: string; doc: unknown }[] {
