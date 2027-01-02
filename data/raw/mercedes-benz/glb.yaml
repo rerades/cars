@@ -33,4 +33,5 @@ open_questions:
   - "Refresco 2026-12-25: fetch-page.ts dio HTTP 403 en la ficha del GLB; los valores T1 (estado, autonomía, potencia) conservan su fecha del 2026-10-13 y la fuente no se marca broken (ADR-0010, punto 7). Batería y tracción del IDAE (ids 611887 y 611888) releídas sin cambios."
   - "Segmento: el medio solo dice «SUV de Mercedes con hasta siete plazas»; no hay clasificación en la lista de RF-11."
   - "Imagen: sin foto del GLB eléctrico con licencia válida localizada."
+  - "Euro NCAP (2027-01-02): la ficha https://www.euroncap.com/assessments/mercedes-benz/glb/0794/ (leída con fetch-page.ts) es «Rating Published 2019» del «Mercedes-Benz GLB 200 - AMG-Line»; no se guarda porque es de 2022 o anterior (otro protocolo)."
   - "launch: el artículo de 11/12/2025 dice que ya acepta pedidos, pero no desde cuándo; sin dato."
