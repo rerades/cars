@@ -45,5 +45,6 @@ images:
     attribution: "Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-07) y no hay otra fuente T1; sin precio."
+  - "Euro NCAP (2027-01-02): la ficha https://www.euroncap.com/assessments/mercedes-benz/eqs/0889/ (leída con fetch-page.ts) es «Rating Published 2021»; no se guarda porque es de 2022 o anterior (otro protocolo)."
   - "Versiones: el IDAE (T2) no dice cuáles se venden hoy (la actualización de 2025 pudo cambiar la gama) y la web oficial no se puede leer; confirmar la gama vigente."
   - "launch: ninguna fuente da el inicio de venta en España."

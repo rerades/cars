@@ -24,5 +24,6 @@ images:
 open_questions:
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-23); motor.es (T3) cita 83.768 € (VLE 300), 97.192 € y 109.963 € (ediciones Lanzamiento), que no se guardan."
   - "launch: motor.es no da la fecha de apertura de pedidos; precios «vigentes desde abril de 2026» y primeras unidades previstas en octubre."
+  - "Euro NCAP (2027-01-02): la ficha https://www.euroncap.com/assessments/mercedes-benz/vle/1270/ (leída con fetch-page.ts) es «Rating Published 2026» del «Mercedes-Benz VLE 300 4x2, LHD»; no se guarda porque las valoraciones de 2026 usan otras áreas y no tienen métrica todavía."
   - "Versiones: otra fuente T3 (motor.es, sin leer) cita una VLE 400 4MATIC de 422 CV; confirmar la gama vigente con la web oficial."
   - "Imagen (2026-12-26): foto de la categoría Commons «Mercedes-Benz VLE-Class» (VLE 2026, generación actual). Descartada Mercedes-Benz VLE 300 Standard IAA 2026 (P1086821, maletero abierto y personas dentro)."
