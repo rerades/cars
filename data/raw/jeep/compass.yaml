@@ -90,6 +90,11 @@ images:
     retrieved: 2026-10-27
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl (Alexander-93), CC BY-SA 4.0"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 80, note: "modelo probado: Jeep Compass 74kWh FWD 'Altitude', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/jeep/compass/1218/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, note: "modelo probado: Jeep Compass 74kWh FWD 'Altitude', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/jeep/compass/1218/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 74, note: "modelo probado: Jeep Compass 74kWh FWD 'Altitude', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/jeep/compass/1218/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 66, note: "modelo probado: Jeep Compass 74kWh FWD 'Altitude', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/jeep/compass/1218/", retrieved: 2027-01-02, tier: T2}
 open_questions:
   - "Reviews (2026-12-24): sin enlace. Las pruebas de Motorpasión («Probamos el Jeep Compass: ahora es más SUV para familias y menos para aventuras») y de Diariomotor («Ya hemos probado el nuevo Jeep Compass…») conducen el MHEV de 145 CV, no un eléctrico; no se enlazan."
   - "Web oficial de Jeep España ilegible (jeep-official.es no existe; jeep.es devuelve 403): precios sin fuente T1, price: null en todas las versiones. Revisado el 2026-11-02 (y el 2026-10-26) con fetch-page.ts: https://www.jeep.es/ y https://www.jeep.es/robots.txt dan HTTP 403; no se lee ni PVP ni oferta."

@@ -65,6 +65,11 @@ reviews:
     source_id: motorpasion-es
     retrieved: 2026-12-24
     tier: T3
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 80, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a290/1087/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 80, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a290/1087/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 76, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a290/1087/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 68, note: "modelo probado: Renault 5 E-TECH electric techno comfort, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/alpine/a290/1087/", retrieved: 2027-01-02, tier: T2}
 open_questions:
   - "launch: la web no da la fecha desde la que se puede pedir el A290 en España."
   - "segment: la web lo describe como 'deportivo urbano y eléctrico', que no es un término literal de RF-11; queda null."
