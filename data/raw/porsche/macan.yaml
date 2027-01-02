@@ -47,7 +47,13 @@ reviews:
     retrieved: 2026-11-02
     tier: T3
     version: Macan GTS
+test_results:
+  - {test: "Euro NCAP 2024", metric: adult_occupant_pct, value: 90, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/macan/1018/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Macan 4 Electric, LHD"}
+  - {test: "Euro NCAP 2024", metric: child_occupant_pct, value: 90, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/macan/1018/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Macan 4 Electric, LHD"}
+  - {test: "Euro NCAP 2024", metric: vulnerable_road_users_pct, value: 83, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/macan/1018/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Macan 4 Electric, LHD"}
+  - {test: "Euro NCAP 2024", metric: safety_assist_pct, value: 78, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/macan/1018/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Macan 4 Electric, LHD"}
 open_questions:
+  - "Euro NCAP (2027-01-02): ficha https://www.euroncap.com/assessments/porsche/macan/1018/ (publicada en 2024). No se asigna version: la ficha prueba un «Porsche Macan 4 Electric», y la versión «Macan 4» del fichero no tiene ese nombre exacto."
   - "Imagen (2026-12-31): rechazada, causa `matricula`: el script tapó la placa del morro, pero la pegatina amarilla del parabrisas lleva el mismo número de matrícula y se lee. Se queda la foto original sin retocar."
   - "segment: autonomiacocheselectricos.es respondió HTTP 403 a fetch-page.ts el 2026-11-02; el valor y su fecha (2026-10-15) se quedan como estaban hasta el siguiente refresco."
   - "reviews: diariomotor-es no tiene una prueba del Macan eléctrico (solo noticias y la ficha del modelo); no se enlaza."

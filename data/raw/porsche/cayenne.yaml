@@ -51,7 +51,13 @@ images:
     retrieved: 2026-11-02
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 91, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/cayenne/1201/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Cayenne Electric, LHD"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 89, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/cayenne/1201/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Cayenne Electric, LHD"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 81, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/cayenne/1201/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Cayenne Electric, LHD"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 79, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/porsche/cayenne/1201/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: Porsche Cayenne Electric, LHD"}
 open_questions:
+  - "Euro NCAP (2027-01-02): ficha https://www.euroncap.com/assessments/porsche/cayenne/1201/ (publicada en 2025). Se asigna al modelo, sin version: la ficha prueba un «Porsche Cayenne Electric», y no se ha comprobado que cubra las demás versiones."
   - "segment: autonomiacocheselectricos.es respondió HTTP 403 a fetch-page.ts el 2026-11-02; el valor y su fecha (2026-10-15) se quedan como estaban hasta el siguiente refresco."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir el Cayenne eléctrico en España; queda null."
   - "Tracción y batería: la página de Cayenne de Porsche España no las publica; no se rellenan."
