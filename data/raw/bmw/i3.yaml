@@ -2,7 +2,7 @@
 brand: bmw
 brand_name: BMW
 model: i3
-status: {value: on_sale, note: "«ya puedes comprar esta berlina eléctrica»; pedidos abiertos de la First Edition, el Base a partir de septiembre; fuente T3, bmw.es no se pudo leer", source_id: motor-es, url: "https://www.motor.es/noticias/bmw-i3-precios-espana-2026114822.html", retrieved: 2026-11-23, tier: T3}
+status: {value: on_sale, note: "página de la versión i3 50 xDrive en km77 con «Tarifa de 10/2026» (ADR-0028)", source_id: km77-es, url: "https://www.km77.com/coches/bmw/i3/2027/estandar/estandar/i3-50-xdrive2/datos", retrieved: 2027-01-02, tier: T3}
 launch: null
 segment: {value: berlina, note: "«ya puedes comprar esta berlina eléctrica» y «una berlina propia del segmento D»", source_id: motor-es, url: "https://www.motor.es/noticias/bmw-i3-precios-espana-2026114822.html", retrieved: 2026-11-23, tier: T3}
 needs_review: true
@@ -36,4 +36,5 @@ open_questions:
   - "launch: motor.es solo dice «precios vigentes desde junio de 2026»; ninguna fuente leída da la fecha de apertura de pedidos en España."
   - "Versiones: está anunciada una versión Base (65.900 € en Alemania según otras fuentes, desde septiembre) y el IDAE trae también «i3 40 xDrive» (sin leer); confirmar la gama vigente con bmw.es."
   - "Precio de prensa (km77-es, 2026-12-12): solo el i3 50 xDrive. km77 da también el i3 40 xDrive (58.400 €, tarifa 10/2026, https://www.km77.com/coches/bmw/i3/2027/estandar/estandar/i3-40-xdrive/datos), que no es versión del fichero (sin datos de batería ni potencia leídos); no se añade."
+  - "needs_review (2027-01-02): confirmadas en km77: i3 50 xDrive (https://www.km77.com/coches/bmw/i3/2027/estandar/estandar/i3-50-xdrive2/datos, tarifa 10/2026); sin confirmar: ninguna. Todas las versiones del fichero quedan confirmadas; lo quita una persona."
   - "Imagen (2026-12-27): registrada File:BMW i3 50 xDrive First Edition (NA0) – f 20082026.jpg (Category:BMW NA0), vista frontal recta (no tres cuartos), coche blanco entero, rótulo de exposición «BMW i3»; otras fotos de la categoría sin probar."

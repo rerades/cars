@@ -38,4 +38,5 @@ open_questions:
   - "launch: sin fecha de inicio de venta en España en ninguna fuente leída (las notas de prensa halladas son de 2021)."
   - "Segmento: ninguna fuente leída lo clasifica con el término de RF-11."
   - "Tracción, carga DC/AC: no publicadas en las fuentes leídas."
+  - "needs_review (2027-01-02): confirmadas en km77: ninguna (umbral: tarifa 07/2026 o posterior); sin confirmar: iX xDrive45 (https://www.km77.com/coches/bmw/ix/2025/estandar/estandar/ix-xdrive45/datos, tarifa 04/2025), iX xDrive60 (https://www.km77.com/coches/bmw/ix/2025/estandar/estandar/ix-xdrive60/datos, tarifa 04/2025), iX M70 xDrive (https://www.km77.com/coches/bmw/ix/2025/estandar/estandar/ix-m70-xdrive/datos, tarifa 04/2025); tarifas de más de 6 meses."
   - "Euro NCAP (2026-12-29): ficha https://www.euroncap.com/assessments/bmw/ix/0883/ leída con fetch-page.ts: valoración de 2021, fuera del protocolo de 2023 a 2025; no se guarda ninguna métrica."
