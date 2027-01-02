@@ -40,15 +40,6 @@ images:
     retrieved: 2026-10-15
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
-test_results:
-  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 86, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019pm/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 86, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019pm/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019pm/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 66, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019pm/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2024, with safety pack", metric: adult_occupant_pct, value: 75, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019sp/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2024, with safety pack", metric: child_occupant_pct, value: 86, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019sp/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2024, with safety pack", metric: vulnerable_road_users_pct, value: 83, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019sp/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2024, with safety pack", metric: safety_assist_pct, value: 62, note: "modelo probado: Ford Tourneo Custom 2.0 Ecoblue 'Titanium', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-custom/1019sp/", retrieved: 2027-01-02, tier: T2}
 open_questions:
   - "Euro NCAP (2027-01-02): las fichas son de un Tourneo Custom 2.0 Ecoblue de combustión; fetch-page.ts no muestra a qué versiones se aplican, así que no se sabe si cubren la versión eléctrica. La ficha /assessments/ford/tourneo-custom/1019pm/ es la reevaluación de 2025 (equipamiento de serie) y /1019sp/ la de 2024 con paquete de seguridad; existe también /1019/ (2024, de serie), sustituida por la de 2025 y no guardada."
   - "needs_review: true porque ford.es no dice expresamente que se pueda pedir y no se ha confirmado con un medio (T3) qué versiones se venden hoy: las versiones salen del IDAE (T2), que no dice qué se vende."

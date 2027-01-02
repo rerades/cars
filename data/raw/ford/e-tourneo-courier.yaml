@@ -32,11 +32,6 @@ images:
     retrieved: 2026-12-11
     license: CC-BY-SA-4.0
     attribution: "Alexander-93, CC BY-SA 4.0, vía Wikimedia Commons"
-test_results:
-  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 85, note: "modelo probado: Ford Tourneo Courier, 1.0 'Trend', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-courier/1177/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 78, note: "modelo probado: Ford Tourneo Courier, 1.0 'Trend', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-courier/1177/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 78, note: "modelo probado: Ford Tourneo Courier, 1.0 'Trend', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-courier/1177/", retrieved: 2027-01-02, tier: T2}
-  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 66, note: "modelo probado: Ford Tourneo Courier, 1.0 'Trend', LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ford/tourneo-courier/1177/", retrieved: 2027-01-02, tier: T2}
 open_questions:
   - "Euro NCAP (2027-01-02): la ficha /assessments/ford/tourneo-courier/1177/ (publicada en 2025) es de un Tourneo Courier 1.0 'Trend' de combustión; fetch-page.ts no muestra a qué versiones se aplica, así que no se sabe si la valoración cubre la versión eléctrica. Existe también la ficha /assessments/ford/tourneo-courier/1053/ (2024), anterior a la de 2025 y no guardada."
   - "needs_review: true porque ford.es no dice expresamente que se pueda pedir y las versiones salen del IDAE (T2) y de un medio (T3)."
