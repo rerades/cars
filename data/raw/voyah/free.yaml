@@ -26,4 +26,5 @@ open_questions:
   - "Precio: voyah.es no publica precios ni configurador; price null. Diariomotor (T3, no vale como precio), a 2026-11-04, solo lista Black Edition 4WD 85.550 €."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (Diariomotor dice solo «llegó a España en el año 2023»)."
   - "Versiones: el IDAE solo tiene «Free AWD» (100 kWh); Diariomotor lista Black Edition (106 kWh) y Luxury y habla de 100 y 106 kWh. No se confirma qué versiones y qué batería se venden hoy."
+  - "Euro NCAP (2027-01-02): no añadido. https://www.euroncap.com/assessments/voyah/free/ devolvió HTTP 404 y el listado de la marca (/en/ratings-rewards/latest-safety-ratings/) redirige a /home/; no se ha podido localizar una ficha."
   - "Segmento: fuente T3; la web oficial dice solo «SUV de grandes dimensiones»."

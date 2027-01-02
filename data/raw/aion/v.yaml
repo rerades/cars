@@ -36,6 +36,11 @@ images:
     retrieved: 2026-12-11
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 88, note: "modelo probado: AION V Premium, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/aion/v/1169/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, note: "modelo probado: AION V Premium, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/aion/v/1169/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 79, note: "modelo probado: AION V Premium, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/aion/v/1169/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 78, note: "modelo probado: AION V Premium, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/aion/v/1169/", retrieved: 2027-01-02, tier: T2}
 open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (motor.es solo dice «junio de 2026»)."
   - "segment: la web lo llama «SUV» / «SUV familiar» sin tamaño y a la vez «hatchback urbano»; no hay término literal de RF-11 sin ambigüedad."
