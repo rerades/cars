@@ -11,5 +11,8 @@ image_license: "" # no se usan imágenes de este medio
 notes: >
   Medio español del motor. T3: sirve para confirmar versiones y nombres comerciales, nunca como fuente de precio.
   Registrada para el DS Nº7 (2026-10-16). robots.txt no comprobado.
+  Términos NO releídos el 2027-01-02 (ADR-0028, pregunta 1): fetch-page.ts recibe HTTP 403 en https://es.motor1.com/
+  y en https://es.motor1.com/info/terms-of-use/ (condiciones de uso, según un buscador; también hay /info/legal/ y
+  /info/copyright/). No hay texto literal leído, así que no hay terms_url ni terms_checked.
 last_verified: 2026-10-16
 status: active

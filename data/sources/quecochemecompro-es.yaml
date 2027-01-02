@@ -8,10 +8,24 @@ urls:
   home: https://www.quecochemecompro.com/
   robots: https://www.quecochemecompro.com/robots.txt
   volvo: https://www.quecochemecompro.com/volvo/electricos/
+terms_url: https://www.quecochemecompro.com/legal/
+terms_checked: 2027-01-02
 image_license: "" # no se usan imágenes de este sitio
 notes: >
   Comparador de precios y ofertas español. T3: solo para confirmar qué modelos figuran a la venta y cómo se
   describen; nunca como fuente de precio. robots.txt no bloquea /volvo/ ni /precios/ (comprobado el 2026-10-14);
   bloquea la sección by_brand y los parámetros vo y page. Alta para confirmar la gama eléctrica de Volvo.
+  Términos releídos el 2027-01-02 (ADR-0028, pregunta 1) con fetch-page.ts en https://www.quecochemecompro.com/legal/
+  («Aviso legal, política de privacidad y política de cookies»). Frases literales: «La información publicada se
+  proporciona con fines exclusivamente informativos.» / «Utilizar los contenidos del sitio con fines publicitarios o
+  comerciales sin autorización expresa, incluyendo el envío de comunicaciones no solicitadas (spam).» (lista de
+  cosas de las que el usuario se abstendrá) / «No se permite la reproducción, distribución, transformación,
+  comunicación pública, puesta a disposición o cualquier otra forma de explotación de los contenidos de este sitio
+  web sin autorización expresa y por escrito de su titular.» / «Todos los contenidos del sitio web (incluyendo, sin
+  carácter limitativo, bases de datos, imágenes, gráficos, textos, audio, vídeo y software) son propiedad de QUE COCHE
+  ME COMPRO o de terceros que han autorizado su uso.» / «La información sobre vehículos, precios y ofertas se
+  proporciona con carácter meramente informativo y puede variar sin previo aviso.» Excluyen reproducir y explotar los
+  contenidos, incluidas sus bases de datos, sin permiso escrito; nada permite expresamente usar su información
+  (regla 6 de ADR-0001). Decide el responsable.
 last_verified: 2026-11-02
 status: active
