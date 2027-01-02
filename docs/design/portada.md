@@ -26,8 +26,8 @@ prototipo de `web/design-proto/` (borrado, ADR-0024); capturas de referencia [`r
 smart #2 (el Audi A2 e-tron también está anunciado, pero lleva `needs_review: true` y no sale, PRD-001 RF-13).
 
 ### Qué es
-- Una `<section aria-labelledby="proximamente">` dentro de `<main>`, **después de la cabecera y antes de «Explorar»**
-  (RF-9). Si no hay ningún modelo publicado en estado `announced`, **no se pinta nada**: ni la sección, ni su `h2`, ni
+- Una `<section aria-labelledby="proximamente">` dentro de `<main>`, **después de «Explorar»**
+  (RF-9; hasta el 2027-01-02 iba antes). Si no hay ningún modelo publicado en estado `announced`, **no se pinta nada**: ni la sección, ni su `h2`, ni
   su texto, ni la lista vacía (RF-9, CA-11). Tampoco en el estado vacío de la portada (RF-6): sin modelos publicados
   no puede haber próximamente.
 - Las tarjetas son **la tarjeta de PRD-001 (RF-1) tal cual**, el componente `ModelCard` de `web/src/`, con las mismas
@@ -55,8 +55,8 @@ Hoy: GLA y #2 no tienen `launch`, así que van por marca: Mercedes-Benz GLA, sma
 - **Texto del bloque**, un `<p>` justo debajo (`portada.proximamente.entrada`): «Modelos anunciados que aún no están a
   la venta en España. Primero, los que llegan antes.» Dice qué es el bloque y en qué orden va (RF-9) sin dar ninguna
   fecha ni cifra (RF-5). `--text-body`, `ink-600`, ancho máximo `--width-prose`, a `3` del `h2`.
-- Va en **franja blanca** (`.band-white`), entre la cabecera oscura y las pantallas: separa el `h1` del primer coche, y
-  la alternancia oscuro → blanco → pantallas → blanco («Explorar») es la de la dirección. Márgenes y ancho del
+- Va en **franja blanca** (`.band-white`), entre «Explorar» y las pantallas, y sigue a esa franja sin corte: la
+  alternancia es oscuro (cabecera) → blanco («Explorar» y el encabezado del bloque) → pantallas. Márgenes y ancho del
   contenido de la página (`max-w-page`, `px-4` / `md:px-6` / `lg:px-8`); relleno `pt-8` y `pb-6`.
 - **Sin contador propio** («2 modelos próximamente»): la lista ya lo anuncia al lector («lista, 2 elementos») y a la
   vista se cuentan solos. Sin enlace «Ver todos»: no existe ninguna página de modelos próximamente (sería alcance nuevo,
@@ -103,9 +103,9 @@ lg, 2 tarjetas (hoy)                          lg, 3 tarjetas
 └──────────────────────────────────────┘
 ```
 
-Por qué no una pantalla a todo el ancho por modelo, como en `/coches`: en la portada el bloque va **antes** de
-«Explorar», que es el camino al catálogo (RF-3, RF-4). Con pantallas de 31,5 rem cada una, dos ya empujan «Explorar»
-más de 1.000 px hacia abajo en escritorio; de dos en dos, la mitad. En móvil no hay alternativa sin cambiar la tarjeta
+Por qué no una pantalla a todo el ancho por modelo, como en `/coches`: con pantallas de 31,5 rem cada una, dos ya
+ocupan más de 1.000 px en escritorio; de dos en dos, la mitad. (Cuando el bloque iba antes de «Explorar», hasta el
+2027-01-02, esa altura empujaba hacia abajo el camino al catálogo, RF-3 y RF-4.) En móvil no hay alternativa sin cambiar la tarjeta
 (RF-9: sin variantes) y se acepta.
 
 **Lo hace la tarjeta sola.** `ModelCard` ya decide su disposición por su propio ancho (el `li` es contenedor de tamaño,
@@ -163,13 +163,13 @@ Orden del DOM = orden visual = orden de lectura (WCAG 1.3.2, RNF-3).
    2. **Texto de entrada** — un párrafo (`<p>`), justo debajo del `h1` (RF-1, RF-7).
    3. **Contador** — «{n} modelos en el catálogo» (`portada.contador.one` / `portada.contador.other`, elegidas
       por plural) (RF-1, RF-2).
-   4. **Bloque «Próximamente»** — la `<section>` con su `h2`, su texto y la lista de tarjetas, solo si hay algún
+   4. **Franja «Explorar»** — el `<nav>` de `paginas-catalogo.md` con su `h2`, incluido «Todos los coches» (RF-3).
+   5. **Bloque «Próximamente»** — la `<section>` con su `h2`, su texto y la lista de tarjetas, solo si hay algún
       modelo próximamente (RF-9; ver «Bloque «Próximamente»»).
-   5. **Franja «Explorar»** — el `<nav>` de `paginas-catalogo.md` con su `h2`, incluido «Todos los coches» (RF-3).
 3. Pie del sitio (fuera de esta especificación).
 
 En el HTML de hoy (`index.astro`), `h1`, entrada y contador van en el `<header class="band-dark">`; el bloque y la
-franja, en `<main>`. Se mantiene: el bloque es el primer hijo de `<main>`.
+franja, en `<main>`. Se mantiene: la franja es el primer hijo de `<main>` y el bloque, el segundo.
 
 Sin modelos publicados, 3, 4 y 5 se sustituyen por el aviso de estado vacío (ver «Estados», RF-6).
 
@@ -180,8 +180,8 @@ sitio lleva un «Saltar al contenido» común, se aplica aquí igual; no es de e
 
 ### Jerarquía de encabezados (RNF-3)
 - `h1`: «siete3». **Uno solo** (CA-1).
-- `h2`: «Próximamente» (`portada.proximamente.titulo`), solo si hay bloque, y «Explorar» (`explorar.titulo`), en ese
-  orden.
+- `h2`: «Próximamente» (`portada.proximamente.titulo`), solo si hay bloque, y «Explorar» (`explorar.titulo`), con
+  «Explorar» primero.
 - `h3`: bajo «Próximamente», el nombre de cada tarjeta (marca y modelo, el `h3 > a` de `tarjeta-modelo.md`); bajo
   «Explorar», los grupos de la franja (Marcas, Segmentos, Precio, Autonomía).
 - Sin saltos de nivel. En el estado vacío solo hay `h1`: el aviso es un párrafo, no un encabezado.

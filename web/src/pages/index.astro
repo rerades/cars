@@ -38,6 +38,15 @@ if (errors.length > 0) {
     </header>
     <main>
       {
+        models.length > 0 ? (
+          <ExploreStrip groups={exploreGroups(models, "")} showAll={true} />
+        ) : (
+          <div class="mx-auto max-w-page px-4 pb-8 md:px-6 lg:px-8">
+            <p class="mt-3 text-body text-ink-900" data-empty-catalog>{t("vacio.catalogo.texto")}</p>
+          </div>
+        )
+      }
+      {
         cards.length > 0 && (
           <section class="band-white" aria-labelledby="proximamente">
             <div class="mx-auto max-w-page px-4 pb-6 pt-8 md:px-6 lg:px-8">
@@ -51,15 +60,6 @@ if (errors.length > 0) {
               {cards.map((card, i) => <ModelCard card={card} href={`/marcas/${card.key}/`} eager={i === 0} />)}
             </ul>
           </section>
-        )
-      }
-      {
-        models.length > 0 ? (
-          <ExploreStrip groups={exploreGroups(models, "")} showAll={true} />
-        ) : (
-          <div class="mx-auto max-w-page px-4 pb-8 md:px-6 lg:px-8">
-            <p class="mt-3 text-body text-ink-900" data-empty-catalog>{t("vacio.catalogo.texto")}</p>
-          </div>
         )
       }
     </main>
