@@ -271,14 +271,13 @@ describe("home page, Próximamente block (RF-9, CA-11)", () => {
     }
   });
 
-  test("h2 «Próximamente» labels section and list, between the header and Explorar; no script", () => {
+  test("h2 «Próximamente» labels section and list, after Explorar; no script", () => {
     const b = block();
     assert.match(b, /<section[^>]*aria-labelledby="proximamente"/);
     assert.match(b, /<h2 id="proximamente"[^>]*>Próximamente<\/h2>/);
     assert.ok(b.includes(t("portada.proximamente.entrada")));
     assert.match(b, /<ul[^>]*aria-labelledby="proximamente"/);
-    assert.ok(home.indexOf("</header>") < home.indexOf('id="proximamente"'));
-    assert.ok(home.indexOf('id="proximamente"') < home.indexOf('id="explorar"'));
+    assert.ok(home.indexOf('id="explorar"') < home.indexOf('id="proximamente"'));
     assert.doesNotMatch(home, /<script\b/i);
   });
 
