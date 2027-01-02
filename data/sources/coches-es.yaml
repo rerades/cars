@@ -12,5 +12,9 @@ notes: >
   Medio del motor español (noticias de coches.com). T3: sirve para confirmar qué versiones se venden y su nombre
   comercial, nunca como fuente de precio. robots.txt permite todo (comprobado el 2026-10-13). Alta en la revisión
   humana de needs_review del 2026-10-13.
+  Términos NO releídos el 2027-01-02 (ADR-0028, pregunta 1): noticias.coches.com no enlaza ningún aviso legal en su
+  portada (fetch-page.ts), /aviso-legal y /aviso-legal-y-condiciones-de-uso dan 404, y el único enlace legal que
+  muestra coches.com es https://www.coches.com/aviso-proteccion-datos/ (protección de datos), en un host que no está
+  en urls y que fetch-page.ts no abre. No hay terms_url ni terms_checked.
 last_verified: 2026-10-13
 status: active
