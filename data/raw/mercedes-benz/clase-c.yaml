@@ -16,7 +16,7 @@ versions:
     price: null
 images: []
 open_questions:
-  - "Euro NCAP (2027-01-02): la ficha https://www.euroncap.com/assessments/mercedes-benz/c-class/0920/ (modelo probado «Mercedes-Benz C 180 AMG Line, LHD», berlina térmica) es de 2022 («Rating Published 2022», otro protocolo); no se guarda."
+  - "Euro NCAP (2027-01-02): se leyó la ficha https://www.euroncap.com/assessments/mercedes-benz/c-class/0920/ con fetch-page.ts, pero la salida no muestra el año ni el modelo probado; no se guarda."
   - "Precio: mercedes-benz.es devuelve HTTP 403 (fetch-page.ts, 2026-11-23); motor.es (T3) cita 69.800 € de PVP, que no se guarda."
   - "launch: motor.es no da la fecha de apertura de pedidos; dice que las primeras unidades llegan a concesionarios desde septiembre de 2026."
   - "segment: motor.es lo llama «sedán eléctrico», que no es un término de la lista de RF-11; null."
