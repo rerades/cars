@@ -32,6 +32,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "needs_review (2027-01-02): confirmadas en km77: ninguna; sin confirmar: Pro (búsqueda en km77 sin página de datos propia de la versión Pro de la berlina; no leída), Pro S (https://www.km77.com/coches/volkswagen/id7/2024/estandar/estandar/id7-pro-s/datos, tarifa 09/2025), GTX (https://www.km77.com/coches/volkswagen/id7/2024/estandar/gtx/id7-gtx/datos, tarifa 09/2025); las leídas tienen más de 6 meses."
   - "Euro NCAP (2026-12-29): el modelo tiene needs_review: true y no se añade test_results (researcher.md). Ficha localizada y leída con fetch-page.ts: https://www.euroncap.com/assessments/vw/id.7/1025/ (valoración de 2023, protocolo válido; modelo probado ID.7 'Pro', LHD). La de /assessments/volkswagen/id.7/a021/ es de conducción asistida de 2024, sin las cuatro áreas."
   - "Reviews (2026-12-22): no buscadas; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4)."
   - "needs_review: true porque volkswagen.es no dice qué versiones se pueden pedir hoy (solo muestra ofertas de financiación) ni liga cada potencia a su versión; status on_sale se apoya en esas ofertas."

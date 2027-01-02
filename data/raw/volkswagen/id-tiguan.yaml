@@ -2,7 +2,7 @@
 brand: volkswagen
 brand_name: Volkswagen
 model: ID. Tiguan
-status: {value: on_sale, note: "la ficha muestra configurador y una oferta financiada vigente hasta el 30/11/2026; sin una frase que diga que ya se pueden pedir o entregar", source_id: volkswagen-es, url: "https://www.volkswagen.es/es/modelos/id-tiguan.html", retrieved: 2026-11-23, tier: T1}
+status: {value: on_sale, note: "km77: la página de la versión Match 140 kW (190 CV) 58 kWh muestra «Tarifa de 10/2026» (ADR-0028); la Life 210 kW (286 CV) 77 kWh, también «Tarifa de 10/2026»", source_id: km77-es, url: "https://www.km77.com/coches/volkswagen/id-tiguan/2027/estandar/estandar/id-tiguan-140-kw-190-cv-bateria-58-kwh/datos", retrieved: 2027-01-02, tier: T3}
 launch: null
 segment: null
 needs_review: true
@@ -38,6 +38,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Y.Leclercq, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "needs_review (2027-01-02): confirmadas en km77: Match (https://www.km77.com/coches/volkswagen/id-tiguan/2027/estandar/estandar/id-tiguan-140-kw-190-cv-bateria-58-kwh/datos, tarifa 10/2026), Life (https://www.km77.com/coches/volkswagen/id-tiguan/2027/estandar/estandar/id-tiguan-210-kw-286-cv-bateria-77-kwh/datos, tarifa 10/2026); sin confirmar: ninguna del fichero. Piloto ADR-0028: no se quita needs_review (lo hace una persona); km77 lista además Life 4Motion, Style y Style 4Motion, que no están en el fichero."
   - "Reviews (2026-12-22): no buscadas; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4)."
   - "needs_review: true porque volkswagen.es no dice que se pueda pedir hoy (solo configurador y oferta); un medio T3 (motor16.com) dice «ya se puede configurar en España»."
   - "launch: sin fecha. segment: volkswagen.es no usa un término de RF-11."

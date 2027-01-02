@@ -22,6 +22,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Matti Blume, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "needs_review (2027-01-02): confirmadas en km77: ninguna; sin confirmar: Furgón Batalla Corta 70 kWh (buscado en km77 con varias consultas; solo hay páginas de la e-Caravelle y del T7 en general, ninguna del e-Transporter Furgón)."
   - "needs_review: true: la web no dice qué versiones eléctricas se pueden pedir hoy; las ofertas de la ficha son de un Transporter diésel."
   - "Versiones: el IDAE tiene además e-Transporter 64 kWh batalla corta/larga (ids 611855, 611852), Furgón 4MOTION 70 kWh (611853) y Furgón Batalla Larga 70 kWh (611851); no se añaden sin fuente que diga que se venden."
   - "Precio: la ficha (transporter.html, leída con fetch-page.ts el 2026-11-12) solo muestra una oferta de un Transporter diésel; sin precio para el eléctrico."
