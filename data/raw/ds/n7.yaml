@@ -34,6 +34,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2027-01-02): la ficha https://www.euroncap.com/assessments/ds/n%C2%B07/1225/ da en la salida de fetch-page.ts «modelo probado: DS N°8 Long Range, FWD, 'Pallas'» y las mismas cifras que la del N°8 (76/85/80/65); no se guarda hasta confirmar qué modelo se probó."
   - "Refresco 2026-12-25: dsautomobiles.es sigue dando HTTP 403 con fetch-page.ts. IDAE releído con fetch-idae.ts DS y autonomiacocheselectricos.es con fetch-page.ts (status confirmado): valores sin cambios, fechas actualizadas."
   - "Web oficial dsautomobiles.es devuelve 403: precios y versiones vigentes sin confirmar con T1. Los medios (T3) dan precios desde 49.400 €, que no se guardan."
   - "launch: motor1-es (T3, «Actualizado: 20 may», sin año) dice que los pedidos aún no estaban abiertos y que se abrirían en días; ninguna fuente da la fecha de apertura."
