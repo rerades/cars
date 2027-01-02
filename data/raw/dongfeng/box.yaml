@@ -31,6 +31,11 @@ images:
     retrieved: 2026-12-24
     license: CC-BY-4.0
     attribution: "S5A-0043, CC BY 4.0, vía Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 69, note: "modelo probado: Dongfeng BOX, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/dongfeng/box/1175/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 81, note: "modelo probado: Dongfeng BOX, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/dongfeng/box/1175/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 67, note: "modelo probado: Dongfeng BOX, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/dongfeng/box/1175/", retrieved: 2027-01-02, tier: T2}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 77, note: "modelo probado: Dongfeng BOX, LHD", source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/dongfeng/box/1175/", retrieved: 2027-01-02, tier: T2}
 open_questions:
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."
   - "segment: la web la presenta como «utilitario urbano / compacto urbano» sin el término literal de RF-11; queda null."

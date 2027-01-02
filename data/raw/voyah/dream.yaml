@@ -25,4 +25,5 @@ open_questions:
   - "Precio: voyah.es no publica precios ni configurador; price null. Diariomotor (T3, no vale como precio) da Dream BEV 109 kWh 4WD 99.150 € y Premium 4WD 103.400 €."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España (Diariomotor dice solo «llegó a España en el año 2024»)."
   - "Versiones: el IDAE solo tiene «Dream AWD» (108,7 kWh); Diariomotor lista Dream 4WD y Premium 4WD (109 kWh). No se confirma qué versiones se venden hoy."
+  - "Euro NCAP (2027-01-02): no añadido. https://www.euroncap.com/assessments/voyah/dream/ devolvió HTTP 404 y el listado de la marca (/en/ratings-rewards/latest-safety-ratings/) redirige a /home/; no se ha podido localizar una ficha."
   - "Hay una versión híbrida enchufable del Dream que no se registra (no es BEV)."
