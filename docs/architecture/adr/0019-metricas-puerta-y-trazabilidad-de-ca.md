@@ -178,6 +178,12 @@ CI, porque falla antes y es lo que CA-4 pide nombrar. Se para en la primera que 
 puerta entera es de 15 min; si se pasa, la comprobación en curso cuenta como fallida por `timeout`.
 Los tiempos van en `factory/budgets.yaml`, en una sección `gate:`, para ajustarlos con lo que mida RF-1.
 
+> **Nota de implementación (2026-12-30, `factory/gate.ts`).** `data:validate` no lanza un proceso: llama a
+> `validateData()` de `factory/evals.ts` sobre el worktree, que es lo que hace `validate-data.ts --errors`. El
+> worktree no tiene `node_modules` en la raíz (le falta `yaml`), e instalarlos en cada ejecución del
+> Researcher sería el gasto que descarta la opción A. Las reglas son las de la copia que lanza la
+> factoría, que el LaunchAgent mantiene en `main`. El resto de filas, como en la tabla.
+
 **Con qué entorno.** El de la persona menos las variables `FACTORY_*`, más `CI=1`. Los comandos no
 pasan por los hooks de Claude: son procesos del orquestador.
 

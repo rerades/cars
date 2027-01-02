@@ -198,9 +198,9 @@ fase 3.
   siguiente pasada, y una tercera pasada no la duplica.
 - [ ] **CA-3** (→ RF-2): Dada una historia sin `factory:ready`, cuando pasa el alimentador, entonces
   no entra en la cola aunque no tenga dependencias.
-- [ ] **CA-4** (→ RF-3): Dada una ejecución del developer cuyo cambio rompe `pnpm run typecheck`,
+- [x] **CA-4** (→ RF-3): Dada una ejecución del developer cuyo cambio rompe `pnpm run typecheck`,
   cuando termina, entonces el ledger dice `eval_failed` y nombra el typecheck, y no se abre la PR.
-- [ ] **CA-5** (→ RF-3): Dada una ejecución del researcher cuyo YAML no pasa `validate-data`, cuando
+- [x] **CA-5** (→ RF-3): Dada una ejecución del researcher cuyo YAML no pasa `validate-data`, cuando
   termina, entonces no se abre la PR.
 - [ ] **CA-6** (→ RF-4): Dada una PR del developer que cita CA-3 sin que ninguna prueba lo nombre,
   cuando corren los evals, entonces el eval de trazabilidad falla y dice qué CA falta.
@@ -407,3 +407,4 @@ fase 3.
 | 2026-11-05 | Aceptada la ADR-0023: RF-7 y CA-9 alineados con ella. El «3 K» pasa a 3 000 caracteres (`String.length` del fichero entero, decisión del responsable); las skills son fuentes, modelos, precios, imágenes y reviews (RF-7 no nombraba reviews, ADR-0017); el tamaño de hoy en la sección 1 pasa de 9,3 K a 11 784 bytes (medido en la ADR). OPEN-3 resuelta. Sin cambio de alcance ni de otros RF o CA. | Claude |
 | 2026-11-21 | RF-10: el retro pasa de Sonnet a Opus (M2 de OPEN-4), con 1,50 USD-eq por ejecución y 10 al mes, antes de su primera ejecución. Decisión del responsable: su juicio decide qué cambia en los prompts de los demás agentes, y la diferencia es de unos 4 USD-eq al mes. Sin cambio de alcance ni de otros RF o CA. | Claude |
 | 2026-12-12 | RF-12 nuevo: `factory/idae-gaps.ts` lista los eléctricos del CSV histórico del IDAE que faltan en `data/raw/`, para descubrir modelos con una fuente T2 en lugar de marca por marca. Decisión del responsable. Alternativa descartada: pasar el CSV a `data/` directamente, que mezclaría versiones antiguas y no diría qué se vende. Sin cambio de otros RF o CA. | responsable + Claude |
+| 2026-12-30 | RF-3 hecho: la puerta de ADR-0019 en `factory/gate.ts`, llamada desde `execute()`; CA-4 y CA-5 con prueba en `factory/tests/gate.test.ts`. Sin cambios en RF ni CA. Elegido por el responsable en #1879. | responsable + Claude |
