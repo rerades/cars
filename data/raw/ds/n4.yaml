@@ -21,6 +21,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
 open_questions:
+  - "Euro NCAP (2027-01-02): no se guarda nada. La única ficha leída con fetch-page.ts, https://www.euroncap.com/assessments/ds/4/0918/, es del DS 4 (modelo probado «DS4 1.6 hybrid, LHD», Rating Published 2022, otro protocolo) y no nombra el Nº4 E-Tense."
   - "Refresco 2026-12-25: fetch-page.ts sigue dando HTTP 403 en dsautomobiles.es (gama/ds-n4). IDAE releído con fetch-idae.ts DS y autonomiacocheselectricos.es con fetch-page.ts (status y segment confirmados): valores sin cambios, fechas actualizadas."
   - "Web oficial dsautomobiles.es devuelve 403: precio y versiones vigentes sin confirmar con T1. El medio (T3) da 45.400 €, que no se guarda como precio."
   - "launch: ninguna fuente da la fecha desde la que se puede pedir en España."

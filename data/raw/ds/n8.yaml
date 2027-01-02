@@ -34,6 +34,11 @@ images:
     retrieved: 2026-10-16
     license: CC-BY-SA-4.0
     attribution: "Alexander Migl, CC BY-SA 4.0, vía Wikimedia Commons"
+test_results:
+  - {test: "Euro NCAP 2025", metric: adult_occupant_pct, value: 76, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ds/n%C2%B08/1213/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: DS N°8 Long Range, FWD, 'Pallas', LHD"}
+  - {test: "Euro NCAP 2025", metric: child_occupant_pct, value: 85, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ds/n%C2%B08/1213/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: DS N°8 Long Range, FWD, 'Pallas', LHD"}
+  - {test: "Euro NCAP 2025", metric: vulnerable_road_users_pct, value: 80, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ds/n%C2%B08/1213/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: DS N°8 Long Range, FWD, 'Pallas', LHD"}
+  - {test: "Euro NCAP 2025", metric: safety_assist_pct, value: 65, source_id: euroncap-eu, url: "https://www.euroncap.com/assessments/ds/n%C2%B08/1213/", retrieved: 2027-01-02, tier: T2, note: "modelo probado: DS N°8 Long Range, FWD, 'Pallas', LHD"}
 open_questions:
   - "Refresco 2026-12-25: dsautomobiles.es sigue dando HTTP 403 con fetch-page.ts. IDAE releído con fetch-idae.ts DS y autonomiacocheselectricos.es con fetch-page.ts (status confirmado): valores sin cambios, fechas actualizadas."
   - "Web oficial dsautomobiles.es devuelve 403: precios y versiones vigentes sin confirmar con T1. El medio (T3) da precios desde 54.189 €, que no se guardan."
