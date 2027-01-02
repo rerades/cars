@@ -15,6 +15,7 @@ versions:
     price: null
 images: []
 open_questions:
+  - "needs_review (2027-01-02): confirmadas en km77: ninguna; sin confirmar: e-Caravelle 160 kW (https://www.km77.com/coches/volkswagen/t7/2025/caravelle/electrico/e-caravelle-batalla-corta-160-kw-70-kwh/datos, leída con fetch-page.ts, «Tarifa de 01/2026», 12 meses antes de la lectura)."
   - "needs_review: true: la web no dice qué versiones eléctricas se pueden pedir hoy; la única oferta de la ficha es de un Caravelle eHybrid."
   - "WLTP: la ficha dice «hasta 344 km» y el IDAE da 345 km (id 612043, batalla corta) a 341, 338 y 335 km en las otras filas; no coinciden, así que no se guarda wltp_km por versión y la cifra de la ficha va en specs."
   - "Versiones: se agrupan las cuatro filas del IDAE (batalla corta/larga, normal y Premium) en una porque comparten batería y potencia; la web no las desglosa."

@@ -32,6 +32,7 @@ images:
     license: "CC-BY-SA-4.0"
     attribution: "Alexander-93, CC BY-SA 4.0, via Wikimedia Commons"
 open_questions:
+  - "needs_review (2027-01-02): confirmadas en km77: ninguna; sin confirmar: Pro (https://www.km77.com/coches/volkswagen/id7/2024/tourer/estandar/id7-tourer/datos, tarifa 09/2025, más de 6 meses), Pro S (km77 solo muestra la Pro S Más, otra versión; página de la Pro S no encontrada ni leída), GTX (página de datos del Tourer GTX no encontrada en la búsqueda; no leída)."
   - "Reviews (2026-12-22): no buscadas; el modelo tiene needs_review: true y no publica reviews (PRD-006, RF-4)."
   - "needs_review: true: volkswagen.es no dice qué versiones se pueden pedir hoy; los acabados Pro, Pro S y GTX salen de la ficha, y las cifras del IDAE (filas MY26, sin fecha) no están ligadas a una versión por la web."
   - "Precio: no se guarda. Releída la ficha el 2026-11-23 con fetch-page.ts: «Desde 40.400€ sujeto a financiación…» y la nota legal liga 40.400 € (precio financiando, con 1.000 € de Plan Auto+ y la ayuda de 4.050 € incluidas, oferta hasta el 30/11/2026) a «ID.7 Tourer Business 210 kW (286CV)», un acabado que no es ninguna versión del fichero; el precio al contado de esa nota es 45.853,25 €. Sin PVP limpio ni precio ligado a Pro, Pro S o GTX."
