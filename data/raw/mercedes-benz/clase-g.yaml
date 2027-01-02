@@ -33,6 +33,7 @@ reviews:
     retrieved: 2026-12-22
     tier: T3
 open_questions:
+  - "Euro NCAP (2027-01-02): la ficha https://www.euroncap.com/assessments/mercedes-benz/g-class/0749/ (modelo probado «Mercedes-Benz G350d, LHD») es de 2019 («Rating Published 2019», otro protocolo); no se guarda."
   - "Precio: la web oficial pone «Financiación y precios 175.463,46 €» (G 580) sin decir si es el PVP sin ayudas ni dar condiciones; no se guarda. Reintentado el 2026-10-14, el 2026-10-26 y el 2026-11-01 (fetch-page.ts: HTTP 403 en la ficha del Clase G y la home): mercedes-benz.es sigue sin poder leerse, así que los valores T1 de este fichero (estado, autonomía y potencia) conservan su fecha del 2026-10-13 y no hay otra fuente T1 que lo diga literalmente. Confirmar en el configurador."
   - "Refresco 2026-12-25: fetch-page.ts dio HTTP 403 en la ficha del Clase G; los valores T1 (estado, autonomía, potencia) conservan su fecha del 2026-10-13 y la fuente no se marca broken (ADR-0010, punto 7). La batería del IDAE (117 kWh, id 609705) se releyó sin cambios."
   - "Segmento: el medio lo describe como «4x4 de lujo», sin categoría de RF-11; segment null."

@@ -54,6 +54,7 @@ images:
     license: CC-BY-SA-4.0
     attribution: "Damian B Oh, CC BY-SA 4.0, vía Wikimedia Commons (https://commons.wikimedia.org/wiki/File:BMW_G70_i7_xDrive60_M_Sport_Individual_Two-tone_Velvet_Orchid_Edition_(3).jpg)"
 open_questions:
+  - "Euro NCAP (2027-01-02): sin ficha de valoración del i7. fetch-page.ts dio HTTP 404 en https://www.euroncap.com/en/assessments/bmw/i7/; sin test_results."
   - "Reviews (2026-12-22): sin enlaces porque el modelo tiene needs_review: true (PRD-006, RF-4). Buscado en Diariomotor y Motorpasión: solo noticias, fichas y un primer contacto de Motorpasión (https://www.motorpasion.com/bmw/bmw-i7-primer-contacto) de la batería de 101,7 kWh, anterior a la de 112,5 kWh de la ficha; sin prueba de la generación actual."
   - "Precio: bmw.es y press.bmwgroup.com no se pueden leer (fetch failed / HTTP 403); sin PVP T1, price null en todas las versiones."
   - "Versiones y estado: salen del IDAE (T2), que no dice qué se vende hoy, y de una lista T3. Las homologaciones de 07/2026 (50, 60 y M70 xDrive) son las más recientes; el i7 eDrive50 (2023) no tiene fila posterior y no se ha incluido. Confirmar en bmw.es."
